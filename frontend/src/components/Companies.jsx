@@ -1,5 +1,7 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 import { CompanyLogo } from './CompanyLogos';
+import SourceList from './SourceList';
+import EmptyState from './EmptyState';
 import { 
     ArrowLeftIcon, 
     ArrowRightIcon,
@@ -13,167 +15,64 @@ import {
     CalendarIcon, 
     ZapIcon, 
     LockIcon, 
-    ExternalLinkIcon, 
-    ChatIcon 
+    ExternalLinkIcon,
+    SpinnerIcon
 } from './Icons';
+import { API_BASE_URL } from '../config';
+import { COMPANIES, SERVICE_COMPANIES, PRODUCT_COMPANIES } from '../constants/companies';
+import { getOptions, isCorrectOption, normalizeOptionLetter } from '../utils/mcq';
+import { getDetailLevelLabel, hasLeetCodeMatch, hasTestCases, isMcq, isReportedQuestion } from '../utils/questions';
+import { useFetchJson } from '../hooks/useFetchJson';
+import { useAuth } from '../context/AuthContext';
 import './Companies.css';
+import './RealData.css';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const ALL_COMPANIES = COMPANIES.map(c => ({
+    name: c.name,
+    description: c.description,
+    type: c.type,
+    role: c.role,
+    typeLabel: c.type === 'product' ? 'Product-Based' : 'Service-Based',
+    track: c.type === 'product' ? 'Product & Cloud Systems Engineering' : 'IT Services & Enterprise Consulting',
+    rounds: `${c.rounds} rounds (usual process)`
+}));
 
-const companies = {
-    service: [
-        {
-            name: 'TCS',
-            description: 'Explore TCS placement process, NQT test patterns, and real interview questions.'
-        },
-        {
-            name: 'Infosys',
-            description: 'Explore Infosys placement process, InfyTQ/DSE hiring, and preparation resources.'
-        },
-        {
-            name: 'Accenture',
-            description: 'Explore Accenture cognitive & technical assessments and coding problems.'
-        },
-        {
-            name: 'Wipro',
-            description: 'Explore Wipro Elite NLTH placement process and interview preparation.'
-        },
-        {
-            name: 'Cognizant',
-            description: 'Explore Cognizant GenC & GenC Next technical rounds and preparation.'
-        },
-        {
-            name: 'Capgemini',
-            description: 'Explore Capgemini placement process, pseudo-code questions, and interviews.'
-        },
-        {
-            name: 'HCLTech',
-            description: 'Explore HCLTech First Careers program, technical assessments, and core engineering interviews.'
-        },
-        {
-            name: 'Tech Mahindra',
-            description: 'Explore Tech Mahindra Conversant rounds, Mindcraft assessments, and telecom engineering questions.'
-        },
-        {
-            name: 'LTIMindtree',
-            description: 'Explore LTIMindtree Ignition & Spark hiring, cloud architecture rounds, and coding interviews.'
-        },
-        {
-            name: 'Genpact',
-            description: 'Explore Genpact digital transformation assessments, analytics rounds, and domain consulting interviews.'
-        }
-    ],
+const EMPTY_LIST = [];
 
-    product: [
-        {
-            name: 'Amazon',
-            description: 'Explore Amazon SDE OA patterns, Leadership Principles, and interview problems.'
-        },
-        {
-            name: 'Microsoft',
-            description: 'Explore Microsoft campus & off-campus hiring, Codility rounds, and interviews.'
-        },
-        {
-            name: 'Google',
-            description: 'Explore Google SWE interview rounds, DSA problems, and phone screen questions.'
-        },
-        {
-            name: 'Adobe',
-            description: 'Explore Adobe campus hiring process, coding rounds, and technical questions.'
-        },
-        {
-            name: 'Oracle',
-            description: 'Explore Oracle technical assessments, core CS topics, and interview questions.'
-        },
-        {
-            name: 'Salesforce',
-            description: 'Explore Salesforce developer hiring, HackerRank rounds, and system design.'
-        },
-        {
-            name: 'Uber',
-            description: 'Explore Uber SDE-1 OA patterns, high-scale system design, and algorithms rounds.'
-        },
-        {
-            name: 'Zoho',
-            description: 'Explore Zoho machine coding, advanced programming without libraries, and craft-first design rounds.'
-        },
-        {
-            name: 'Flipkart',
-            description: 'Explore Flipkart machine coding, SDE OA patterns, and high-concurrency e-commerce challenges.'
-        },
-        {
-            name: 'Goldman Sachs',
-            description: 'Explore Goldman Sachs CoderPad technical rounds, quantitative puzzles, and low-latency systems.'
-        }
-    ]
-};
-
-const ALL_COMPANIES = [
-    ...companies.service.map(c => ({
-        ...c,
-        type: 'service',
-        typeLabel: 'Service-Based',
-        track: 'IT Services & Enterprise Consulting',
-        rounds: '3-4 Rounds'
-    })),
-    ...companies.product.map(c => ({
-        ...c,
-        type: 'product',
-        typeLabel: 'Product-Based',
-        track: 'Product & Cloud Systems Engineering',
-        rounds: '3-5 Rounds'
-    }))
-];
+const lacksLeetCodeMatch = (q) => q.category === 'DSA' && !hasLeetCodeMatch(q);
 
 function Companies({ onOpenIDE, onSelectRoadmap }) {
+    const { isAuthenticated, recordQuizAttempt } = useAuth();
     const [typeFilter, setTypeFilter] = useState('all'); // 'all' | 'service' | 'product'
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCompany, setSelectedCompany] = useState(null);
-    const [questionsList, setQuestionsList] = useState([]);
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [loadingQuestion, setLoadingQuestion] = useState(false);
-    const [questionError, setQuestionError] = useState(null);
     const [categoryFilter, setCategoryFilter] = useState('ALL'); // 'ALL' | 'DSA' | 'Aptitude' | 'Interview'
     const [selectedOption, setSelectedOption] = useState(null);
     const [showAnswerTips, setShowAnswerTips] = useState(false);
 
-    const fetchCompanyQuestions = useCallback(async (companyName) => {
-        setLoadingQuestion(true);
-        setQuestionError(null);
+    const questionsUrl = selectedCompany?.name
+        ? `${API_BASE_URL}/questions?company=${encodeURIComponent(selectedCompany.name)}`
+        : null;
+    const { data, loading: loadingQuestion, error: fetchError, reload: reloadQuestions } = useFetchJson(questionsUrl);
+    const questionsList = Array.isArray(data) ? data : EMPTY_LIST;
+    const questionError = fetchError;
 
-        try {
-            const res = await fetch(`${API_BASE_URL}/questions?company=${encodeURIComponent(companyName)}`);
-            if (!res.ok) {
-                throw new Error(`Server returned status ${res.status}`);
-            }
-            const data = await res.json();
-            if (!data || data.length === 0) {
-                setQuestionsList([]);
-                setQuestionError(`No interview questions found in database for ${companyName} yet.`);
-            } else {
-                setQuestionsList(data);
-                setCurrentIndex(0);
-                setSelectedOption(null);
-                setShowAnswerTips(false);
-            }
-        } catch (err) {
-            setQuestionError(err.message || 'Unable to connect to Sarathi backend.');
-        } finally {
-            setLoadingQuestion(false);
+    // Per-company counts for the directory, computed from the real question list
+    const { data: allData, loading: loadingCounts, error: countsError } = useFetchJson(selectedCompany ? null : `${API_BASE_URL}/questions`);
+    const countsByCompany = {};
+    if (Array.isArray(allData)) {
+        for (const q of allData) {
+            const key = String(q.company || '').toLowerCase();
+            countsByCompany[key] = (countsByCompany[key] || 0) + 1;
         }
-    }, []);
-
-    useEffect(() => {
-        if (selectedCompany?.name) {
-            fetchCompanyQuestions(selectedCompany.name);
-        } else {
-            setQuestionsList([]);
-            setCurrentIndex(0);
-            setQuestionError(null);
-            setSelectedOption(null);
-            setShowAnswerTips(false);
-        }
-    }, [selectedCompany, fetchCompanyQuestions]);
+    }
+    const countLabel = (name) => {
+        if (loadingCounts || countsError || !Array.isArray(allData)) return '— questions';
+        const n = countsByCompany[name.toLowerCase()] || 0;
+        if (n === 0) return 'No reports yet';
+        return `${n} reported question${n === 1 ? '' : 's'}`;
+    };
 
     const handleSelectCompany = (company) => {
         setSelectedCompany(company);
@@ -185,17 +84,23 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
 
     const handleBackToCompanies = () => {
         setSelectedCompany(null);
-        setQuestionsList([]);
         setCurrentIndex(0);
-        setQuestionError(null);
         setSelectedOption(null);
         setShowAnswerTips(false);
+    };
+
+    const handleAnswerMCQ = (question, letter) => {
+        if (selectedOption || !isMcq(question)) return; // one attempt per question view; MCQs only
+        setSelectedOption(letter);
+        if (isAuthenticated) {
+            recordQuizAttempt(question._id, letter, isCorrectOption(letter, question.correctOption));
+        }
     };
 
     const filteredQuestions = questionsList.filter((q) => {
         if (categoryFilter === 'ALL') return true;
         if (categoryFilter === 'Novel') {
-            return q.category === 'DSA' && (!q.matchedProblems || q.matchedProblems.length === 0 || q.isNovel);
+            return lacksLeetCodeMatch(q);
         }
         return q.category?.toLowerCase() === categoryFilter.toLowerCase();
     });
@@ -258,7 +163,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                         <div className="question-box-header">
                             <div>
                                 <div className="question-header-title-row">
-                                    <h3>Real Interview Questions</h3>
+                                    <h3>Interview Questions</h3>
                                     {filteredQuestions.length > 0 && (
                                         <span className="question-count-badge">
                                             {filteredQuestions.length} Questions
@@ -312,13 +217,13 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                 >
                                     <InterviewIcon size={14} /> HR & Interview ({questionsList.filter((q) => q.category === 'Interview').length})
                                 </button>
-                                {questionsList.some((q) => q.category === 'DSA' && (!q.matchedProblems || q.matchedProblems.length === 0 || q.isNovel)) && (
+                                {questionsList.some(lacksLeetCodeMatch) && (
                                     <button
                                         type="button"
                                         className={`filter-pill novel-filter-pill ${categoryFilter === 'Novel' ? 'active' : ''}`}
                                         onClick={() => { setCategoryFilter('Novel'); setCurrentIndex(0); setSelectedOption(null); setShowAnswerTips(false); }}
                                     >
-                                        <SparklesIcon size={14} /> Exclusive / New ({questionsList.filter((q) => q.category === 'DSA' && (!q.matchedProblems || q.matchedProblems.length === 0 || q.isNovel)).length})
+                                        No LeetCode equivalent ({questionsList.filter(lacksLeetCodeMatch).length})
                                     </button>
                                 )}
                             </div>
@@ -332,13 +237,13 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                             </div>
                         )}
 
-                        {questionError && (
+                        {questionError && !loadingQuestion && (
                             <div className="question-error-card">
                                 <p>⚠️ {questionError}</p>
-                                <small>Make sure the Sarathi Express backend is running on port 5000.</small>
+                                <small>Make sure the Sarathi backend server is running.</small>
                                 <button
                                     className="retry-btn"
-                                    onClick={() => fetchCompanyQuestions(selectedCompany.name)}
+                                    onClick={reloadQuestions}
                                 >
                                     Retry
                                 </button>
@@ -361,9 +266,11 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                 </div>
 
                                 <div className="question-meta-row">
-                                    <span className={`difficulty-tag difficulty-${currentQuestion.difficulty?.toLowerCase()}`}>
-                                        {currentQuestion.difficulty || 'Medium'}
-                                    </span>
+                                    {currentQuestion.difficulty && (
+                                        <span className={`difficulty-tag difficulty-${currentQuestion.difficulty.toLowerCase()}`}>
+                                            {currentQuestion.difficulty}
+                                        </span>
+                                    )}
                                     {currentQuestion.category && (
                                         <span className={`category-tag category-${currentQuestion.category.toLowerCase()}`}>
                                             {currentQuestion.category}
@@ -372,21 +279,22 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                     {currentQuestion.round && (
                                         <span className="round-tag">Round: {currentQuestion.round}</span>
                                     )}
-                                    <span className="batch-tag" title="Verified question from past 2 years placement cycle">
-                                        <CalendarIcon size={13} /> {currentQuestion.batch || (currentQuestion.year ? `${currentQuestion.year} Pattern` : '2024–2026 Pattern')}
-                                    </span>
-                                    {currentQuestion.recollectionType && (
-                                        <span className={`recollection-tag recollection-${currentQuestion.recollectionType}`}>
-                                            {currentQuestion.recollectionType === 'original'
-                                                ? 'Exact Statement'
-                                                : currentQuestion.recollectionType === 'constraint'
-                                                ? 'Constraint Memory'
-                                                : 'Recalled Scenario'}
+                                    {currentQuestion.topic && (
+                                        <span className="round-tag">{currentQuestion.topic}</span>
+                                    )}
+                                    {currentQuestion.year && (
+                                        <span className="batch-tag" title="Year the candidate reported this question">
+                                            <CalendarIcon size={13} /> {currentQuestion.year}
                                         </span>
                                     )}
-                                    {currentQuestion.category === 'DSA' && (!currentQuestion.matchedProblems || currentQuestion.matchedProblems.length === 0 || currentQuestion.isNovel) && (
-                                        <span className="novel-pill-tag" title="Authentic company-exclusive question with no LeetCode equivalent">
-                                            <SparklesIcon size={13} /> New Question (No LeetCode Match)
+                                    {getDetailLevelLabel(currentQuestion) && (
+                                        <span className={`recollection-tag recollection-${currentQuestion.recollectionType || 'original'}`}>
+                                            {getDetailLevelLabel(currentQuestion)}
+                                        </span>
+                                    )}
+                                    {lacksLeetCodeMatch(currentQuestion) && (
+                                        <span className="no-leetcode-tag" title="No close LeetCode equivalent was found for this question">
+                                            No LeetCode equivalent
                                         </span>
                                     )}
                                 </div>
@@ -397,19 +305,27 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                     <p>{currentQuestion.problemStatement}</p>
                                 </div>
 
+                                {/* CASE 0: APTITUDE QUESTION REPORTED WITHOUT OPTIONS (not a quiz) */}
+                                {isReportedQuestion(currentQuestion) && (
+                                    <p className="reported-note">
+                                        <strong>Reported question. </strong>
+                                        The candidate shared this question without answer options, so there is nothing to score —
+                                        solve it on paper and compare with the discussion in the post.
+                                    </p>
+                                )}
+
                                 {/* CASE 1: APTITUDE & VERBAL MCQ CARD */}
-                                {currentQuestion.category === 'Aptitude' && currentQuestion.options && currentQuestion.options.length > 0 && (
+                                {currentQuestion.category === 'Aptitude' && isMcq(currentQuestion) && (
                                     <div className="company-mcq-section">
                                         <h5 className="mcq-prompt">Choose the correct answer:</h5>
                                         <div className="options-grid">
                                             {(() => {
-                                                const correctLetter = (currentQuestion.correctOption || '').trim().match(/^[A-D]/i) ? (currentQuestion.correctOption || '').trim()[0].toUpperCase() : '';
+                                                const correctLetter = normalizeOptionLetter(currentQuestion.correctOption);
                                                 return (
                                                     <>
-                                                        {currentQuestion.options.map((opt, i) => {
-                                                            const optLetter = opt.trim().match(/^[A-D]/i) ? opt.trim()[0].toUpperCase() : String.fromCharCode(65 + i);
+                                                        {getOptions(currentQuestion).map(({ letter: optLetter, text: optText }, i) => {
                                                             const isSelected = selectedOption === optLetter;
-                                                            const isCorrect = optLetter === correctLetter;
+                                                            const isCorrect = isCorrectOption(optLetter, currentQuestion.correctOption);
                                                             let btnClass = 'option-btn';
                                                             if (selectedOption) {
                                                                 if (isCorrect) btnClass += ' correct option-correct';
@@ -421,10 +337,11 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                                                     key={i}
                                                                     type="button"
                                                                     className={btnClass}
-                                                                    onClick={() => setSelectedOption(optLetter)}
+                                                                    onClick={() => handleAnswerMCQ(currentQuestion, optLetter)}
+                                                                    disabled={Boolean(selectedOption)}
                                                                 >
                                                                     <span className="option-indicator">{optLetter}</span>
-                                                                    <span className="option-text">{opt.replace(/^[A-D]\)\s*/, '')}</span>
+                                                                    <span className="option-text">{optText}</span>
                                                                 </button>
                                                             );
                                                         })}
@@ -477,8 +394,8 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                             </div>
                                         )}
 
-                                        {/* CLOSEST CANONICAL LEETCODE MATCH OR NOVEL QUESTION NOTICE */}
-                                        {currentQuestion.matchedProblems && currentQuestion.matchedProblems.length > 0 ? (
+                                        {/* CLOSEST CANONICAL LEETCODE MATCH OR "NO EQUIVALENT" NOTICE */}
+                                        {hasLeetCodeMatch(currentQuestion) ? (
                                             <div className="matched-problems-box">
                                                 <div className="matched-header">
                                                     <span><SparklesIcon size={14} /> Closest Canonical Match</span>
@@ -517,26 +434,30 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                         ) : (
                                             <div className="matched-problems-box novel-problem-box">
                                                 <div className="matched-header">
-                                                    <span className="novel-box-title"><SparklesIcon size={14} /> New Question · No Match Found in LeetCode</span>
-                                                    <span className="novel-badge">Company Exclusive</span>
+                                                    <span className="novel-box-title">No LeetCode equivalent</span>
                                                 </div>
                                                 <p className="matched-problem-name novel-problem-text">
-                                                    <SparklesIcon size={14} color="#f59e0b" /> <strong>Real Interview Experience:</strong> This question is an authentic candidate recollection exclusive to this company's assessment. It does not exist in standard LeetCode archives — practice it directly in SARATHI!
+                                                    No close LeetCode problem was found for this candidate-reported question. You can still practise it in the Sarathi IDE.
                                                 </p>
                                             </div>
                                         )}
 
                                         {/* SOLVE IN IDE ACTION ROW ONLY FOR DSA */}
+                                        {!hasTestCases(currentQuestion) && (
+                                            <p className="real-data-note">
+                                                No official test cases are available for this problem, so submissions can't be graded.
+                                                You can still run your code with a custom input.
+                                            </p>
+                                        )}
+
                                         {onOpenIDE && (
                                             <div className="company-ide-action-row">
                                                 <button
                                                     type="button"
-                                                    className={`solve-ide-btn company-solve-ide-btn ${(!currentQuestion.matchedProblems || currentQuestion.matchedProblems.length === 0 || currentQuestion.isNovel) ? 'novel-solve-btn' : ''}`}
+                                                    className="solve-ide-btn company-solve-ide-btn"
                                                     onClick={() => onOpenIDE(currentQuestion)}
                                                 >
-                                                    <ZapIcon size={14} /> {(!currentQuestion.matchedProblems || currentQuestion.matchedProblems.length === 0 || currentQuestion.isNovel)
-                                                        ? 'Solve New Question in IDE'
-                                                        : 'Open & Solve in IDE'}
+                                                    <ZapIcon size={14} /> Open & Solve in IDE
                                                 </button>
                                             </div>
                                         )}
@@ -546,20 +467,8 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                 {/* QUESTION FOOTER WITH VERIFIED SOURCE & PREV/NEXT NAV */}
                                 <div className="question-card-footer">
                                     <div className="source-info-box">
-                                        <span className="source-verification-badge"><ChatIcon size={13} /> Community Discussions</span>
-                                        {currentQuestion.sourceUrl ? (
-                                            <a
-                                                href={currentQuestion.sourceUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="source-external-link"
-                                                title={`View live candidate placement discussions for ${currentQuestion.company}`}
-                                            >
-                                                {currentQuestion.source || 'Candidate Discussion'} <ExternalLinkIcon size={12} />
-                                            </a>
-                                        ) : (
-                                            <span className="source-text">{currentQuestion.source || 'Candidate Discussion'}</span>
-                                        )}
+                                        <span className="source-text">Source: {currentQuestion.source || 'Reddit'}</span>
+                                        <SourceList question={currentQuestion} className="source-external-link" />
                                     </div>
 
                                     {/* PREVIOUS & NEXT QUESTION CONTROLS */}
@@ -590,31 +499,34 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                             </div>
                         )}
 
-                        {!loadingQuestion && !questionError && questionsList.length === 0 && (
-                            <div className="question-empty-state">
-                                <p>No questions currently indexed for <strong>{selectedCompany.name}</strong>.</p>
-                            </div>
+                        {!loadingQuestion && !questionError && Array.isArray(data) && questionsList.length === 0 && (
+                            <EmptyState company={selectedCompany.name} />
                         )}
                     </div>
 
                     {/* COMPANY OVERVIEW INFORMATION */}
                     <div className="details-placeholder">
-                        <h3>Hiring & Eligibility Process</h3>
+                        <h3>Usual Hiring Process</h3>
                         <p>
-                            Standard criteria typically includes 60% or 6.0+ CGPA in graduation, no active backlogs, and proficiency in core fundamentals.
+                            {selectedCompany.name} usually hires freshers for <strong>{selectedCompany.role}</strong> roles
+                            through a process of about <strong>{selectedCompany.rounds}</strong>. Exact rounds and eligibility
+                            vary by drive, so always check the official job post.
                         </p>
 
-                        <h3>Selection Stages</h3>
+                        <h3>What Candidates Report</h3>
                         <p>
-                            Round 1: Online Assessment (Aptitude + Coding) <br />
-                            Round 2: Technical Interview (DSA, Problem Solving, Core CS) <br />
-                            Round 3: Techno-Managerial / HR Discussion
+                            The roadmap shows each stage together with hiring trends computed from real interview
+                            experiences on Reddit: which topics come up, which rounds candidates describe, and when they posted.
                         </p>
-
-                        <h3>Preparation Recommendation</h3>
-                        <p>
-                            Focus on company-specific patterns, past asked questions, and timed problem solving.
-                        </p>
+                        {onSelectRoadmap && (
+                            <button
+                                type="button"
+                                className="company-roadmap-btn"
+                                onClick={() => onSelectRoadmap(selectedCompany.name)}
+                            >
+                                <RoadmapIcon size={14} /> Open {selectedCompany.name} roadmap & hiring trends
+                            </button>
+                        )}
                     </div>
                 </div>
             </section>
@@ -641,7 +553,8 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
             <div className="companies-header">
                 <h2>Explore Companies</h2>
                 <p className="companies-intro">
-                    Explore authentic recruitment patterns, interview debriefs, and tailored preparation roadmaps across 20 top tech companies.
+                    Questions candidates reported for each company in real interview experiences on Reddit, reviewed and linked to the original posts.
+                    Companies without reports yet show an honest empty state instead of filler questions.
                 </p>
             </div>
 
@@ -660,14 +573,14 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                         className={`company-type-filter-btn ${typeFilter === 'service' ? 'active' : ''}`}
                         onClick={() => setTypeFilter('service')}
                     >
-                        Service-Based (10)
+                        Service-Based ({SERVICE_COMPANIES.length})
                     </button>
                     <button
                         type="button"
                         className={`company-type-filter-btn ${typeFilter === 'product' ? 'active' : ''}`}
                         onClick={() => setTypeFilter('product')}
                     >
-                        Product-Based (10)
+                        Product-Based ({PRODUCT_COMPANIES.length})
                     </button>
                 </div>
 
@@ -683,7 +596,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                 </div>
             </div>
 
-            {/* 20 Companies Grid */}
+            {/* Companies Grid */}
             <div className="companies-grid">
                 {displayedCompanies.map((company) => (
                     <div className="company-grid-card" key={company.name}>
@@ -703,7 +616,9 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                         <p className="company-card-desc">{company.description}</p>
 
                         <div className="company-card-meta-row">
-                            <span className="company-meta-chip">100 Questions</span>
+                            <span className="company-meta-chip">
+                                {loadingCounts ? <SpinnerIcon size={11} /> : null} {countLabel(company.name)}
+                            </span>
                             <span className="company-meta-chip">{company.rounds}</span>
                         </div>
 

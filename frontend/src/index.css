@@ -119,3 +119,22 @@ a {
 button {
   font-family: var(--sans);
 }
+/* Visible keyboard focus for custom interactive elements */
+[role="button"]:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* Native <button> rendered with the look of the surrounding content */
+.button-reset {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}

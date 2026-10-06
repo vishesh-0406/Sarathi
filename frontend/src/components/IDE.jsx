@@ -3,234 +3,297 @@ import Editor from '@monaco-editor/react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { generateLeetCodeTemplate } from '../utils/leetcodeTemplates';
-import { getLanguageIcon } from './LanguageIcons';
+import { getOptions, isCorrectOption, normalizeOptionLetter } from '../utils/mcq';
+import { API_BASE_URL } from '../config';
+import { LanguageIcon } from './LanguageIcons';
 import CompanyLogo from './CompanyLogos';
-import { 
-    ArrowLeftIcon, 
-    PlayIcon, 
-    UploadIcon, 
-    SpinnerIcon, 
-    ClockIcon, 
-    UndoIcon, 
-    CheckIcon, 
-    LinkIcon, 
-    ChatIcon, 
-    LinkedInIcon, 
-    XTwitterIcon, 
-    ExternalLinkIcon,
-    BookmarkIcon 
+import SourceList from './SourceList';
+import ReportedQuestionCard from './ReportedQuestionCard';
+import { getDetailLevelLabel, hasLeetCodeMatch, hasTestCases, isMcq } from '../utils/questions';
+import './RealData.css';
+import {
+    ArrowLeftIcon,
+    PlayIcon,
+    UploadIcon,
+    SpinnerIcon,
+    UndoIcon,
+    BookmarkIcon,
+    LockIcon
 } from './Icons';
 import './IDE.css';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const LANGUAGES = [
+    { id: 'python', label: 'Python 3', ext: 'py' },
+    { id: 'java', label: 'Java', ext: 'java' },
+    { id: 'javascript', label: 'JavaScript', ext: 'js' },
+    { id: 'cpp', label: 'C++', ext: 'cpp' },
+];
 
+const getLanguage = (id) => LANGUAGES.find(l => l.id === id) || LANGUAGES[0];
 
-function IDE({ question, onBack }) {
-    const { theme } = useTheme();
-    const { user, token, toggleBookmark, recordQuizAttempt, refreshUser } = useAuth();
-    const [language, setLanguage] = useState('python');
-    const [code, setCode] = useState('');
-    const [activeTab, setActiveTab] = useState('testcase'); // 'testcase' | 'result'
-    const [leftPanelTab, setLeftPanelTab] = useState('description'); // 'description' | 'submission'
-    const [langDropdownOpen, setLangDropdownOpen] = useState(false);
-    const [selectedCaseIdx, setSelectedCaseIdx] = useState(0); // 0, 1, ... or 'custom'
-    const [selectedResultCaseIdx, setSelectedResultCaseIdx] = useState(0); // for run result viewing
-    const [submissionChartMetric, setSubmissionChartMetric] = useState('runtime'); // 'runtime' | 'memory'
-    const [currentInput, setCurrentInput] = useState('');
-    const [currentExpected, setCurrentExpected] = useState('');
-    const [running, setRunning] = useState(false);
-    const [submitting, setSubmitting] = useState(false);
-    const [runResult, setRunResult] = useState(null);
-    const [submissionResult, setSubmissionResult] = useState(null);
-    const [selectedOption, setSelectedOption] = useState(null); // For Aptitude fallback
-    const [copiedLink, setCopiedLink] = useState(false);
-    const [isBookmarked, setIsBookmarked] = useState(false);
+// Candidate's own time on the question, e.g. "4m 12s"
+const formatTimeTaken = (seconds) => {
+    if (!seconds || seconds < 1) return null;
+    const hrs = Math.floor(seconds / 3600);
+    const mins = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+    if (hrs > 0) return `${hrs}hr ${mins}m ${secs}s`;
+    if (mins > 0) return `${mins}m ${secs}s`;
+    return `${secs}s`;
+};
+
+// Whole seconds elapsed since a Date.now() timestamp (at least 1)
+const secondsSince = (startMs) => Math.max(1, Math.round((Date.now() - startMs) / 1000));
+
+const formatSubmissionDate = (isoStr) => {
+    const d = new Date(isoStr);
+    if (!isoStr || Number.isNaN(d.getTime())) return null;
+    return d.toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+};
+
+// A case with no expected output is executed but not graded (server status 'Executed')
+const isUngradedCase = (c) => c?.status === 'Executed' || (!c?.error && !String(c?.expected ?? '').trim() && !c?.passed);
+
+const caseOutcome = (c) => (c?.passed ? 'passed' : isUngradedCase(c) ? 'ungraded' : 'failed');
+
+// Reads a JSON body without throwing on empty / non-JSON responses
+const readJson = async (res) => {
+    try {
+        return await res.json();
+    } catch {
+        return {};
+    }
+};
+
+// Places the cursor on the first editable line of a fresh template
+const focusStarterLine = (editor) => {
+    try {
+        const model = editor.getModel();
+        if (!model) return;
+        const lines = model.getLinesContent();
+        let targetLine = lines.findIndex(l => l.includes('pass') || l.includes('TODO') || l.includes('Write your code') || l.includes('return')) + 1;
+        if (targetLine === 0) targetLine = Math.min(3, lines.length);
+        editor.setPosition({ lineNumber: targetLine, column: 999 });
+        editor.focus();
+    } catch {
+        // Cursor placement is best-effort only
+    }
+};
+
+/** Bookmark state for a question; the profile only knows bookmark counts, so a local override tracks toggles. */
+function useQuestionBookmark(question) {
+    const { user, toggleBookmark } = useAuth();
+    const [bookmarkOverride, setBookmarkOverride] = useState(null);
     const [bookmarkToast, setBookmarkToast] = useState('');
 
-    const editorRef = useRef(null);
-    const codeRef = useRef('');
-    const langDropdownRef = useRef(null);
-    const lastLoadedQuestionIdRef = useRef(null);
-    const lastLoadedLangRef = useRef(null);
-    const questionStartTimeRef = useRef(Date.now());
+    const bookmarkedInProfile = Array.isArray(user?.bookmarks) && user.bookmarks.some(b =>
+        (typeof b === 'string' ? b : b?._id) === question?._id
+    );
+    const isBookmarked = bookmarkOverride ?? bookmarkedInProfile;
 
-    // Helper for formatting actual time taken by candidate
-    const formatTimeTaken = (seconds) => {
-        if (!seconds || seconds < 1) return '45s';
-        const hrs = Math.floor(seconds / 3600);
-        const mins = Math.floor((seconds % 3600) / 60);
-        const secs = seconds % 60;
-        if (hrs > 0) return `${hrs}hr ${mins}m ${secs}s`;
-        if (mins > 0) return `${mins}m ${secs}s`;
-        return `${secs}s`;
+    const showToast = (message, ms) => {
+        setBookmarkToast(message);
+        setTimeout(() => setBookmarkToast(''), ms);
     };
-
-    // Sync bookmark status from user profile if available
-    useEffect(() => {
-        if (question?._id && user?.bookmarks) {
-            const hasMark = Array.isArray(user.bookmarks) && user.bookmarks.some(b => 
-                (typeof b === 'string' ? b : b._id) === question._id
-            );
-            setIsBookmarked(Boolean(hasMark));
-        }
-    }, [question?._id, user]);
 
     const handleToggleBookmark = async () => {
         if (!user) {
-            setBookmarkToast('Sign in to bookmark questions');
-            setTimeout(() => setBookmarkToast(''), 3000);
+            showToast('Sign in to bookmark questions', 3000);
             return;
         }
         if (!question?._id) return;
         const res = await toggleBookmark(question._id);
         if (res.success) {
-            setIsBookmarked(res.bookmarked);
-            setBookmarkToast(res.bookmarked ? 'Saved to Bookmarks' : 'Bookmark removed');
-            setTimeout(() => setBookmarkToast(''), 2500);
+            setBookmarkOverride(res.bookmarked);
+            showToast(res.bookmarked ? 'Saved to Bookmarks' : 'Bookmark removed', 2500);
         }
     };
 
+    return { isBookmarked, bookmarkToast, handleToggleBookmark };
+}
 
-    // GUARDRAIL: If this is an Aptitude / Verbal / MCQ question, render interactive Quiz Card
-    if (question?.category === 'Aptitude' || (question?.options && question.options.length > 0)) {
-        return (
-            <div className="ide-container non-coding-container">
-                <div className="ide-top-bar">
-                    <div className="ide-top-left">
-                        <button className="back-btn ide-back-btn" onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                            <ArrowLeftIcon size={14} /> Back to Questions
-                        </button>
-                        <div className="ide-title-group">
-                            <span className="ide-problem-title">{question?.title || 'Aptitude Question'}</span>
-                            {question?.company && (
-                                <span className="company-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                                    <CompanyLogo name={question.company} size={15} />
-                                    <span>{question.company}</span>
-                                </span>
-                            )}
-                            <span className="category-tag category-aptitude">🎯 Aptitude & Verbal</span>
-                            <button 
-                                type="button" 
-                                className={`ide-bookmark-btn ${isBookmarked ? 'bookmarked' : ''}`}
-                                onClick={handleToggleBookmark}
-                                title={isBookmarked ? 'Remove Bookmark' : 'Bookmark Question for Revision'}
-                            >
-                                <BookmarkIcon size={13} filled={isBookmarked} color={isBookmarked ? '#fbbf24' : 'currentColor'} />
-                                <span>{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
-                            </button>
-                            {bookmarkToast && <span className="ide-bookmark-toast">{bookmarkToast}</span>}
-                        </div>
-                    </div>
-                </div>
+function BookmarkButton({ question }) {
+    const { isBookmarked, bookmarkToast, handleToggleBookmark } = useQuestionBookmark(question);
+    return (
+        <>
+            <button
+                type="button"
+                className={`ide-bookmark-btn ${isBookmarked ? 'bookmarked' : ''}`}
+                onClick={handleToggleBookmark}
+                title={isBookmarked ? 'Remove Bookmark' : 'Bookmark Question for Revision'}
+                aria-pressed={isBookmarked}
+            >
+                <BookmarkIcon size={13} filled={isBookmarked} color={isBookmarked ? '#fbbf24' : 'currentColor'} />
+                <span>{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
+            </button>
+            {bookmarkToast && <span className="ide-bookmark-toast" role="status">{bookmarkToast}</span>}
+        </>
+    );
+}
 
-                <div className="non-coding-workspace">
-                    <div className="non-coding-card">
-                        <div className="problem-header-meta">
-                            <span className="round-tag">{question?.round || 'Aptitude / Verbal Round'}</span>
-                            <span className="recency-pill">📅 {question?.batch || '2024–2026 Pattern'}</span>
-                        </div>
+function SourceFooter({ question, fallback = 'Reddit', style }) {
+    return (
+        <div className="ide-source-footer" style={style}>
+            <span className="ide-source-label">
+                Source: <strong>{question?.source || fallback}</strong>
+            </span>
+            <SourceList question={question} className="ide-source-link" />
+        </div>
+    );
+}
 
-                        <h2 className="panel-heading">{question?.title}</h2>
-                        <div className="panel-statement">
-                            <p>{question?.problemStatement}</p>
-                        </div>
-
-                        <div className="options-grid">
-                            {(() => {
-                                const correctLetter = (question.correctOption || '').trim().match(/^[A-D]/i) ? (question.correctOption || '').trim()[0].toUpperCase() : '';
-                                return (
-                                    <>
-                                        {question.options.map((opt, idx) => {
-                                            const optLetter = opt.trim().match(/^[A-D]/i) ? opt.trim()[0].toUpperCase() : String.fromCharCode(65 + idx);
-                                            const isSelected = selectedOption === optLetter;
-                                            const isCorrect = optLetter === correctLetter;
-                                            let btnClass = 'option-btn';
-                                            if (selectedOption) {
-                                                if (isCorrect) btnClass += ' correct option-correct';
-                                                else if (isSelected) btnClass += ' incorrect wrong option-wrong';
-                                                else btnClass += ' option-disabled';
-                                            }
-                                            return (
-                                                <button
-                                                    key={idx}
-                                                    type="button"
-                                                    className={btnClass}
-                                                    onClick={() => {
-                                                        if (!selectedOption) {
-                                                            setSelectedOption(optLetter);
-                                                            if (question?._id && recordQuizAttempt) {
-                                                                recordQuizAttempt(question._id, optLetter, isCorrect);
-                                                            }
-                                                        }
-                                                    }}
-                                                >
-                                                    <span className="option-indicator">{optLetter}</span>
-                                                    <span className="option-text">{opt.replace(/^[A-D]\)\s*/, '')}</span>
-                                                </button>
-                                            );
-                                        })}
-
-
-                                        {selectedOption && question.explanation && (
-                                            <div className="explanation-card">
-                                                <div className="explanation-status">
-                                                    {selectedOption === correctLetter ? '🎉 Correct Answer!' : `❌ Incorrect Selection (Correct: Option ${correctLetter || question.correctOption})`}
-                                                </div>
-                                                <p className="explanation-detail">{question.explanation}</p>
-                                            </div>
-                                        )}
-                                    </>
-                                );
-                            })()}
-                        </div>
-
-                        {/* Provenance Source Attribution */}
-                        <div className="ide-source-footer" style={{ marginTop: '16px' }}>
-                            <span className="ide-source-label">
-                                Source: <strong>{question?.source || 'Campus Placement Drive Archive'}</strong>
-                            </span>
-                            {question?.sourceUrl && (
-                                <a
-                                    href={question.sourceUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="ide-source-link"
-                                    title="View candidate discussion & experience thread"
-                                >
-                                    {(question?.category === 'Interview' || (question?.source && question.source.includes('LinkedIn'))) ? (
-                                        <><LinkedInIcon size={13} /> Verified Discussion <ExternalLinkIcon size={11} /></>
-                                    ) : (question?.category === 'Aptitude' || (question?.source && (question.source.includes('X') || question.source.includes('Twitter')))) ? (
-                                        <><XTwitterIcon size={12} /> Discussion Thread <ExternalLinkIcon size={11} /></>
-                                    ) : (
-                                        <><ChatIcon size={13} /> Community Discussions <ExternalLinkIcon size={11} /></>
-                                    )}
-                                </a>
-                            )}
-                        </div>
-                    </div>
-
-                    <div className="non-coding-footer-hint">
-                        <span>💡 <em>Aptitude, Verbal, and Logical Reasoning questions are multiple-choice assessments and do not require code compilation.</em></span>
-                        <button className="solve-ide-btn" onClick={onBack}>← Back to Questions List</button>
-                    </div>
+/** Shared top bar for the non-coding views (title, company, bookmark). */
+function NonCodingTopBar({ question, onBack, categoryLabel }) {
+    return (
+        <div className="ide-top-bar">
+            <div className="ide-top-left">
+                <button className="back-btn ide-back-btn" onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <ArrowLeftIcon size={14} /> Back to Questions
+                </button>
+                <div className="ide-title-group">
+                    <span className="ide-problem-title">{question?.title || 'Reported Question'}</span>
+                    {question?.company && (
+                        <span className="company-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                            <CompanyLogo name={question.company} size={15} />
+                            <span>{question.company}</span>
+                        </span>
+                    )}
+                    <span className="category-tag category-aptitude">{categoryLabel}</span>
+                    <BookmarkButton question={question} />
                 </div>
             </div>
-        );
-    }
+        </div>
+    );
+}
 
-    // Problem unique identifier
-    const qIdentifier = question?._id || question?.title || 'default';
+/** A question reported without answer options (or a non-coding question): shown as reported, never scored. */
+function ReportedWorkspace({ question, onBack }) {
+    const categoryLabel = question?.category === 'Interview' ? '💬 Interview' : '🎯 Aptitude';
+    return (
+        <div className="ide-container non-coding-container">
+            <NonCodingTopBar question={question} onBack={onBack} categoryLabel={categoryLabel} />
+            <div className="non-coding-workspace">
+                <ReportedQuestionCard question={question} />
+                <div className="non-coding-footer-hint">
+                    <span>💡 <em>This question doesn't need code. It's shown exactly as a candidate reported it, with a link to the original post.</em></span>
+                    <button className="solve-ide-btn" onClick={onBack}>← Back to Questions List</button>
+                </div>
+            </div>
+        </div>
+    );
+}
 
-    // Available test cases from question database or fallback
-    const testCases = (question?.testCases && question.testCases.length > 0)
-        ? question.testCases
-        : [
-            {
-                input: "nums = [1, 2, 3]",
-                output: "[1, 2, 3]",
-                explanation: "Sample boundary test case."
-            }
-        ];
+/** Aptitude / verbal multiple-choice question view (no code execution). */
+function McqWorkspace({ question, onBack }) {
+    const { isAuthenticated, recordQuizAttempt } = useAuth();
+    const [selectedOption, setSelectedOption] = useState(null);
+    const correctLetter = normalizeOptionLetter(question.correctOption);
+
+    const handleSelect = (letter) => {
+        if (selectedOption) return;
+        setSelectedOption(letter);
+        if (isAuthenticated && question?._id) {
+            recordQuizAttempt(question._id, letter, isCorrectOption(letter, question.correctOption));
+        }
+    };
+
+    return (
+        <div className="ide-container non-coding-container">
+            <NonCodingTopBar question={question} onBack={onBack} categoryLabel="🎯 Aptitude & Verbal" />
+
+            <div className="non-coding-workspace">
+                <div className="non-coding-card">
+                    <div className="problem-header-meta">
+                        {question?.round && <span className="round-tag">{question.round}</span>}
+                        {question?.topic && <span className="round-tag">{question.topic}</span>}
+                        {question?.year && <span className="recency-pill">📅 {question.year}</span>}
+                    </div>
+
+                    <h2 className="panel-heading">{question?.title}</h2>
+                    <div className="panel-statement">
+                        <p>{question?.problemStatement}</p>
+                    </div>
+
+                    <div className="options-grid">
+                        {getOptions(question).map(({ letter, text }, idx) => {
+                            const isSelected = selectedOption === letter;
+                            const isCorrect = isCorrectOption(letter, question.correctOption);
+                            let btnClass = 'option-btn';
+                            if (selectedOption) {
+                                if (isCorrect) btnClass += ' correct option-correct';
+                                else if (isSelected) btnClass += ' incorrect wrong option-wrong';
+                                else btnClass += ' option-disabled';
+                            }
+                            return (
+                                <button
+                                    key={idx}
+                                    type="button"
+                                    className={btnClass}
+                                    onClick={() => handleSelect(letter)}
+                                    disabled={Boolean(selectedOption)}
+                                >
+                                    <span className="option-indicator">{letter}</span>
+                                    <span className="option-text">{text}</span>
+                                </button>
+                            );
+                        })}
+
+                        {selectedOption && question.explanation && (
+                            <div className="explanation-card">
+                                <div className="explanation-status">
+                                    {isCorrectOption(selectedOption, question.correctOption)
+                                        ? '🎉 Correct Answer!'
+                                        : `❌ Incorrect Selection (Correct: Option ${correctLetter || question.correctOption})`}
+                                </div>
+                                <p className="explanation-detail">{question.explanation}</p>
+                            </div>
+                        )}
+                    </div>
+
+                    <SourceFooter question={question} style={{ marginTop: '16px' }} />
+                </div>
+
+                <div className="non-coding-footer-hint">
+                    <span>💡 <em>Aptitude, Verbal, and Logical Reasoning questions are multiple-choice assessments and do not require code compilation.</em></span>
+                    <button className="solve-ide-btn" onClick={onBack}>← Back to Questions List</button>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+/** Coding workspace: problem statement, Monaco editor, sample-case console and graded submissions. */
+function CodingWorkspace({ question, onBack, onRequestAuth }) {
+    const { theme } = useTheme();
+    const { user, token, refreshUser } = useAuth();
+    const sampleCases = Array.isArray(question?.testCases) ? question.testCases : [];
+    const hasSamples = hasTestCases(question);
+    // Without official test cases the server answers 422 "Not Gradable", so Submit is disabled up front
+    const canSubmit = hasSamples && Boolean(question?._id);
+
+    const [language, setLanguage] = useState('python');
+    const [activeTab, setActiveTab] = useState('testcase'); // 'testcase' | 'result'
+    const [leftPanelTab, setLeftPanelTab] = useState('description'); // 'description' | 'submission'
+    const [langDropdownOpen, setLangDropdownOpen] = useState(false);
+    const [selectedCaseIdx, setSelectedCaseIdx] = useState(hasSamples ? 0 : 'custom'); // 0, 1, ... or 'custom'
+    const [selectedResultCaseIdx, setSelectedResultCaseIdx] = useState(0);
+    const [currentInput, setCurrentInput] = useState(sampleCases[0]?.input || '');
+    const [currentExpected, setCurrentExpected] = useState(sampleCases[0]?.output || '');
+    const [running, setRunning] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [runResult, setRunResult] = useState(null);
+    const [submissionResult, setSubmissionResult] = useState(null);
+    const [authPrompt, setAuthPrompt] = useState(null);
+
+    const editorRef = useRef(null);
+    const codeRef = useRef('');
+    const langDropdownRef = useRef(null);
+    const questionStartTimeRef = useRef(0);
+
+    // The workspace is remounted per question, so mount time is when the candidate started it
+    useEffect(() => {
+        questionStartTimeRef.current = Date.now();
+    }, []);
 
     // Close language dropdown on clicking outside
     useEffect(() => {
@@ -245,63 +308,26 @@ function IDE({ question, onBack }) {
         };
     }, []);
 
-    // Helper for formatting submission timestamp matching user screenshot
-    const formatSubmissionDate = (isoStr) => {
-        try {
-            const d = isoStr ? new Date(isoStr) : new Date();
-            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            const m = months[d.getMonth()];
-            const day = d.getDate();
-            const y = d.getFullYear();
-            const hh = String(d.getHours()).padStart(2, '0');
-            const mm = String(d.getMinutes()).padStart(2, '0');
-            return `${m} ${day}, ${y} ${hh}:${mm}`;
-        } catch {
-            return 'Sep 15, 2026 17:24';
-        }
+    const currentCode = () => (editorRef.current ? editorRef.current.getValue() : codeRef.current);
+
+    const requireSignIn = (action) => {
+        setAuthPrompt(`Sign in to ${action}. Code runs on the Sarathi server, which requires an account.`);
     };
 
-    const handleCopySubmissionLink = () => {
-        try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(window.location.href);
-            }
-        } catch (e) {}
-        setCopiedLink(true);
-        setTimeout(() => setCopiedLink(false), 2000);
+    const handleLanguageChange = (newLang) => {
+        setLangDropdownOpen(false);
+        if (newLang === language) return;
+        // The editor remounts with the new language's starter template
+        codeRef.current = generateLeetCodeTemplate(newLang, question);
+        setLanguage(newLang);
+        setRunResult(null);
+        setSubmissionResult(null);
+        setLeftPanelTab('description');
     };
-
-    // ONLY initialize code & testcases when question or language genuinely changes
-    // This strictly avoids wiping code or displacing the cursor while typing!
-    useEffect(() => {
-        if (lastLoadedQuestionIdRef.current !== qIdentifier || lastLoadedLangRef.current !== language) {
-            if (lastLoadedQuestionIdRef.current !== qIdentifier) {
-                questionStartTimeRef.current = Date.now();
-            }
-            lastLoadedQuestionIdRef.current = qIdentifier;
-            lastLoadedLangRef.current = language;
-            const freshTempl = generateLeetCodeTemplate(language, question);
-            codeRef.current = freshTempl;
-            setCode(freshTempl);
-            setSelectedCaseIdx(0);
-            setSelectedResultCaseIdx(0);
-            setRunResult(null);
-            setSubmissionResult(null);
-            setLeftPanelTab('description');
-            if (question?.testCases && question.testCases.length > 0) {
-                setCurrentInput(question.testCases[0].input || '');
-                setCurrentExpected(question.testCases[0].output || '');
-            } else {
-                setCurrentInput('nums = [1, 2, 3]');
-                setCurrentExpected('[1, 2, 3]');
-            }
-        }
-    }, [qIdentifier, language, question]);
 
     const handleResetCode = () => {
         const freshTemplate = generateLeetCodeTemplate(language, question);
         codeRef.current = freshTemplate;
-        setCode(freshTemplate);
         if (editorRef.current) {
             editorRef.current.setValue(freshTemplate);
         }
@@ -312,70 +338,70 @@ function IDE({ question, onBack }) {
 
     const handleSelectCase = (idx) => {
         setSelectedCaseIdx(idx);
-        if (idx === 'custom') {
-            // keep whatever input user typed
-        } else if (testCases[idx]) {
-            setCurrentInput(testCases[idx].input || '');
-            setCurrentExpected(testCases[idx].output || '');
+        if (idx !== 'custom' && sampleCases[idx]) {
+            setCurrentInput(sampleCases[idx].input || '');
+            setCurrentExpected(sampleCases[idx].output || '');
+        } else if (idx === 'custom' && selectedCaseIdx !== 'custom') {
+            // Start the custom case from a blank slate rather than a sample's values
+            setCurrentInput('');
+            setCurrentExpected('');
         }
     };
 
-    // RUN ALL SAMPLE TESTCASES
+    // RUN: execute the sample cases (with any edits to the selected case) plus an optional custom case
     const handleRunAllCode = async () => {
-        setRunning(true);
-        setActiveTab('result');
+        if (!token) {
+            requireSignIn('run code');
+            return;
+        }
+        setAuthPrompt(null);
 
-        // Formulate test cases to run: include any edits on current active case
-        const casesToRun = testCases.map((tc, idx) => {
-            if (selectedCaseIdx === idx) {
-                let effectiveInput = currentInput;
-                if (!effectiveInput.trim()) {
-                    effectiveInput = tc.input || '';
-                    setCurrentInput(effectiveInput);
-                }
-                let effectiveOutput = currentExpected;
-                if (!effectiveOutput.trim()) {
-                    effectiveOutput = tc.output || '';
-                    setCurrentExpected(effectiveOutput);
-                }
-                return { input: effectiveInput, output: effectiveOutput };
-            }
-            return { input: tc.input || '', output: tc.output || '' };
-        });
-
-        if (selectedCaseIdx === 'custom' && currentInput.trim()) {
+        const casesToRun = sampleCases.map((tc, idx) => (
+            selectedCaseIdx === idx
+                ? { input: currentInput, output: currentExpected }
+                : { input: tc.input || '', output: tc.output || '' }
+        ));
+        if (selectedCaseIdx === 'custom' && (currentInput.trim() || casesToRun.length === 0)) {
             casesToRun.push({ input: currentInput, output: currentExpected });
         }
 
-        const codeToRun = editorRef.current ? editorRef.current.getValue() : (codeRef.current || code);
+        setRunning(true);
+        setActiveTab('result');
 
         try {
             const res = await fetch(`${API_BASE_URL}/code/run-all`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
                 body: JSON.stringify({
                     language,
-                    code: codeToRun,
+                    code: currentCode(),
                     testCases: casesToRun
                 })
             });
+            const data = await readJson(res);
 
+            if (res.status === 401) {
+                setRunResult(null);
+                requireSignIn('run code');
+                return;
+            }
             if (!res.ok) {
-                throw new Error(`Server returned HTTP ${res.status}`);
+                const message = res.status === 429
+                    ? (data.message || 'You are running code too quickly. Please wait a minute.')
+                    : (data.message || `Server returned HTTP ${res.status}`);
+                throw new Error(message);
             }
 
-            const data = await res.json();
             setRunResult(data);
-
             // Default to first failing case or case 0
-            const firstFail = data.cases?.findIndex((c) => !c.passed);
-            setSelectedResultCaseIdx(firstFail !== -1 && firstFail !== undefined ? firstFail : 0);
+            const firstFail = (data.cases || []).findIndex((c) => caseOutcome(c) === 'failed');
+            setSelectedResultCaseIdx(firstFail === -1 ? 0 : firstFail);
         } catch (err) {
             setRunResult({
                 status: 'Execution Error',
-                passedCount: 0,
-                totalCount: casesToRun.length,
-                duration: 0,
                 cases: [],
                 error: err.message || 'Unable to connect to Sarathi code execution service.'
             });
@@ -384,52 +410,62 @@ function IDE({ question, onBack }) {
         }
     };
 
-    // SUBMIT CODE FOR FULL EVALUATION & TIME/SPACE COMPLEXITY ANALYSIS
+    // SUBMIT: the server grades against the question's stored sample + hidden cases
     const handleSubmitCode = async () => {
-        setSubmitting(true);
-        setLeftPanelTab('submission'); // Automatically switch left panel to LeetCode submission view
+        if (!canSubmit) return;
+        if (!token) {
+            requireSignIn('submit solutions');
+            return;
+        }
+        setAuthPrompt(null);
 
-        const codeToSubmit = editorRef.current ? editorRef.current.getValue() : (codeRef.current || code);
+        if (!question?._id) {
+            setLeftPanelTab('submission');
+            setSubmissionResult({ status: 'Not Gradable', error: 'This question cannot be submitted for grading.' });
+            return;
+        }
+
+        setSubmitting(true);
+        setLeftPanelTab('submission');
 
         try {
-            const headers = { 'Content-Type': 'application/json' };
-            if (token) {
-                headers['Authorization'] = `Bearer ${token}`;
-            }
-
             const res = await fetch(`${API_BASE_URL}/code/submit`, {
                 method: 'POST',
-                headers,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
                 body: JSON.stringify({
                     language,
-                    code: codeToSubmit,
-                    question,
-                    testCases
+                    code: currentCode(),
+                    questionId: question._id
                 })
             });
+            const data = await readJson(res);
 
+            if (res.status === 401) {
+                setSubmissionResult(null);
+                setLeftPanelTab('description');
+                requireSignIn('submit solutions');
+                return;
+            }
             if (!res.ok) {
-                throw new Error(`Server returned HTTP ${res.status}`);
+                setSubmissionResult({
+                    status: res.status === 422 ? (data.status || 'Not Gradable') : res.status === 429 ? 'Too Many Requests' : 'Submission Error',
+                    error: data.message || (res.status === 429
+                        ? 'You are running code too quickly. Please wait a minute.'
+                        : `Server returned HTTP ${res.status}`)
+                });
+                return;
             }
 
-            const data = await res.json();
-            const elapsedSeconds = Math.max(1, Math.round((Date.now() - questionStartTimeRef.current) / 1000));
-            setSubmissionResult({
-                ...data,
-                timeTaken: elapsedSeconds
-            });
+            setSubmissionResult({ ...data, timeTaken: secondsSince(questionStartTimeRef.current) });
             if (data.userRecorded && refreshUser) {
                 refreshUser();
             }
         } catch (err) {
-            const elapsedSeconds = Math.max(1, Math.round((Date.now() - questionStartTimeRef.current) / 1000));
             setSubmissionResult({
                 status: 'Submission Error',
-                passed: false,
-                passedCount: 0,
-                totalCount: testCases.length,
-                duration: 0,
-                timeTaken: elapsedSeconds,
                 error: err.message || 'Unable to connect to Sarathi submission service.'
             });
         } finally {
@@ -437,8 +473,13 @@ function IDE({ question, onBack }) {
         }
     };
 
-    const matchedLeetcode = question?.matchedProblems?.[0];
-    const authorUsername = user?.name ? user.name.toLowerCase().replace(/\s+/g, '_') : 'candidate_dev';
+    const matchedLeetcode = hasLeetCodeMatch(question) ? question.matchedProblems[0] : null;
+    const isSummarised = !matchedLeetcode && question?.recollectionType === 'randomised';
+    const matchPercent = typeof matchedLeetcode?.similarityScore === 'number'
+        ? `${Math.round(matchedLeetcode.similarityScore * 100)}%`
+        : null;
+    const currentLanguage = getLanguage(language);
+    const qIdentifier = question?._id || question?.title || 'default';
 
     return (
         <div className="ide-container">
@@ -461,56 +502,38 @@ function IDE({ question, onBack }) {
                                 {question.difficulty}
                             </span>
                         )}
-                        <button 
-                            type="button" 
-                            className={`ide-bookmark-btn ${isBookmarked ? 'bookmarked' : ''}`}
-                            onClick={handleToggleBookmark}
-                            title={isBookmarked ? 'Remove Bookmark' : 'Bookmark Question for Revision'}
-                        >
-                            <BookmarkIcon size={13} filled={isBookmarked} color={isBookmarked ? '#fbbf24' : 'currentColor'} />
-                            <span>{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
-                        </button>
-                        {bookmarkToast && <span className="ide-bookmark-toast">{bookmarkToast}</span>}
+                        <BookmarkButton question={question} />
                     </div>
                 </div>
 
 
                 <div className="ide-top-right">
-                    {/* LeetCode Style Custom Language Switcher with Official SVG Logos */}
+                    {/* Language Switcher */}
                     <div className="lc-lang-dropdown-container" ref={langDropdownRef}>
                         <button
                             type="button"
                             className="lc-lang-btn"
                             onClick={() => setLangDropdownOpen(!langDropdownOpen)}
                             title="Select Programming Language"
+                            aria-haspopup="listbox"
+                            aria-expanded={langDropdownOpen}
                         >
-                            <span className="lc-lang-btn-icon">{getLanguageIcon(language, 16)}</span>
-                            <span className="lc-lang-btn-label">
-                                {language === 'python' && 'Python 3'}
-                                {language === 'java' && 'Java'}
-                                {language === 'javascript' && 'JavaScript'}
-                                {language === 'cpp' && 'C++'}
-                            </span>
+                            <span className="lc-lang-btn-icon"><LanguageIcon lang={language} size={16} /></span>
+                            <span className="lc-lang-btn-label">{currentLanguage.label}</span>
                             <span className="lc-lang-btn-caret">▾</span>
                         </button>
                         {langDropdownOpen && (
-                            <div className="lc-lang-menu">
-                                {[
-                                    { id: 'python', label: 'Python 3' },
-                                    { id: 'java', label: 'Java' },
-                                    { id: 'javascript', label: 'JavaScript' },
-                                    { id: 'cpp', label: 'C++' },
-                                ].map((item) => (
+                            <div className="lc-lang-menu" role="listbox">
+                                {LANGUAGES.map((item) => (
                                     <button
                                         key={item.id}
                                         type="button"
+                                        role="option"
+                                        aria-selected={language === item.id}
                                         className={`lc-lang-menu-item ${language === item.id ? 'active' : ''}`}
-                                        onClick={() => {
-                                            setLanguage(item.id);
-                                            setLangDropdownOpen(false);
-                                        }}
+                                        onClick={() => handleLanguageChange(item.id)}
                                     >
-                                        <span className="lc-menu-icon">{getLanguageIcon(item.id, 18)}</span>
+                                        <span className="lc-menu-icon"><LanguageIcon lang={item.id} size={18} /></span>
                                         <span className="lc-menu-label">{item.label}</span>
                                         {language === item.id && <span className="lc-menu-check">✓</span>}
                                     </button>
@@ -532,35 +555,52 @@ function IDE({ question, onBack }) {
                         className="run-code-btn"
                         onClick={handleRunAllCode}
                         disabled={running || submitting}
-                        title="Run code against sample test cases"
+                        title={token ? 'Run code against the sample test cases' : 'Sign in to run code'}
                     >
                         {running ? (
                             <span className="btn-content-flex"><SpinnerIcon size={12} /> Running...</span>
                         ) : (
-                            <span className="btn-content-flex"><PlayIcon size={11} /> Run</span>
+                            <span className="btn-content-flex">{token ? <PlayIcon size={11} /> : <LockIcon size={11} />} Run</span>
                         )}
                     </button>
 
                     <button
                         className="submit-code-btn"
                         onClick={handleSubmitCode}
-                        disabled={running || submitting}
-                        title="Submit solution for full evaluation and complexity analysis"
+                        disabled={running || submitting || !canSubmit}
+                        title={!canSubmit
+                            ? "No official test cases are available, so submissions can't be graded"
+                            : token ? 'Submit for grading against sample and hidden test cases' : 'Sign in to submit'}
                     >
                         {submitting ? (
                             <span className="btn-content-flex"><SpinnerIcon size={13} color="#ffffff" /> Submitting...</span>
                         ) : (
-                            <span className="btn-content-flex"><UploadIcon size={13} color="#ffffff" /> Submit</span>
+                            <span className="btn-content-flex">{token ? <UploadIcon size={13} color="#ffffff" /> : <LockIcon size={13} color="#ffffff" />} Submit</span>
                         )}
                     </button>
                 </div>
             </div>
 
+            {/* Sign-in prompt shown instead of calling the execution API as a guest */}
+            {authPrompt && (
+                <div className="ide-auth-banner" role="alert">
+                    <LockIcon size={14} />
+                    <span>{authPrompt}</span>
+                    {onRequestAuth && (
+                        <button type="button" className="ide-auth-banner-btn" onClick={onRequestAuth}>
+                            Sign in to run code
+                        </button>
+                    )}
+                    <button type="button" className="ide-auth-banner-close" onClick={() => setAuthPrompt(null)} aria-label="Dismiss">
+                        ✕
+                    </button>
+                </div>
+            )}
+
             {/* Split Screen Workspace */}
             <div className="ide-workspace-body">
-                {/* Left Panel: Problem Statement, Examples & LeetCode Submission View */}
+                {/* Left Panel: Problem Statement, Examples & Submission Result */}
                 <div className="ide-problem-panel">
-                    {/* Left Panel Tabs Header */}
                     <div className="left-panel-tab-bar">
                         <button
                             type="button"
@@ -569,23 +609,17 @@ function IDE({ question, onBack }) {
                         >
                             <span className="left-panel-tab-icon">📄</span> Description
                         </button>
-                        {submissionResult && (
+                        {(submissionResult || submitting) && (
                             <button
                                 type="button"
                                 className={`left-panel-tab-btn accepted-tab ${leftPanelTab === 'submission' ? 'active' : ''}`}
                                 onClick={() => setLeftPanelTab('submission')}
                             >
                                 <span className="left-panel-tab-icon accepted-icon">⚡</span>
-                                <span>{submissionResult.passed ? 'Accepted' : (submissionResult.status || 'Wrong Answer')}</span>
-                                <span
-                                    className="left-panel-tab-close"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        setLeftPanelTab('description');
-                                    }}
-                                    title="Close submission view"
-                                >
-                                    ✕
+                                <span>
+                                    {submitting
+                                        ? 'Grading...'
+                                        : submissionResult.passed ? 'Accepted' : (submissionResult.status || 'Submission')}
                                 </span>
                             </button>
                         )}
@@ -594,28 +628,39 @@ function IDE({ question, onBack }) {
                     {leftPanelTab === 'description' ? (
                         <div className="problem-panel-inner">
                             <div className="problem-header-meta">
-                                <span className="round-tag">{question?.round || 'Technical Round'}</span>
-                                <span className="recency-pill">📅 {question?.batch || '2024–2026 Pattern'}</span>
+                                {question?.round && <span className="round-tag">{question.round}</span>}
+                                {question?.topic && <span className="round-tag">{question.topic}</span>}
+                                {question?.year && <span className="recency-pill">📅 {question.year}</span>}
                                 {matchedLeetcode && matchedLeetcode.problemUrl ? (
                                     <a
                                         href={matchedLeetcode.problemUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className={`leetcode-header-pill ${matchedLeetcode.isPremium ? 'premium-header-pill' : ''}`}
-                                        title={`View formal specification on LeetCode: ${matchedLeetcode.problemName}${matchedLeetcode.isPremium ? ' (Requires LeetCode Premium)' : ''}`}
+                                        title={`View the closest LeetCode problem: ${matchedLeetcode.problemName}${matchedLeetcode.isPremium ? ' (Requires LeetCode Premium)' : ''}`}
                                     >
                                         {matchedLeetcode.isPremium ? '🔒 LeetCode Premium: ' : 'LeetCode: '}
-                                        {matchedLeetcode.problemName} ({Math.round((matchedLeetcode.similarityScore || 0.95) * 100)}%) ↗
+                                        {matchedLeetcode.problemName}{matchPercent ? ` (${matchPercent})` : ''} ↗
                                     </a>
                                 ) : (
                                     <span
                                         className="novel-header-pill"
-                                        title="Authentic company-exclusive interview question with no LeetCode equivalent"
+                                        title="No close LeetCode equivalent was found for this question"
                                     >
-                                        Company Exclusive · Campus OA
+                                        No LeetCode equivalent
                                     </span>
                                 )}
+                                {isSummarised && (
+                                    <span className="round-tag" title="The post did not contain the full problem statement">
+                                        Statement summarised from the post
+                                    </span>
+                                )}
+                                <SourceList question={question} className="ide-source-link" />
                             </div>
+
+                            {!hasSamples && (
+                                <p className="real-data-note" role="note">No official test cases are available for this problem, so submissions can't be graded. You can still run your code with a custom input.</p>
+                            )}
 
                             <h2 className="panel-heading">{question?.title}</h2>
 
@@ -624,14 +669,19 @@ function IDE({ question, onBack }) {
                             </div>
 
                             {/* Examples Section */}
-                            {testCases && testCases.length > 0 && (
-                                <div className="panel-examples-section">
-                                    <h4 className="section-subtitle">Examples & Test Cases:</h4>
+                            <div className="panel-examples-section">
+                                <h4 className="section-subtitle">Examples & Test Cases:</h4>
+                                {hasSamples ? (
                                     <div className="examples-list">
-                                        {testCases.map((tc, idx) => (
+                                        {sampleCases.map((tc, idx) => (
                                             <div key={idx} className="example-card">
                                                 <div className="example-card-header">
                                                     <span className="example-number-badge">Example {idx + 1}</span>
+                                                    {tc.anyOrder && (
+                                                        <span className="any-order-hint" title="The grader accepts the output elements in any order">
+                                                            Any order accepted
+                                                        </span>
+                                                    )}
                                                     <button
                                                         className="load-case-btn"
                                                         onClick={() => {
@@ -660,10 +710,14 @@ function IDE({ question, onBack }) {
                                             </div>
                                         ))}
                                     </div>
-                                </div>
-                            )}
+                                ) : (
+                                    <div className="ide-no-cases">
+                                        No official test cases for this question. Add a custom input in the console below to run your code.
+                                    </div>
+                                )}
+                            </div>
 
-                            {/* Constraints & Complexity */}
+                            {/* Constraints */}
                             {question?.constraints && question.constraints.length > 0 && (
                                 <div className="panel-constraints">
                                     <h4 className="section-subtitle">Constraints & Complexity:</h4>
@@ -681,9 +735,9 @@ function IDE({ question, onBack }) {
                                     <div className="match-info">
                                         <span className="platform-tag">LeetCode</span>
                                         <span className="match-name">{matchedLeetcode.problemName}</span>
-                                        <span className="similarity-badge">
-                                            {Math.round((matchedLeetcode.similarityScore || 0.85) * 100)}% Match
-                                        </span>
+                                        {matchPercent && (
+                                            <span className="similarity-badge">{matchPercent} Match</span>
+                                        )}
                                     </div>
                                     <a
                                         href={matchedLeetcode.problemUrl}
@@ -691,326 +745,68 @@ function IDE({ question, onBack }) {
                                         rel="noopener noreferrer"
                                         className="solve-leetcode-btn"
                                     >
-                                        Verify on LeetCode ↗
+                                        View on LeetCode ↗
                                     </a>
                                 </div>
                             ) : (
                                 <div className="matched-leetcode-box ide-leetcode-box novel-problem-box">
                                     <div className="match-info">
-                                        <span className="novel-badge">Company Exclusive</span>
-                                        <span className="match-name">Novel Assessment Question</span>
+                                        <span className="match-name">No LeetCode equivalent</span>
                                     </div>
                                     <p className="novel-problem-text" style={{ margin: '8px 0 0 0' }}>
-                                        Verified campus recruitment assessment problem with dedicated evaluation test cases.
+                                        {hasSamples
+                                            ? 'Reported by a candidate; submissions are graded against its stored test cases.'
+                                            : 'Reported by a candidate; there are no official test cases, so you can run your code but not submit it for grading.'}
+                                        {getDetailLevelLabel(question) ? ` ${getDetailLevelLabel(question)}.` : ''}
                                     </p>
                                 </div>
                             )}
 
-                            {/* Provenance Source Attribution */}
-                            <div className="ide-source-footer">
-                                <span className="ide-source-label">
-                                    Source: <strong>{question?.source || 'Candidate Interview Experience'}</strong>
-                                </span>
-                                {question?.sourceUrl && (
-                                    <a
-                                        href={question.sourceUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="ide-source-link"
-                                        title="View candidate discussion & interview experience thread"
-                                    >
-                                        {(question?.category === 'Interview' || (question?.source && question.source.includes('LinkedIn'))) ? (
-                                            <><LinkedInIcon size={13} /> Verified Discussion <ExternalLinkIcon size={11} /></>
-                                        ) : (question?.category === 'Aptitude' || (question?.source && (question.source.includes('X') || question.source.includes('Twitter')))) ? (
-                                            <><XTwitterIcon size={12} /> Discussion Thread <ExternalLinkIcon size={11} /></>
-                                        ) : (
-                                            <><ChatIcon size={13} /> Community Discussions <ExternalLinkIcon size={11} /></>
-                                        )}
-                                    </a>
-                                )}
-                            </div>
+                            <SourceFooter question={question} />
                         </div>
                     ) : (
                         <div className="lc-submission-wrapper">
                             {submitting && (
                                 <div className="lc-evaluating-state">
                                     <div className="mini-spinner"></div>
-                                    <div className="lc-evaluating-text">Evaluating against testcases & calculating distribution curves...</div>
+                                    <div className="lc-evaluating-text">Grading against sample and hidden test cases...</div>
                                 </div>
                             )}
 
                             {!submitting && submissionResult && (
-                                <div className="lc-submission-container">
-                                    {/* Top Subhead */}
-                                    <div className="lc-submission-subhead">
-                                        <button
-                                            type="button"
-                                            className="lc-back-link"
-                                            onClick={() => setLeftPanelTab('description')}
-                                        >
-                                            ← All Submissions
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className={`lc-share-btn ${copiedLink ? 'copied' : ''}`}
-                                            onClick={handleCopySubmissionLink}
-                                            title="Share submission link"
-                                        >
-                                            <span className="lc-share-icon">{copiedLink ? '✓' : '🔗'}</span>
-                                            <span className="lc-share-text">{copiedLink ? 'Link Copied!' : 'Share'}</span>
-                                        </button>
-                                    </div>
-
-                                    {/* Status Headline */}
-                                    <div className="lc-result-header-row">
-                                        <div className="lc-result-title-group">
-                                            <h2 className={`lc-result-verdict ${submissionResult.passed ? 'accepted' : 'failed'}`}>
-                                                {submissionResult.passed ? 'Accepted' : (submissionResult.status || 'Wrong Answer')}
-                                            </h2>
-                                            <span className="lc-testcases-badge">
-                                                {submissionResult.passedCount} / {submissionResult.totalCount} testcases passed
-                                            </span>
-                                            <span className="lc-time-taken">
-                                                Time taken: {formatTimeTaken(submissionResult.timeTaken)}
-                                            </span>
-                                        </div>
-                                        <div className="lc-result-actions">
-                                            <button type="button" className="lc-action-btn analysis-btn">
-                                                Complexity Analysis
-                                            </button>
-                                            <button type="button" className="lc-action-btn solution-btn">
-                                                Solution
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    {/* Author Row */}
-                                    <div className="lc-author-row">
-                                        <div className="lc-author-avatar">👤</div>
-                                        <span className="lc-author-name">{authorUsername}</span>
-                                        <span className="lc-author-date">
-                                            submitted at {formatSubmissionDate(submissionResult.submittedAt)}
-                                        </span>
-                                    </div>
-
-                                    {/* Two Side-by-Side Metric Cards */}
-                                    <div className="lc-metric-cards-row">
-                                        <div
-                                            className={`lc-metric-card ${submissionChartMetric === 'runtime' ? 'active' : ''}`}
-                                            onClick={() => setSubmissionChartMetric('runtime')}
-                                        >
-                                            <div className="lc-card-header">
-                                                <span className="lc-card-icon">⏱</span> Runtime
-                                            </div>
-                                            <div className="lc-card-body">
-                                                <span className="lc-card-val">
-                                                    {submissionResult.runtimeDisplay || `${submissionResult.complexity?.runtimeMs || 0} ms`}
-                                                </span>
-                                                <span className="lc-card-divider">|</span>
-                                                <span className="lc-card-beats">
-                                                    Beats <strong className="lc-beats-green">{submissionResult.complexity?.runtimePercentile || 86.71}%</strong>
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        <div
-                                            className={`lc-metric-card ${submissionChartMetric === 'memory' ? 'active' : ''}`}
-                                            onClick={() => setSubmissionChartMetric('memory')}
-                                        >
-                                            <div className="lc-card-header">
-                                                <span className="lc-card-icon">⚙</span> Memory
-                                            </div>
-                                            <div className="lc-card-body">
-                                                <span className="lc-card-val">
-                                                    {submissionResult.memoryDisplay || `${submissionResult.complexity?.memoryMB || 49.12} MB`}
-                                                </span>
-                                                <span className="lc-card-divider">|</span>
-                                                <span className="lc-card-beats">
-                                                    Beats <strong className="lc-beats-green">{submissionResult.complexity?.memoryPercentile || 71.51}%</strong>
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Distribution Histogram Chart Card */}
-                                    <div className="lc-chart-card">
-                                        <div className="lc-chart-container">
-                                            {/* Y-Axis Column */}
-                                            <div className="lc-y-axis">
-                                                <span>100%</span>
-                                                <span>75%</span>
-                                                <span>50%</span>
-                                                <span>25%</span>
-                                                <span>0%</span>
-                                            </div>
-
-                                            {/* Chart Canvas with Guide Lines & Bars */}
-                                            <div className="lc-chart-canvas">
-                                                <div className="lc-grid-lines">
-                                                    <div className="lc-grid-line" style={{ bottom: '100%' }} />
-                                                    <div className="lc-grid-line" style={{ bottom: '75%' }} />
-                                                    <div className="lc-grid-line" style={{ bottom: '50%' }} />
-                                                    <div className="lc-grid-line" style={{ bottom: '25%' }} />
-                                                    <div className="lc-grid-line" style={{ bottom: '0%' }} />
-                                                </div>
-
-                                                {(() => {
-                                                    const bins = submissionChartMetric === 'runtime'
-                                                        ? (submissionResult.complexity?.runtimeDistribution || [
-                                                            { bin: '0ms', percent: 2.1 },
-                                                            { bin: '1ms', percent: 14.8 },
-                                                            { bin: '2ms', percent: 71.4 },
-                                                            { bin: '3ms', percent: 5.2 },
-                                                            { bin: '4ms', percent: 4.8 }
-                                                        ])
-                                                        : (submissionResult.complexity?.memoryDistribution || [
-                                                            { bin: '48.5MB', percent: 11.2 },
-                                                            { bin: '49.1MB', percent: 64.3 },
-                                                            { bin: '49.8MB', percent: 18.5 },
-                                                            { bin: '50.5MB', percent: 6.0 }
-                                                        ]);
-
-                                                    const maxPercent = Math.max(...bins.map(b => b.percent), 60);
-
-                                                    let activeIndex = 0;
-                                                    if (submissionChartMetric === 'runtime') {
-                                                        const userMs = submissionResult.complexity?.runtimeMs ?? 2;
-                                                        if (userMs === 0) activeIndex = 0;
-                                                        else if (userMs === 1) activeIndex = Math.min(bins.length - 1, 1);
-                                                        else if (userMs === 2) activeIndex = Math.min(bins.length - 1, 2);
-                                                        else if (userMs <= 3) activeIndex = Math.min(bins.length - 1, 3);
-                                                        else if (userMs <= 5) activeIndex = Math.min(bins.length - 1, 4);
-                                                        else activeIndex = Math.min(bins.length - 1, 2);
-                                                    } else {
-                                                        activeIndex = Math.min(bins.length - 1, 1);
-                                                    }
-
-                                                    return (
-                                                        <div className="lc-bars-row">
-                                                            {bins.map((binItem, idx) => {
-                                                                const isUser = idx === activeIndex;
-                                                                const heightPercent = Math.max(4, Math.round((binItem.percent / maxPercent) * 78));
-
-                                                                return (
-                                                                    <div key={idx} className={`lc-bar-col ${isUser ? 'user-bar-col' : ''}`}>
-                                                                        <div className="lc-bar-wrapper">
-                                                                            {isUser && (
-                                                                                <div className="lc-avatar-pin">
-                                                                                    <div className="lc-avatar-circle">
-                                                                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="#0a84ff">
-                                                                                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                                                                                        </svg>
-                                                                                    </div>
-                                                                                </div>
-                                                                            )}
-                                                                            <div
-                                                                                className={`lc-bar-fill ${isUser ? 'user-fill' : ''}`}
-                                                                                style={{ height: `${heightPercent}%` }}
-                                                                                title={`${binItem.bin}: ${binItem.percent}% of submissions`}
-                                                                            />
-                                                                        </div>
-                                                                        <span className={`lc-bar-x-label ${isUser ? 'user-x' : ''}`}>
-                                                                            {binItem.bin}
-                                                                        </span>
-                                                                    </div>
-                                                                );
-                                                            })}
-                                                        </div>
-                                                    );
-                                                })()}
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Complexity Coaching & Editorial Insights */}
-                                    {submissionResult.complexity && (
-                                        <div className="lc-complexity-box">
-                                            <div className="lc-complexity-header">
-                                                <span className="lc-complexity-title">Complexity Analysis:</span>
-                                                <span className="lc-complexity-pill">Time: {submissionResult.complexity.userTimeComplexity}</span>
-                                                <span className="lc-complexity-pill">Space: {submissionResult.complexity.userSpaceComplexity}</span>
-                                                <span className={`lc-complexity-tag ${submissionResult.complexity.isTimeOptimal ? 'opt' : 'warn'}`}>
-                                                    {submissionResult.complexity.isTimeOptimal ? '✓ Optimal Time' : '⚠️ Suboptimal Time'}
-                                                </span>
-                                            </div>
-                                            {submissionResult.complexity.feedback && (
-                                                <p className="lc-complexity-desc">
-                                                    {submissionResult.complexity.feedback}
-                                                </p>
-                                            )}
-                                        </div>
-                                    )}
-
-                                    {/* Failing Testcase Details if any */}
-                                    {!submissionResult.passed && submissionResult.failingCase && (
-                                        <div className="lc-failing-case-box">
-                                            <div className="lc-failing-title">
-                                                Failed on Testcase {submissionResult.failingCase.caseIdx + 1}:
-                                            </div>
-                                            <div className="lc-failing-grid">
-                                                <div>
-                                                    <span className="lc-failing-label">Input:</span>
-                                                    <pre className="lc-failing-pre">{submissionResult.failingCase.input || '(empty)'}</pre>
-                                                </div>
-                                                <div>
-                                                    <span className="lc-failing-label">Your Output:</span>
-                                                    <pre className="lc-failing-pre fail">{submissionResult.failingCase.output || submissionResult.failingCase.error || '(empty)'}</pre>
-                                                </div>
-                                                <div>
-                                                    <span className="lc-failing-label">Expected Output:</span>
-                                                    <pre className="lc-failing-pre expected">{submissionResult.failingCase.expected || '(none)'}</pre>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
+                                <SubmissionReport
+                                    result={submissionResult}
+                                    authorName={user?.name}
+                                    onBackToDescription={() => setLeftPanelTab('description')}
+                                />
                             )}
                         </div>
                     )}
                 </div>
 
-                {/* Right Panel: Monaco Editor & Interactive Testcase Console */}
+                {/* Right Panel: Monaco Editor & Testcase Console */}
                 <div className="ide-editor-panel">
-                    {/* Visual Editor Bar with Official SVG Language Icon */}
                     <div className="editor-header-bar">
                         <div className="editor-file-tab">
-                            <span className="editor-file-icon">{getLanguageIcon(language, 15)}</span>
-                            <span className="editor-file-name">solution.{language === 'python' ? 'py' : language === 'javascript' ? 'js' : language === 'java' ? 'java' : 'cpp'}</span>
+                            <span className="editor-file-icon"><LanguageIcon lang={language} size={15} /></span>
+                            <span className="editor-file-name">solution.{currentLanguage.ext}</span>
                         </div>
-                        <span className="editor-tip">Type code here · Click ▶ Run Code below to compile & verify</span>
+                        <span className="editor-tip">Run executes your code against the sample cases on the Sarathi server</span>
                     </div>
 
-                    {/* Monaco Editor Container */}
                     <div className="monaco-wrapper">
                         <Editor
                             key={`${qIdentifier}_${language}`}
                             height="100%"
-                            language={language === 'javascript' ? 'javascript' : language}
+                            language={language}
                             defaultValue={generateLeetCodeTemplate(language, question)}
                             onChange={(val) => {
                                 codeRef.current = val || '';
                             }}
                             onMount={(editor) => {
                                 editorRef.current = editor;
-                                try {
-                                    const model = editor.getModel();
-                                    if (model) {
-                                        const lines = model.getLinesContent();
-                                        let targetLine = 1;
-                                        for (let i = 0; i < lines.length; i++) {
-                                            const l = lines[i];
-                                            if (l.includes('pass') || l.includes('TODO') || l.includes('return') || l.includes('//') || l.includes('#')) {
-                                                targetLine = i + 1;
-                                                break;
-                                            }
-                                        }
-                                        if (targetLine === 1 && lines.length > 2) {
-                                            targetLine = Math.min(3, lines.length);
-                                        }
-                                        editor.setPosition({ lineNumber: targetLine, column: 999 });
-                                        editor.focus();
-                                    }
-                                } catch (e) {}
+                                codeRef.current = editor.getValue();
+                                focusStarterLine(editor);
                             }}
                             theme={theme === 'dark' ? 'vs-dark' : 'light'}
                             options={{
@@ -1034,7 +830,7 @@ function IDE({ question, onBack }) {
                         />
                     </div>
 
-                    {/* Bottom Console: Testcase & Test Result (LeetCode Layout) */}
+                    {/* Bottom Console: Testcase & Test Result */}
                     <div className="ide-console-panel">
                         <div className="console-tab-header">
                             <button
@@ -1050,12 +846,11 @@ function IDE({ question, onBack }) {
                                 onClick={() => setActiveTab('result')}
                             >
                                 {`>_`} Test Result {runResult && (
-                                    <span className={`tab-dot ${runResult.status === 'Accepted' ? 'pass' : 'fail'}`}>•</span>
+                                    <span className={`tab-dot ${runSummaryClass(runResult)}`}>•</span>
                                 )}
                             </button>
 
-                            {/* Contextual Right Status Badge */}
-                            {activeTab === 'result' && runResult && runResult.duration !== undefined && (
+                            {activeTab === 'result' && runResult && typeof runResult.duration === 'number' && (
                                 <span className="console-runtime-badge">
                                     Runtime: {runResult.duration} ms
                                 </span>
@@ -1066,9 +861,8 @@ function IDE({ question, onBack }) {
                             {/* TAB 1: TESTCASE SELECTOR & EDITOR */}
                             {activeTab === 'testcase' && (
                                 <div className="testcase-tab-pane">
-                                    {/* Case Tabs Row */}
                                     <div className="case-selector-bar">
-                                        {testCases.map((_, idx) => (
+                                        {sampleCases.map((_, idx) => (
                                             <button
                                                 key={idx}
                                                 className={`case-pill-btn ${selectedCaseIdx === idx ? 'active' : ''}`}
@@ -1089,25 +883,34 @@ function IDE({ question, onBack }) {
                                                 type="button"
                                                 className="restore-case-btn"
                                                 onClick={() => {
-                                                    if (testCases[selectedCaseIdx]) {
-                                                        setCurrentInput(testCases[selectedCaseIdx].input || '');
-                                                        setCurrentExpected(testCases[selectedCaseIdx].output || '');
+                                                    if (sampleCases[selectedCaseIdx]) {
+                                                        setCurrentInput(sampleCases[selectedCaseIdx].input || '');
+                                                        setCurrentExpected(sampleCases[selectedCaseIdx].output || '');
                                                     }
                                                 }}
-                                                title="Restore this test case to its original default values"
+                                                title="Restore this test case to its original values"
                                             >
                                                 ↺ Restore Default
                                             </button>
                                         )}
                                     </div>
 
-                                    {/* Active Case Inputs Grid */}
+                                    {!hasSamples && (
+                                        <div className="testcase-hint-banner">
+                                            <span className="hint-icon">ℹ️</span>
+                                            <span className="hint-text">
+                                                No official test cases are available for this problem, so submissions can't be graded. You can still run your code with a custom input. Add an expected output if you want your run checked.
+                                            </span>
+                                        </div>
+                                    )}
+
                                     <div className="testcase-inputs-grid">
                                         <div className="testcase-input-col">
                                             <div className="field-header">
-                                                <span className="field-title">Input (Standard Input / Arguments):</span>
+                                                <label className="field-title" htmlFor="ide-case-input">Input (Standard Input / Arguments):</label>
                                             </div>
                                             <textarea
+                                                id="ide-case-input"
                                                 className="testcase-textarea"
                                                 value={currentInput}
                                                 onChange={(e) => setCurrentInput(e.target.value)}
@@ -1117,118 +920,50 @@ function IDE({ question, onBack }) {
                                         </div>
                                         <div className="testcase-input-col">
                                             <div className="field-header">
-                                                <span className="field-title">Expected Output (Verification):</span>
+                                                <label className="field-title" htmlFor="ide-case-expected">Expected Output (optional, used for checking):</label>
                                             </div>
                                             <textarea
+                                                id="ide-case-expected"
                                                 className="testcase-textarea"
                                                 value={currentExpected}
                                                 onChange={(e) => setCurrentExpected(e.target.value)}
-                                                placeholder="Enter expected output to verify against..."
+                                                placeholder="Leave empty to just see your program's output..."
                                                 rows={3}
                                             />
                                         </div>
                                     </div>
 
-                                    {/* Hint / Explanation Banner */}
-                                    {selectedCaseIdx !== 'custom' && testCases[selectedCaseIdx]?.explanation && (
+                                    {selectedCaseIdx !== 'custom' && sampleCases[selectedCaseIdx]?.explanation && (
                                         <div className="testcase-hint-banner">
                                             <span className="hint-icon">💡</span>
-                                            <span className="hint-text">{testCases[selectedCaseIdx].explanation}</span>
+                                            <span className="hint-text">{sampleCases[selectedCaseIdx].explanation}</span>
                                         </div>
                                     )}
                                 </div>
                             )}
 
-                            {/* TAB 2: TEST EXECUTION RESULT (MULTI-TESTCASE) */}
+                            {/* TAB 2: TEST EXECUTION RESULT */}
                             {activeTab === 'result' && (
                                 <div className="console-result-view">
                                     {!runResult && !running && (
                                         <div className="console-empty-prompt leetcode-empty-prompt">
-                                            You must run your code first
+                                            {token ? 'You must run your code first' : 'Sign in to run code'}
                                         </div>
                                     )}
 
                                     {running && (
                                         <div className="console-running-prompt">
                                             <div className="mini-spinner"></div>
-                                            Compiling and executing against all test cases in isolated sandbox...
+                                            Compiling and executing your code on the Sarathi server...
                                         </div>
                                     )}
 
                                     {runResult && !running && (
-                                        <div className="result-details">
-                                            {/* Overall Status Row */}
-                                            <div className="result-status-row">
-                                                <span className={`status-pill ${runResult.status?.toLowerCase().replace(/[\s()]/g, '-')}`}>
-                                                    {runResult.status === 'Accepted' && '✅ Accepted'}
-                                                    {runResult.status === 'Wrong Answer' && '❌ Wrong Answer'}
-                                                    {runResult.status?.includes('Time Limit') && '⏱ Time Limit Exceeded (TLE)'}
-                                                    {runResult.status === 'Runtime Error' && '⚠️ Runtime Error'}
-                                                    {runResult.status === 'Compilation Error' && '🚫 Compilation Error'}
-                                                    {!['Accepted', 'Wrong Answer', 'Runtime Error', 'Compilation Error'].includes(runResult.status) && !runResult.status?.includes('Time Limit') && runResult.status}
-                                                </span>
-                                                <span className="tested-case-tag">
-                                                    {runResult.passedCount} / {runResult.totalCount} Sample Cases Passed
-                                                </span>
-                                                <span className="tested-duration-tag">
-                                                    ⚡ Total Runtime: {runResult.duration} ms
-                                                </span>
-                                            </div>
-
-                                            {/* LeetCode Style Multi-Testcase Selector Pills */}
-                                            {runResult.cases && runResult.cases.length > 0 && (
-                                                <div className="result-case-selector">
-                                                    {runResult.cases.map((c, idx) => (
-                                                        <button
-                                                            key={idx}
-                                                            className={`result-case-pill ${selectedResultCaseIdx === idx ? 'active' : ''} ${c.passed ? 'passed' : 'failed'}`}
-                                                            onClick={() => setSelectedResultCaseIdx(idx)}
-                                                        >
-                                                            <span className="case-indicator-icon">{c.passed ? '✓' : '✗'}</span>
-                                                            <span>Case {idx + 1}</span>
-                                                        </button>
-                                                    ))}
-                                                </div>
-                                            )}
-
-                                            {/* Active Selected Case Details */}
-                                            {(() => {
-                                                const currCase = runResult.cases?.[selectedResultCaseIdx] || runResult.cases?.[0];
-                                                if (!currCase) return null;
-
-                                                return (
-                                                    <div className="active-case-detail-wrap">
-                                                        {currCase.error && (
-                                                            <div className="error-section">
-                                                                <span className="output-label error-label">Error Details:</span>
-                                                                <pre className="error-terminal">{currCase.error}</pre>
-                                                            </div>
-                                                        )}
-
-                                                        <div className="result-comparison-grid">
-                                                            <div className="comparison-col">
-                                                                <span className="output-label">Input:</span>
-                                                                <pre className="comparison-terminal neutral">
-                                                                    {currCase.input || '(empty input)'}
-                                                                </pre>
-                                                            </div>
-                                                            <div className="comparison-col">
-                                                                <span className="output-label">Your Output:</span>
-                                                                <pre className={`comparison-terminal ${currCase.passed ? 'pass' : 'fail'}`}>
-                                                                    {currCase.output || '(empty output)'}
-                                                                </pre>
-                                                            </div>
-                                                            <div className="comparison-col">
-                                                                <span className="output-label">Expected Output:</span>
-                                                                <pre className="comparison-terminal expected">
-                                                                    {currCase.expected || '(none)'}
-                                                                </pre>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                );
-                                            })()}
-                                        </div>
+                                        <RunResultView
+                                            runResult={runResult}
+                                            selectedIdx={selectedResultCaseIdx}
+                                            onSelect={setSelectedResultCaseIdx}
+                                        />
                                     )}
                                 </div>
                             )}
@@ -1238,6 +973,272 @@ function IDE({ question, onBack }) {
             </div>
         </div>
     );
+}
+
+// Tab dot class for the overall run: 'pass' | 'fail' | 'neutral'
+function runSummaryClass(runResult) {
+    const cases = runResult?.cases || [];
+    if (runResult?.error || cases.some(c => caseOutcome(c) === 'failed')) return 'fail';
+    if (cases.length > 0 && cases.every(c => caseOutcome(c) === 'ungraded')) return 'neutral';
+    return cases.length > 0 ? 'pass' : 'fail';
+}
+
+const STATUS_LABELS = {
+    'Accepted': '✅ Accepted',
+    'Wrong Answer': '❌ Wrong Answer',
+    'Runtime Error': '⚠️ Runtime Error',
+    'Compilation Error': '🚫 Compilation Error',
+    'Executed': 'Executed (no expected output to compare)'
+};
+
+function RunResultView({ runResult, selectedIdx, onSelect }) {
+    const cases = runResult.cases || [];
+    const gradedCases = cases.filter(c => caseOutcome(c) !== 'ungraded');
+    const ungradedCount = cases.length - gradedCases.length;
+    const passedCount = cases.filter(c => c.passed).length;
+    const allUngraded = cases.length > 0 && gradedCases.length === 0 && !cases.some(c => c.error);
+    const status = allUngraded ? 'Executed' : runResult.status;
+    const statusLabel = STATUS_LABELS[status]
+        || (status?.includes('Time Limit') ? '⏱ Time Limit Exceeded (TLE)' : status);
+    const currCase = cases[selectedIdx] || cases[0];
+
+    return (
+        <div className="result-details">
+            <div className="result-status-row">
+                <span className={`status-pill ${allUngraded ? 'neutral' : (status || '').toLowerCase().replace(/[\s()]/g, '-')}`}>
+                    {statusLabel}
+                </span>
+                {cases.length > 0 && (
+                    <span className="tested-case-tag">
+                        {gradedCases.length > 0
+                            ? `${passedCount} / ${gradedCases.length} checked cases passed`
+                            : `${cases.length} case${cases.length === 1 ? '' : 's'} executed`}
+                        {ungradedCount > 0 && gradedCases.length > 0 && ` · ${ungradedCount} not checked`}
+                    </span>
+                )}
+                {typeof runResult.duration === 'number' && (
+                    <span className="tested-duration-tag">
+                        ⚡ Total Runtime: {runResult.duration} ms
+                    </span>
+                )}
+            </div>
+
+            {runResult.error && (
+                <div className="error-section">
+                    <span className="output-label error-label">Error Details:</span>
+                    <pre className="error-terminal">{runResult.error}</pre>
+                </div>
+            )}
+
+            {cases.length > 0 && (
+                <div className="result-case-selector">
+                    {cases.map((c, idx) => {
+                        const outcome = caseOutcome(c);
+                        return (
+                            <button
+                                key={idx}
+                                className={`result-case-pill ${selectedIdx === idx ? 'active' : ''} ${outcome}`}
+                                onClick={() => onSelect(idx)}
+                                title={outcome === 'ungraded' ? 'No expected output: executed but not checked' : c.status}
+                            >
+                                <span className="case-indicator-icon">{outcome === 'passed' ? '✓' : outcome === 'failed' ? '✗' : '○'}</span>
+                                <span>Case {idx + 1}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
+
+            {currCase && (
+                <div className="active-case-detail-wrap">
+                    {currCase.error && (
+                        <div className="error-section">
+                            <span className="output-label error-label">Error Details:</span>
+                            <pre className="error-terminal">{currCase.error}</pre>
+                        </div>
+                    )}
+
+                    <div className="result-comparison-grid">
+                        <div className="comparison-col">
+                            <span className="output-label">Input:</span>
+                            <pre className="comparison-terminal neutral">
+                                {currCase.input || '(empty input)'}
+                            </pre>
+                        </div>
+                        <div className="comparison-col">
+                            <span className="output-label">Your Output:</span>
+                            <pre className={`comparison-terminal ${caseOutcome(currCase) === 'passed' ? 'pass' : caseOutcome(currCase) === 'failed' ? 'fail' : 'neutral'}`}>
+                                {currCase.output || '(empty output)'}
+                            </pre>
+                        </div>
+                        <div className="comparison-col">
+                            <span className="output-label">Expected Output:</span>
+                            <pre className="comparison-terminal expected">
+                                {String(currCase.expected ?? '').trim() ? currCase.expected : '(not provided — output not checked)'}
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+}
+
+/** Result of a graded submission (sample + hidden cases), measured runtime and estimated complexity. */
+function SubmissionReport({ result, authorName, onBackToDescription }) {
+    const failing = result.failingCase;
+    const sampleCount = result.sampleCount ?? 0;
+    const complexity = result.complexity;
+    const timeTaken = formatTimeTaken(result.timeTaken);
+    const submittedAt = formatSubmissionDate(result.submittedAt);
+    const hasCounts = typeof result.passedCount === 'number' && typeof result.totalCount === 'number';
+
+    return (
+        <div className="lc-submission-container">
+            <div className="lc-submission-subhead">
+                <button
+                    type="button"
+                    className="lc-back-link"
+                    onClick={onBackToDescription}
+                >
+                    ← Problem Description
+                </button>
+            </div>
+
+            <div className="lc-result-header-row">
+                <div className="lc-result-title-group">
+                    <h2 className={`lc-result-verdict ${result.passed ? 'accepted' : 'failed'}`}>
+                        {result.passed ? 'Accepted' : (result.status || 'Wrong Answer')}
+                    </h2>
+                    {hasCounts && (
+                        <span className="lc-testcases-badge">
+                            {result.passedCount} / {result.totalCount} test cases passed
+                            {typeof result.sampleCount === 'number' && typeof result.hiddenCount === 'number' && (
+                                <> ({result.sampleCount} sample + {result.hiddenCount} hidden)</>
+                            )}
+                        </span>
+                    )}
+                    {timeTaken && (
+                        <span className="lc-time-taken">
+                            Time on question: {timeTaken}
+                        </span>
+                    )}
+                </div>
+            </div>
+
+            {submittedAt && (
+                <div className="lc-author-row">
+                    <div className="lc-author-avatar">👤</div>
+                    {authorName && <span className="lc-author-name">{authorName}</span>}
+                    <span className="lc-author-date">submitted at {submittedAt}</span>
+                </div>
+            )}
+
+            {result.error && (
+                <div className="lc-failing-case-box">
+                    <div className="lc-failing-title">{result.status || 'Submission Error'}</div>
+                    <p className="lc-complexity-desc" style={{ margin: 0 }}>{result.error}</p>
+                </div>
+            )}
+
+            {(typeof result.duration === 'number' || result.runtimeDisplay) && (
+                <div className="lc-metric-cards-row single">
+                    <div className="lc-metric-card static">
+                        <div className="lc-card-header">
+                            <span className="lc-card-icon">⏱</span> Runtime (measured on Sarathi server)
+                        </div>
+                        <div className="lc-card-body">
+                            <span className="lc-card-val">
+                                {result.runtimeDisplay || `${result.duration} ms`}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {complexity && (
+                <div className="lc-complexity-box">
+                    <div className="lc-complexity-header">
+                        <span className="lc-complexity-title">Estimated complexity (static analysis):</span>
+                        {complexity.statusTag && (
+                            <span className={`lc-complexity-tag ${complexity.overallOptimal ? 'opt' : 'warn'}`}>
+                                {complexity.statusTag}
+                            </span>
+                        )}
+                    </div>
+                    <div className="lc-complexity-grid">
+                        <div className="lc-complexity-row">
+                            <span className="lc-complexity-label">Time</span>
+                            <span className="lc-complexity-pill">Yours: {complexity.userTimeComplexity || '—'}</span>
+                            <span className="lc-complexity-pill">Optimal: {complexity.optimalTimeComplexity || '—'}</span>
+                            <span className={`lc-complexity-tag ${complexity.isTimeOptimal ? 'opt' : 'warn'}`}>
+                                {complexity.isTimeOptimal ? '✓ Optimal' : '⚠️ Can improve'}
+                            </span>
+                        </div>
+                        <div className="lc-complexity-row">
+                            <span className="lc-complexity-label">Space</span>
+                            <span className="lc-complexity-pill">Yours: {complexity.userSpaceComplexity || '—'}</span>
+                            <span className="lc-complexity-pill">Optimal: {complexity.optimalSpaceComplexity || '—'}</span>
+                            <span className={`lc-complexity-tag ${complexity.isSpaceOptimal ? 'opt' : 'warn'}`}>
+                                {complexity.isSpaceOptimal ? '✓ Optimal' : '⚠️ Can improve'}
+                            </span>
+                        </div>
+                    </div>
+                    {complexity.feedback && (
+                        <p className="lc-complexity-desc">{complexity.feedback}</p>
+                    )}
+                    <p className="lc-complexity-note">
+                        These are heuristic estimates from reading your code, not measurements.
+                    </p>
+                </div>
+            )}
+
+            {!result.passed && failing && (
+                failing.isHidden ? (
+                    <div className="lc-failing-case-box">
+                        <div className="lc-failing-title">
+                            Hidden test case #{failing.caseIdx - sampleCount + 1} failed
+                            {failing.status ? ` (${failing.status})` : ''}
+                        </div>
+                        <p className="lc-complexity-desc" style={{ margin: 0 }}>
+                            Hidden test cases are not revealed. Re-check edge cases such as empty inputs, duplicates, large values and boundaries.
+                        </p>
+                    </div>
+                ) : (
+                    <div className="lc-failing-case-box">
+                        <div className="lc-failing-title">
+                            Failed on sample test case #{failing.caseIdx + 1}{failing.status ? ` (${failing.status})` : ''}:
+                        </div>
+                        <div className="lc-failing-grid">
+                            <div>
+                                <span className="lc-failing-label">Input:</span>
+                                <pre className="lc-failing-pre">{failing.input || '(empty)'}</pre>
+                            </div>
+                            <div>
+                                <span className="lc-failing-label">Your Output:</span>
+                                <pre className="lc-failing-pre fail">{failing.output || failing.error || '(empty)'}</pre>
+                            </div>
+                            <div>
+                                <span className="lc-failing-label">Expected Output:</span>
+                                <pre className="lc-failing-pre expected">{failing.expected || '(none)'}</pre>
+                            </div>
+                        </div>
+                    </div>
+                )
+            )}
+        </div>
+    );
+}
+
+function IDE({ question, onBack, onRequestAuth }) {
+    if (isMcq(question)) {
+        return <McqWorkspace question={question} onBack={onBack} />;
+    }
+    // Aptitude reported without options (and any other non-coding question) is shown as reported, never as a quiz
+    if (question?.category && question.category !== 'DSA') {
+        return <ReportedWorkspace question={question} onBack={onBack} />;
+    }
+    return <CodingWorkspace question={question} onBack={onBack} onRequestAuth={onRequestAuth} />;
 }
 
 export default IDE;

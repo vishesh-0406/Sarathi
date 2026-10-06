@@ -1,106 +1,74 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 import { CompanyLogo } from './CompanyLogos';
-import { 
-    RoadmapIcon, 
-    ArrowLeftIcon, 
-    ZapIcon, 
-    LinkIcon, 
-    LockIcon, 
-    SparklesIcon, 
-    AptitudeIcon, 
-    DocumentIcon, 
-    ChevronDownIcon, 
+import SourceList from './SourceList';
+import HiringTrends from './HiringTrends';
+import {
+    RoadmapIcon,
+    ArrowLeftIcon,
+    ZapIcon,
+    LinkIcon,
+    LockIcon,
+    SparklesIcon,
+    AptitudeIcon,
+    DocumentIcon,
+    ChevronDownIcon,
     ChevronUpIcon,
-    ChatIcon,
-    LinkedInIcon,
-    XTwitterIcon,
-    ExternalLinkIcon,
     DSAIcon,
     InterviewIcon
 } from './Icons';
+import { API_BASE_URL } from '../config';
+import { COMPANIES, PRODUCT_COMPANIES, SERVICE_COMPANIES } from '../constants/companies';
+import { getOptions, isCorrectOption, normalizeOptionLetter } from '../utils/mcq';
+import { getDetailLevelLabel, hasLeetCodeMatch, hasTestCases, isMcq, isReportedQuestion } from '../utils/questions';
+import { onActivateKey } from '../utils/a11y';
+import { useFetchJson } from '../hooks/useFetchJson';
+import { useAuth } from '../context/AuthContext';
 import './Roadmap.css';
+import './RealData.css';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const hasInterviewGuidance = (q) => Boolean(String(q?.answer || q?.answerTips || '').trim());
 
-const ALL_COMPANIES = [
-    // 10 Service
-    { name: 'TCS', type: 'service' },
-    { name: 'Infosys', type: 'service' },
-    { name: 'Wipro', type: 'service' },
-    { name: 'Accenture', type: 'service' },
-    { name: 'Cognizant', type: 'service' },
-    { name: 'Capgemini', type: 'service' },
-    { name: 'HCLTech', type: 'service' },
-    { name: 'Tech Mahindra', type: 'service' },
-    { name: 'LTIMindtree', type: 'service' },
-    { name: 'Genpact', type: 'service' },
-    // 10 Product
-    { name: 'Amazon', type: 'product' },
-    { name: 'Google', type: 'product' },
-    { name: 'Microsoft', type: 'product' },
-    { name: 'Adobe', type: 'product' },
-    { name: 'Oracle', type: 'product' },
-    { name: 'Salesforce', type: 'product' },
-    { name: 'Uber', type: 'product' },
-    { name: 'Zoho', type: 'product' },
-    { name: 'Flipkart', type: 'product' },
-    { name: 'Goldman Sachs', type: 'product' }
-];
+const snippet = (text, max = 220) => {
+    const s = String(text || '');
+    return s.length > max ? `${s.slice(0, max).trimEnd()}...` : s;
+};
+
+const ALL_COMPANIES = COMPANIES;
 
 function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
+    const { isAuthenticated, recordQuizAttempt } = useAuth();
     const [selectedCompany, setSelectedCompany] = useState(initialCompany);
+    const [prevInitialCompany, setPrevInitialCompany] = useState(initialCompany);
     const [companyTypeFilter, setCompanyTypeFilter] = useState('all'); // 'all' | 'product' | 'service'
-    const [roadmapData, setRoadmapData] = useState(null);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
-    const [expandedRounds, setExpandedRounds] = useState({});
+    const [collapsedRounds, setCollapsedRounds] = useState({}); // rounds are expanded unless collapsed here
     const [activeCategoryFilter, setActiveCategoryFilter] = useState('All'); // 'All' | 'DSA' | 'Aptitude' | 'Interview'
     const [expandedQuestionDetails, setExpandedQuestionDetails] = useState({});
     const [quizAnswers, setQuizAnswers] = useState({});
 
-    useEffect(() => {
-        if (initialCompany) {
-            setSelectedCompany(initialCompany);
-        }
-    }, [initialCompany]);
+    // Choosing a company resets per-company view state (all rounds expanded, no open details / answers)
+    const selectCompany = (companyName) => {
+        setSelectedCompany(companyName);
+        setCollapsedRounds({});
+        setExpandedQuestionDetails({});
+        setQuizAnswers({});
+    };
 
-    const fetchRoadmap = useCallback(async (companyName) => {
-        setLoading(true);
-        setError(null);
-        try {
-            const res = await fetch(`${API_BASE_URL}/companies/${encodeURIComponent(companyName)}/roadmap`);
-            if (!res.ok) {
-                throw new Error(`Failed to load roadmap (HTTP ${res.status})`);
-            }
-            const data = await res.json();
-            if (data.success) {
-                setRoadmapData(data);
-                // Expand all rounds by default
-                const roundsList = data.rounds || data.milestones || [];
-                const initExpanded = {};
-                roundsList.forEach(r => {
-                    initExpanded[r.roundNumber || r.level] = true;
-                });
-                setExpandedRounds(initExpanded);
-                // Reset answers and details on company change
-                setExpandedQuestionDetails({});
-                setQuizAnswers({});
-            } else {
-                throw new Error(data.message || 'Error fetching roadmap');
-            }
-        } catch (err) {
-            setError(err.message);
-        } finally {
-            setLoading(false);
-        }
-    }, []);
+    // Follow the company requested by the parent (e.g. after onboarding) without an effect
+    if (initialCompany && initialCompany !== prevInitialCompany) {
+        setPrevInitialCompany(initialCompany);
+        selectCompany(initialCompany);
+    }
 
-    useEffect(() => {
-        fetchRoadmap(selectedCompany);
-    }, [selectedCompany, fetchRoadmap]);
+    const { data: roadmapResponse, loading, error: fetchError, reload: reloadRoadmap } = useFetchJson(
+        `${API_BASE_URL}/companies/${encodeURIComponent(selectedCompany)}/roadmap`
+    );
+    const roadmapData = roadmapResponse?.success ? roadmapResponse : null;
+    const error = fetchError || (roadmapResponse && !roadmapResponse.success
+        ? roadmapResponse.message || 'Error fetching roadmap'
+        : null);
 
     const toggleRound = (roundNum) => {
-        setExpandedRounds(prev => ({
+        setCollapsedRounds(prev => ({
             ...prev,
             [roundNum]: !prev[roundNum]
         }));
@@ -113,11 +81,15 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
         }));
     };
 
-    const handleSelectOption = (qId, option) => {
+    const handleSelectOption = (question, option) => {
+        if (!isMcq(question)) return; // reported questions without options are never scored
         setQuizAnswers(prev => ({
             ...prev,
-            [qId]: option
+            [question._id]: option
         }));
+        if (option && isAuthenticated) {
+            recordQuizAttempt(question._id, option, isCorrectOption(option, question.correctOption));
+        }
     };
 
     const filteredCompanyList = ALL_COMPANIES.filter(c => {
@@ -131,15 +103,6 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
             case 'medium': return 'diff-medium';
             case 'hard': return 'diff-hard';
             default: return 'diff-medium';
-        }
-    };
-
-    const getCategoryBadgeClass = (cat) => {
-        switch ((cat || '').toLowerCase()) {
-            case 'dsa': return 'badge-dsa';
-            case 'aptitude': return 'badge-aptitude';
-            case 'interview': return 'badge-interview';
-            default: return 'badge-dsa';
         }
     };
 
@@ -184,7 +147,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                     <h1 style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <RoadmapIcon size={28} /> Company-Specific Preparation Roadmap
                     </h1>
-                    <p>Authentic recruitment rounds and filtration stages tailored to each company's exact hiring bar.</p>
+                    <p>Each company's usual rounds, with hiring trends and questions from real interview experiences shared on Reddit.</p>
                 </div>
             </div>
 
@@ -196,19 +159,19 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                         className={`type-tab ${companyTypeFilter === 'all' ? 'active' : ''}`}
                         onClick={() => setCompanyTypeFilter('all')}
                     >
-                        All (20)
+                        All ({ALL_COMPANIES.length})
                     </button>
                     <button 
                         className={`type-tab ${companyTypeFilter === 'product' ? 'active' : ''}`}
                         onClick={() => setCompanyTypeFilter('product')}
                     >
-                        Product-Based (10)
+                        Product-Based ({PRODUCT_COMPANIES.length})
                     </button>
                     <button 
                         className={`type-tab ${companyTypeFilter === 'service' ? 'active' : ''}`}
                         onClick={() => setCompanyTypeFilter('service')}
                     >
-                        Service-Based (10)
+                        Service-Based ({SERVICE_COMPANIES.length})
                     </button>
                 </div>
 
@@ -217,7 +180,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                         <button
                             key={comp.name}
                             className={`company-chip ${selectedCompany === comp.name ? 'selected' : ''}`}
-                            onClick={() => setSelectedCompany(comp.name)}
+                            onClick={() => selectCompany(comp.name)}
                             style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                         >
                             <CompanyLogo name={comp.name} size={20} />
@@ -233,14 +196,14 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
             {loading && (
                 <div className="roadmap-loading">
                     <div className="spinner"></div>
-                    <p>Loading authentic {selectedCompany} recruitment rounds...</p>
+                    <p>Loading {selectedCompany} recruitment rounds...</p>
                 </div>
             )}
 
             {error && (
                 <div className="roadmap-error">
                     <p>⚠️ {error}</p>
-                    <button onClick={() => fetchRoadmap(selectedCompany)}>Retry</button>
+                    <button onClick={reloadRoadmap}>Retry</button>
                 </div>
             )}
 
@@ -259,7 +222,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
 
                             <div className="blueprint-meta-stats">
                                 <div className="meta-stat-pill">
-                                    <strong>{roadmapData.stats.totalQuestions}</strong> Authentic Questions
+                                    <strong>{roadmapData.stats.totalQuestions}</strong> Questions
                                 </div>
                                 <div className="meta-stat-pill">
                                     <strong>{roadmapData.stats.dsaCount}</strong> DSA
@@ -270,15 +233,17 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                 <div className="meta-stat-pill">
                                     <strong>{roadmapData.stats.interviewCount}</strong> HR / CS
                                 </div>
-                                <div className="meta-stat-pill novel">
-                                    <SparklesIcon size={13} /> <strong>{roadmapData.stats.novelCount}</strong> Exclusives
-                                </div>
+                                {roadmapData.stats.dsaCount > 0 && (
+                                    <div className="meta-stat-pill" title="DSA questions without a close LeetCode equivalent">
+                                        <strong>{roadmapData.stats.novelCount}</strong> without LeetCode equivalent
+                                    </div>
+                                )}
                             </div>
                         </div>
 
                         {/* Visual Hiring Stages Pipeline */}
                         <div className="hiring-pipeline-section">
-                            <h3>Official Recruitment Pipeline ({rounds.length} Authentic Rounds)</h3>
+                            <h3>Recruitment Pipeline ({rounds.length} Rounds)</h3>
                             <div className="pipeline-steps">
                                 {roadmapData.company.hiringProcess?.map((step, idx) => (
                                     <div key={idx} className="pipeline-step-card">
@@ -312,6 +277,9 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                         </div>
                     </div>
 
+                    {/* Hiring trends from real reports (last 24 months) */}
+                    <HiringTrends key={roadmapData.company.name} company={roadmapData.company.name} onOpenIDE={onOpenIDE} />
+
                     {/* Category Filter for Rounds */}
                     <div className="milestone-controls-bar">
                         <div className="category-filter-group">
@@ -328,29 +296,29 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                         </div>
 
                         <div className="expand-controls">
-                            <button 
-                                onClick={() => {
-                                    const allExp = {};
-                                    rounds.forEach(r => allExp[r.roundNumber || r.level] = true);
-                                    setExpandedRounds(allExp);
-                                }}
+                            <button
+                                onClick={() => setCollapsedRounds({})}
                             >
                                 Expand All
                             </button>
-                            <button 
-                                onClick={() => setExpandedRounds({})}
+                            <button
+                                onClick={() => {
+                                    const allCollapsed = {};
+                                    rounds.forEach(r => { allCollapsed[r.roundNumber || r.level] = true; });
+                                    setCollapsedRounds(allCollapsed);
+                                }}
                             >
                                 Collapse All
                             </button>
                         </div>
                     </div>
 
-                    {/* Authentic Company Rounds Timeline */}
+                    {/* Company Rounds Timeline */}
                     <div className="milestones-timeline">
                         {rounds.map((roundItem) => {
                             const rNum = roundItem.roundNumber || roundItem.level;
-                            const isExpanded = Boolean(expandedRounds[rNum]);
-                            const filteredQuestions = roundItem.questions.filter(q => {
+                            const isExpanded = !collapsedRounds[rNum];
+                            const filteredQuestions = (roundItem.questions || []).filter(q => {
                                 if (activeCategoryFilter === 'All') return true;
                                 return q.category === activeCategoryFilter;
                             });
@@ -358,9 +326,13 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                             return (
                                 <div key={roundItem.id} className={`milestone-container level-${rNum}`}>
                                     {/* Round Header */}
-                                    <div 
+                                    <div
                                         className="milestone-header-row"
                                         onClick={() => toggleRound(rNum)}
+                                        onKeyDown={onActivateKey(() => toggleRound(rNum))}
+                                        role="button"
+                                        tabIndex={0}
+                                        aria-expanded={isExpanded}
                                     >
                                         <div className="milestone-badge-box">
                                             <span className="level-number">Round {rNum}</span>
@@ -390,13 +362,17 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                     {/* Round Questions List */}
                                     {isExpanded && (
                                         <div className="milestone-body">
-                                            {filteredQuestions.length === 0 ? (
-                                                <p className="no-q-msg">No questions in this round match the selected filter.</p>
+                                            {(roundItem.questions || []).length === 0 ? (
+                                                <p className="no-q-msg">No reported questions for this round yet.</p>
+                                            ) : filteredQuestions.length === 0 ? (
+                                                <p className="no-q-msg">No reported questions in this round match the selected filter.</p>
                                             ) : (
                                                 <div className="roadmap-curriculum-track">
                                                     {filteredQuestions.map((q, idx) => {
                                                         const isDetailOpen = expandedQuestionDetails[q._id];
-                                                        const matched = q.matchedProblems?.[0];
+                                                        const matched = hasLeetCodeMatch(q) ? q.matchedProblems[0] : null;
+                                                        const reported = isReportedQuestion(q);
+                                                        const interviewGuidance = hasInterviewGuidance(q);
                                                         const userChoice = quizAnswers[q._id];
                                                         const seqNumber = `#${String(idx + 1).padStart(2, '0')}`;
 
@@ -407,12 +383,15 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                     <div className="track-badges-left">
                                                                         <span className="track-seq-idx">{seqNumber}</span>
                                                                         {renderCategoryBadge(q.category)}
-                                                                        <span className={`track-diff-pill ${getDifficultyClass(q.difficulty)}`}>
-                                                                            {q.difficulty}
-                                                                        </span>
-                                                                        {q.isNovel ? (
-                                                                            <span className="novel-exclusive-tag">
-                                                                                <SparklesIcon size={13} /> Company Exclusive
+                                                                        {q.difficulty && (
+                                                                            <span className={`track-diff-pill ${getDifficultyClass(q.difficulty)}`}>
+                                                                                {q.difficulty}
+                                                                            </span>
+                                                                        )}
+                                                                        {q.topic && <span className="reported-chip topic">{q.topic}</span>}
+                                                                        {q.category === 'DSA' && !matched ? (
+                                                                            <span className="no-leetcode-tag" title="No close LeetCode equivalent was found for this question">
+                                                                                No LeetCode equivalent
                                                                             </span>
                                                                         ) : matched ? (
                                                                             <a
@@ -429,7 +408,8 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                     </div>
 
                                                                     <div className="track-badges-right">
-                                                                        <span className="round-tag">{q.round || 'Technical Round'}</span>
+                                                                        {q.round && <span className="round-tag">{q.round}</span>}
+                                                                        {q.year && <span className="round-tag">{q.year}</span>}
                                                                     </div>
                                                                 </div>
 
@@ -439,7 +419,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                 </div>
 
                                                                 <p className="track-problem-snippet">
-                                                                    {(q.problemStatement || q.question || '').slice(0, 220)}...
+                                                                    {snippet(q.problemStatement || q.question)}
                                                                 </p>
 
                                                                 {/* Direct Interactive Action Bar */}
@@ -464,12 +444,15 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                     )}
 
                                                                     {q.category === 'Aptitude' && (
-                                                                        <button 
+                                                                        <button
                                                                             type="button"
                                                                             className={`quiz-btn ${isDetailOpen ? 'active' : ''}`}
                                                                             onClick={() => toggleQuestionDetail(q._id)}
+                                                                            aria-expanded={Boolean(isDetailOpen)}
                                                                         >
-                                                                            {isDetailOpen ? 'Hide Quiz ▴' : <><AptitudeIcon size={14} /> Practice Quiz ▾</>}
+                                                                            {reported
+                                                                                ? (isDetailOpen ? 'Hide Question ▴' : <><AptitudeIcon size={14} /> View Reported Question ▾</>)
+                                                                                : (isDetailOpen ? 'Hide Quiz ▴' : <><AptitudeIcon size={14} /> Practice Quiz ▾</>)}
                                                                         </button>
                                                                     )}
 
@@ -479,7 +462,9 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                             className={`star-btn ${isDetailOpen ? 'active' : ''}`}
                                                                             onClick={() => toggleQuestionDetail(q._id)}
                                                                         >
-                                                                            {isDetailOpen ? 'Hide Strategy ▴' : <><DocumentIcon size={14} /> View STAR Strategy ▾</>}
+                                                                            {interviewGuidance
+                                                                                ? (isDetailOpen ? 'Hide Strategy ▴' : <><DocumentIcon size={14} /> View STAR Strategy ▾</>)
+                                                                                : (isDetailOpen ? 'Hide Question ▴' : <><DocumentIcon size={14} /> View Full Question ▾</>)}
                                                                         </button>
                                                                     )}
                                                                 </div>
@@ -489,12 +474,22 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                     <div className="track-stage-workspace">
                                                                         {/* Full Problem Statement */}
                                                                         <div className="workspace-statement">
-                                                                            <span className="workspace-section-label">Full Problem Statement</span>
+                                                                            <span className="workspace-section-label">
+                                                                                {getDetailLevelLabel(q) || 'Full Problem Statement'}
+                                                                            </span>
                                                                             <p>{q.problemStatement || q.question}</p>
                                                                         </div>
 
+                                                                        {reported && (
+                                                                            <p className="reported-note">
+                                                                                <strong>Reported question. </strong>
+                                                                                The candidate shared this question without answer options, so there is nothing to score —
+                                                                                solve it on paper and compare with the discussion in the post.
+                                                                            </p>
+                                                                        )}
+
                                                                         {/* Aptitude Multiple Choice Interactive Section */}
-                                                                        {q.category === 'Aptitude' && q.options && (
+                                                                        {q.category === 'Aptitude' && isMcq(q) && (
                                                                             <div className="aptitude-quiz-console">
                                                                                 <div className="quiz-console-header">
                                                                                     <span className="quiz-header-label">
@@ -507,34 +502,33 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
 
                                                                                 <div className="quiz-options-grid">
                                                                                     {(() => {
-                                                                                        const correctLetter = (q.correctOption || '').trim().match(/^[A-D]/i) ? (q.correctOption || '').trim()[0].toUpperCase() : '';
-                                                                                        const userChoiceLetter = (userChoice || '').trim().match(/^[A-D]/i) ? (userChoice || '').trim()[0].toUpperCase() : userChoice;
-                                                                                        const isUserAnswerCorrect = userChoiceLetter === correctLetter;
+                                                                                        const correctLetter = normalizeOptionLetter(q.correctOption);
+                                                                                        const userChoiceLetter = normalizeOptionLetter(userChoice);
+                                                                                        const isUserAnswerCorrect = isCorrectOption(userChoiceLetter, q.correctOption);
 
                                                                                         return (
                                                                                             <>
                                                                                                 <div className="quiz-opts-wrapper">
-                                                                                                    {q.options.map((opt, i) => {
-                                                                                                        const optLetter = opt.trim().match(/^[A-D]/i) ? opt.trim()[0].toUpperCase() : String.fromCharCode(65 + i);
+                                                                                                    {getOptions(q).map(({ letter: optLetter, text: cleanOptText }, i) => {
                                                                                                         const isSelected = userChoiceLetter === optLetter;
-                                                                                                        const isOptCorrect = optLetter === correctLetter;
+                                                                                                        const isOptCorrect = isCorrectOption(optLetter, q.correctOption);
                                                                                                         let optClass = 'quiz-opt-btn';
                                                                                                         if (userChoice) {
                                                                                                             if (isOptCorrect) optClass += ' correct';
                                                                                                             else if (isSelected) optClass += ' wrong';
                                                                                                             else optClass += ' disabled';
                                                                                                         }
-                                                                                                        const cleanOptText = opt.replace(/^[A-D][.):\s]+/i, '');
 
                                                                                                         return (
                                                                                                             <button
                                                                                                                 key={i}
                                                                                                                 type="button"
                                                                                                                 className={optClass}
-                                                                                                                onClick={() => handleSelectOption(q._id, optLetter)}
+                                                                                                                onClick={() => handleSelectOption(q, optLetter)}
+                                                                                                                disabled={Boolean(userChoice)}
                                                                                                             >
                                                                                                                 <span className="opt-letter-badge">{optLetter}</span>
-                                                                                                                <span className="opt-text-val">{cleanOptText || opt}</span>
+                                                                                                                <span className="opt-text-val">{cleanOptText}</span>
                                                                                                                 {userChoice && isOptCorrect && (
                                                                                                                     <span className="opt-status-check">✓ Correct</span>
                                                                                                                 )}
@@ -560,7 +554,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                                                             <button
                                                                                                                 type="button"
                                                                                                                 className="quiz-retry-btn"
-                                                                                                                onClick={() => handleSelectOption(q._id, null)}
+                                                                                                                onClick={() => handleSelectOption(q, null)}
                                                                                                             >
                                                                                                                 ↺ Retry Question
                                                                                                             </button>
@@ -581,7 +575,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                         )}
 
                                                                         {/* Interview STAR Answer Section */}
-                                                                        {q.category === 'Interview' && (
+                                                                        {q.category === 'Interview' && interviewGuidance && (
                                                                             <div className="interview-star-console">
                                                                                 <div className="star-console-header">
                                                                                     <span className="star-console-label">
@@ -598,7 +592,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                                         <div className="star-answer-content">{q.answer}</div>
                                                                                     ) : (
                                                                                         <div className="star-answer-tips">
-                                                                                            {q.answerTips || 'Structure your response using the STAR framework: clearly articulate the Situation, specify your Task responsibility, highlight concrete engineering Actions, and quantify measurable Results.'}
+                                                                                            {q.answerTips}
                                                                                         </div>
                                                                                     )}
                                                                                 </div>
@@ -619,7 +613,14 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                                     </div>
                                                                                 )}
 
-                                                                                {q.testCases && q.testCases.length > 0 && (
+                                                                                {!hasTestCases(q) && (
+                                                                                    <p className="real-data-note">
+                                                                                        No official test cases are available for this problem, so submissions can't be graded.
+                                                                                        You can still run your code with a custom input.
+                                                                                    </p>
+                                                                                )}
+
+                                                                                {hasTestCases(q) && (
                                                                                     <div className="dsa-sample-tc-box">
                                                                                         <span className="workspace-section-label">Sample Test Case:</span>
                                                                                         <div className="sample-tc-block">
@@ -629,7 +630,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                                             </div>
                                                                                             <div className="tc-row">
                                                                                                 <span className="tc-tag">Output:</span>
-                                                                                                <code>{q.testCases[0].expectedOutput}</code>
+                                                                                                <code>{q.testCases[0].output}</code>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -649,28 +650,12 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                     </div>
                                                                 )}
 
-                                                                {/* Card Footer with Verified Provenance & Discussions Link */}
+                                                                {/* Card Footer with Provenance & Discussions Link */}
                                                                 <div className="track-item-footer">
                                                                     <span className="source-info">
-                                                                        Source: <strong>{q.source || 'Candidate Discussion'}</strong>
+                                                                        Source: <strong>{q.source || 'Reddit'}</strong>
                                                                     </span>
-                                                                    {q.sourceUrl && (
-                                                                        <a
-                                                                            href={q.sourceUrl}
-                                                                            target="_blank"
-                                                                            rel="noopener noreferrer"
-                                                                            className={`track-source-link ${(q.category === 'Interview' || (q.source && q.source.includes('LinkedIn'))) ? 'linkedin-link' : (q.category === 'Aptitude' || (q.source && (q.source.includes('X') || q.source.includes('Twitter')))) ? 'twitter-link' : 'reddit-link'}`}
-                                                                            title="View candidate discussion & experience thread"
-                                                                        >
-                                                                            {(q.category === 'Interview' || (q.source && q.source.includes('LinkedIn'))) ? (
-                                                                                <><LinkedInIcon size={13} /> Verified Discussion <ExternalLinkIcon size={11} /></>
-                                                                            ) : (q.category === 'Aptitude' || (q.source && (q.source.includes('X') || q.source.includes('Twitter')))) ? (
-                                                                                <><XTwitterIcon size={12} /> Discussion Thread <ExternalLinkIcon size={11} /></>
-                                                                            ) : (
-                                                                                <><ChatIcon size={13} /> Community Discussions <ExternalLinkIcon size={11} /></>
-                                                                            )}
-                                                                        </a>
-                                                                    )}
+                                                                    <SourceList question={q} className="track-source-link" withPlatformClass />
                                                                 </div>
                                                             </div>
                                                         );

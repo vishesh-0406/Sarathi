@@ -93,19 +93,16 @@ export function CPPIcon({ size = 18, className = "" }) {
     );
 }
 
-export function getLanguageIcon(lang, size = 18, className = "") {
-    switch (lang) {
-        case 'python':
-            return <PythonIcon size={size} className={className} />;
-        case 'java':
-            return <JavaIcon size={size} className={className} />;
-        case 'javascript':
-            return <JSIcon size={size} className={className} />;
-        case 'cpp':
-            return <CPPIcon size={size} className={className} />;
-        default:
-            return <PythonIcon size={size} className={className} />;
-    }
+const LANGUAGE_ICONS = {
+    python: PythonIcon,
+    java: JavaIcon,
+    javascript: JSIcon,
+    cpp: CPPIcon
+};
+
+export function LanguageIcon({ lang, size = 18, className = "" }) {
+    const Icon = LANGUAGE_ICONS[lang] || PythonIcon;
+    return <Icon size={size} className={className} />;
 }
 
 export { JSIcon as JavaScriptIcon, CPPIcon as CppIcon };

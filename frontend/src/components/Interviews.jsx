@@ -1,75 +1,46 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import CompanyLogo from './CompanyLogos';
+import SourceList from './SourceList';
+import EmptyState from './EmptyState';
 import {
     ArrowLeftIcon,
     ArrowRightIcon,
     InterviewIcon,
     ChevronDownIcon,
     ChevronUpIcon,
-    LinkedInIcon,
-    ExternalLinkIcon,
     CalendarIcon,
     SparklesIcon
 } from './Icons';
+import { API_BASE_URL } from '../config';
+import { COMPANY_NAMES } from '../constants/companies';
+import { INTERVIEW_TOPICS } from '../constants/topics';
+import { interleaveByCompany } from '../utils/interleave';
+import { getHiringTypeLabel } from '../utils/questions';
+import { useFetchJson } from '../hooks/useFetchJson';
 import './Interviews.css';
+import './RealData.css';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const COMPANIES_LIST = ['All', ...COMPANY_NAMES];
 
-const COMPANIES_LIST = [
-    'All', 'TCS', 'Infosys', 'Accenture', 'Wipro', 'Cognizant', 'Capgemini',
-    'HCLTech', 'Tech Mahindra', 'LTIMindtree', 'Genpact',
-    'Amazon', 'Google', 'Microsoft', 'Adobe', 'Oracle', 'Salesforce',
-    'Uber', 'Zoho', 'Flipkart', 'Goldman Sachs'
-];
+const EMPTY_LIST = [];
 
-const COMPANY_DISPLAY_ORDER = [
-    'Google', 'TCS', 'Amazon', 'Infosys', 'Microsoft', 'Accenture',
-    'Adobe', 'Wipro', 'Oracle', 'Cognizant', 'Salesforce', 'Capgemini',
-    'Uber', 'HCLTech', 'Zoho', 'Tech Mahindra', 'Flipkart', 'LTIMindtree',
-    'Goldman Sachs', 'Genpact'
-];
+// Exact topic names from the pipeline's fixed list (the API matches them exactly, case-insensitively)
+const TOPICS_LIST = ['All', ...INTERVIEW_TOPICS];
 
-function interleaveByCompany(list) {
-    if (!list || list.length <= 1) return list;
-    const companyMap = new Map();
-    for (const q of list) {
-        const comp = q.company || 'Other';
-        if (!companyMap.has(comp)) {
-            companyMap.set(comp, []);
-        }
-        companyMap.get(comp).push(q);
-    }
+const hasTips = (q) => Boolean(String(q?.answerTips || '').trim());
 
-    const sortedCompanies = Array.from(companyMap.keys()).sort((a, b) => {
-        const idxA = COMPANY_DISPLAY_ORDER.findIndex(c => c.toLowerCase() === a.toLowerCase());
-        const idxB = COMPANY_DISPLAY_ORDER.findIndex(c => c.toLowerCase() === b.toLowerCase());
-        const posA = idxA === -1 ? 999 : idxA;
-        const posB = idxB === -1 ? 999 : idxB;
-        return posA - posB;
-    });
-
-    const companyLists = sortedCompanies.map(comp => companyMap.get(comp));
-    const interleaved = [];
-    let maxLen = 0;
-    for (const l of companyLists) {
-        if (l.length > maxLen) maxLen = l.length;
-    }
-
-    for (let i = 0; i < maxLen; i++) {
-        for (const l of companyLists) {
-            if (i < l.length) {
-                interleaved.push(l[i]);
-            }
-        }
-    }
-
-    return interleaved;
+/** Round, year, topic and role / hiring type chips for an interview question. */
+function InterviewChips({ question }) {
+    const roleLine = [question.provenance?.role, getHiringTypeLabel(question.provenance?.hiringType)].filter(Boolean).join(' · ');
+    return (
+        <>
+            {question.round && <span className="round-tag">{question.round}</span>}
+            {question.topic && <span className="round-tag">{question.topic}</span>}
+            {question.year && <span className="round-tag">{question.year}</span>}
+            {roleLine && <span className="round-tag">{roleLine}</span>}
+        </>
+    );
 }
-
-const TOPICS_LIST = [
-    'All', 'HR & Behavioral', 'Core CS (DBMS)', 'Core CS (Operating Systems)',
-    'Core CS (OOP Concepts)', 'Core CS (Computer Networks & Web)', 'System Design', 'Leadership Principles (LP)', 'Googleyness & Behavioral'
-];
 
 const PAGE_SIZE = 12;
 
@@ -77,53 +48,18 @@ function Interviews({ onBack }) {
     const [selectedCompany, setSelectedCompany] = useState('All');
     const [selectedTopic, setSelectedTopic] = useState('All');
     const [searchQuery, setSearchQuery] = useState('');
-    const [questions, setQuestions] = useState([]);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
     const [expandedIds, setExpandedIds] = useState({});
     const [viewMode, setViewMode] = useState('stream'); // 'stream' or 'compact'
     const [currentPage, setCurrentPage] = useState(1);
 
-    const fetchInterviews = useCallback(async () => {
-        setLoading(true);
-        setError(null);
-        try {
-            let url = `${API_BASE_URL}/questions?category=Interview`;
-            if (selectedCompany !== 'All') {
-                url += `&company=${encodeURIComponent(selectedCompany)}`;
-            }
-            if (selectedTopic !== 'All') {
-                url += `&topic=${encodeURIComponent(selectedTopic)}`;
-            }
-
-            const res = await fetch(url);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
-            setQuestions(data || []);
-            setCurrentPage(1);
-        } catch (err) {
-            setError(err.message || 'Failed to fetch interview questions');
-        } finally {
-            setLoading(false);
-        }
-    }, [selectedCompany, selectedTopic]);
-
-    useEffect(() => {
-        fetchInterviews();
-    }, [fetchInterviews]);
+    const params = new URLSearchParams({ category: 'Interview' });
+    if (selectedCompany !== 'All') params.set('company', selectedCompany);
+    if (selectedTopic !== 'All') params.set('topic', selectedTopic);
+    const { data, loading, error } = useFetchJson(`${API_BASE_URL}/questions?${params.toString()}`);
+    const questions = Array.isArray(data) ? data : EMPTY_LIST;
 
     const toggleExpand = (id) => {
         setExpandedIds(prev => ({ ...prev, [id]: !prev[id] }));
-    };
-
-    const handleExpandAll = () => {
-        const allExp = {};
-        paginatedQuestions.forEach(q => { allExp[q._id] = true; });
-        setExpandedIds(allExp);
-    };
-
-    const handleCollapseAll = () => {
-        setExpandedIds({});
     };
 
     const filteredQuestions = useMemo(() => {
@@ -145,10 +81,20 @@ function Interviews({ onBack }) {
     }, [questions, searchQuery, selectedCompany]);
 
     const totalPages = Math.ceil(filteredQuestions.length / PAGE_SIZE) || 1;
-    const paginatedQuestions = useMemo(() => {
-        const start = (currentPage - 1) * PAGE_SIZE;
-        return filteredQuestions.slice(start, start + PAGE_SIZE);
-    }, [filteredQuestions, currentPage]);
+    const pageStart = (currentPage - 1) * PAGE_SIZE;
+    const paginatedQuestions = filteredQuestions.slice(pageStart, pageStart + PAGE_SIZE);
+
+    const anyTipsOnPage = paginatedQuestions.some(hasTips);
+
+    const handleExpandAll = () => {
+        const allExp = {};
+        paginatedQuestions.filter(hasTips).forEach(q => { allExp[q._id] = true; });
+        setExpandedIds(allExp);
+    };
+
+    const handleCollapseAll = () => {
+        setExpandedIds({});
+    };
 
     const handlePageChange = (newPage) => {
         if (newPage >= 1 && newPage <= totalPages) {
@@ -167,11 +113,11 @@ function Interviews({ onBack }) {
                 )}
                 <div>
                     <h2 style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                        <InterviewIcon size={26} color="#7c3aed" /> HR & Technical Interview Prep
+                        <span style={{ color: 'var(--accent-purple)', display: 'inline-flex' }}><InterviewIcon size={26} /></span> HR & Technical Interview Prep
                     </h2>
                     <p className="section-intro">
-                        Authentic candidate experiences harvested from <strong>LinkedIn (#interviewexperience)</strong>.
-                        Master HR behavioral rounds, STAR frameworks, and core CS deep-dives across all 20 companies.
+                        HR, core CS and project questions that candidates reported in <strong>real interview experiences on Reddit</strong>.
+                        Each one was reviewed and links back to the post it came from.
                     </p>
                 </div>
             </div>
@@ -189,7 +135,7 @@ function Interviews({ onBack }) {
                         className="filter-select"
                     >
                         {COMPANIES_LIST.map(c => (
-                            <option key={c} value={c}>{c === 'All' ? '🏢 All 20 Companies' : c}</option>
+                            <option key={c} value={c}>{c === 'All' ? '🏢 All Companies' : c}</option>
                         ))}
                     </select>
                 </div>
@@ -229,10 +175,10 @@ function Interviews({ onBack }) {
             <div className="interview-toolbar">
                 <div className="meta-results-row">
                     <span>
-                        Showing <strong>{filteredQuestions.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filteredQuestions.length)}</strong> of <strong>{filteredQuestions.length}</strong> verified questions
+                        Showing <strong>{filteredQuestions.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filteredQuestions.length)}</strong> of <strong>{filteredQuestions.length}</strong> questions
                     </span>
                     <span className="recency-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                        <CalendarIcon size={13} /> 2024–2026 Hiring Cycles
+                        <CalendarIcon size={13} /> From reviewed Reddit reports
                     </span>
                 </div>
 
@@ -254,12 +200,16 @@ function Interviews({ onBack }) {
                         </button>
                     </div>
 
-                    <button type="button" className="bulk-toggle-btn" onClick={handleExpandAll}>
-                        Expand All
-                    </button>
-                    <button type="button" className="bulk-toggle-btn" onClick={handleCollapseAll}>
-                        Collapse All
-                    </button>
+                    {anyTipsOnPage && (
+                        <>
+                            <button type="button" className="bulk-toggle-btn" onClick={handleExpandAll}>
+                                Expand All
+                            </button>
+                            <button type="button" className="bulk-toggle-btn" onClick={handleCollapseAll}>
+                                Collapse All
+                            </button>
+                        </>
+                    )}
                 </div>
             </div>
 
@@ -268,8 +218,15 @@ function Interviews({ onBack }) {
             {error && <div className="error-box">{error}</div>}
 
             {/* Empty State */}
-            {!loading && !error && filteredQuestions.length === 0 && (
-                <div className="no-results-box">No interview questions found matching your filter criteria.</div>
+            {!loading && !error && questions.length === 0 && (
+                <EmptyState
+                    company={selectedCompany}
+                    what={selectedTopic === 'All' ? 'real interview questions' : `real "${selectedTopic}" interview questions`}
+                />
+            )}
+
+            {!loading && !error && questions.length > 0 && filteredQuestions.length === 0 && (
+                <div className="no-results-box">No reported interview questions match your search.</div>
             )}
 
             {/* MAIN CONTENT: STREAM VIEW (NOT FLASHCARDS) */}
@@ -289,11 +246,13 @@ function Interviews({ onBack }) {
                                             <CompanyLogo name={q.company} size={15} />
                                             <span>{q.company}</span>
                                         </span>
-                                        <span className="round-tag">{q.round || q.topic || 'Behavioral Round'}</span>
+                                        <InterviewChips question={q} />
                                     </div>
-                                    <span className={`difficulty-badge ${q.difficulty?.toLowerCase() || 'medium'}`}>
-                                        {q.difficulty || 'Medium'}
-                                    </span>
+                                    {q.difficulty && (
+                                        <span className={`difficulty-badge ${q.difficulty.toLowerCase()}`}>
+                                            {q.difficulty}
+                                        </span>
+                                    )}
                                 </div>
 
                                 <div className="stream-item-main">
@@ -305,24 +264,27 @@ function Interviews({ onBack }) {
                                     </div>
                                 </div>
 
-                                {/* Action Strip with STAR Model Toggle */}
+                                {/* Action Strip with STAR Model Toggle (only when answer tips exist) */}
                                 <div className="stream-item-action-strip">
-                                    <button
-                                        type="button"
-                                        className={`star-strategy-btn ${isExpanded ? 'active' : ''}`}
-                                        onClick={() => toggleExpand(q._id)}
-                                    >
-                                        <span>💡 Recommended STAR Strategy & Key Points</span>
-                                        {isExpanded ? <ChevronUpIcon size={13} /> : <ChevronDownIcon size={13} />}
-                                    </button>
+                                    {hasTips(q) && (
+                                        <button
+                                            type="button"
+                                            className={`star-strategy-btn ${isExpanded ? 'active' : ''}`}
+                                            onClick={() => toggleExpand(q._id)}
+                                            aria-expanded={isExpanded}
+                                        >
+                                            <span>💡 Recommended STAR Strategy & Key Points</span>
+                                            {isExpanded ? <ChevronUpIcon size={13} /> : <ChevronDownIcon size={13} />}
+                                        </button>
+                                    )}
 
                                     <div className="source-info">
-                                        <span>Source: <strong>{q.source || 'LinkedIn Discussion'}</strong> ({q.year || '2025'})</span>
+                                        <span>Source: <strong>{q.source || 'Reddit'}</strong>{q.year ? ` (${q.year})` : ''}</span>
                                     </div>
                                 </div>
 
                                 {/* Full-Width STAR Strategy Preparation Center */}
-                                {isExpanded && (
+                                {isExpanded && hasTips(q) && (
                                     <div className="star-workspace-drawer">
                                         <div className="star-workspace-header">
                                             <h4>
@@ -337,7 +299,7 @@ function Interviews({ onBack }) {
 
                                         <div className="star-advice-content">
                                             <div className="star-point-box">
-                                                <p>{q.answerTips || 'Structure your response with a concise Situation setup, your specific individual Task responsibility, high-agency engineering or leadership Actions taken, and measurable quantitative Results.'}</p>
+                                                <p>{q.answerTips}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -345,17 +307,8 @@ function Interviews({ onBack }) {
 
                                 {/* Footer Provenance */}
                                 <div className="stream-item-footer">
-                                    <span>Verified candidate experience harvested from hiring cycles</span>
-                                    {q.sourceUrl && (
-                                        <a
-                                            href={q.sourceUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="source-link linkedin-link"
-                                        >
-                                            <LinkedInIcon size={14} /> View Discussion on LinkedIn <ExternalLinkIcon size={11} />
-                                        </a>
-                                    )}
+                                    <span>Candidate-reported interview question</span>
+                                    <SourceList question={q} className="source-link" withPlatformClass />
                                 </div>
                             </div>
                         );
@@ -380,15 +333,25 @@ function Interviews({ onBack }) {
                                         <span>{q.company}</span>
                                     </span>
                                     <span className="compact-col-title">{q.title}</span>
-                                    <span className="compact-col-topic">{q.round || q.topic}</span>
+                                    <span className="compact-col-topic">{q.topic || q.round}</span>
                                     <span className="compact-col-diff">
-                                        <span className={`difficulty-badge ${q.difficulty?.toLowerCase() || 'medium'}`}>
-                                            {q.difficulty}
-                                        </span>
+                                        {q.difficulty && (
+                                            <span className={`difficulty-badge ${q.difficulty.toLowerCase()}`}>
+                                                {q.difficulty}
+                                            </span>
+                                        )}
                                     </span>
                                     <span className="compact-col-action">
-                                        <button type="button" className="compact-action-btn">
-                                            {isExpanded ? 'Hide' : 'STAR Guide'}
+                                        <button
+                                            type="button"
+                                            className="compact-action-btn"
+                                            aria-expanded={isExpanded}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                toggleExpand(q._id);
+                                            }}
+                                        >
+                                            {isExpanded ? 'Hide' : hasTips(q) ? 'STAR Guide' : 'Details'}
                                         </button>
                                     </span>
                                 </div>
@@ -396,11 +359,19 @@ function Interviews({ onBack }) {
                                 {isExpanded && (
                                     <div style={{ padding: '0 20px 16px 20px', background: 'var(--bg-surface)' }}>
                                         <div className="star-workspace-drawer">
+                                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '10px' }}>
+                                                <InterviewChips question={q} />
+                                            </div>
                                             <p style={{ margin: '0 0 10px 0', fontStyle: 'italic', color: 'var(--text-secondary)' }}>
                                                 "{q.problemStatement}"
                                             </p>
-                                            <div className="star-point-box">
-                                                <p><strong>💡 Recommended STAR Strategy:</strong> {q.answerTips}</p>
+                                            {hasTips(q) && (
+                                                <div className="star-point-box">
+                                                    <p><strong>💡 Recommended STAR Strategy:</strong> {q.answerTips}</p>
+                                                </div>
+                                            )}
+                                            <div style={{ marginTop: '10px', display: 'flex', justifyContent: 'flex-end' }}>
+                                                <SourceList question={q} className="source-link" withPlatformClass />
                                             </div>
                                         </div>
                                     </div>

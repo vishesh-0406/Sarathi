@@ -349,6 +349,9 @@
 }
 
 .countdown-display-pill {
+    font: inherit;
+    color: inherit;
+    text-align: left;
     display: inline-flex;
     align-items: center;
     gap: 10px;

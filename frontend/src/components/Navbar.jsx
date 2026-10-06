@@ -2,6 +2,9 @@ import { useState, useRef, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import CompanyLogo from './CompanyLogos';
+import { onActivateKey } from '../utils/a11y';
+import { useSiteStats } from '../hooks/useRealData';
+import { formatCount } from '../utils/questions';
 import { 
     SarathiLogo, 
     HomeIcon, 
@@ -24,6 +27,7 @@ function Navbar({ activeView, onNavigate, onOpenAuth }) {
     const [profileMenuOpen, setProfileMenuOpen] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const profileDropdownRef = useRef(null);
+    const { stats } = useSiteStats();
 
     const navItems = [
         { id: 'home', label: 'Home', icon: HomeIcon },
@@ -51,7 +55,14 @@ function Navbar({ activeView, onNavigate, onOpenAuth }) {
         <header className="gov-navbar-wrapper">
             <nav className="gov-navbar">
                 {/* Brand Logo & Tagline */}
-                <div className="gov-brand" onClick={() => onNavigate('home')} role="button" tabIndex={0}>
+                <div
+                    className="gov-brand"
+                    onClick={() => onNavigate('home')}
+                    onKeyDown={onActivateKey(() => onNavigate('home'))}
+                    role="button"
+                    tabIndex={0}
+                    aria-label="Sarathi home"
+                >
                     <div className="gov-logo-icon">
                         <SarathiLogo size={32} />
                     </div>
@@ -101,7 +112,7 @@ function Navbar({ activeView, onNavigate, onOpenAuth }) {
                                 <span className="user-avatar-circle">
                                     {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
                                 </span>
-                                <span className="user-display-name">{user.name.split(' ')[0]}</span>
+                                <span className="user-display-name">{(user.name || '').trim().split(/\s+/)[0] || 'Account'}</span>
                                 {user.targetCompany && (
                                     <span className="user-target-tag">
                                         <CompanyLogo name={user.targetCompany} size={13} />
@@ -175,9 +186,12 @@ function Navbar({ activeView, onNavigate, onOpenAuth }) {
                         )}
                     </button>
 
-                    <div className="gov-status-badge">
+                    <div
+                        className="gov-status-badge"
+                        title="Reviewed questions from real interview experiences posted on Reddit"
+                    >
                         <span className="pulse-dot"></span>
-                        <span>20 Companies • 2,000 Qs</span>
+                        <span>{formatCount(stats?.companies)} Companies • {formatCount(stats?.questions)} Qs</span>
                     </div>
 
                     {/* Mobile Hamburger Menu Toggle */}

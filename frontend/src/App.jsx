@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Navbar from './components/Navbar';
 import Companies from './components/Companies';
 import DSA from './components/DSA';
@@ -11,33 +11,33 @@ import AuthModal from './components/AuthModal';
 import CompanyOnboardingModal from './components/CompanyOnboardingModal';
 import { CompanyLogo } from './components/CompanyLogos';
 import { useAuth } from './context/AuthContext';
+import { COMPANIES, POPULAR_COMPANY_NAMES, getCompanyTypeLabel } from './constants/companies';
+import { onActivateKey } from './utils/a11y';
+import { useSiteStats } from './hooks/useRealData';
+import { formatCount, formatPostDate } from './utils/questions';
 
-import { 
-    RoadmapIcon, 
-    CompanyIcon, 
-    DSAIcon, 
-    AptitudeIcon, 
-    InterviewIcon, 
-    SearchIcon, 
-    ArrowLeftIcon, 
-    ArrowRightIcon, 
-    SparklesIcon 
+import {
+    RoadmapIcon,
+    CompanyIcon,
+    DSAIcon,
+    AptitudeIcon,
+    InterviewIcon,
+    SearchIcon,
+    ArrowLeftIcon,
+    SparklesIcon
 } from './components/Icons';
 import './App.css';
 
-const POPULAR_COMPANIES = [
-    { name: 'Amazon', type: 'product', role: 'SDE-1 & Cloud', badge: 'Product' },
-    { name: 'Google', type: 'product', role: 'Software Engineer', badge: 'Product' },
-    { name: 'TCS', type: 'service', role: 'Ninja, Digital & Prime', badge: 'Service' },
-    { name: 'Zoho', type: 'product', role: 'Machine Coding SWE', badge: 'Product' },
-    { name: 'Flipkart', type: 'product', role: 'SDE-1 Machine Coding', badge: 'Product' },
-    { name: 'Accenture', type: 'service', role: 'ASE & FSE Careers', badge: 'Service' },
-    { name: 'Goldman Sachs', type: 'product', role: 'Engineering Campus', badge: 'Product' },
-    { name: 'Microsoft', type: 'product', role: 'Software Development', badge: 'Product' },
-];
+const POPULAR_COMPANIES = POPULAR_COMPANY_NAMES
+    .map(name => COMPANIES.find(c => c.name === name))
+    .filter(Boolean)
+    .map(c => ({ name: c.name, type: c.type, role: c.homeRole || c.role, badge: getCompanyTypeLabel(c.type) }));
 
 function App() {
-    const { user, isAuthenticated } = useAuth();
+    const { user } = useAuth();
+    const { stats } = useSiteStats();
+    const byCategory = stats?.byCategory || {};
+    const latestReportDate = formatPostDate(stats?.latestReportAt);
     const [activeView, setActiveView] = useState('home'); // 'home' | 'roadmap' | 'companies' | 'dsa' | 'aptitude' | 'interviews' | 'tracker'
     const [activeIdeQuestion, setActiveIdeQuestion] = useState(null);
     const [searchQuery, setSearchQuery] = useState('');
@@ -46,10 +46,12 @@ function App() {
     const [onboardingOpen, setOnboardingOpen] = useState(false);
     const [prevUserId, setPrevUserId] = useState(null);
 
-    // Auto-open AI Tracker on login and trigger Day 1 onboarding if needed
-    useEffect(() => {
-        if (user && user._id !== prevUserId) {
-            setPrevUserId(user._id);
+    // When a different user signs in: open the tracker and trigger Day 1 onboarding if needed.
+    // (State adjusted during render instead of in an effect, per React's "storing information from previous renders" pattern.)
+    const currentUserId = user?._id ?? null;
+    if (currentUserId !== prevUserId) {
+        setPrevUserId(currentUserId);
+        if (user) {
             setActiveView('tracker');
             if (user.targetCompany) {
                 setSelectedCompanyForRoadmap(user.targetCompany);
@@ -57,10 +59,10 @@ function App() {
             if (!user.hasCompletedOnboarding) {
                 setOnboardingOpen(true);
             }
-        } else if (!user) {
-            setPrevUserId(null);
+        } else {
+            setOnboardingOpen(false);
         }
-    }, [user, prevUserId]);
+    }
 
     const handleOnboardingComplete = (updatedUser) => {
         setOnboardingOpen(false);
@@ -137,9 +139,14 @@ function App() {
                             <button className="breadcrumb-back-btn" onClick={handleBackFromIDE} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                                 <ArrowLeftIcon size={14} /> Back to {activeView === 'roadmap' ? 'Roadmap' : activeView === 'dsa' ? 'DSA Arena' : 'Overview'}
                             </button>
-                            <span className="breadcrumb-current">In-Browser Code Execution Workspace</span>
+                            <span className="breadcrumb-current">Code Execution Workspace</span>
                         </div>
-                        <IDE question={activeIdeQuestion} onBack={handleBackFromIDE} />
+                        <IDE
+                            key={activeIdeQuestion._id || activeIdeQuestion.title}
+                            question={activeIdeQuestion}
+                            onBack={handleBackFromIDE}
+                            onRequestAuth={() => handleOpenAuth('login')}
+                        />
                     </div>
                 )}
 
@@ -160,14 +167,14 @@ function App() {
                     </div>
                 )}
 
-                {/* 2.5 DEDICATED VIEW: AI READINESS TRACKER */}
+                {/* 2.5 DEDICATED VIEW: READINESS TRACKER */}
                 {!activeIdeQuestion && activeView === 'tracker' && (
                     <div className="view-wrapper">
                         <div className="view-breadcrumb-bar">
                             <button className="breadcrumb-back-btn" onClick={() => handleNavigate('home')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                                 <ArrowLeftIcon size={14} /> Back to Home
                             </button>
-                            <span className="breadcrumb-current">Personal AI Placement Readiness & Milestone Tracker</span>
+                            <span className="breadcrumb-current">Personal Placement Readiness & Milestone Tracker</span>
                         </div>
                         <Tracker 
                             onSolveQuestion={handleOpenIDE} 
@@ -185,7 +192,7 @@ function App() {
                             <button className="breadcrumb-back-btn" onClick={() => handleNavigate('home')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                                 <ArrowLeftIcon size={14} /> Back to Home
                             </button>
-                            <span className="breadcrumb-current">All 20 Tech Companies & Hiring Blueprints</span>
+                            <span className="breadcrumb-current">Companies & Hiring Blueprints</span>
                         </div>
                         <Companies onOpenIDE={handleOpenIDE} onSelectRoadmap={handleLaunchCompanyRoadmap} />
                     </div>
@@ -198,7 +205,7 @@ function App() {
                             <button className="breadcrumb-back-btn" onClick={() => handleNavigate('home')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                                 <ArrowLeftIcon size={14} /> Back to Home
                             </button>
-                            <span className="breadcrumb-current">1,400 LeetCode-Matched DSA Practice Arena</span>
+                            <span className="breadcrumb-current">DSA Questions from Real Interview Reports</span>
                         </div>
                         <DSA onBack={() => handleNavigate('home')} onOpenIDE={handleOpenIDE} />
                     </div>
@@ -247,8 +254,9 @@ function App() {
                                 </h1>
 
                                 <p className="gov-hero-desc">
-                                    Find authentic company hiring rounds, practice 2,000 real interview questions, 
-                                    and prepare smarter with verified LeetCode canonical mappings and zero-fallback testcases.
+                                    Every question on Sarathi comes from a real interview experience that a candidate shared on Reddit.
+                                    Each one is reviewed by a person and linked to the original post, and the collection grows as new
+                                    posts appear. Practise coding questions in the built-in code runner and see what each company actually asks.
                                 </p>
 
                                 {/* Search Bar Hub */}
@@ -298,7 +306,7 @@ function App() {
                                         onClick={() => handleNavigate('companies')}
                                     >
                                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                                            <CompanyIcon size={18} /> Browse 20 Companies
+                                            <CompanyIcon size={18} /> Browse Companies
                                         </span>
                                     </button>
 
@@ -307,7 +315,7 @@ function App() {
                                         onClick={() => handleNavigate('tracker')}
                                     >
                                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                                            <SparklesIcon size={17} /> AI Readiness Score
+                                            <SparklesIcon size={17} /> Readiness Score
                                         </span>
                                     </button>
                                 </div>
@@ -329,20 +337,25 @@ function App() {
 
                                     <div className="graphic-stat-strip">
                                         <div className="g-stat">
-                                            <strong>20</strong>
+                                            <strong>{formatCount(stats?.companies)}</strong>
                                             <span>Companies</span>
                                         </div>
                                         <div className="g-divider"></div>
                                         <div className="g-stat">
-                                            <strong>2,000</strong>
-                                            <span>Real Questions</span>
+                                            <strong>{formatCount(stats?.questions)}</strong>
+                                            <span>Reviewed Questions</span>
                                         </div>
                                         <div className="g-divider"></div>
                                         <div className="g-stat">
-                                            <strong>0</strong>
-                                            <span>Dummy Fallbacks</span>
+                                            <strong>{formatCount(stats?.sourcePosts)}</strong>
+                                            <span>Reddit Posts</span>
                                         </div>
                                     </div>
+                                    <p className="graphic-stat-caption" style={{ margin: '10px 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', textAlign: 'center' }}>
+                                        {latestReportDate
+                                            ? `Latest report: ${latestReportDate}. Counts update as new posts are reviewed.`
+                                            : 'Counts update as new posts are reviewed.'}
+                                    </p>
                                 </div>
                             </div>
                         </section>
@@ -353,6 +366,7 @@ function App() {
                                 <div 
                                     className="gov-feature-card pastel-green"
                                     onClick={() => handleNavigate('roadmap')}
+                                    onKeyDown={onActivateKey(() => handleNavigate('roadmap'))}
                                     role="button"
                                     tabIndex={0}
                                 >
@@ -360,13 +374,14 @@ function App() {
                                         <RoadmapIcon size={24} />
                                     </div>
                                     <h3>Target Company Roadmaps</h3>
-                                    <p>Authentic company-tailored recruitment pipelines (3, 4, and 5 rounds) for 20 top firms with round-specific question alignment.</p>
+                                    <p>Each company's usual round structure, hiring trends from real reports, and the questions candidates say they were asked.</p>
                                     <span className="card-arrow-link">Explore Roadmaps →</span>
                                 </div>
 
                                 <div 
                                     className="gov-feature-card pastel-peach"
                                     onClick={() => handleNavigate('dsa')}
+                                    onKeyDown={onActivateKey(() => handleNavigate('dsa'))}
                                     role="button"
                                     tabIndex={0}
                                 >
@@ -374,13 +389,14 @@ function App() {
                                         <DSAIcon size={24} />
                                     </div>
                                     <h3>DSA Code Arena</h3>
-                                    <p>1,400 LeetCode-matched problems across all 9 pillars with real-time in-browser code execution.</p>
+                                    <p>{formatCount(byCategory.DSA)} coding questions reported by candidates, with LeetCode links where one exists and a built-in code runner.</p>
                                     <span className="card-arrow-link">Start Coding →</span>
                                 </div>
 
                                 <div 
                                     className="gov-feature-card pastel-lavender"
                                     onClick={() => handleNavigate('aptitude')}
+                                    onKeyDown={onActivateKey(() => handleNavigate('aptitude'))}
                                     role="button"
                                     tabIndex={0}
                                 >
@@ -388,13 +404,14 @@ function App() {
                                         <AptitudeIcon size={24} />
                                     </div>
                                     <h3>Aptitude & Reasoning</h3>
-                                    <p>300 quantitative, logical, and verbal questions with step-by-step mathematical derivations.</p>
+                                    <p>{formatCount(byCategory.Aptitude)} aptitude questions as candidates reported them, plus which topics each company's tests cover.</p>
                                     <span className="card-arrow-link">Practice Aptitude →</span>
                                 </div>
 
                                 <div 
                                     className="gov-feature-card pastel-blue"
                                     onClick={() => handleNavigate('interviews')}
+                                    onKeyDown={onActivateKey(() => handleNavigate('interviews'))}
                                     role="button"
                                     tabIndex={0}
                                 >
@@ -402,7 +419,7 @@ function App() {
                                         <InterviewIcon size={24} />
                                     </div>
                                     <h3>Interview Navigator</h3>
-                                    <p>300 HR, Core CS, and behavioral questions with STAR framework models and evaluation rubrics.</p>
+                                    <p>{formatCount(byCategory.Interview)} HR, core CS and project questions from real interview rounds, each linked to its post.</p>
                                     <span className="card-arrow-link">Prepare Interviews →</span>
                                 </div>
                             </div>
@@ -421,7 +438,7 @@ function App() {
                                         <div className="step-num-badge">1</div>
                                         <div className="step-text">
                                             <h4>Select Target Company</h4>
-                                            <p>Choose from 20 top product & service companies.</p>
+                                            <p>Pick the product or service company you are preparing for.</p>
                                         </div>
                                     </div>
                                     <div className="workflow-connector">→</div>
@@ -429,8 +446,8 @@ function App() {
                                     <div className="workflow-step">
                                         <div className="step-num-badge">2</div>
                                         <div className="step-text">
-                                            <h4>Follow Authentic Rounds</h4>
-                                            <p>Prepare for exact filtration stages with real candidate memory questions.</p>
+                                            <h4>Follow the Hiring Rounds</h4>
+                                            <p>See each stage and the questions past candidates reported from it on Reddit.</p>
                                         </div>
                                     </div>
                                     <div className="workflow-connector">→</div>
@@ -439,7 +456,7 @@ function App() {
                                         <div className="step-num-badge">3</div>
                                         <div className="step-text">
                                             <h4>Practice & Master</h4>
-                                            <p>Test with real cases in the IDE, take quizzes, and master STAR frameworks.</p>
+                                            <p>Solve coding questions in the IDE, work through reported aptitude questions, and rehearse interview answers.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -460,7 +477,7 @@ function App() {
                                     <p>Explore the most sought-after campus placement companies in tech.</p>
                                 </div>
                                 <button className="view-all-link" onClick={() => handleNavigate('companies')}>
-                                    View All 20 Companies →
+                                    View All Companies →
                                 </button>
                             </div>
 
@@ -470,6 +487,10 @@ function App() {
                                         key={comp.name} 
                                         className="popular-comp-card"
                                         onClick={() => handleLaunchCompanyRoadmap(comp.name)}
+                                        onKeyDown={onActivateKey(() => handleLaunchCompanyRoadmap(comp.name))}
+                                        role="button"
+                                        tabIndex={0}
+                                        aria-label={`Open ${comp.name} roadmap`}
                                     >
                                         <div className="comp-card-top">
                                             <CompanyLogo name={comp.name} size={42} className="popular-comp-logo" />

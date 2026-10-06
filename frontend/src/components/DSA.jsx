@@ -1,115 +1,45 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { CompanyLogo } from './CompanyLogos';
-import { 
-    DSAIcon, 
-    ArrowLeftIcon, 
-    ArrowRightIcon, 
-    CalendarIcon, 
-    ZapIcon, 
-    LockIcon, 
-    SparklesIcon, 
-    LeetCodeIcon, 
-    ExternalLinkIcon, 
-    ChatIcon 
+import SourceList from './SourceList';
+import EmptyState from './EmptyState';
+import {
+    DSAIcon,
+    ArrowLeftIcon,
+    ArrowRightIcon,
+    CalendarIcon,
+    ZapIcon,
+    LockIcon,
+    LeetCodeIcon,
+    ExternalLinkIcon
 } from './Icons';
+import { API_BASE_URL } from '../config';
+import { COMPANY_NAMES } from '../constants/companies';
+import { interleaveByCompany } from '../utils/interleave';
+import { useFetchJson } from '../hooks/useFetchJson';
+import { DSA_TOPICS } from '../constants/topics';
+import { hasLeetCodeMatch, hasTestCases } from '../utils/questions';
 import './DSA.css';
+import './RealData.css';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const COMPANIES_LIST = ['All', ...COMPANY_NAMES];
 
-const COMPANIES_LIST = [
-    'All', 'TCS', 'Infosys', 'Accenture', 'Wipro', 'Cognizant', 'Capgemini',
-    'HCLTech', 'Tech Mahindra', 'LTIMindtree', 'Genpact',
-    'Amazon', 'Google', 'Microsoft', 'Adobe', 'Oracle', 'Salesforce',
-    'Uber', 'Zoho', 'Flipkart', 'Goldman Sachs'
-];
+const TOPIC_PILLS = ['All', ...DSA_TOPICS];
 
-const COMPANY_DISPLAY_ORDER = [
-    'Google', 'TCS', 'Amazon', 'Infosys', 'Microsoft', 'Accenture',
-    'Adobe', 'Wipro', 'Oracle', 'Cognizant', 'Salesforce', 'Capgemini',
-    'Uber', 'HCLTech', 'Zoho', 'Tech Mahindra', 'Flipkart', 'LTIMindtree',
-    'Goldman Sachs', 'Genpact'
-];
-
-function interleaveByCompany(list) {
-    if (!list || list.length <= 1) return list;
-    const companyMap = new Map();
-    for (const q of list) {
-        const comp = q.company || 'Other';
-        if (!companyMap.has(comp)) {
-            companyMap.set(comp, []);
-        }
-        companyMap.get(comp).push(q);
-    }
-
-    const sortedCompanies = Array.from(companyMap.keys()).sort((a, b) => {
-        const idxA = COMPANY_DISPLAY_ORDER.findIndex(c => c.toLowerCase() === a.toLowerCase());
-        const idxB = COMPANY_DISPLAY_ORDER.findIndex(c => c.toLowerCase() === b.toLowerCase());
-        const posA = idxA === -1 ? 999 : idxA;
-        const posB = idxB === -1 ? 999 : idxB;
-        return posA - posB;
-    });
-
-    const companyLists = sortedCompanies.map(comp => companyMap.get(comp));
-    const interleaved = [];
-    let maxLen = 0;
-    for (const l of companyLists) {
-        if (l.length > maxLen) maxLen = l.length;
-    }
-
-    for (let i = 0; i < maxLen; i++) {
-        for (const l of companyLists) {
-            if (i < l.length) {
-                interleaved.push(l[i]);
-            }
-        }
-    }
-
-    return interleaved;
-}
-
-const TOPIC_PILLS = [
-    'All', 'Arrays', 'Strings', 'Linked Lists', 'Trees', 'Graphs',
-    'Dynamic Programming', 'Stacks & Queues', 'Binary Search', 'Two Pointers'
-];
+const EMPTY_LIST = [];
 
 function DSA({ onBack, onOpenIDE }) {
     const [selectedCompany, setSelectedCompany] = useState('All');
     const [selectedDifficulty, setSelectedDifficulty] = useState('All');
     const [selectedTopic, setSelectedTopic] = useState('All');
     const [searchQuery, setSearchQuery] = useState('');
-    const [questions, setQuestions] = useState([]);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
     const [page, setPage] = useState(1);
     const pageSize = 12;
 
-    const fetchDSAQuestions = useCallback(async () => {
-        setLoading(true);
-        setError(null);
-        try {
-            let url = `${API_BASE_URL}/questions?category=DSA`;
-            if (selectedCompany !== 'All') {
-                url += `&company=${encodeURIComponent(selectedCompany)}`;
-            }
-            if (selectedDifficulty !== 'All') {
-                url += `&difficulty=${encodeURIComponent(selectedDifficulty)}`;
-            }
-
-            const res = await fetch(url);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
-            setQuestions(data || []);
-            setPage(1);
-        } catch (err) {
-            setError(err.message || 'Failed to fetch DSA questions');
-        } finally {
-            setLoading(false);
-        }
-    }, [selectedCompany, selectedDifficulty]);
-
-    useEffect(() => {
-        fetchDSAQuestions();
-    }, [fetchDSAQuestions]);
+    const params = new URLSearchParams({ category: 'DSA' });
+    if (selectedCompany !== 'All') params.set('company', selectedCompany);
+    if (selectedDifficulty !== 'All') params.set('difficulty', selectedDifficulty);
+    const { data, loading, error } = useFetchJson(`${API_BASE_URL}/questions?${params.toString()}`);
+    const questions = Array.isArray(data) ? data : EMPTY_LIST;
 
     const filteredQuestions = useMemo(() => {
         const filtered = questions.filter(q => {
@@ -124,20 +54,8 @@ function DSA({ onBack, onOpenIDE }) {
                 if (!matchesText) return false;
             }
 
-            // Topic filter heuristic based on title, problemStatement, and matchedProblem
-            if (selectedTopic !== 'All') {
-                const topic = selectedTopic.toLowerCase();
-                const combinedText = `${q.title} ${q.problemStatement} ${q.matchedProblems?.map(m => m.problemName).join(' ')}`.toLowerCase();
-                if (topic === 'arrays' && !combinedText.includes('array') && !combinedText.includes('subarray')) return false;
-                if (topic === 'strings' && !combinedText.includes('string') && !combinedText.includes('anagram') && !combinedText.includes('palindrome')) return false;
-                if (topic === 'linked lists' && !combinedText.includes('list') && !combinedText.includes('node')) return false;
-                if (topic === 'trees' && !combinedText.includes('tree') && !combinedText.includes('bst') && !combinedText.includes('ancestor')) return false;
-                if (topic === 'graphs' && !combinedText.includes('graph') && !combinedText.includes('island') && !combinedText.includes('course') && !combinedText.includes('path')) return false;
-                if (topic === 'dynamic programming' && !combinedText.includes('dp') && !combinedText.includes('subsequence') && !combinedText.includes('coin') && !combinedText.includes('jump')) return false;
-                if (topic === 'stacks & queues' && !combinedText.includes('stack') && !combinedText.includes('queue') && !combinedText.includes('parenthes')) return false;
-                if (topic === 'binary search' && !combinedText.includes('binary search') && !combinedText.includes('rotated') && !combinedText.includes('median')) return false;
-                if (topic === 'two pointers' && !combinedText.includes('two-pointer') && !combinedText.includes('water') && !combinedText.includes('3sum')) return false;
-            }
+            // Every reviewed question carries one topic from the pipeline's fixed list
+            if (selectedTopic !== 'All' && q.topic !== selectedTopic) return false;
 
             return true;
         });
@@ -148,6 +66,14 @@ function DSA({ onBack, onOpenIDE }) {
         }
         return filtered;
     }, [questions, searchQuery, selectedTopic, selectedCompany]);
+
+    const topicCounts = useMemo(() => {
+        const counts = {};
+        for (const q of questions) {
+            if (q.topic) counts[q.topic] = (counts[q.topic] || 0) + 1;
+        }
+        return counts;
+    }, [questions]);
 
     const totalPages = Math.ceil(filteredQuestions.length / pageSize) || 1;
     const paginatedQuestions = filteredQuestions.slice((page - 1) * pageSize, page * pageSize);
@@ -165,8 +91,8 @@ function DSA({ onBack, onOpenIDE }) {
                         <DSAIcon size={24} /> Data Structures & Algorithms Practice
                     </h2>
                     <p className="section-intro">
-                        Curated <strong>1,400 placement coding problems</strong> across 20 target companies.
-                        Dynamically linked with <strong>LeetCode problems</strong> for online practice and testcase validation.
+                        Coding questions that candidates reported in <strong>real interview experiences on Reddit</strong>,
+                        reviewed and linked to the original post. Where a close <strong>LeetCode</strong> problem exists, it is linked too.
                     </p>
                 </div>
             </div>
@@ -185,6 +111,7 @@ function DSA({ onBack, onOpenIDE }) {
                             }}
                         >
                             {topic}
+                            {topic !== 'All' && topicCounts[topic] ? ` (${topicCounts[topic]})` : ''}
                         </button>
                     ))}
                 </div>
@@ -202,7 +129,7 @@ function DSA({ onBack, onOpenIDE }) {
                             className="filter-select"
                         >
                             {COMPANIES_LIST.map(c => (
-                                <option key={c} value={c}>{c === 'All' ? '🏢 All 20 Companies' : c}</option>
+                                <option key={c} value={c}>{c === 'All' ? '🏢 All Companies' : c}</option>
                             ))}
                         </select>
                     </div>
@@ -243,28 +170,34 @@ function DSA({ onBack, onOpenIDE }) {
             {/* Meta Row */}
             <div className="meta-results-row">
                 <span>Showing <strong>{filteredQuestions.length}</strong> matching DSA questions</span>
-                <span className="recency-pill"><CalendarIcon size={13} /> Verified 2024–2026 Hiring Patterns</span>
+                <span className="recency-pill"><CalendarIcon size={13} /> From reviewed Reddit reports</span>
             </div>
 
             {/* Loading & Error */}
             {loading && <div className="loading-spinner">Loading DSA problems...</div>}
             {error && <div className="error-box">{error}</div>}
 
-            {!loading && !error && filteredQuestions.length === 0 && (
-                <div className="no-results-box">No DSA problems found matching the selected filters.</div>
+            {!loading && !error && questions.length === 0 && (
+                <EmptyState company={selectedCompany} what="real DSA questions" />
+            )}
+
+            {!loading && !error && questions.length > 0 && filteredQuestions.length === 0 && (
+                <div className="no-results-box">No reported DSA questions match the selected filters.</div>
             )}
 
             {/* Question Cards Grid */}
             <div className="dsa-cards-grid">
                 {paginatedQuestions.map((q) => {
-                    const matched = q.matchedProblems?.[0];
+                    const matched = hasLeetCodeMatch(q) ? q.matchedProblems[0] : null;
                     return (
                         <div key={q._id} className="dsa-card">
                             <div className="card-top-row">
                                 <span className="company-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                                     <CompanyLogo name={q.company} size={16} /> {q.company}
                                 </span>
-                                <span className="round-tag">{q.round}</span>
+                                {q.round && <span className="round-tag">{q.round}</span>}
+                                {q.topic && <span className="round-tag">{q.topic}</span>}
+                                {q.year && <span className="round-tag">{q.year}</span>}
                                 <span className={`difficulty-badge ${q.difficulty?.toLowerCase()}`}>
                                     {q.difficulty}
                                 </span>
@@ -273,9 +206,9 @@ function DSA({ onBack, onOpenIDE }) {
                                         <LockIcon size={12} /> Premium
                                     </span>
                                 )}
-                                {(!matched || q.isNovel) && (
-                                    <span className="novel-top-badge">
-                                        <SparklesIcon size={12} /> New Question
+                                {!hasTestCases(q) && (
+                                    <span className="no-leetcode-tag" title="No official test cases: you can run your code with a custom input, but submissions can't be graded">
+                                        Run only
                                     </span>
                                 )}
                             </div>
@@ -302,10 +235,10 @@ function DSA({ onBack, onOpenIDE }) {
                                 {onOpenIDE && (
                                     <button
                                         type="button"
-                                        className={`solve-ide-btn ${(!matched || q.isNovel) ? 'novel-solve-btn' : ''}`}
+                                        className="solve-ide-btn"
                                         onClick={() => onOpenIDE(q)}
                                     >
-                                        <ZapIcon size={14} /> {(!matched || q.isNovel) ? 'Solve New Question' : 'Solve in IDE'}
+                                        <ZapIcon size={14} /> Solve in IDE
                                     </button>
                                 )}
 
@@ -321,27 +254,18 @@ function DSA({ onBack, onOpenIDE }) {
                                     </a>
                                 ) : (
                                     <span 
-                                        className="novel-question-tag" 
-                                        title="Authentic company-exclusive interview pattern with no LeetCode equivalent"
+                                        className="no-leetcode-tag" 
+                                        title="No close LeetCode equivalent was found for this question"
                                     >
-                                        <SparklesIcon size={13} /> New Question (No LeetCode Match)
+                                        No LeetCode equivalent
                                     </span>
                                 )}
                             </div>
 
                             {/* Card Footer with Reddit Link */}
                             <div className="card-footer">
-                                <span className="source-info">Source: <strong>{q.source || 'Candidate Discussion'}</strong></span>
-                                {q.sourceUrl && (
-                                    <a
-                                        href={q.sourceUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="source-link reddit-link"
-                                    >
-                                        <ChatIcon size={13} /> Community Discussions <ExternalLinkIcon size={11} />
-                                    </a>
-                                )}
+                                <span className="source-info">Source: <strong>{q.source || 'Reddit'}</strong></span>
+                                <SourceList question={q} className="source-link" withPlatformClass />
                             </div>
                         </div>
                     );

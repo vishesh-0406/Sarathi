@@ -1352,11 +1352,6 @@
     white-space: nowrap;
 }
 
-.user-x-label {
-    color: #34d399;
-    font-weight: 800;
-}
-
 /* Editorial & FAANG Interviewer Insights */
 .leetcode-editorial-footer {
     border-top: 1px solid var(--border-color);
@@ -1712,41 +1707,6 @@
     color: #0a84ff;
 }
 
-.lc-share-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--bg-subtle, rgba(255, 255, 255, 0.05));
-    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.lc-share-btn:hover {
-    color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.25);
-}
-
-.lc-share-btn.copied {
-    background: rgba(44, 187, 93, 0.15);
-    border-color: rgba(44, 187, 93, 0.4);
-    color: #2cbb5d;
-}
-
-.lc-share-icon {
-    font-size: 0.85rem;
-}
-
-.lc-share-text {
-    font-size: 0.76rem;
-}
-
 /* Result Header Row */
 .lc-result-header-row {
     display: flex;
@@ -1789,43 +1749,6 @@
     color: var(--text-muted);
 }
 
-.lc-result-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.lc-action-btn {
-    border-radius: 6px;
-    padding: 5px 12px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.lc-action-btn.analysis-btn {
-    background: var(--bg-surface-elevated, #18181c);
-    border: 1px solid var(--border-color, #27272a);
-    color: var(--text-secondary, #d4d4d8);
-}
-
-.lc-action-btn.analysis-btn:hover {
-    background: var(--bg-subtle, #222226);
-    border-color: var(--border-hover, #3f3f46);
-    color: var(--text-primary, #ffffff);
-}
-
-.lc-action-btn.solution-btn {
-    background: #2cbb5d;
-    border: 1px solid #2cbb5d;
-    color: #ffffff;
-}
-
-.lc-action-btn.solution-btn:hover {
-    background: #26a350;
-}
-
 /* Author Row */
 .lc-author-row {
     display: flex;
@@ -1854,7 +1777,6 @@
 .lc-author-date {
     color: var(--text-muted);
 }
-
 
 /* Metric Cards Row */
 .lc-metric-cards-row {
@@ -1913,129 +1835,6 @@
     color: var(--text-primary);
 }
 
-.lc-card-divider {
-    color: var(--border-color);
-    font-weight: 300;
-}
-
-.lc-card-beats {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-}
-
-.lc-beats-green {
-    color: #2cbb5d;
-    font-weight: 800;
-}
-
-/* Distribution Chart Card */
-.lc-chart-card {
-    background-color: var(--bg-subtle);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 24px 18px 18px 18px;
-    box-sizing: border-box;
-}
-
-.lc-chart-container {
-    display: grid;
-    grid-template-columns: 46px 1fr;
-    gap: 12px;
-    height: 220px;
-    position: relative;
-}
-
-.lc-y-axis {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-end;
-    padding-bottom: 24px;
-    font-size: 0.72rem;
-    font-family: var(--mono);
-    color: var(--text-muted);
-}
-
-.lc-chart-canvas {
-    position: relative;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-}
-
-.lc-grid-lines {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 24px;
-    pointer-events: none;
-}
-
-.lc-grid-line {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background-color: var(--border-color);
-    opacity: 0.6;
-}
-
-.lc-bars-row {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-around;
-    height: calc(100% - 24px);
-    z-index: 2;
-}
-
-.lc-bar-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex: 1;
-    height: 100%;
-    justify-content: flex-end;
-    position: relative;
-    max-width: 68px;
-}
-
-.lc-bar-wrapper {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-}
-
-.lc-bar-fill {
-    width: 70%;
-    min-height: 4px;
-    background-color: #0a84ff;
-    border-radius: 4px 4px 0 0;
-    transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.lc-bar-fill.user-fill {
-    background: #007aff;
-    box-shadow: 0 0 12px rgba(10, 132, 255, 0.4);
-}
-
-.lc-avatar-pin {
-    position: absolute;
-    top: -26px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 5;
-    animation: avatarFloat 0.3s ease-out;
-}
-
 @keyframes avatarFloat {
     from {
         opacity: 0;
@@ -2045,32 +1844,6 @@
         opacity: 1;
         transform: translate(-50%, 0);
     }
-}
-
-.lc-avatar-circle {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background-color: #ffffff;
-    border: 2px solid #0a84ff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-}
-
-.lc-bar-x-label {
-    position: absolute;
-    bottom: -22px;
-    font-size: 0.74rem;
-    font-family: var(--mono);
-    color: var(--text-muted);
-    white-space: nowrap;
-}
-
-.lc-bar-x-label.user-x {
-    color: var(--text-primary);
-    font-weight: 700;
 }
 
 /* Complexity Coaching Box */
@@ -2383,4 +2156,114 @@
 }
 
 
+/* ============================================================
+   Guest sign-in prompt, empty sample-case state & neutral results
+   ============================================================ */
+.ide-auth-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 10px 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background-color: var(--accent-amber-light);
+    border: 1px solid var(--accent-amber);
+    color: var(--text-primary);
+    font-size: 0.86rem;
+}
 
+.ide-auth-banner > svg {
+    color: var(--accent-amber);
+}
+
+.ide-auth-banner-btn {
+    margin-left: auto;
+    background-color: var(--accent-primary);
+    color: var(--bg-surface);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ide-auth-banner-btn:hover {
+    background-color: var(--accent-primary-hover);
+}
+
+.ide-auth-banner-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 2px 6px;
+}
+
+.ide-no-cases {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px dashed var(--border-hover);
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+label.field-title {
+    display: inline-block;
+}
+
+.tab-dot.neutral {
+    color: var(--text-muted);
+}
+
+.status-pill.neutral {
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.result-case-pill.ungraded .case-indicator-icon {
+    color: var(--text-muted);
+}
+
+.lc-metric-cards-row.single {
+    grid-template-columns: 1fr;
+}
+
+.lc-metric-card.static {
+    cursor: default;
+}
+
+.lc-metric-card.static:hover {
+    border-color: var(--border-color);
+}
+
+.lc-complexity-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lc-complexity-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.lc-complexity-label {
+    min-width: 48px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.lc-complexity-note {
+    margin: 0;
+    font-size: 0.74rem;
+    font-style: italic;
+    color: var(--text-muted);
+}

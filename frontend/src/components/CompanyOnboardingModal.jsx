@@ -2,39 +2,36 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { CompanyLogo } from './CompanyLogos';
 import { TargetIcon, CalendarIcon, SparklesIcon, CheckIcon, SpinnerIcon } from './Icons';
+import { COMPANIES, PRODUCT_COMPANIES, SERVICE_COMPANIES, getCompanyTypeLabel } from '../constants/companies';
 import './CompanyOnboardingModal.css';
 
-const ALL_COMPANIES = [
-    { name: 'Amazon', type: 'Product', role: 'SDE-1 & Cloud', rounds: 4 },
-    { name: 'Google', type: 'Product', role: 'Software Engineer', rounds: 5 },
-    { name: 'Microsoft', type: 'Product', role: 'Software Development', rounds: 4 },
-    { name: 'Adobe', type: 'Product', role: 'Member of Tech Staff', rounds: 4 },
-    { name: 'Oracle', type: 'Product', role: 'Software Engineer', rounds: 4 },
-    { name: 'Uber', type: 'Product', role: 'Software Engineer (L3)', rounds: 4 },
-    { name: 'Salesforce', type: 'Product', role: 'Associate SWE', rounds: 4 },
-    { name: 'Zoho', type: 'Product', role: 'Machine Coding SWE', rounds: 5 },
-    { name: 'Flipkart', type: 'Product', role: 'SDE-1 Machine Coding', rounds: 3 },
-    { name: 'Goldman Sachs', type: 'Product', role: 'Engineering Analyst', rounds: 3 },
-    { name: 'TCS', type: 'Service', role: 'Ninja, Digital & Prime', rounds: 3 },
-    { name: 'Infosys', type: 'Service', role: 'DSE & Specialist SWE', rounds: 3 },
-    { name: 'Accenture', type: 'Service', role: 'ASE & FSE Careers', rounds: 3 },
-    { name: 'Wipro', type: 'Service', role: 'Elite & Turbo SWE', rounds: 3 },
-    { name: 'Cognizant', type: 'Service', role: 'GenC & GenC Next', rounds: 3 },
-    { name: 'Capgemini', type: 'Service', role: 'Senior Analyst / SWE', rounds: 3 },
-    { name: 'HCLTech', type: 'Service', role: 'Software Engineer', rounds: 3 },
-    { name: 'Tech Mahindra', type: 'Service', role: 'Associate Software Dev', rounds: 3 },
-    { name: 'LTIMindtree', type: 'Service', role: 'Edge & YIP Software', rounds: 3 },
-    { name: 'Genpact', type: 'Service', role: 'Software Developer', rounds: 3 },
-];
+const ALL_COMPANIES = [...PRODUCT_COMPANIES, ...SERVICE_COMPANIES].map(c => ({
+    name: c.name,
+    type: getCompanyTypeLabel(c.type),
+    role: c.role,
+    rounds: c.rounds
+}));
+
+const isKnownCompany = (name) => COMPANIES.some(c => c.name === name);
 
 function CompanyOnboardingModal({ isOpen, onClose, onComplete }) {
     const { user, completeOnboarding } = useAuth();
-    const [selectedCompany, setSelectedCompany] = useState(user?.targetCompany || 'Amazon');
+    const initialCompany = isKnownCompany(user?.targetCompany) ? user.targetCompany : 'Amazon';
+    const [selectedCompany, setSelectedCompany] = useState(initialCompany);
     const [selectedDays, setSelectedDays] = useState(45);
     const [customDate, setCustomDate] = useState('');
     const [isCustomDate, setIsCustomDate] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState(null);
+    const [syncKey, setSyncKey] = useState(`${isOpen}:${user?._id}:${user?.targetCompany}`);
+
+    // Re-sync the preselected company whenever the modal reopens or the signed-in user / target changes
+    const currentSyncKey = `${isOpen}:${user?._id}:${user?.targetCompany}`;
+    if (currentSyncKey !== syncKey) {
+        setSyncKey(currentSyncKey);
+        setSelectedCompany(initialCompany);
+        setError(null);
+    }
 
     if (!isOpen) return null;
 
@@ -82,23 +79,29 @@ function CompanyOnboardingModal({ isOpen, onClose, onComplete }) {
 
     return (
         <div className="onboard-overlay">
-            <div className="onboard-modal-card" onClick={e => e.stopPropagation()}>
+            <div
+                className="onboard-modal-card"
+                onClick={e => e.stopPropagation()}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="onboard-modal-title"
+            >
                 {/* Header Bar */}
                 <div className="onboard-header">
                     <div className="onboard-badge">
                         <SparklesIcon size={14} />
-                        <span>Day 1 AI Roadmap Calibration</span>
+                        <span>Day 1 Roadmap Calibration</span>
                     </div>
-                    <h2 className="onboard-title">What company are you preparing for?</h2>
+                    <h2 className="onboard-title" id="onboard-modal-title">What company are you preparing for?</h2>
                     <p className="onboard-subtitle">
                         Sarathi structures your daily practice, round milestones, and unlockable mock tests 
                         tailored to your exact target company campus drive.
                     </p>
                 </div>
 
-                {error && <div className="onboard-error-banner">{error}</div>}
+                {error && <div className="onboard-error-banner" role="alert">{error}</div>}
 
-                {/* Company Selection Grid (20 Authentic Tech Companies) */}
+                {/* Company Selection Grid */}
                 <div className="onboard-section">
                     <label className="onboard-section-label">
                         <TargetIcon size={15} />
@@ -114,6 +117,7 @@ function CompanyOnboardingModal({ isOpen, onClose, onComplete }) {
                                     key={comp.name}
                                     className={`onboard-comp-tile ${isSelected ? 'selected' : ''}`}
                                     onClick={() => setSelectedCompany(comp.name)}
+                                    aria-pressed={isSelected}
                                 >
                                     <div className="tile-top-bar">
                                         <CompanyLogo name={comp.name} size={28} />
@@ -150,6 +154,7 @@ function CompanyOnboardingModal({ isOpen, onClose, onComplete }) {
                                 type="button"
                                 className={`timeline-preset-btn ${!isCustomDate && selectedDays === item.days ? 'selected' : ''}`}
                                 onClick={() => handleSelectPresetDays(item.days)}
+                                aria-pressed={!isCustomDate && selectedDays === item.days}
                             >
                                 <span className="preset-label">{item.label}</span>
                                 <span className="preset-desc">{item.desc}</span>
@@ -158,8 +163,9 @@ function CompanyOnboardingModal({ isOpen, onClose, onComplete }) {
                     </div>
 
                     <div className="custom-date-strip">
-                        <span className="custom-date-text">Or specify exact campus drive date:</span>
+                        <label className="custom-date-text" htmlFor="onboard-custom-date">Or specify exact campus drive date:</label>
                         <input
+                            id="onboard-custom-date"
                             type="date"
                             className="onboard-date-input"
                             value={customDate}

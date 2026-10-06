@@ -366,31 +366,29 @@ export const CANONICAL_SIGNATURES = {
 };
 
 /**
- * Normalizes question title / problemName to identify canonical slug
+ * Turns a problem name or title into a LeetCode-style slug,
+ * e.g. "1. Two Sum" -> "two-sum", "Contains Duplicate II" -> "contains-duplicate-ii".
+ */
+function toSlug(name) {
+    return String(name || '')
+        .toLowerCase()
+        .replace(/^[0-9]+[.\s]*/, '')
+        .replace(/[^a-z0-9\s-]/g, '')
+        .trim()
+        .replace(/[\s-]+/g, '-');
+}
+
+/**
+ * Finds the canonical signature key for a question using exact matches only:
+ * 1. the matched LeetCode problem's slug, 2. its problem name, 3. the question title.
+ * Loose word-overlap matching is deliberately not used: it mapped e.g. "Minimum Path Sum"
+ * to "path-sum" and "Contains Duplicate II" to "contains-duplicate". Anything without an
+ * exact match falls back to inference from the title and sample input.
  */
 function findCanonicalKey(question) {
-    const matchedSlug = question?.matchedProblems?.[0]?.slug;
-    if (matchedSlug && CANONICAL_SIGNATURES[matchedSlug]) return matchedSlug;
-
-    const rawName = (question?.matchedProblems?.[0]?.problemName || question?.title || '')
-        .toLowerCase()
-        .replace(/^[0-9]+[\.\s]*/, '')
-        .replace(/[^a-z0-9\s-]/g, '')
-        .trim();
-
-    // Direct slug lookup
-    const slugified = rawName.replace(/\s+/g, '-');
-    if (CANONICAL_SIGNATURES[slugified]) return slugified;
-
-    // Partial slug matching
-    for (const key of Object.keys(CANONICAL_SIGNATURES)) {
-        const words = key.split('-');
-        if (words.length >= 2 && words.every(w => rawName.includes(w))) {
-            return key;
-        }
-    }
-
-    return null;
+    const matched = question?.matchedProblems?.[0];
+    const candidates = [matched?.slug, toSlug(matched?.problemName), toSlug(question?.title)];
+    return candidates.find(key => key && Object.prototype.hasOwnProperty.call(CANONICAL_SIGNATURES, key)) || null;
 }
 
 /**
@@ -414,7 +412,7 @@ export function inferSignature(question) {
     // Method Name deduction
     let rawTitle = question?.matchedProblems?.[0]?.problemName || question?.title || 'solve';
     rawTitle = rawTitle.replace(/\b0\s*[-_]?\s*1\b/gi, 'zero one')
-        .replace(/^\d+[\.\s]+/, '')
+        .replace(/^\d+[.\s]+/, '')
         .replace(/^(amazon|google|microsoft|flipkart|hcltech|tcs|infosys|oracle|uber|zoho)\s*[-:]\s*/i, '')
         .replace(/\b(verification|assessment|challenge|problem|solution)\b/gi, '')
         .replace(/[^a-zA-Z0-9\s]/g, '')
@@ -462,7 +460,9 @@ export function inferSignature(question) {
             if (match) {
                 pVal = match[1].trim();
             }
-        } catch (e) {}
+        } catch {
+            // Parameter names with regex metacharacters cannot be matched; keep the type heuristics below
+        }
 
         const is2DArray = pVal.startsWith('[[') || (pVal === '' && (lp.includes('matrix') || lp.includes('grid')));
         if (is2DArray) {

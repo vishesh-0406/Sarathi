@@ -2,14 +2,12 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import CompanyLogo from './CompanyLogos';
 import { UserIcon, MailIcon, LockIcon, SpinnerIcon, CheckIcon } from './Icons';
+import { COMPANY_NAMES_PRODUCT_FIRST } from '../constants/companies';
 import './AuthModal.css';
 
-const TARGET_COMPANIES = [
-    'Amazon', 'Google', 'Microsoft', 'Adobe', 'Oracle',
-    'Salesforce', 'Uber', 'Zoho', 'Flipkart', 'Goldman Sachs',
-    'TCS', 'Infosys', 'Accenture', 'Wipro', 'Cognizant',
-    'Capgemini', 'HCLTech', 'Tech Mahindra', 'LTIMindtree', 'Genpact'
-];
+const TARGET_COMPANIES = COMPANY_NAMES_PRODUCT_FIRST;
+const MIN_PASSWORD_LENGTH = 8;
+const RESEND_COOLDOWN_SECONDS = 30;
 
 function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
     const { login, register, verifyEmail, resendOtp, forgotPassword, resetPassword } = useAuth();
@@ -25,16 +23,20 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
     const [error, setError] = useState(null);
     const [infoMessage, setInfoMessage] = useState(null);
     const [resendCooldown, setResendCooldown] = useState(0);
+    const [prevOpenKey, setPrevOpenKey] = useState(`${isOpen}:${initialMode}`);
 
-    // Reset error when switching mode or opening
-    useEffect(() => {
+    // Reset transient state whenever the modal is (re)opened or the requested mode changes
+    // (adjusted during render rather than in an effect to avoid a cascading re-render)
+    const openKey = `${isOpen}:${initialMode}`;
+    if (openKey !== prevOpenKey) {
+        setPrevOpenKey(openKey);
         setMode(initialMode);
         setError(null);
         setInfoMessage(null);
         setOtp('');
         setNewPassword('');
         setConfirmPassword('');
-    }, [initialMode, isOpen]);
+    }
 
     // Resend cooldown timer
     useEffect(() => {
@@ -76,6 +78,11 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
             setLoading(false);
             if (res.success) {
                 onClose();
+            } else if (res.alreadyVerified) {
+                // The account is already active: no session is issued here, so send the user to sign in
+                setMode('login');
+                setOtp('');
+                setInfoMessage(res.error || 'This email is already verified. Please sign in with your password.');
             } else {
                 setError(res.error || 'Verification failed. Please check your code and try again.');
             }
@@ -97,10 +104,11 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                 setOtp('');
                 setNewPassword('');
                 setConfirmPassword('');
-                setInfoMessage(res.message || `A 6-digit reset code has been sent to ${email}. Please check your inbox.`);
-                setResendCooldown(30);
+                setInfoMessage(res.message || `If an account exists for ${email}, a 6-digit reset code has been sent to it.`);
+                setResendCooldown(RESEND_COOLDOWN_SECONDS);
             } else {
                 setError(res.error || 'Failed to send password reset code.');
+                if (res.status === 429) setResendCooldown(RESEND_COOLDOWN_SECONDS);
             }
             return;
         }
@@ -113,8 +121,8 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                 return;
             }
 
-            if (newPassword.length < 6) {
-                setError('New password must be at least 6 characters long.');
+            if (newPassword.length < MIN_PASSWORD_LENGTH) {
+                setError(`New password must be at least ${MIN_PASSWORD_LENGTH} characters long.`);
                 setLoading(false);
                 return;
             }
@@ -144,7 +152,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
             } else if (res.requiresVerification) {
                 setMode('verify');
                 setInfoMessage(res.error || `A 6-digit verification code has been dispatched to ${email}. Please check your email inbox.`);
-                setResendCooldown(30);
+                setResendCooldown(RESEND_COOLDOWN_SECONDS);
             } else {
                 setError(res.error);
             }
@@ -155,8 +163,8 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                 setLoading(false);
                 return;
             }
-            if (password.length < 6) {
-                setError('Password must be at least 6 characters long');
+            if (password.length < MIN_PASSWORD_LENGTH) {
+                setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters long`);
                 setLoading(false);
                 return;
             }
@@ -168,7 +176,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
             } else if (res.requiresVerification) {
                 setMode('verify');
                 setInfoMessage(res.message || `A verification code was dispatched to ${res.email}. Please check your inbox.`);
-                setResendCooldown(30);
+                setResendCooldown(RESEND_COOLDOWN_SECONDS);
             } else {
                 setError(res.error);
             }
@@ -184,19 +192,21 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
             const res = await forgotPassword(email.trim());
             setLoading(false);
             if (res.success) {
-                setInfoMessage(res.message || `A fresh reset code has been sent to ${email}. Please check your email inbox.`);
-                setResendCooldown(30);
+                setInfoMessage(res.message || `If an account exists for ${email}, a fresh reset code has been sent.`);
+                setResendCooldown(RESEND_COOLDOWN_SECONDS);
             } else {
                 setError(res.error);
+                if (res.status === 429) setResendCooldown(RESEND_COOLDOWN_SECONDS);
             }
         } else {
             const res = await resendOtp(email.trim());
             setLoading(false);
             if (res.success) {
-                setInfoMessage(res.message || `A new code has been dispatched to ${email}. Please check your inbox.`);
-                setResendCooldown(30);
+                setInfoMessage(res.message || `If ${email} has a pending registration, a new code has been sent.`);
+                setResendCooldown(RESEND_COOLDOWN_SECONDS);
             } else {
                 setError(res.error);
+                if (res.status === 429) setResendCooldown(RESEND_COOLDOWN_SECONDS);
             }
         }
     };
@@ -208,6 +218,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                 onClick={(e) => e.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
+                aria-labelledby="auth-modal-title"
             >
                 {/* Modal Header & Tabs */}
                 <div className="auth-modal-header">
@@ -251,7 +262,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
 
                 <div className="auth-modal-body">
                     <div className="auth-welcome-meta">
-                        <h3 className="auth-title">
+                        <h3 className="auth-title" id="auth-modal-title">
                             {mode === 'verify' 
                                 ? 'Verify Your Email Address' 
                                 : mode === 'forgot'
@@ -270,8 +281,8 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                 : mode === 'reset'
                                 ? `Enter the 6-digit code sent to ${email} along with your new password.`
                                 : mode === 'login' 
-                                ? 'Sign in to access your personal AI progress, solved history, and bookmarks.' 
-                                : 'Track authentic multi-round company roadmaps and placement readiness.'}
+                                ? 'Sign in to access your personal progress, solved history, and bookmarks.' 
+                                : 'Track multi-round company roadmaps and placement readiness.'}
                         </p>
                     </div>
 
@@ -333,9 +344,9 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                         <div className="auth-inbox-prompt-card">
                             <span className="inbox-prompt-icon">📬</span>
                             <div className="inbox-prompt-text">
-                                <span className="inbox-prompt-title">Reset Code Dispatched</span>
+                                <span className="inbox-prompt-title">Check Your Inbox</span>
                                 <span className="inbox-prompt-desc">
-                                    We sent an email with your 6-digit password reset code to <strong>{email}</strong>.
+                                    If an account exists for <strong>{email}</strong>, we have emailed it a 6-digit password reset code.
                                 </span>
                             </div>
                         </div>
@@ -345,11 +356,14 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                         {/* MODE 1: OTP REGISTRATION VERIFICATION */}
                         {mode === 'verify' && (
                             <div className="auth-field-group">
-                                <label className="auth-label">6-Digit Verification Code</label>
+                                <label className="auth-label" htmlFor="auth-verify-otp">6-Digit Verification Code</label>
                                 <div className="auth-input-wrapper">
                                     <span className="auth-input-icon"><LockIcon size={14} /></span>
                                     <input
+                                        id="auth-verify-otp"
                                         type="text"
+                                        inputMode="numeric"
+                                        autoComplete="one-time-code"
                                         maxLength={6}
                                         className="auth-input otp-code-input"
                                         placeholder="• • • • • •"
@@ -368,11 +382,13 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                         {/* MODE 2: FORGOT PASSWORD REQUEST (EMAIL INPUT) */}
                         {mode === 'forgot' && (
                             <div className="auth-field-group">
-                                <label className="auth-label">Registered Email Address</label>
+                                <label className="auth-label" htmlFor="auth-forgot-email">Registered Email Address</label>
                                 <div className="auth-input-wrapper">
                                     <span className="auth-input-icon"><MailIcon size={14} /></span>
                                     <input
+                                        id="auth-forgot-email"
                                         type="email"
+                                        autoComplete="email"
                                         className="auth-input"
                                         placeholder="student@college.edu or yourname@gmail.com"
                                         value={email}
@@ -391,11 +407,14 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                         {mode === 'reset' && (
                             <>
                                 <div className="auth-field-group">
-                                    <label className="auth-label">6-Digit Password Reset Code</label>
+                                    <label className="auth-label" htmlFor="auth-reset-otp">6-Digit Password Reset Code</label>
                                     <div className="auth-input-wrapper">
                                         <span className="auth-input-icon"><LockIcon size={14} /></span>
                                         <input
+                                            id="auth-reset-otp"
                                             type="text"
+                                            inputMode="numeric"
+                                            autoComplete="one-time-code"
                                             maxLength={6}
                                             className="auth-input otp-code-input"
                                             placeholder="• • • • • •"
@@ -408,13 +427,16 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                 </div>
 
                                 <div className="auth-field-group">
-                                    <label className="auth-label">New Password</label>
+                                    <label className="auth-label" htmlFor="auth-new-password">New Password</label>
                                     <div className="auth-input-wrapper">
                                         <span className="auth-input-icon"><LockIcon size={14} /></span>
                                         <input
+                                            id="auth-new-password"
                                             type="password"
+                                            autoComplete="new-password"
+                                            minLength={MIN_PASSWORD_LENGTH}
                                             className="auth-input"
-                                            placeholder="Minimum 6 characters"
+                                            placeholder={`Minimum ${MIN_PASSWORD_LENGTH} characters`}
                                             value={newPassword}
                                             onChange={(e) => setNewPassword(e.target.value)}
                                             required
@@ -423,11 +445,13 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                 </div>
 
                                 <div className="auth-field-group">
-                                    <label className="auth-label">Confirm New Password</label>
+                                    <label className="auth-label" htmlFor="auth-confirm-password">Confirm New Password</label>
                                     <div className="auth-input-wrapper">
                                         <span className="auth-input-icon"><LockIcon size={14} /></span>
                                         <input
+                                            id="auth-confirm-password"
                                             type="password"
+                                            autoComplete="new-password"
                                             className="auth-input"
                                             placeholder="Re-enter your new password"
                                             value={confirmPassword}
@@ -442,11 +466,13 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                         {/* MODE 4: REGISTER FULL NAME */}
                         {mode === 'register' && (
                             <div className="auth-field-group">
-                                <label className="auth-label">Full Name</label>
+                                <label className="auth-label" htmlFor="auth-name">Full Name</label>
                                 <div className="auth-input-wrapper">
                                     <span className="auth-input-icon"><UserIcon size={14} /></span>
                                     <input
+                                        id="auth-name"
                                         type="text"
+                                        autoComplete="name"
                                         className="auth-input"
                                         placeholder="Enter your full name"
                                         value={name}
@@ -462,11 +488,13 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                         {(mode === 'login' || mode === 'register') && (
                             <>
                                 <div className="auth-field-group">
-                                    <label className="auth-label">Email Address</label>
+                                    <label className="auth-label" htmlFor="auth-email">Email Address</label>
                                     <div className="auth-input-wrapper">
                                         <span className="auth-input-icon"><MailIcon size={14} /></span>
                                         <input
+                                            id="auth-email"
                                             type="email"
+                                            autoComplete="email"
                                             className="auth-input"
                                             placeholder="student@college.edu or yourname@gmail.com"
                                             value={email}
@@ -482,7 +510,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
 
                                 <div className="auth-field-group">
                                     <div className="auth-label-row">
-                                        <label className="auth-label">Password</label>
+                                        <label className="auth-label" htmlFor="auth-password">Password</label>
                                         {mode === 'login' && (
                                             <button
                                                 type="button"
@@ -500,9 +528,12 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                     <div className="auth-input-wrapper">
                                         <span className="auth-input-icon"><LockIcon size={14} /></span>
                                         <input
+                                            id="auth-password"
                                             type="password"
+                                            autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+                                            minLength={mode === 'register' ? MIN_PASSWORD_LENGTH : undefined}
                                             className="auth-input"
-                                            placeholder={mode === 'register' ? 'Minimum 6 characters' : 'Enter your password'}
+                                            placeholder={mode === 'register' ? `Minimum ${MIN_PASSWORD_LENGTH} characters` : 'Enter your password'}
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
                                             required
@@ -514,9 +545,10 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
 
                         {mode === 'register' && (
                             <div className="auth-field-group">
-                                <label className="auth-label">Target Dream Company</label>
+                                <label className="auth-label" htmlFor="auth-target-company">Target Dream Company</label>
                                 <div className="auth-select-wrapper">
                                     <select
+                                        id="auth-target-company"
                                         className="auth-select"
                                         value={targetCompany}
                                         onChange={(e) => setTargetCompany(e.target.value)}
@@ -530,7 +562,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                     </div>
                                 </div>
                                 <span className="auth-field-hint">
-                                    Your AI roadmap will prioritize interview questions from {targetCompany}.
+                                    Your roadmap will prioritize interview questions from {targetCompany}.
                                 </span>
                             </div>
                         )}

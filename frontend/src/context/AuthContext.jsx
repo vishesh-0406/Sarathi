@@ -1,18 +1,36 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { API_BASE_URL } from '../config';
 
 const AuthContext = createContext();
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const TOKEN_KEY = 'sarathi_token';
+
+// Parses a JSON body without throwing on empty / non-JSON responses (e.g. proxy errors)
+async function readJson(res) {
+    try {
+        return await res.json();
+    } catch {
+        return {};
+    }
+}
+
+// Message for a failed auth request; 429 (cooldown / rate limit) and 502 (email not sent) carry a server message
+function errorMessage(res, data, fallback) {
+    if (data?.message) return data.message;
+    if (res.status === 429) return 'Too many attempts. Please wait a moment and try again.';
+    if (res.status === 502) return 'We could not send the email right now. Please try again shortly.';
+    return fallback;
+}
 
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
-    const [token, setToken] = useState(() => localStorage.getItem('sarathi_token'));
+    const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY));
     const [loading, setLoading] = useState(true);
 
     // Initial session verification: hydrate user profile if token is present
     useEffect(() => {
         async function verifySession() {
-            const savedToken = localStorage.getItem('sarathi_token');
+            const savedToken = localStorage.getItem(TOKEN_KEY);
             if (!savedToken) {
                 setLoading(false);
                 return;
@@ -26,12 +44,13 @@ export function AuthProvider({ children }) {
                 });
 
                 if (res.ok) {
-                    const userData = await res.json();
-                    setUser(userData);
+                    // GET /auth/me returns the Profile object directly
+                    const profile = await res.json();
+                    setUser(profile);
                     setToken(savedToken);
                 } else {
                     // Stale or invalid token: cleanly clear storage
-                    localStorage.removeItem('sarathi_token');
+                    localStorage.removeItem(TOKEN_KEY);
                     setUser(null);
                     setToken(null);
                 }
@@ -46,6 +65,15 @@ export function AuthProvider({ children }) {
         verifySession();
     }, []);
 
+    // Stores the session from a successful login / verify / reset response: { token, user: Profile }
+    const startSession = (data) => {
+        if (!data?.token || !data?.user) return false;
+        localStorage.setItem(TOKEN_KEY, data.token);
+        setToken(data.token);
+        setUser(data.user);
+        return true;
+    };
+
     // User Login
     const login = async (email, password) => {
         try {
@@ -55,38 +83,30 @@ export function AuthProvider({ children }) {
                 body: JSON.stringify({ email, password })
             });
 
-            const data = await res.json();
+            const data = await readJson(res);
 
             if (!res.ok) {
                 if (data.requiresVerification) {
-                    return { 
-                        success: false, 
-                        requiresVerification: true, 
-                        email: data.email, 
-                        error: data.message 
+                    return {
+                        success: false,
+                        requiresVerification: true,
+                        email: data.email,
+                        error: data.message
                     };
                 }
-                return { success: false, error: data.message || 'Login failed' };
+                return { success: false, status: res.status, error: errorMessage(res, data, 'Login failed') };
             }
 
-            localStorage.setItem('sarathi_token', data.token);
-            setToken(data.token);
-            setUser({
-                _id: data._id,
-                name: data.name,
-                email: data.email,
-                targetCompany: data.targetCompany,
-                solvedCount: data.solvedCount || 0,
-                bookmarksCount: data.bookmarksCount || 0
-            });
-
-            return { success: true, user: data };
-        } catch (err) {
+            if (!startSession(data)) {
+                return { success: false, error: 'Unexpected response from the server. Please try again.' };
+            }
+            return { success: true, user: data.user };
+        } catch {
             return { success: false, error: 'Network error. Please ensure the Sarathi server is running.' };
         }
     };
 
-    // User Registration
+    // User Registration (always requires email verification before a session is issued)
     const register = async (name, email, password, targetCompany) => {
         try {
             const res = await fetch(`${API_BASE_URL}/auth/register`, {
@@ -95,10 +115,10 @@ export function AuthProvider({ children }) {
                 body: JSON.stringify({ name, email, password, targetCompany })
             });
 
-            const data = await res.json();
+            const data = await readJson(res);
 
             if (!res.ok) {
-                return { success: false, error: data.message || 'Registration failed' };
+                return { success: false, status: res.status, error: errorMessage(res, data, 'Registration failed') };
             }
 
             if (data.requiresVerification) {
@@ -110,21 +130,9 @@ export function AuthProvider({ children }) {
                 };
             }
 
-            if (data.token) {
-                localStorage.setItem('sarathi_token', data.token);
-                setToken(data.token);
-                setUser({
-                    _id: data._id,
-                    name: data.name,
-                    email: data.email,
-                    targetCompany: data.targetCompany,
-                    solvedCount: 0,
-                    bookmarksCount: 0
-                });
-            }
-
-            return { success: true, user: data };
-        } catch (err) {
+            startSession(data);
+            return { success: true, user: data.user };
+        } catch {
             return { success: false, error: 'Network error. Please ensure the Sarathi server is running.' };
         }
     };
@@ -138,32 +146,29 @@ export function AuthProvider({ children }) {
                 body: JSON.stringify({ email, otp })
             });
 
-            const data = await res.json();
+            const data = await readJson(res);
 
             if (!res.ok) {
-                return { success: false, error: data.message || 'Verification failed' };
+                // An already-verified account gets a 400 without a token: it must sign in with its password
+                const alreadyVerified = res.status === 400 && /already verified/i.test(data.message || '');
+                return {
+                    success: false,
+                    status: res.status,
+                    alreadyVerified,
+                    error: errorMessage(res, data, 'Verification failed')
+                };
             }
 
-            if (data.token) {
-                localStorage.setItem('sarathi_token', data.token);
-                setToken(data.token);
-                setUser({
-                    _id: data._id,
-                    name: data.name,
-                    email: data.email,
-                    targetCompany: data.targetCompany,
-                    solvedCount: data.solvedCount || 0,
-                    bookmarksCount: data.bookmarksCount || 0
-                });
+            if (!startSession(data)) {
+                return { success: false, error: 'Your email is verified. Please sign in with your password.' };
             }
-
-            return { success: true, user: data };
-        } catch (err) {
+            return { success: true, user: data.user };
+        } catch {
             return { success: false, error: 'Network error during verification.' };
         }
     };
 
-    // Resend Verification OTP
+    // Resend Verification OTP (the server replies with a generic message whether or not the account exists)
     const resendOtp = async (email) => {
         try {
             const res = await fetch(`${API_BASE_URL}/auth/resend-otp`, {
@@ -172,18 +177,18 @@ export function AuthProvider({ children }) {
                 body: JSON.stringify({ email })
             });
 
-            const data = await res.json();
+            const data = await readJson(res);
             if (!res.ok) {
-                return { success: false, error: data.message || 'Failed to resend code' };
+                return { success: false, status: res.status, error: errorMessage(res, data, 'Failed to resend code') };
             }
 
             return { success: true, message: data.message };
-        } catch (err) {
+        } catch {
             return { success: false, error: 'Network error while resending code.' };
         }
     };
 
-    // Forgot Password - Request 6-digit OTP to real email
+    // Forgot Password - request a 6-digit OTP (generic reply whether or not the account exists)
     const forgotPassword = async (email) => {
         try {
             const res = await fetch(`${API_BASE_URL}/auth/forgot-password`, {
@@ -192,13 +197,13 @@ export function AuthProvider({ children }) {
                 body: JSON.stringify({ email })
             });
 
-            const data = await res.json();
+            const data = await readJson(res);
             if (!res.ok) {
-                return { success: false, error: data.message || 'Failed to send password reset code' };
+                return { success: false, status: res.status, error: errorMessage(res, data, 'Failed to send password reset code') };
             }
 
             return { success: true, message: data.message, email: data.email };
-        } catch (err) {
+        } catch {
             return { success: false, error: 'Network error while requesting password reset code.' };
         }
     };
@@ -212,33 +217,21 @@ export function AuthProvider({ children }) {
                 body: JSON.stringify({ email, otp, newPassword })
             });
 
-            const data = await res.json();
+            const data = await readJson(res);
             if (!res.ok) {
-                return { success: false, error: data.message || 'Failed to reset password' };
+                return { success: false, status: res.status, error: errorMessage(res, data, 'Failed to reset password') };
             }
 
-            if (data.token) {
-                localStorage.setItem('sarathi_token', data.token);
-                setToken(data.token);
-                setUser({
-                    _id: data.user?._id || data._id,
-                    name: data.user?.name || data.name,
-                    email: data.user?.email || data.email,
-                    targetCompany: data.user?.targetCompany || data.targetCompany || 'Amazon',
-                    solvedCount: 0,
-                    bookmarksCount: 0
-                });
-            }
-
+            startSession(data);
             return { success: true, message: data.message };
-        } catch (err) {
+        } catch {
             return { success: false, error: 'Network error while resetting password.' };
         }
     };
 
     // User Logout
     const logout = () => {
-        localStorage.removeItem('sarathi_token');
+        localStorage.removeItem(TOKEN_KEY);
         setUser(null);
         setToken(null);
     };
@@ -257,19 +250,20 @@ export function AuthProvider({ children }) {
                 body: JSON.stringify({ targetCompany })
             });
 
-            const data = await res.json();
+            const data = await readJson(res);
             if (!res.ok) {
                 return { success: false, error: data.message || 'Update failed' };
             }
 
-            setUser(prev => prev ? { ...prev, targetCompany: data.targetCompany } : null);
+            // PUT /auth/profile returns the full Profile
+            setUser(prev => (prev ? { ...prev, ...data } : null));
             return { success: true, user: data };
         } catch (err) {
             return { success: false, error: err.message };
         }
     };
 
-    // Refresh profile state
+    // Refresh profile state (GET /auth/me returns the Profile directly)
     const refreshUser = async () => {
         if (!token) return;
         try {
@@ -277,8 +271,8 @@ export function AuthProvider({ children }) {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) {
-                const userData = await res.json();
-                setUser(userData);
+                const profile = await res.json();
+                setUser(profile);
             }
         } catch (err) {
             console.error('Failed to refresh user:', err);
@@ -297,7 +291,7 @@ export function AuthProvider({ children }) {
                 },
                 body: JSON.stringify({ questionId })
             });
-            const data = await res.json();
+            const data = await readJson(res);
             if (res.ok && data.success) {
                 setUser(prev => prev ? { ...prev, bookmarksCount: data.bookmarksCount } : null);
                 return { success: true, bookmarked: data.bookmarked, count: data.bookmarksCount };
@@ -308,9 +302,9 @@ export function AuthProvider({ children }) {
         }
     };
 
-    // Record quiz attempt
+    // Record quiz attempt (no-op for guests)
     const recordQuizAttempt = async (questionId, selectedOption, isCorrect) => {
-        if (!token) return;
+        if (!token || !questionId) return;
         try {
             await fetch(`${API_BASE_URL}/user/quiz-attempt`, {
                 method: 'POST',
@@ -339,11 +333,12 @@ export function AuthProvider({ children }) {
                 body: JSON.stringify({ targetDate })
             });
 
-            const data = await res.json();
+            const data = await readJson(res);
             if (!res.ok) {
                 return { success: false, error: data.message || 'Update failed' };
             }
 
+            setUser(prev => (prev && data.targetPlacementDate ? { ...prev, targetPlacementDate: data.targetPlacementDate } : prev));
             return { success: true, targetPlacementDate: data.targetPlacementDate, tracker: data.tracker };
         } catch (err) {
             return { success: false, error: err.message };
@@ -364,15 +359,16 @@ export function AuthProvider({ children }) {
                 body: JSON.stringify({ targetCompany, targetPlacementDate })
             });
 
-            const data = await res.json();
-            if (!res.ok) {
+            const data = await readJson(res);
+            if (!res.ok || !data.user) {
                 return { success: false, error: data.message || 'Onboarding failed' };
             }
 
-            setUser(prev => prev ? { 
-                ...prev, 
-                targetCompany: data.user.targetCompany, 
-                hasCompletedOnboarding: true,
+            // Response user: { _id, name, email, targetCompany, targetPlacementDate, hasCompletedOnboarding, onboardedAt }
+            setUser(prev => prev ? {
+                ...prev,
+                targetCompany: data.user.targetCompany,
+                hasCompletedOnboarding: data.user.hasCompletedOnboarding ?? true,
                 onboardedAt: data.user.onboardedAt,
                 targetPlacementDate: data.user.targetPlacementDate
             } : null);
@@ -409,6 +405,7 @@ export function AuthProvider({ children }) {
 
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- the hook is intentionally co-located with its provider
 export function useAuth() {
     const context = useContext(AuthContext);
     if (!context) {

@@ -16,22 +16,20 @@ import {
     CalendarIcon,
     FlameIcon
 } from './Icons';
+import { API_BASE_URL } from '../config';
+import { COMPANY_NAMES_PRODUCT_FIRST } from '../constants/companies';
+import EmptyState from './EmptyState';
 import './Tracker.css';
 
-const API_BASE_URL = 'http://localhost:5000/api';
-
-const ALL_COMPANIES = [
-    'Amazon', 'Google', 'Microsoft', 'Adobe', 'Oracle',
-    'Uber', 'Salesforce', 'Zoho', 'Flipkart', 'Goldman Sachs',
-    'TCS', 'Infosys', 'Accenture', 'Wipro', 'Cognizant',
-    'Capgemini', 'HCLTech', 'Tech Mahindra', 'LTIMindtree', 'Genpact'
-];
+const ALL_COMPANIES = COMPANY_NAMES_PRODUCT_FIRST;
 
 function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
     const { user, token, isAuthenticated, updateTargetCompany, updateTargetPlacementDate, toggleBookmark } = useAuth();
-    const [trackerData, setTrackerData] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    // Last successful tracker payload is kept while refreshing so background refreshes never blank the page
+    const [trackerState, setTrackerState] = useState({ key: null, data: null, error: null });
+    const [reloadCount, setReloadCount] = useState(0);
+    const [openingQuestionId, setOpeningQuestionId] = useState(null);
+    const [openQuestionError, setOpenQuestionError] = useState(null);
     const [activeTab, setActiveTab] = useState('solved'); // 'solved' | 'bookmarks' | 'reports'
     const [companyDropdownOpen, setCompanyDropdownOpen] = useState(false);
     const [updatingCompany, setUpdatingCompany] = useState(false);
@@ -66,48 +64,64 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
         setMockModal(prev => ({ ...prev, isOpen: false }));
     };
 
-    const handleTestCompleted = (report) => {
-        // Silently update tracker metrics and heatmap in the background without unmounting the modal or showing full-page loader
-        fetchTrackerData(true);
-    };
-
-    // Fetch tracker metrics
-    const fetchTrackerData = async (isBackground = false) => {
-        if (!token) {
-            setLoading(false);
-            return;
-        }
-
-        try {
-            if (!isBackground && !trackerData) {
-                setLoading(true);
-            }
-            setError(null);
-            const res = await fetch(`${API_BASE_URL}/user/tracker`, {
-                headers: {
-                    'Authorization': `Bearer ${token}`
-                }
-            });
-
-            if (!res.ok) {
-                throw new Error(`Failed to load tracker: ${res.status}`);
-            }
-
-            const json = await res.json();
-            if (json.success) {
-                setTrackerData(json.tracker);
-            }
-        } catch (err) {
-            console.error('Error fetching tracker metrics:', err);
-            setError(err.message || 'Unable to connect to tracker service');
-        } finally {
-            setLoading(false);
-        }
-    };
+    // Refetch whenever the session, target company or solved count changes, or a refresh is requested
+    const requestKey = token ? `${token}|${user?.targetCompany}|${user?.solvedCount}|${reloadCount}` : null;
 
     useEffect(() => {
-        fetchTrackerData();
-    }, [token, user?.targetCompany, user?.solvedCount]);
+        if (!token || !requestKey) return undefined;
+        const controller = new AbortController();
+
+        fetch(`${API_BASE_URL}/user/tracker`, {
+            headers: { 'Authorization': `Bearer ${token}` },
+            signal: controller.signal
+        })
+            .then(async (res) => {
+                const json = await res.json().catch(() => ({}));
+                if (!res.ok || !json.success) {
+                    throw new Error(json.message || `Failed to load tracker (HTTP ${res.status})`);
+                }
+                setTrackerState({ key: requestKey, data: json.tracker, error: null });
+            })
+            .catch((err) => {
+                if (err.name === 'AbortError') return;
+                console.error('Error fetching tracker metrics:', err);
+                setTrackerState(prev => ({ ...prev, key: requestKey, error: err.message || 'Unable to connect to tracker service' }));
+            });
+
+        return () => controller.abort();
+    }, [token, requestKey]);
+
+    const trackerData = trackerState.data;
+    const loading = Boolean(requestKey) && trackerState.key !== requestKey;
+    const error = trackerState.key === requestKey ? trackerState.error : null;
+
+    // Refresh tracker metrics in the background (keeps the current data on screen)
+    const refreshTracker = () => setReloadCount(c => c + 1);
+
+    const handleTestCompleted = () => {
+        // Silently update tracker metrics and heatmap without unmounting the modal or showing a full-page loader
+        refreshTracker();
+    };
+
+    // Tracker lists only carry a question summary: load the full question (statement, test cases) before opening the IDE
+    const handleOpenQuestion = async (summary) => {
+        const questionId = summary?._id || summary?.questionId;
+        if (!questionId || openingQuestionId) return;
+        setOpeningQuestionId(questionId);
+        setOpenQuestionError(null);
+        try {
+            const res = await fetch(`${API_BASE_URL}/questions/${encodeURIComponent(questionId)}`);
+            const question = await res.json().catch(() => null);
+            if (!res.ok || !question?._id) {
+                throw new Error(question?.message || `Could not load this question (HTTP ${res.status})`);
+            }
+            onSolveQuestion(question);
+        } catch (err) {
+            setOpenQuestionError(`Could not open "${summary?.title || 'question'}": ${err.message || 'network error'}`);
+        } finally {
+            setOpeningQuestionId(null);
+        }
+    };
 
     const handleSelectCompany = async (comp) => {
         setCompanyDropdownOpen(false);
@@ -117,7 +131,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
             setUpdatingCompany(true);
             const res = await updateTargetCompany(comp);
             if (res.success) {
-                await fetchTrackerData();
+                refreshTracker();
             }
         } catch (err) {
             console.error('Failed to update target company:', err);
@@ -144,7 +158,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
             const res = await updateTargetPlacementDate(dateStr);
             if (res.success) {
                 setDateModalOpen(false);
-                await fetchTrackerData();
+                refreshTracker();
             }
         } catch (err) {
             console.error('Failed to update target date:', err);
@@ -156,7 +170,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
     const handleRemoveBookmark = async (qId) => {
         const res = await toggleBookmark(qId);
         if (res.success) {
-            fetchTrackerData();
+            refreshTracker();
         }
     };
 
@@ -169,10 +183,10 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                         <SparklesIcon size={32} />
                     </div>
                     <div className="guest-banner-content">
-                        <h2>Sankalp — Personalized AI Placement Readiness & Milestone Tracker</h2>
+                        <h2>Sankalp — Personalized Placement Readiness & Milestone Tracker</h2>
                         <p>
-                            Sign in to get an accurate 0–100% placement readiness score tailored to your dream company,
-                            view round-by-round clearance probability, track your daily solving heatmap, and maintain a consistent prep streak.
+                            Sign in to get a formula-based 0–100% placement readiness score tailored to your dream company,
+                            view round-by-round clearance estimates, track your daily solving heatmap, and maintain a consistent prep streak.
                         </p>
                     </div>
                     <button className="guest-auth-btn" onClick={() => onOpenAuth('login')}>
@@ -190,7 +204,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             </div>
                         </div>
                         <h3>Dream Target: Amazon</h3>
-                        <p className="preview-sub">Track real-time probability of clearing OA and technical rounds.</p>
+                        <p className="preview-sub">Track your estimated likelihood of clearing OA and technical rounds.</p>
                     </div>
 
                     <div className="preview-card">
@@ -231,7 +245,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
             <div className="tracker-container">
                 <div className="tracker-error-banner">
                     <p>⚠️ {error || 'Unable to load readiness data'}</p>
-                    <button className="retry-btn" onClick={() => fetchTrackerData(false)}>Retry</button>
+                    <button className="retry-btn" onClick={refreshTracker}>Retry</button>
                 </div>
             </div>
         );
@@ -242,16 +256,25 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
         readinessScore,
         readinessTier,
         readinessColor,
-        stats,
-        topicMastery,
+        stats = {},
+        topicMastery = {},
         roundClearance = [],
         heatmap = { days: [], currentStreak: 0, longestStreak: 0, totalActiveDays: 0, totalActivities: 0 },
-        countdown = { daysRemaining: 45, formattedTargetDate: 'Nov 2026', dailyTargetPace: 1 },
-        insights,
-        recommendedQuestions,
-        solvedHistory,
-        bookmarks
+        countdown,
+        insights = {},
+        recommendedQuestions = [],
+        solvedHistory = [],
+        bookmarks = []
     } = trackerData;
+
+    // Countdown values: use ?? so a real 0 is shown; "—" when no target date is set
+    const dayNumber = trackerData.dayNumber ?? 1;
+    const daysRemaining = countdown?.daysRemaining ?? null;
+    const dailyPace = countdown?.dailyTargetPace ?? 1;
+    const targetDateLabel = countdown?.formattedTargetDate ?? 'Not set';
+    const quizAccuracy = stats.totalQuizzesAttempted > 0
+        ? `${Math.round(((stats.correctQuizzes ?? 0) / stats.totalQuizzesAttempted) * 100)}%`
+        : '—';
 
     // Calculate SVG circle progress
     const radius = 54;
@@ -286,7 +309,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                 <div className="day-tracker-left">
                     <div className="day-number-badge">
                         <span className="day-prefix">DAY</span>
-                        <span className="day-val">{trackerData?.dayNumber || 1}</span>
+                        <span className="day-val">{dayNumber}</span>
                     </div>
                     <div className="day-tracker-info">
                         <div className="day-title-row">
@@ -298,8 +321,15 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             </span>
                         </div>
                         <p className="day-banner-sub">
-                            Day {trackerData?.dayNumber || 1} of {(countdown?.daysRemaining || 45) + (trackerData?.dayNumber || 1)} • 
-                            <strong> {countdown?.daysRemaining || 45} Days Remaining</strong> until campus drive • Recommended pace: <strong>{countdown?.dailyTargetPace || 2} problems/day</strong>
+                            {daysRemaining !== null ? (
+                                <>
+                                    Day {dayNumber} of {daysRemaining + dayNumber} •
+                                    <strong> {daysRemaining} Day{daysRemaining === 1 ? '' : 's'} Remaining</strong> until campus drive •
+                                </>
+                            ) : (
+                                <>Day {dayNumber} • <strong>No campus drive date set</strong> • </>
+                            )}
+                            Recommended pace: <strong>{dailyPace} problem{dailyPace === 1 ? '' : 's'}/day</strong>
                         </p>
                     </div>
                 </div>
@@ -393,19 +423,24 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             </div>
 
                             {/* Placement Drive Countdown Pill */}
-                            <div className="countdown-display-pill" onClick={() => setDateModalOpen(true)} title="Click to adjust your campus placement target date">
-                                <CalendarIcon size={16} color="#e4e4e7" />
-                                <div className="countdown-pill-text">
-                                    <span className="countdown-days-bold">{countdown.daysRemaining} Days</span>
-                                    <span className="countdown-date-sub">Drive Target: {countdown.formattedTargetDate}</span>
-                                </div>
+                            <button
+                                type="button"
+                                className="countdown-display-pill"
+                                onClick={() => setDateModalOpen(true)}
+                                title="Adjust your campus placement target date"
+                            >
+                                <CalendarIcon size={16} />
+                                <span className="countdown-pill-text">
+                                    <span className="countdown-days-bold">{daysRemaining !== null ? `${daysRemaining} Day${daysRemaining === 1 ? '' : 's'}` : '—'}</span>
+                                    <span className="countdown-date-sub">Drive Target: {targetDateLabel}</span>
+                                </span>
                                 <span className="edit-date-badge">Edit</span>
-                            </div>
+                            </button>
 
                             {/* Daily Pace Recommended */}
                             <div className="pace-display-pill">
                                 <FlameIcon size={16} color="#f97316" />
-                                <span>Pace: <strong>{countdown.dailyTargetPace} problem{countdown.dailyTargetPace > 1 ? 's' : ''}/day</strong></span>
+                                <span>Pace: <strong>{dailyPace} problem{dailyPace === 1 ? '' : 's'}/day</strong></span>
                             </div>
                         </div>
                     </div>
@@ -440,10 +475,8 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                     <div className="stat-pill-card">
                         <div className="stat-pill-icon"><BrainIcon size={18} /></div>
                         <div className="stat-pill-data">
-                            <span className="stat-val">
-                                {stats.totalQuizzesAttempted > 0 
-                                    ? `${Math.round((stats.correctQuizzes / stats.totalQuizzesAttempted) * 100)}%` 
-                                    : '100%'}
+                            <span className="stat-val" title={stats.totalQuizzesAttempted > 0 ? `${stats.correctQuizzes ?? 0} of ${stats.totalQuizzesAttempted} correct` : 'No aptitude questions attempted yet'}>
+                                {quizAccuracy}
                             </span>
                             <span className="stat-lbl">Aptitude Accuracy</span>
                         </div>
@@ -454,10 +487,16 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
             {/* DATE PICKER MODAL (OPTION A) */}
             {dateModalOpen && (
                 <div className="tracker-modal-overlay" onClick={() => setDateModalOpen(false)}>
-                    <div className="tracker-modal-card" onClick={e => e.stopPropagation()}>
+                    <div
+                        className="tracker-modal-card"
+                        onClick={e => e.stopPropagation()}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="tracker-date-modal-title"
+                    >
                         <div className="modal-header">
-                            <h3><CalendarIcon size={18} /> Set Campus Placement Drive Target</h3>
-                            <button className="close-modal-btn" onClick={() => setDateModalOpen(false)}>✕</button>
+                            <h3 id="tracker-date-modal-title"><CalendarIcon size={18} /> Set Campus Placement Drive Target</h3>
+                            <button className="close-modal-btn" onClick={() => setDateModalOpen(false)} aria-label="Close">✕</button>
                         </div>
                         <p className="modal-subtitle">
                             Configure when your target company campus drives begin to calibrate your daily study pace.
@@ -479,9 +518,10 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                         </div>
 
                         <form onSubmit={handleSaveCustomDate} className="custom-date-form">
-                            <label className="form-label">Or Pick Exact Date:</label>
+                            <label className="form-label" htmlFor="tracker-custom-date">Or Pick Exact Date:</label>
                             <div className="date-input-row">
                                 <input
+                                    id="tracker-custom-date"
                                     type="date"
                                     className="custom-date-input"
                                     value={customDate}
@@ -503,7 +543,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                 <div className="card-header-clean">
                     <div className="heatmap-header-title">
                         <h3><FlameIcon size={20} color="#f97316" /> Activity Heatmap & Consistency</h3>
-                        <span className="live-pulse-badge">Live Real-Time Sync</span>
+                        <span className="live-pulse-badge">Auto-updated</span>
                     </div>
                     <div className="heatmap-stats-strip">
                         <div className="h-stat-chip">
@@ -591,9 +631,9 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
             <div className="tracker-card round-clearance-card">
                 <div className="card-header-clean">
                     <div>
-                        <h3><TargetIcon size={20} color="#34d399" /> Official Recruitment Round Clearance Probability</h3>
+                        <h3><TargetIcon size={20} color="#34d399" /> Recruitment Round Clearance Estimate</h3>
                         <p className="card-sub-explain">
-                            Dynamic probability of clearing each official hiring round at <strong>{targetCompany}</strong> based on your authentic problem coverage.
+                            Estimated likelihood of clearing each hiring round at <strong>{targetCompany}</strong>, calculated from your problem coverage against round targets.
                         </p>
                     </div>
                     <span className="header-meta-tag">{roundClearance.length} Hiring Stages</span>
@@ -618,8 +658,8 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                                     <span className="prob-value" style={{ color: rc.statusColor }}>
                                         {rc.clearanceProbability}%
                                     </span>
-                                    <span className="quota-tag">
-                                        {rc.solvedCount} / {rc.targetQuota} Target Solved
+                                    <span className="quota-tag" title="Practice goal for this round, not the number of questions available">
+                                        {rc.solvedCount} solved · goal {rc.targetQuota}
                                     </span>
                                 </div>
                                 <div className="meter-bar-track">
@@ -690,7 +730,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                         </div>
                         <h4 className="comp-sim-title">Full {targetCompany} Comprehensive Campus Drive Simulation</h4>
                         <p className="comp-sim-sub">
-                            End-to-end full placement drive simulation replicating all recruitment rounds under authentic timed conditions. 
+                            End-to-end placement drive simulation covering all recruitment rounds under timed conditions. 
                             Generates a complete multi-round diagnostic report card with actionable Weak Zone remediation.
                         </p>
                     </div>
@@ -721,8 +761,8 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             <div key={topicName} className="mastery-item">
                                 <div className="mastery-item-head">
                                     <span className="topic-name">{topicName}</span>
-                                    <span className="topic-counts">
-                                        {info.solved} / {target} problems
+                                    <span className="topic-counts" title="Practice goal, not the number of questions available">
+                                        {info.solved} solved · goal {target}
                                         {info.isMastered && <span className="mastery-tier-badge" title="Placement Target Milestone Achieved">★ Tier 2</span>}
                                     </span>
                                 </div>
@@ -741,22 +781,22 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                 </div>
             </div>
 
-            {/* 5. AI STRATEGIC INSIGHTS & NEXT 3 RECOMMENDED PROBLEMS */}
+            {/* 5. STRATEGIC INSIGHTS & NEXT 3 RECOMMENDED PROBLEMS */}
             <div className="tracker-card ai-insights-card">
                 <div className="card-header-clean">
-                    <h3><SparklesIcon size={18} /> AI Placement Insights & Recommended Focus</h3>
+                    <h3><SparklesIcon size={18} /> Placement Insights & Recommended Focus</h3>
                     <span className="header-meta-tag">Customized for {targetCompany}</span>
                 </div>
 
                 <div className="ai-advice-banner">
-                    <p className="ai-advice-text">💡 {insights.strategicAdvice}</p>
+                    {insights.strategicAdvice && <p className="ai-advice-text">💡 {insights.strategicAdvice}</p>}
                 </div>
 
                 <div className="insights-pills-row">
                     <div className="insight-col">
-                        <span className="insight-lbl">Verified Strengths:</span>
+                        <span className="insight-lbl">Strengths:</span>
                         <div className="insight-chips">
-                            {insights.strengths.map((str, idx) => (
+                            {(insights.strengths || []).map((str, idx) => (
                                 <span key={idx} className="chip chip-strength">✓ {str}</span>
                             ))}
                         </div>
@@ -764,7 +804,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                     <div className="insight-col">
                         <span className="insight-lbl">Critical Blindspots:</span>
                         <div className="insight-chips">
-                            {insights.blindspots.map((b, idx) => (
+                            {(insights.blindspots || []).map((b, idx) => (
                                 <span key={idx} className="chip chip-blindspot">⚠ {b}</span>
                             ))}
                         </div>
@@ -774,6 +814,17 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                 {/* Recommended Questions Cards */}
                 <div className="recommended-questions-section">
                     <h4 className="rec-section-title">Highest-Yield Problems to Solve Next</h4>
+                    {openQuestionError && (
+                        <div className="tracker-error-banner" role="alert">
+                            <p>⚠️ {openQuestionError}</p>
+                        </div>
+                    )}
+                    {recommendedQuestions.length === 0 && (
+                        <EmptyState
+                            compact
+                            message={`No questions to recommend for ${targetCompany} right now. Sarathi only recommends questions from real candidates' posts — check back after the next data update, or switch your target company.`}
+                        />
+                    )}
                     <div className="rec-cards-grid">
                         {recommendedQuestions.map((q) => (
                             <div key={q._id} className="rec-problem-card">
@@ -783,25 +834,30 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                                             <CompanyLogo name={q.company || targetCompany} size={14} />
                                             <span>{q.company || targetCompany}</span>
                                         </span>
-                                        <span className={`diff-badge ${q.difficulty?.toLowerCase() || 'medium'}`}>
-                                            {q.difficulty || 'Medium'}
-                                        </span>
+                                        {q.difficulty && (
+                                            <span className={`diff-badge ${q.difficulty.toLowerCase()}`}>
+                                                {q.difficulty}
+                                            </span>
+                                        )}
                                     </div>
-                                    <span className="rec-round-tag">{q.round || 'Technical Round'}</span>
+                                    {(q.round || q.topic) && <span className="rec-round-tag">{q.round || q.topic}</span>}
                                 </div>
 
                                 <h5 className="rec-title">{q.title}</h5>
                                 <p className="rec-snippet">
-                                    {q.problemStatement?.slice(0, 110)}...
+                                    {String(q.problemStatement || '').length > 110
+                                        ? `${q.problemStatement.slice(0, 110)}...`
+                                        : q.problemStatement}
                                 </p>
 
                                 <button
                                     type="button"
                                     className="rec-solve-btn"
-                                    onClick={() => onSolveQuestion(q)}
+                                    onClick={() => handleOpenQuestion(q)}
+                                    disabled={Boolean(openingQuestionId)}
                                 >
-                                    <PlayIcon size={12} />
-                                    <span>Solve in IDE</span>
+                                    {openingQuestionId === q._id ? <SpinnerIcon size={12} /> : <PlayIcon size={12} />}
+                                    <span>{openingQuestionId === q._id ? 'Opening...' : (q.category && q.category !== 'DSA' ? 'Open Question' : 'Solve in IDE')}</span>
                                     <ArrowRightIcon size={12} />
                                 </button>
                             </div>
@@ -842,6 +898,11 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                 </div>
 
                 <div className="activity-tab-content">
+                    {openQuestionError && (
+                        <div className="tracker-error-banner" role="alert">
+                            <p>⚠️ {openQuestionError}</p>
+                        </div>
+                    )}
                     {activeTab === 'solved' && (
                         solvedHistory.length === 0 ? (
                             <div className="empty-activity-state">
@@ -871,7 +932,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <span className={`diff-badge ${item.difficulty.toLowerCase()}`}>
+                                                    <span className={`diff-badge ${(item.difficulty || 'medium').toLowerCase()}`}>
                                                         {item.difficulty}
                                                     </span>
                                                 </td>
@@ -883,9 +944,10 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                                                     <button
                                                         type="button"
                                                         className="table-action-btn"
-                                                        onClick={() => onSolveQuestion({ _id: item.questionId, title: item.title, company: item.company })}
+                                                        onClick={() => handleOpenQuestion({ _id: item.questionId, title: item.title })}
+                                                        disabled={Boolean(openingQuestionId)}
                                                     >
-                                                        Review
+                                                        {openingQuestionId === item.questionId ? 'Opening...' : 'Review'}
                                                     </button>
                                                 </td>
                                             </tr>
@@ -924,7 +986,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <span className={`diff-badge ${bm.difficulty.toLowerCase()}`}>
+                                                    <span className={`diff-badge ${(bm.difficulty || 'medium').toLowerCase()}`}>
                                                         {bm.difficulty}
                                                     </span>
                                                 </td>
@@ -933,9 +995,10 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                                                     <button
                                                         type="button"
                                                         className="table-action-btn solve-act-btn"
-                                                        onClick={() => onSolveQuestion(bm)}
+                                                        onClick={() => handleOpenQuestion(bm)}
+                                                        disabled={Boolean(openingQuestionId)}
                                                     >
-                                                        Solve
+                                                        {openingQuestionId === bm._id ? 'Opening...' : 'Solve'}
                                                     </button>
                                                     <button
                                                         type="button"
@@ -1024,21 +1087,23 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                 onClose={() => setOnboardingModalOpen(false)}
                 onComplete={() => {
                     setOnboardingModalOpen(false);
-                    fetchTrackerData();
+                    refreshTracker();
                 }}
             />
 
             {/* MOCK ASSESSMENT MODAL */}
-            <MockAssessmentModal
-                isOpen={mockModal.isOpen}
-                company={mockModal.company}
-                roundNumber={mockModal.roundNumber}
-                roundTitle={mockModal.roundTitle}
-                isComprehensive={mockModal.isComprehensive}
-                onClose={handleCloseMockTest}
-                onSolveQuestion={onSolveQuestion}
-                onTestCompleted={handleTestCompleted}
-            />
+            {/* Mounted only while open, so every opening starts a fresh assessment session */}
+            {mockModal.isOpen && (
+                <MockAssessmentModal
+                    company={mockModal.company}
+                    roundNumber={mockModal.roundNumber}
+                    roundTitle={mockModal.roundTitle}
+                    isComprehensive={mockModal.isComprehensive}
+                    onClose={handleCloseMockTest}
+                    onSolveQuestion={handleOpenQuestion}
+                    onTestCompleted={handleTestCompleted}
+                />
+            )}
         </div>
     );
 }
