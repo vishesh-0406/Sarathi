@@ -1,269 +1,107 @@
-# 🧭 Sarathi — Authentic Campus Placement Intelligence Platform
+# 🧭 Sarathi — Campus Placement Preparation from Real Interview Experiences
 
-[![React](https://img.shields.io/badge/React-18-blue.svg?logo=react)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF.svg?logo=vite)](https://vitejs.dev/)
-[![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg?logo=node.js)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-4.x-black.svg?logo=express)](https://expressjs.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Local%2FAtlas-47A248.svg?logo=mongodb)](https://www.mongodb.com/)
-[![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3.x-38B2AC.svg?logo=tailwind-css)](https://tailwindcss.com/)
-[![LeetCode Matched](https://img.shields.io/badge/LeetCode-Canonical%20Verified-FFA116.svg?logo=leetcode)](https://leetcode.com/)
-[![Audit Pass](https://img.shields.io/badge/Audit-100%25%20Verified-brightgreen.svg)]()
+[![React](https://img.shields.io/badge/React-19-blue.svg?logo=react)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF.svg?logo=vite)](https://vitejs.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-20+-green.svg?logo=node.js)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-5-black.svg?logo=express)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%209-47A248.svg?logo=mongodb)](https://www.mongodb.com/)
 
-> **Sarathi** is a transparent, data-driven campus placement preparation platform built to eliminate artificial, hallucinated questions. It curates authentic interview questions faced by real candidates across **20 top tech companies**, cross-referenced against canonical LeetCode problems or identified as genuine company exclusives with tailored, authentic test cases.
+Students preparing for placements rarely know what companies are asking **now**. Sarathi collects
+real interview experiences that candidates post on Reddit, extracts the questions and topics,
+and shows them per company with the **hiring trends of the last two years**. Every question
+links back to the post it came from.
 
----
+Supported companies: TCS, Infosys, Wipro, Accenture, Cognizant, Capgemini, HCLTech, Tech Mahindra,
+LTIMindtree, Genpact, Amazon, Google, Microsoft, Adobe, Oracle, Salesforce, Uber, Zoho, Flipkart,
+Goldman Sachs.
 
-## 🌟 Why Sarathi? The Problem We Solve
+## Features
 
-Most placement prep platforms suffer from three major shortcomings:
-1. **Hallucinated or Artificial Questions**: Questions generated with arbitrary parameters that don't match what hiring teams actually test.
-2. **Generic Dummy Fallbacks**: When test cases are missing, platforms quietly substitute placeholder inputs (e.g. `nums = [1, 3, 2, 5, 4]` or `s = "abacaba"`), misleading students during test runs.
-3. **Misleading Problem Mappings**: Company-specific assessment questions (e.g., Accenture's binary string evaluation or TCS's gear tooth alignment) get falsely mapped to unrelated LeetCode problems, creating confusion.
+- **Real questions only.** DSA, aptitude and interview (HR, projects, core CS) questions extracted from candidates' posts, reviewed by a person, each with a link to the original Reddit post and "reported in N posts".
+- **Hiring trends per company (last 24 months).** Which topics come up and how often, which are rising or falling, the usual round mix, and when reports peak (hiring seasons).
+- **Coding IDE.** Monaco editor with Python, JavaScript, Java and C++. LeetCode-style solutions run in a test harness (arrays, strings, `TreeNode`, `ListNode`). DSA questions that match a LeetCode problem are graded against LeetCode's official examples, including "answer in any order" problems.
+- **Company roadmaps and mock tests** built from the same real questions.
+- **Sankalp tracker.** Readiness score, round-clearance estimates, activity heatmap and countdown, computed by a transparent formula (`backend/services/aiReadinessService.js`).
+- **Secure accounts.** Email OTP (hashed codes, attempt limits, cooldowns), JWT, rate limiting, admin-only data writes, and code execution that cannot read server secrets.
 
-### 🛡️ The Sarathi Guarantee
-* **100% Real Recollections**: Extracted from genuine candidate interview experiences shared on **Reddit** (`r/developersIndia`, `r/cscareerquestions`), **LinkedIn**, and **X / Campus Drive Archives**.
-* **Zero Dummy Fallbacks**: **0 generic placeholders** across all 1,400 DSA questions. Every single question has domain-specific, realistic test cases.
-* **Transparent Canonical Mapping**: Questions matching canonical algorithms provide the exact **LeetCode ID, title, direct URL**, and an indicator if the problem is **LeetCode Premium (🔒)**.
-* **Genuine Company-Exclusive Preservation**: Assessments unique to particular companies are preserved as **Novel Questions (`isNovel: true`)** with custom problem statements, constraints, and test suites.
-
----
-
-## 🏢 Supported Companies (20 Companies • 2,000 Questions)
-
-Every company features an **exact quota of 100 questions**:
-$$\text{Total per Company} = \mathbf{70}\text{ DSA} + \mathbf{15}\text{ Aptitude} + \mathbf{15}\text{ HR/Technical} = \mathbf{100}\text{ Questions}$$
-
-| Type | Company | DSA Questions | Aptitude Questions | HR & Interview | Total Questions | Focus & Hiring Profile |
-|:---:|---|:---:|:---:|:---:|:---:|---|
-| 🏢 **Service** | **TCS** | 70 | 15 | 15 | **100** | Ninja, Digital & Prime Tracks (Math, Greedy, DP) |
-| 🏢 **Service** | **Infosys** | 70 | 15 | 15 | **100** | DSE & SP / HackWithInfy Tracks (Strings, Arrays, Graphs) |
-| 🏢 **Service** | **Wipro** | 70 | 15 | 15 | **100** | Elite & Turbo National Talent Hunt (Number Theory, Logic) |
-| 🏢 **Service** | **Accenture** | 70 | 15 | 15 | **100** | ASE & FSE Assessments (Bitwise, Strings, Logic) |
-| 🏢 **Service** | **Cognizant** | 70 | 15 | 15 | **100** | GenC, GenC Elevate & GenC Next (Two Pointers, Matrices) |
-| 🏢 **Service** | **Capgemini** | 70 | 15 | 15 | **100** | Exceller Assessment (Matrices, Sorting, DP) |
-| 🏢 **Service** | **HCLTech** | 70 | 15 | 15 | **100** | First Career & IT Services (Hash Maps, Trees, Bit Logic) |
-| 🏢 **Service** | **Tech Mahindra** | 70 | 15 | 15 | **100** | SuperCoder & Campus Drives (Arrays, Search, Logic) |
-| 🏢 **Service** | **LTIMindtree** | 70 | 15 | 15 | **100** | Spark & Edge Tracks (Strings, Binary Search, Trees) |
-| 🏢 **Service** | **Genpact** | 70 | 15 | 15 | **100** | Analytics & Tech Assessment (Strings, Math, Logic) |
-| 🚀 **Product** | **Amazon** | 70 | 15 | 15 | **100** | SDE-1 OA & Onsite (Sliding Window, Heaps, Graphs, LP) |
-| 🚀 **Product** | **Google** | 70 | 15 | 15 | **100** | SWE New Grad (Tries, DP, Topological Sort, Complex Trees) |
-| 🚀 **Product** | **Microsoft** | 70 | 15 | 15 | **100** | Software Engineer (Linked Lists, Binary Trees, Design) |
-| 🚀 **Product** | **Adobe** | 70 | 15 | 15 | **100** | Product SWE (DI Strings, Stacks, Subarrays, Math) |
-| 🚀 **Product** | **Oracle** | 70 | 15 | 15 | **100** | Server Tech & Cloud Infra (Intervals, BSTs, Deadlock Detection) |
-| 🚀 **Product** | **Salesforce** | 70 | 15 | 15 | **100** | MTS Intern / New Grad (Sparse Vectors, Trees, Rate Limiters) |
-| 🚀 **Product** | **Uber** | 70 | 15 | 15 | **100** | SDE-1 OA & Technical (Geohash, Shortest Paths, Two Pointers) |
-| 🚀 **Product** | **Zoho** | 70 | 15 | 15 | **100** | Round 2/3 Programming (Pattern Matcher, Recursion, No-library) |
-| 🚀 **Product** | **Flipkart** | 70 | 15 | 15 | **100** | SDE-1 Machine Coding & DSA (Sliding Window, Cart Queues) |
-| 🚀 **Product** | **Goldman Sachs** | 70 | 15 | 15 | **100** | Engineering Campus (Order Books, Arbitrage Cycles, Math) |
-| **TOTAL** | **20 Companies** | **1,400** | **300** | **300** | **2,000** | **Comprehensive Full-Spectrum Coverage** |
-
----
-
-## 🧩 The 9 DSA Pillars Covered
-
-To ensure students are not bottlenecked by preparing only 1 or 2 narrow topics, every company's DSA section spans all 9 core computer science pillars:
-
-1. **Arrays & Two Pointers**: Subarray sums, partitioning, sliding windows, Dutch National Flag.
-2. **Strings & Pattern Matching**: Anagrams, longest palindromic substrings, edit distances, KMP concepts.
-3. **Linked Lists**: Cycle detection (Floyd's Tortoise & Hare), reversals, LRU cache nodes, merging.
-4. **Stacks & Queues**: Next Greater Element, monotonic stacks, balanced parentheses, min-stacks.
-5. **Trees & Binary Search Trees**: Lowest Common Ancestor (LCA), level order traversals, path sums, tree serialization.
-6. **Graphs & Disjoint Sets**: Topological sorting (Kahn's / DFS), Dijkstra's, bipartite matching, cycle detection.
-7. **Dynamic Programming**: 0/1 Knapsack, Coin Change, Longest Increasing Subsequence (LIS), Grid DP.
-8. **Greedy & Interval Scheduling**: Meeting Rooms, Activity Selection, Jump Game, Gas Station.
-9. **Math, Bit Manipulation & System Logic**: GCD/LCM, fast exponentiation, bitwise operations, rate limiter simulations.
-
----
-
-## 🎯 Platform Features
-
-### 1. 💻 DSA Arena & Interactive Code IDE
-* In-browser code editor supporting **JavaScript, Python, C++, and Java**.
-* Live test case execution with expected vs. actual output diffs.
-* Direct canonical LeetCode badges with clickable URLs.
-* Premium indicators (🔒) for paywalled problems so candidates know when to expect subscription-only content.
-* Detailed constraints, time/space complexities, and problem recollection context.
-
-### 2. 🧠 Quantitative & Logical Aptitude Arena
-* 300 rigorous aptitude questions tailored to each company's online assessment format (e.g. TCS NQT Foundation, Accenture Cognitive Assessment, Infosys Mathematical Ability).
-* Real multiple-choice options with single-choice selection.
-* Immediate feedback with step-by-step mathematical derivations and shortcuts.
-
-### 3. 🤝 Technical & HR Interview Navigator
-* 300 interview questions covering behavioral scenarios, managerial rounds, and core CS fundamentals (OS, DBMS, Computer Networks, System Design).
-* **STAR Framework** (Situation, Task, Action, Result) structured sample responses.
-* What interviewers look for (evaluation rubrics and key competency checkpoints).
-
-### 4. 🏢 Company Directory & Hiring Insights
-* Filter and search across 20 tech giants.
-* Clear categorization by business model (**Service-Based** vs. **Product-Based**).
-* Hiring round breakdown (OA, Technical Rounds, Managerial, HR) and eligibility patterns.
-
----
-
-## 🏗️ Architecture & Data Pipeline
+## The data pipeline
 
 ```
-Authentic Multi-Source Ingestion
-   ├── Reddit Collector (r/developersIndia, r/cscareerquestions)
-   ├── LinkedIn Collector (HR & Core CS Experiences)
-   └── X / Exam Archives (Aptitude & Cognitive Memories)
-                │
-                ▼
-Experience Parser & Intelligence Engine
-   ├── Parameter Extraction & Constraints
-   ├── LeetCode Catalog Matcher (Canonical vs. Company Exclusive)
-   └── Authentic Test Case Generator (Zero Fallback Validation)
-                │
-                ▼
-MongoDB Persistence Layer (20 Companies • 2,000 Questions)
-                │
-                ▼
-Backend REST API (Node.js / Express)
-   ├── /api/companies
-   ├── /api/questions (company, category, pillar filters)
-   └── /api/execute (Code Execution Sandbox)
-                │
-                ▼
-Frontend Client (React 18 + Vite + Tailwind CSS)
-   ├── Company Directory
-   ├── Interactive DSA IDE
-   ├── Aptitude Arena
-   └── Interview Navigator
+Reddit (Arctic Shift archive, free)          r/developersIndia, r/leetcode, r/cscareerquestionsIN, r/csMajors
+   │  extract: page through posts by date, resumable
+   ▼
+Prefilter (free)                              supported company + interview signals + real content
+   ▼
+Extraction (free, in a Claude Code chat)      structured questions + topic signals, validated against a JSON schema
+   ▼
+Normalize                                      LeetCode matching, official examples, de-duplication across posts
+   ▼
+Human review                                   approve / reject each item after checking the source post
+   ▼
+MongoDB                                        questions + topic reports → per-company trends
 ```
 
----
+Details: [`data/pipeline/README.md`](data/pipeline/README.md). Rules the data follows: nothing is invented (no
+made-up questions, answer options or test cases), every item keeps its source links, and Reddit usernames are never stored.
 
-## 📊 System Audit & Verification Results
+## Architecture
 
-A 100% automated full audit suite validates the integrity of the data and endpoints on every deployment:
-
-| Audit Category | Metric | Result | Status |
-|---|---|---|:---:|
-| **Company Registry** | Total companies active in DB | **20 / 20** | **PASS ✓** |
-| **Total Database Volume** | Total verified questions in MongoDB | **2,000 / 2,000** | **PASS ✓** |
-| **Company Quotas** | Exactly 100 questions per company | **20 / 20 Companies (100 each)** | **PASS ✓** |
-| **Category Breakdown** | DSA : Aptitude : Interview | **1400 : 300 : 300** | **PASS ✓** |
-| **Test Case Integrity** | DSA Questions with Test Cases | **1,400 / 1,400 (3,302 pairs)** | **PASS ✓** |
-| **Fallback Check** | Generic dummy fallbacks (`[1, 3, 2, 5, 4]`) | **0 (Zero)** | **PASS ✓** |
-| **LeetCode Alignment** | Canonical LeetCode Matched | **1,300 (93%)** | **PASS ✓** |
-| **LeetCode Premium Tag** | Premium paywall questions tagged (🔒) | **29 Verified** | **PASS ✓** |
-| **Company Exclusives** | Genuine novel questions preserved (`isNovel: true`) | **100 (7%)** | **PASS ✓** |
-| **Spot Checks** | High-priority target algorithm checks | **19 / 19 Spot Checks** | **PASS ✓** |
-| **Backend REST Endpoints** | All query filters and endpoints operational | **200 OK** | **PASS ✓** |
-| **Frontend Production Build** | `npm run build` | **0 Errors (2.3s)** | **PASS ✓** |
-
----
-
-## 📁 Repository Structure
-
-```text
-Sarathi/
-├── backend/
-│   ├── config/             # Database connection configs
-│   ├── models/             # Mongoose schemas (Question, Company)
-│   ├── routes/             # REST API routes (companies, questions)
-│   ├── server.js           # Express app entrypoint
-│   └── seedQuestions.js    # Database seeding script (20 companies, 2,000 questions)
-├── data/
-│   ├── banks/              # 20 company-specific question banks (70 DSA each)
-│   │   ├── tcs.js, infosys.js, wipro.js, accenture.js, cognizant.js, capgemini.js
-│   │   ├── hcltech.js, techmahindra.js, ltimindtree.js, genpact.js
-│   │   ├── amazon.js, google.js, microsoft.js, adobe.js, oracle.js, salesforce.js
-│   │   ├── uber.js, zoho.js, flipkart.js, goldmansachs.js
-│   │   ├── testCaseTemplates.js # Bespoke test case generators for novel questions
-│   │   └── index.js        # Aggregator for all 20 company banks
-│   ├── matchers/           # LeetCode title & description matchers
-│   ├── processors/         # Experience parsers
-│   ├── raw/
-│   │   ├── linkedin/       # 300 Interview & HR questions JSON
-│   │   ├── reddit/         # 1,400 DSA questions JSON
-│   │   └── x/              # 300 Aptitude questions JSON
-│   └── processed_questions.json # 1,400 enriched DSA questions
-├── frontend/
-│   ├── src/
-│   │   ├── components/     # UI Views (Companies, DSA, Aptitude, Interviews, CodeRunner)
-│   │   ├── assets/         # Project SVGs and branding
-│   │   ├── App.jsx         # Main application layout
-│   │   └── main.jsx        # React entrypoint
-│   ├── package.json
-│   └── vite.config.js
-├── README.md               # Complete platform documentation & setup guide
-└── .gitignore
+```
+frontend/  React 19 + Vite SPA (Monaco editor, plain fetch, React Context)
+   │  VITE_API_URL
+   ▼
+backend/   Express 5 REST API ── MongoDB (Mongoose)
+   ├── auth (JWT + email OTP), questions, roadmaps, trends, tracker, mock tests
+   ├── code execution service (child processes with timeout, output cap, stripped env)
+   └── pipeline sync (loads reviewed pipeline output; admin only)
+data/      Reddit ETL pipeline, LeetCode catalog and matcher
 ```
 
----
+Full endpoint reference: [`backend/API.md`](backend/API.md).
 
-## 🚀 Quick Start Guide
+## Quick start
 
-### Prerequisites
-* **Node.js** (v18.x or higher)
-* **MongoDB** installed and running locally (`mongodb://localhost:27017`) or a MongoDB Atlas URI
-* **npm** or **yarn**
+Prerequisites: Node.js 20+, MongoDB (local or Atlas), and for running code: Python 3, a JDK, and `g++` (optional; set `GXX_PATH`).
 
-### 1. Clone the Repository
 ```bash
 git clone https://github.com/vishesh-0406/Sarathi.git
 cd Sarathi
-```
 
-### 2. Configure Backend Environment
-Create a `.env` file in the `backend/` directory:
-```env
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/sarathi
-```
-
-### 3. Install Dependencies
-```bash
-# Install backend dependencies
+# Backend
 cd backend
+cp .env.example .env       # set JWT_SECRET (and email credentials if you want real emails)
 npm install
+npm run seed               # sets up companies and loads reviewed real questions
+npm start                  # http://127.0.0.1:5000
 
-# Install frontend dependencies
-cd ../frontend
-npm install
-```
-
-### 4. Seed the 2,000 Authentic Questions
-Seed the MongoDB database with all 20 companies and 2,000 questions (DSA, Aptitude, and HR):
-```bash
-cd backend
-node seedQuestions.js
-```
-
-### 5. Run the Application
-In separate terminal tabs:
-
-**Terminal 1 (Backend):**
-```bash
-cd backend
-npm start
-# Server runs on http://localhost:5000
-```
-
-**Terminal 2 (Frontend):**
-```bash
+# Frontend (new terminal)
 cd frontend
-npm run dev
-# Application opens at http://localhost:5173
+cp .env.example .env
+npm install
+npm run dev                # http://localhost:5173
+
+# Data pipeline (to add more real questions)
+cd data
+npm install
+npm run pipeline           # collect new posts and export the next batch
+# then, in a Claude Code chat: "extract the new Sarathi batch"
+npm run pipeline:review    # approve / reject, then `npm run seed` in backend/
 ```
 
----
+Without email credentials the backend uses a throwaway [Ethereal](https://ethereal.email) inbox and logs a preview link for each email.
 
-## 🧪 Running the Audit Suite
+## Tests
 
-To verify the integrity of the database, LeetCode matching, and live API endpoints:
 ```bash
-node scratch/fullAuditTest.js
+cd backend && npm test     # unit + API tests against a separate "sarathi_test" database
+cd data && npm test        # pipeline tests (fixtures, no network)
 ```
 
----
+## Security notes
 
-## 📜 License
-Distributed under the **MIT License**.
+- Code runs as local child processes with a timeout, output cap and **no access to server secrets**, but it is **not a sandbox**. Before deploying publicly, run the execution service in a locked-down container (no network, read-only filesystem, CPU/memory limits) or use an isolated judge such as Judge0 or Piston.
+- Write endpoints for questions, companies and the pipeline require an admin account (`npm run make-admin -- you@example.com`).
 
----
-<div align="center">
-  <b>Built with ❤️ for students and aspiring software engineers navigating campus placements.</b>
-</div>
+## License
+
+MIT. Questions are rewritten summaries of public posts and link to their sources; LeetCode problem descriptions and examples belong to LeetCode.
