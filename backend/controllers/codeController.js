@@ -52,52 +52,8 @@ const runAllCode = async (req, res) => {
             ? testCases
             : [{ input: req.body.input || '', output: req.body.expectedOutput || '' }];
 
-        const results = [];
-        let overallStatus = 'Accepted';
-        let totalDuration = 0;
-        let passedCount = 0;
-
-        for (let i = 0; i < cases.length; i++) {
-            const tc = cases[i];
-            const caseInput = tc.input !== undefined ? tc.input : '';
-            const caseExpected = tc.output !== undefined ? tc.output : '';
-
-            const resCase = await codeExecutionService.execute(language, code, caseInput, caseExpected);
-            totalDuration += (resCase.duration || 0);
-
-            if (resCase.passed) {
-                passedCount++;
-            } else {
-                if (resCase.status === 'Compilation Error') {
-                    overallStatus = 'Compilation Error';
-                } else if (resCase.status === 'Runtime Error' && overallStatus !== 'Compilation Error') {
-                    overallStatus = 'Runtime Error';
-                } else if (resCase.status === 'Time Limit Exceeded' && !['Compilation Error', 'Runtime Error'].includes(overallStatus)) {
-                    overallStatus = 'Time Limit Exceeded';
-                } else if (overallStatus === 'Accepted') {
-                    overallStatus = 'Wrong Answer';
-                }
-            }
-
-            results.push({
-                caseIdx: i,
-                status: resCase.status,
-                passed: resCase.passed,
-                input: caseInput,
-                output: resCase.output,
-                expected: caseExpected,
-                duration: resCase.duration,
-                error: resCase.error || null
-            });
-        }
-
-        res.json({
-            status: overallStatus,
-            passedCount,
-            totalCount: cases.length,
-            duration: totalDuration,
-            cases: results
-        });
+        const batchRes = await codeExecutionService.executeBatch(language, code, cases);
+        res.json(batchRes);
     } catch (error) {
         res.status(500).json({
             status: 'Server Error',
@@ -131,58 +87,13 @@ const submitCode = async (req, res) => {
                 ? question.testCases
                 : [{ input: '', output: '' }]);
 
-        const results = [];
-        let overallStatus = 'Accepted';
-        let maxDuration = 0;
-        let totalDuration = 0;
-        let passedCount = 0;
-        let failingCase = null;
-
-        for (let i = 0; i < cases.length; i++) {
-            const tc = cases[i];
-            const caseInput = tc.input !== undefined ? tc.input : '';
-            const caseExpected = tc.output !== undefined ? tc.output : '';
-
-            const resCase = await codeExecutionService.execute(language, code, caseInput, caseExpected);
-            const caseDuration = resCase.duration || 0;
-            totalDuration += caseDuration;
-            if (caseDuration > maxDuration) maxDuration = caseDuration;
-
-            if (resCase.passed) {
-                passedCount++;
-            } else {
-                if (!failingCase) {
-                    failingCase = {
-                        caseIdx: i,
-                        input: caseInput,
-                        output: resCase.output,
-                        expected: caseExpected,
-                        error: resCase.error
-                    };
-                }
-
-                if (resCase.status === 'Compilation Error') {
-                    overallStatus = 'Compilation Error';
-                } else if (resCase.status === 'Runtime Error' && overallStatus !== 'Compilation Error') {
-                    overallStatus = 'Runtime Error';
-                } else if (resCase.status === 'Time Limit Exceeded' && !['Compilation Error', 'Runtime Error'].includes(overallStatus)) {
-                    overallStatus = 'Time Limit Exceeded';
-                } else if (overallStatus === 'Accepted') {
-                    overallStatus = 'Wrong Answer';
-                }
-            }
-
-            results.push({
-                caseIdx: i,
-                status: resCase.status,
-                passed: resCase.passed,
-                input: caseInput,
-                output: resCase.output,
-                expected: caseExpected,
-                duration: caseDuration,
-                error: resCase.error || null
-            });
-        }
+        const batchRes = await codeExecutionService.executeBatch(language, code, cases);
+        const overallStatus = batchRes.status;
+        const totalDuration = batchRes.duration;
+        const passedCount = batchRes.passedCount;
+        const results = batchRes.cases || [];
+        const failingCase = results.find(c => !c.passed) || null;
+        const maxDuration = Math.max(0, ...results.map(c => c.duration || 0));
 
         // Evaluate complexity
         const complexityReport = complexityAnalyzerService.evaluateSubmission(

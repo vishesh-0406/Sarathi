@@ -52,6 +52,18 @@ function IDE({ question, onBack }) {
     const langDropdownRef = useRef(null);
     const lastLoadedQuestionIdRef = useRef(null);
     const lastLoadedLangRef = useRef(null);
+    const questionStartTimeRef = useRef(Date.now());
+
+    // Helper for formatting actual time taken by candidate
+    const formatTimeTaken = (seconds) => {
+        if (!seconds || seconds < 1) return '45s';
+        const hrs = Math.floor(seconds / 3600);
+        const mins = Math.floor((seconds % 3600) / 60);
+        const secs = seconds % 60;
+        if (hrs > 0) return `${hrs}hr ${mins}m ${secs}s`;
+        if (mins > 0) return `${mins}m ${secs}s`;
+        return `${secs}s`;
+    };
 
     // Sync bookmark status from user profile if available
     useEffect(() => {
@@ -263,6 +275,9 @@ function IDE({ question, onBack }) {
     // This strictly avoids wiping code or displacing the cursor while typing!
     useEffect(() => {
         if (lastLoadedQuestionIdRef.current !== qIdentifier || lastLoadedLangRef.current !== language) {
+            if (lastLoadedQuestionIdRef.current !== qIdentifier) {
+                questionStartTimeRef.current = Date.now();
+            }
             lastLoadedQuestionIdRef.current = qIdentifier;
             lastLoadedLangRef.current = language;
             const freshTempl = generateLeetCodeTemplate(language, question);
@@ -398,17 +413,23 @@ function IDE({ question, onBack }) {
             }
 
             const data = await res.json();
-            setSubmissionResult(data);
+            const elapsedSeconds = Math.max(1, Math.round((Date.now() - questionStartTimeRef.current) / 1000));
+            setSubmissionResult({
+                ...data,
+                timeTaken: elapsedSeconds
+            });
             if (data.userRecorded && refreshUser) {
                 refreshUser();
             }
         } catch (err) {
+            const elapsedSeconds = Math.max(1, Math.round((Date.now() - questionStartTimeRef.current) / 1000));
             setSubmissionResult({
                 status: 'Submission Error',
                 passed: false,
                 passedCount: 0,
                 totalCount: testCases.length,
                 duration: 0,
+                timeTaken: elapsedSeconds,
                 error: err.message || 'Unable to connect to Sarathi submission service.'
             });
         } finally {
@@ -750,7 +771,7 @@ function IDE({ question, onBack }) {
                                                 {submissionResult.passedCount} / {submissionResult.totalCount} testcases passed
                                             </span>
                                             <span className="lc-time-taken">
-                                                Time taken: 1hr 27m 49s
+                                                Time taken: {formatTimeTaken(submissionResult.timeTaken)}
                                             </span>
                                         </div>
                                         <div className="lc-result-actions">
