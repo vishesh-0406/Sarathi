@@ -15,7 +15,7 @@ const userSchema = new mongoose.Schema({
         lowercase: true,
         trim: true,
         match: [
-            /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
+            /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i,
             'Please provide a valid email address'
         ]
     },
@@ -30,10 +30,16 @@ const userSchema = new mongoose.Schema({
         default: 'Amazon',
         trim: true
     },
+    role: {
+        type: String,
+        enum: ['user', 'admin'],
+        default: 'user'
+    },
     isEmailVerified: {
         type: Boolean,
         default: false
     },
+    // OTP fields store a SHA-256 hash, never the raw code
     emailVerificationOtp: {
         type: String,
         select: false
@@ -42,11 +48,29 @@ const userSchema = new mongoose.Schema({
         type: Date,
         select: false
     },
+    otpAttempts: {
+        type: Number,
+        default: 0,
+        select: false
+    },
+    otpLastSentAt: {
+        type: Date,
+        select: false
+    },
     resetPasswordOtp: {
         type: String,
         select: false
     },
     resetPasswordExpires: {
+        type: Date,
+        select: false
+    },
+    resetOtpAttempts: {
+        type: Number,
+        default: 0,
+        select: false
+    },
+    resetOtpLastSentAt: {
         type: Date,
         select: false
     },
@@ -102,6 +126,16 @@ const userSchema = new mongoose.Schema({
             default: Date.now
         }
     }],
+    // The mock test currently in progress: the server decides which questions are graded
+    activeMockSession: {
+        questionIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Question' }],
+        company: String,
+        roundNumber: Number,
+        roundTitle: String,
+        isComprehensive: Boolean,
+        durationMinutes: Number,
+        startedAt: Date
+    },
     // Mock Test Assessments & Diagnostic Reports
     mockTestReports: [{
         company: { type: String, required: true },

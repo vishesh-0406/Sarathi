@@ -1,5 +1,6 @@
 const Question = require('../models/Question');
 const COMPANY_ROUNDS_CONFIG = require('../config/companyRoundsConfig');
+const { escapeRegex } = require('../utils/security');
 
 // Official hiring stage definitions fallback
 const COMPANY_ROUND_SCHEMAS = {
@@ -197,6 +198,16 @@ function generateActivityHeatmap(user) {
         });
     }
 
+    // 3. Each completed mock test counts as one activity
+    if (Array.isArray(user.mockTestReports)) {
+        user.mockTestReports.forEach(report => {
+            if (report.completedAt) {
+                const dateStr = new Date(report.completedAt).toISOString().split('T')[0];
+                activityMap[dateStr] = (activityMap[dateStr] || 0) + 1;
+            }
+        });
+    }
+
     // Rolling 28 weeks (196 days) ending on the current day
     const numDays = 196;
     const now = new Date();
@@ -297,7 +308,7 @@ async function computeRoundClearanceProbabilities(targetCompany, solvedDocList, 
 
     // Fetch all questions for this company to partition them accurately by round
     const allCompanyQuestions = await Question.find({
-        company: new RegExp(`^${targetCompany}$`, 'i')
+        company: new RegExp(`^${escapeRegex(targetCompany)}$`, 'i')
     }).sort({ difficulty: 1, title: 1 }).lean();
 
     const assignedQuestions = new Set();
@@ -581,7 +592,7 @@ async function computeReadinessMetrics(user) {
 
     // 8. Next 3 High-Impact Recommended Questions
     const queryFilter = {
-        company: new RegExp(`^${targetCompany}$`, 'i'),
+        company: new RegExp(`^${escapeRegex(targetCompany)}$`, 'i'),
         _id: { $nin: solvedDocList.map(q => q._id) }
     };
 

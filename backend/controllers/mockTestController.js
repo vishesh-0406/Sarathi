@@ -4,6 +4,15 @@ const COMPANY_ROUNDS_CONFIG = require('../config/companyRoundsConfig');
 
 const codeExecutionService = require('../services/codeExecutionService');
 const { getHiddenTestCases, detectHardcodedSolution } = require('../services/hiddenTestCasesService');
+const { escapeRegex, errorDetail } = require('../utils/security');
+
+// Grace period for network latency / auto-submit after the timer hits zero
+const SUBMIT_GRACE_SECONDS = 120;
+
+const resolveCompanyName = (name) => {
+    const wanted = String(name || '').trim().toLowerCase();
+    return Object.keys(COMPANY_ROUNDS_CONFIG).find(key => key.toLowerCase() === wanted) || null;
+};
 
 /**
  * Helper to normalize option letters (A, B, C, D)
@@ -72,13 +81,23 @@ function isUntouchedBoilerplate(code, language) {
  */
 const startMockTest = async (req, res) => {
     try {
-        const { company = 'Amazon', roundNumber = 1, isComprehensive = false } = req.body;
+        const isComprehensive = req.body.isComprehensive === true || req.body.isComprehensive === 'true';
+        const roundNumber = Number(req.body.roundNumber) || 1;
+        const company = resolveCompanyName(req.body.company || req.user.targetCompany || 'Amazon');
+        if (!company) {
+            return res.status(404).json({ message: 'Unknown company for mock test' });
+        }
 
-        const compConfig = COMPANY_ROUNDS_CONFIG[company] || COMPANY_ROUNDS_CONFIG['Amazon'];
+        const compConfig = COMPANY_ROUNDS_CONFIG[company];
         const rounds = compConfig?.rounds || [];
-        const targetRound = rounds.find(r => r.roundNumber === Number(roundNumber)) || rounds[0];
+        const targetRound = rounds.find(r => r.roundNumber === roundNumber) || rounds[0];
+        const isLastRound = targetRound && targetRound === rounds[rounds.length - 1];
 
-        const allQuestions = await Question.find({ company }).lean();
+        const allQuestions = (await Question.find({ company: new RegExp(`^${escapeRegex(company)}$`, 'i') }).lean())
+            .filter(q => q.category !== 'Aptitude' || (q.options?.length >= 2 && q.correctOption));
+        if (allQuestions.length === 0) {
+            return res.status(404).json({ message: `No real interview reports for ${company} yet, so a mock test can't be built. Check back after the next data update.` });
+        }
         let questions = [];
 
         if (isComprehensive) {
@@ -122,7 +141,7 @@ const startMockTest = async (req, res) => {
             }
 
             if (roundCandidates.length < 4) {
-                const primaryCat = roundNumber === 1 ? 'Aptitude' : roundNumber === 4 ? 'Interview' : 'DSA';
+                const primaryCat = roundNumber === 1 ? 'Aptitude' : isLastRound ? 'Interview' : 'DSA';
                 const catQs = allQuestions.filter(q => q.category === primaryCat);
                 const otherQs = allQuestions.filter(q => q.category !== primaryCat);
                 roundCandidates = [...catQs, ...otherQs];
@@ -151,9 +170,8 @@ const startMockTest = async (req, res) => {
             options: q.options || [],
             constraints: q.constraints || [],
             examples: q.examples || [],
-            testCases: q.testCases?.slice(0, 3) || [],
-            starterCode: q.starterCode,
-            topic: q.topic || (q.tags && q.tags[0]) || 'General Engineering',
+            testCases: q.category === 'DSA' ? (q.testCases || []) : [],
+            topic: q.topic || 'General Engineering',
             round: q.round,
             recollectionType: q.recollectionType || 'original',
             isNovel: Boolean(q.isNovel),
@@ -167,11 +185,24 @@ const startMockTest = async (req, res) => {
             ? `Full ${company} Comprehensive Campus Drive Simulation` 
             : targetRound?.name || targetRound?.roundTitle || `Round ${roundNumber} Mock Assessment`;
 
+        // Remember exactly which questions were handed out; only these are graded on submit
+        await User.updateOne({ _id: req.user._id }, {
+            activeMockSession: {
+                questionIds: sanitizedQuestions.map(q => q._id),
+                company,
+                roundNumber: isComprehensive ? 0 : roundNumber,
+                roundTitle: resolvedRoundTitle,
+                isComprehensive,
+                durationMinutes,
+                startedAt: new Date()
+            }
+        });
+
         res.json({
             success: true,
             testSession: {
                 company,
-                roundNumber: isComprehensive ? 0 : Number(roundNumber),
+                roundNumber: isComprehensive ? 0 : roundNumber,
                 roundTitle: resolvedRoundTitle,
                 isComprehensive: Boolean(isComprehensive),
                 durationMinutes,
@@ -181,7 +212,7 @@ const startMockTest = async (req, res) => {
         });
     } catch (error) {
         console.error('Error starting mock test:', error);
-        res.status(500).json({ message: 'Failed to initialize mock test session', error: error.message });
+        res.status(500).json({ message: 'Failed to initialize mock test session', error: errorDetail(error) });
     }
 };
 
@@ -192,27 +223,32 @@ const startMockTest = async (req, res) => {
  */
 const submitMockTest = async (req, res) => {
     try {
-        const {
-            company = 'Amazon',
-            roundNumber = 1,
-            roundTitle = 'Mock Assessment',
-            isComprehensive = false,
-            answers = {}, // { [questionId]: { selectedOption, codeAnswer, responseText } }
-            timeSpentSeconds = 600
-        } = req.body;
+        const answers = (req.body.answers && typeof req.body.answers === 'object') ? req.body.answers : {};
 
         const user = await User.findById(req.user._id);
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }
 
-        const questionIds = Object.keys(answers);
-        const realQuestions = await Question.find({ _id: { $in: questionIds } }).lean();
-        const questionMap = new Map(realQuestions.map(q => [q._id.toString(), q]));
+        const session = user.activeMockSession;
+        if (!session || !session.startedAt || !session.questionIds?.length) {
+            return res.status(400).json({ message: 'No active mock test. Please start a new test.' });
+        }
 
-        let totalQuestions = realQuestions.length;
+        const elapsedSeconds = Math.round((Date.now() - new Date(session.startedAt).getTime()) / 1000);
+        const allowedSeconds = (session.durationMinutes || 30) * 60 + SUBMIT_GRACE_SECONDS;
+        const isLate = elapsedSeconds > allowedSeconds;
+
+        const { company, roundNumber, roundTitle, isComprehensive } = session;
+        const questionIds = session.questionIds.map(id => id.toString());
+        const fetched = await Question.find({ _id: { $in: questionIds } }).select('+hiddenTestCases').lean();
+        const byId = new Map(fetched.map(q => [q._id.toString(), q]));
+        // Keep the order the questions were served in; every served question counts, answered or not
+        const realQuestions = questionIds.map(id => byId.get(id)).filter(Boolean);
+
+        const totalQuestions = realQuestions.length;
         if (totalQuestions === 0) {
-            return res.status(400).json({ message: 'No answered questions provided for evaluation' });
+            return res.status(400).json({ message: 'The questions in this test are no longer available.' });
         }
 
         let correctCount = 0;
@@ -222,7 +258,7 @@ const submitMockTest = async (req, res) => {
         for (const q of realQuestions) {
             const qIdStr = q._id.toString();
             const userSubmission = answers[qIdStr] || {};
-            const topic = q.topic || (q.tags && q.tags[0]) || q.category || 'Problem Solving';
+            const topic = q.topic || q.category || 'Problem Solving';
 
             if (!topicStats[topic]) {
                 topicStats[topic] = { total: 0, correct: 0 };
@@ -275,42 +311,27 @@ const submitMockTest = async (req, res) => {
                         }));
                         const allTestCases = [...sampleCases, ...hiddenCases];
 
-                        if (allTestCases.length > 0) {
-                            let passedCount = 0;
-                            let allPassed = true;
-                            let failureMsg = '';
+                        const gradableCases = allTestCases.filter(tc => String(tc.output).trim());
+                        const rejection = codeExecutionService.validateSubmission(rawCode, gradableCases);
 
-                            for (let tcIdx = 0; tcIdx < allTestCases.length; tcIdx++) {
-                                const tc = allTestCases[tcIdx];
-                                try {
-                                    const execRes = await codeExecutionService.execute(language, rawCode, tc.input || '', tc.output || '');
-                                    if (execRes.passed) {
-                                        passedCount++;
-                                    } else {
-                                        allPassed = false;
-                                        const caseType = tc.isHidden
-                                            ? `Hidden Testcase #${tcIdx - sampleCases.length + 1}`
-                                            : `Sample Testcase #${tcIdx + 1}`;
-                                        const shortErr = execRes.error ? execRes.error.split('\n')[0].replace(/^Traceback.*$/i, '').trim().slice(0, 50) : '';
-                                        const mismatch = execRes.output !== undefined
-                                            ? `Output: "${String(execRes.output).slice(0, 15)}", Expected: "${String(tc.output).slice(0, 15)}"`
-                                            : '';
-                                        failureMsg = `Failed on ${caseType} (${execRes.status || 'Wrong Answer'}${mismatch ? ' • ' + mismatch : ''}${shortErr ? ' • ' + shortErr : ''})`;
-                                        break;
-                                    }
-                                } catch (err) {
-                                    allPassed = false;
-                                    failureMsg = `Execution Error on Testcase #${tcIdx + 1}: ${err.message.slice(0, 40)}`;
-                                    break;
-                                }
-                            }
+                        if (rejection) {
+                            isCorrect = false;
+                            userAnswerText = rejection;
+                        } else if (gradableCases.length > 0) {
+                            const batch = await codeExecutionService.executeBatch(language, rawCode, gradableCases);
+                            const failedIdx = (batch.cases || []).findIndex(c => !c.passed);
 
-                            if (allPassed) {
+                            if (failedIdx === -1 && batch.passedCount === gradableCases.length) {
                                 isCorrect = true;
-                                userAnswerText = `Passed All ${allTestCases.length} Test Cases (${sampleCases.length} Sample + ${hiddenCases.length} Hidden) • ${language.toUpperCase()}`;
+                                userAnswerText = `Passed all ${gradableCases.length} test cases (${sampleCases.length} sample + ${hiddenCases.length} hidden) • ${language.toUpperCase()}`;
                             } else {
                                 isCorrect = false;
-                                userAnswerText = failureMsg || `Failed ${allTestCases.length - passedCount} of ${allTestCases.length} testcases`;
+                                const failed = batch.cases?.[failedIdx] || {};
+                                const caseLabel = gradableCases[failedIdx]?.isHidden
+                                    ? `hidden test case #${failedIdx - sampleCases.length + 1}`
+                                    : `sample test case #${failedIdx + 1}`;
+                                const shortErr = failed.error ? String(failed.error).split('\n')[0].slice(0, 80) : '';
+                                userAnswerText = `Failed on ${caseLabel} (${failed.status || batch.status || 'Wrong Answer'}${shortErr ? ' • ' + shortErr : ''})`;
                             }
                         } else {
                             isCorrect = false;
@@ -319,9 +340,10 @@ const submitMockTest = async (req, res) => {
                     }
                 }
 
-                const totalCasesCount = (q.testCases?.length || 0) + (getHiddenTestCases(q)?.length || 0);
+                const hiddenCount = getHiddenTestCases(q).length;
+                const totalCasesCount = (q.testCases?.length || 0) + hiddenCount;
                 if (totalCasesCount > 0) {
-                    correctOptionText = `All ${totalCasesCount} Test Cases Passed (${q.testCases?.length || 0} Sample + ${getHiddenTestCases(q)?.length || 0} Hidden)`;
+                    correctOptionText = `All ${totalCasesCount} test cases pass (${q.testCases?.length || 0} sample + ${hiddenCount} hidden)`;
                 }
             } else if (q.category === 'Interview') {
                 const text = (userSubmission.responseText || '').trim();
@@ -378,17 +400,20 @@ const submitMockTest = async (req, res) => {
                 sourceUrl: q.sourceUrl || null
             });
 
-            // Record quiz attempt to universal activity log so heatmap auto-updates!
-            user.quizAttempts.push({
-                questionId: q._id,
-                selectedOption: userAnswerText,
-                isCorrect,
-                attemptedAt: new Date()
-            });
+            // Only MCQs feed quiz accuracy; the whole test is logged as one activity via mockTestReports
+            if (q.category === 'Aptitude') {
+                user.quizAttempts.push({
+                    questionId: q._id,
+                    selectedOption: normalizeLetter(userSubmission.selectedOption) || 'Unanswered',
+                    isCorrect,
+                    attemptedAt: new Date()
+                });
+            }
         }
 
+        // Submissions after the timer (plus grace) are recorded but cannot pass
         const score = Math.round((correctCount / totalQuestions) * 100);
-        const passed = score >= 70;
+        const passed = score >= 70 && !isLate;
 
         // Categorize into Strong Zones vs Weak Zones
         const strongZones = [];
@@ -403,17 +428,11 @@ const submitMockTest = async (req, res) => {
             }
         });
 
-        // Ensure at least one indicator if list is empty
-        if (strongZones.length === 0 && score > 40) {
-            strongZones.push('Analytical Tenacity & Code Structuring');
-        }
-        if (weakZones.length === 0 && score < 100) {
-            weakZones.push('Advanced Time-Complexity Optimization');
-        }
-
         // Determine Verdict
         let verdict = 'Moderate — Targeted Practice Required';
-        if (score >= 85) {
+        if (isLate) {
+            verdict = 'Submitted after the time limit — not counted as a pass';
+        } else if (score >= 85) {
             verdict = '🎯 Placement Ready — High Probability of Round Clearance';
         } else if (score >= 70) {
             verdict = '✅ Clearance Likely — Solid Performance';
@@ -426,10 +445,7 @@ const submitMockTest = async (req, res) => {
         if (weakZones.length > 0) {
             remediationQuestions = await Question.find({
                 company,
-                $or: [
-                    { topic: { $in: weakZones } },
-                    { tags: { $in: weakZones } }
-                ],
+                topic: { $in: weakZones },
                 _id: { $nin: questionIds }
             }).limit(3);
         }
@@ -443,14 +459,14 @@ const submitMockTest = async (req, res) => {
 
         const reportDoc = {
             company,
-            roundNumber: Number(roundNumber),
+            roundNumber: Number(roundNumber) || 0,
             roundTitle,
             isComprehensive: Boolean(isComprehensive),
             score,
             passed,
             totalQuestions,
             correctCount,
-            timeSpentSeconds: Number(timeSpentSeconds),
+            timeSpentSeconds: Math.min(elapsedSeconds, allowedSeconds),
             strongZones,
             weakZones,
             verdict,
@@ -459,6 +475,7 @@ const submitMockTest = async (req, res) => {
         };
 
         user.mockTestReports.push(reportDoc);
+        user.activeMockSession = undefined;
         await user.save();
 
         res.json({
@@ -477,7 +494,7 @@ const submitMockTest = async (req, res) => {
         });
     } catch (error) {
         console.error('Error submitting mock test:', error);
-        res.status(500).json({ message: 'Failed to evaluate mock test', error: error.message });
+        res.status(500).json({ message: 'Failed to evaluate mock test', error: errorDetail(error) });
     }
 };
 
@@ -502,30 +519,42 @@ const getMockTestReports = async (req, res) => {
         });
     } catch (error) {
         console.error('Error fetching mock test reports:', error);
-        res.status(500).json({ message: 'Failed to retrieve reports', error: error.message });
+        res.status(500).json({ message: 'Failed to retrieve reports', error: errorDetail(error) });
     }
 };
 
 /**
  * @desc    Complete Day 1 Onboarding & Lock in Target Company
- * @route   POST /api/user/onboarding
+ * @route   POST /api/user/mock-test/onboarding
  * @access  Private
  */
 const completeOnboarding = async (req, res) => {
     try {
-        const { targetCompany = 'Amazon', targetPlacementDate } = req.body;
+        const { targetPlacementDate } = req.body;
+        const targetCompany = resolveCompanyName(req.body.targetCompany);
+        if (!targetCompany) {
+            return res.status(400).json({ message: 'Please choose one of the supported companies' });
+        }
+
+        let placementDate = null;
+        if (targetPlacementDate) {
+            placementDate = new Date(targetPlacementDate);
+            if (Number.isNaN(placementDate.getTime()) || placementDate.getTime() < Date.now() - 86400000) {
+                return res.status(400).json({ message: 'Placement date must be a valid future date' });
+            }
+        }
 
         const user = await User.findById(req.user._id);
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }
 
-        user.targetCompany = targetCompany.trim();
+        user.targetCompany = targetCompany;
         user.hasCompletedOnboarding = true;
         user.onboardedAt = new Date();
 
-        if (targetPlacementDate) {
-            user.targetPlacementDate = new Date(targetPlacementDate);
+        if (placementDate) {
+            user.targetPlacementDate = placementDate;
         } else if (!user.targetPlacementDate) {
             user.targetPlacementDate = new Date(Date.now() + 45 * 24 * 60 * 60 * 1000);
         }
@@ -536,7 +565,7 @@ const completeOnboarding = async (req, res) => {
             success: true,
             message: `Onboarding completed! Initialized Day 1 roadmap for ${user.targetCompany}.`,
             user: {
-                id: user._id,
+                _id: user._id,
                 name: user.name,
                 email: user.email,
                 targetCompany: user.targetCompany,
@@ -547,7 +576,7 @@ const completeOnboarding = async (req, res) => {
         });
     } catch (error) {
         console.error('Error completing onboarding:', error);
-        res.status(500).json({ message: 'Failed to complete onboarding', error: error.message });
+        res.status(500).json({ message: 'Failed to complete onboarding', error: errorDetail(error) });
     }
 };
 

@@ -6,9 +6,17 @@ const questionSchema = new mongoose.Schema({
         required: true,
         trim: true
     },
+    companyType: {
+        type: String,
+        enum: ['service', 'product']
+    },
     title: {
         type: String,
         default: 'Interview Problem'
+    },
+    slug: {
+        type: String,
+        trim: true
     },
     problemStatement: {
         type: String,
@@ -29,8 +37,21 @@ const questionSchema = new mongoose.Schema({
         explanation: {
             type: String,
             default: ''
+        },
+        // The problem accepts the answer in any order (e.g. "return the groups in any order")
+        anyOrder: {
+            type: Boolean,
+            default: false
         }
     }],
+    // Extra grading cases that are never sent to the browser
+    hiddenTestCases: {
+        type: [{
+            input: { type: String, default: '' },
+            output: { type: String, default: '' }
+        }],
+        select: false
+    },
     recollectionType: {
         type: String,
         enum: ['original', 'randomised', 'constraint'],
@@ -90,6 +111,7 @@ const questionSchema = new mongoose.Schema({
         },
         problemName: String,
         problemUrl: String,
+        slug: String,
         similarityScore: Number,
         isPremium: {
             type: Boolean,
@@ -102,8 +124,33 @@ const questionSchema = new mongoose.Schema({
     },
     novelDescription: {
         type: String
+    },
+    // Where this record came from: hand-curated seed data, a moderated user submission,
+    // or the automated ETL pipeline (which always stores a verifiable sourceUrl)
+    dataOrigin: {
+        type: String,
+        enum: ['curated', 'community', 'pipeline'],
+        default: 'curated'
+    },
+    // For pipeline questions: the real posts this question was reported in
+    provenance: {
+        reportCount: Number,
+        sources: [{
+            _id: false,
+            platform: String,
+            url: String,
+            postedAt: Date,
+            postTitle: String
+        }],
+        extractedBy: String,
+        confidence: Number,
+        detailLevel: { type: String, enum: ['full_statement', 'summary', 'mention'] },
+        role: String,
+        hiringType: String
     }
 }, { timestamps: true });
+
+questionSchema.index({ company: 1, category: 1 });
 
 const Question = mongoose.model('Question', questionSchema);
 

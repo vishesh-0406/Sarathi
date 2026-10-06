@@ -1,10 +1,16 @@
 const nodemailer = require('nodemailer');
+const { escapeHtml } = require('../utils/security');
 
 class EmailService {
     constructor() {
         this.transporter = null;
         this.isTestAccount = false;
-        this.initPromise = this.initializeTransporter();
+        this.initPromise = null; // created lazily on first send
+    }
+
+    ready() {
+        if (!this.initPromise) this.initPromise = this.initializeTransporter();
+        return this.initPromise;
     }
 
     async initializeTransporter() {
@@ -64,7 +70,8 @@ class EmailService {
      * @param {string} name - Candidate's full name
      */
     async sendVerificationEmail(toEmail, otp, name = 'Candidate') {
-        await this.initPromise;
+        await this.ready();
+        name = escapeHtml(name);
 
         const senderAddress = process.env.EMAIL_FROM || process.env.EMAIL_USER || '"Sarathi Placement Intelligence" <no-reply@sarathi.dev>';
 
@@ -120,7 +127,7 @@ class EmailService {
         `;
 
         if (!this.transporter) {
-            console.warn(`[EMAIL SERVICE] Transporter unavailable. Verification code for ${toEmail}: ${otp}`);
+            console.warn(`[EMAIL SERVICE] Transporter unavailable. Could not send verification code to ${toEmail}.`);
             return { success: false, reason: 'Transporter not ready' };
         }
 
@@ -163,7 +170,8 @@ class EmailService {
      * @param {string} name - Candidate's name
      */
     async sendPasswordResetEmail(toEmail, otp, name = 'Candidate') {
-        await this.initPromise;
+        await this.ready();
+        name = escapeHtml(name);
 
         const senderAddress = process.env.EMAIL_FROM || process.env.EMAIL_USER || '"Sarathi Placement Security" <no-reply@sarathi.dev>';
 
@@ -219,7 +227,7 @@ class EmailService {
         `;
 
         if (!this.transporter) {
-            console.warn(`[EMAIL SERVICE] Transporter unavailable. Password reset code for ${toEmail}: ${otp}`);
+            console.warn(`[EMAIL SERVICE] Transporter unavailable. Could not send password reset code to ${toEmail}.`);
             return { success: false, reason: 'Transporter not ready' };
         }
 

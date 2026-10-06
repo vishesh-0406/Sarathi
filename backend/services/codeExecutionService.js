@@ -2,17 +2,72 @@ const { exec, execFile } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const crypto = require('crypto');
+
+// Only these variables reach user programs, so secrets in backend/.env
+// (JWT_SECRET, MONGO_URI, SMTP credentials) are never visible to submitted code.
+const CHILD_ENV_WHITELIST = new Set([
+    'PATH', 'PATHEXT', 'SYSTEMROOT', 'WINDIR', 'COMSPEC', 'TEMP', 'TMP', 'TMPDIR',
+    'HOME', 'USERPROFILE', 'JAVA_HOME', 'LANG', 'LC_ALL',
+    'NUMBER_OF_PROCESSORS', 'PROCESSOR_ARCHITECTURE'
+]);
+
+const DEFAULT_MINGW_BIN = 'C:\\Program Files\\CodeBlocks\\MinGW\\bin';
 
 /**
- * Sandboxed Code Execution Service for Sarathi
- * Enforces execution timeout, memory safety, process isolation,
- * and invisible LeetCode-style class/function test harness execution.
- * Authentically supports TreeNode, ListNode, arrays, strings, and primitives.
+ * Local code execution service for Sarathi.
+ * Runs submissions as child processes with a timeout, an output cap and a
+ * stripped environment, wrapping LeetCode-style class/function solutions in a
+ * test harness (TreeNode, ListNode, arrays, strings, primitives).
+ *
+ * NOTE: this is NOT a security sandbox. Child processes run as the server's
+ * OS user and can touch the filesystem and network. For any public deployment,
+ * run this service inside a locked-down container (no network, read-only FS,
+ * CPU/memory limits) or delegate to an isolated judge such as Judge0 / Piston.
  */
 class CodeExecutionService {
     constructor() {
         this.timeoutMs = 4500; // 4.5 second hard timeout for TLE detection
         this.maxBuffer = 1024 * 1024 * 2; // 2MB stdout/stderr buffer cap
+        this.maxCodeLength = 50000;
+        this.maxCases = 30;
+    }
+
+    childEnv(extraPathDir) {
+        const env = { PYTHONIOENCODING: 'utf-8' };
+        for (const key of Object.keys(process.env)) {
+            if (CHILD_ENV_WHITELIST.has(key.toUpperCase())) env[key] = process.env[key];
+        }
+        if (extraPathDir) {
+            const pathKey = Object.keys(env).find(k => k.toUpperCase() === 'PATH') || 'PATH';
+            env[pathKey] = extraPathDir + path.delimiter + (env[pathKey] || '');
+        }
+        return env;
+    }
+
+    resolveGxx() {
+        if (process.env.GXX_PATH) {
+            return { gxx: process.env.GXX_PATH, binDir: path.dirname(process.env.GXX_PATH) };
+        }
+        const mingwGxx = path.join(DEFAULT_MINGW_BIN, 'g++.exe');
+        if (fs.existsSync(mingwGxx)) {
+            return { gxx: mingwGxx, binDir: DEFAULT_MINGW_BIN };
+        }
+        return { gxx: 'g++', binDir: null }; // rely on PATH
+    }
+
+    // Rejects payloads the harness cannot safely handle
+    validateSubmission(code, cases = []) {
+        if (code.length > this.maxCodeLength) {
+            return `Code is too long (max ${this.maxCodeLength} characters).`;
+        }
+        if (code.includes('SARATHI_CASE')) {
+            return 'The identifier "SARATHI_CASE" is reserved by the test harness.';
+        }
+        if (cases.length > this.maxCases) {
+            return `Too many test cases (max ${this.maxCases}).`;
+        }
+        return null;
     }
 
     /**
@@ -61,6 +116,7 @@ class CodeExecutionService {
         if (!Array.isArray(cases) || cases.length === 0) {
             cases = [{ input: '', output: '' }];
         }
+        cases = cases.map(c => ({ input: String(c?.input ?? ''), output: String(c?.output ?? ''), anyOrder: Boolean(c?.anyOrder) }));
         if (cases.length === 1) {
             const single = await this.execute(language, code, cases[0].input, cases[0].output);
             return {
@@ -104,6 +160,7 @@ class CodeExecutionService {
 
     executeBatchJava(code, cases) {
         return new Promise((resolve) => {
+            const marker = crypto.randomBytes(8).toString('hex');
             const uniqueId = `sarathi_jbatch_${Date.now()}_${Math.random().toString(36).substring(7)}`;
             const tmpDir = path.join(os.tmpdir(), uniqueId);
             fs.mkdirSync(tmpDir, { recursive: true });
@@ -198,10 +255,10 @@ public class Main {
                         }
                     }
                     if (target == null) {
-                        System.out.println("---SARATHI_CASE_START:" + caseIdx + "---");
+                        System.out.println("---SARATHI_CASE_${marker}_START:" + caseIdx + "---");
                         System.out.println("STATUS:RUNTIME_ERROR");
                         System.out.println("ERROR:No viable method found matching " + pCount + " parameters");
-                        System.out.println("---SARATHI_CASE_END:" + caseIdx + "---");
+                        System.out.println("---SARATHI_CASE_${marker}_END:" + caseIdx + "---");
                         continue;
                     }
                     target.setAccessible(true);
@@ -252,26 +309,26 @@ public class Main {
                             outStr = res.toString();
                         }
                     }
-                    System.out.println("---SARATHI_CASE_START:" + caseIdx + "---");
+                    System.out.println("---SARATHI_CASE_${marker}_START:" + caseIdx + "---");
                     System.out.println("STATUS:OK");
                     System.out.println("DURATION:" + (tEnd - tStart));
                     System.out.println("OUTPUT:" + outStr);
-                    System.out.println("---SARATHI_CASE_END:" + caseIdx + "---");
+                    System.out.println("---SARATHI_CASE_${marker}_END:" + caseIdx + "---");
                 } catch (InvocationTargetException ite) {
                     long tEnd = System.currentTimeMillis();
                     Throwable cause = ite.getCause() != null ? ite.getCause() : ite;
-                    System.out.println("---SARATHI_CASE_START:" + caseIdx + "---");
+                    System.out.println("---SARATHI_CASE_${marker}_START:" + caseIdx + "---");
                     System.out.println("STATUS:RUNTIME_ERROR");
                     System.out.println("DURATION:" + (tEnd - tStart));
                     System.out.println("ERROR:" + cause.toString());
-                    System.out.println("---SARATHI_CASE_END:" + caseIdx + "---");
+                    System.out.println("---SARATHI_CASE_${marker}_END:" + caseIdx + "---");
                 } catch (Exception ex) {
                     long tEnd = System.currentTimeMillis();
-                    System.out.println("---SARATHI_CASE_START:" + caseIdx + "---");
+                    System.out.println("---SARATHI_CASE_${marker}_START:" + caseIdx + "---");
                     System.out.println("STATUS:RUNTIME_ERROR");
                     System.out.println("DURATION:" + (tEnd - tStart));
                     System.out.println("ERROR:" + ex.toString());
-                    System.out.println("---SARATHI_CASE_END:" + caseIdx + "---");
+                    System.out.println("---SARATHI_CASE_${marker}_END:" + caseIdx + "---");
                 }
             }
         } catch (Exception e) {
@@ -483,7 +540,7 @@ public class Main {
             fs.writeFileSync(javaFile, finalCode, 'utf-8');
             const startTime = Date.now();
 
-            exec(`javac "${javaFile}"`, { timeout: 8000, maxBuffer: this.maxBuffer }, (compileErr, compOut, compErr) => {
+            exec(`javac "${javaFile}"`, { timeout: 8000, maxBuffer: this.maxBuffer, env: this.childEnv() }, (compileErr, compOut, compErr) => {
                 if (compileErr) {
                     const duration = Date.now() - startTime;
                     this.cleanupDir(tmpDir);
@@ -506,12 +563,12 @@ public class Main {
                     });
                 }
 
-                exec(`java -cp "${tmpDir}" Main`, { timeout: 6000, maxBuffer: this.maxBuffer }, (runErr, stdout, stderr) => {
+                exec(`java -cp "${tmpDir}" Main`, { timeout: 6000, maxBuffer: this.maxBuffer, env: this.childEnv() }, (runErr, stdout, stderr) => {
                     const totalDuration = Date.now() - startTime;
                     this.cleanupDir(tmpDir);
 
                     const outText = stdout || '';
-                    const caseRegex = /---SARATHI_CASE_START:(\d+)---([\s\S]*?)---SARATHI_CASE_END:\1---/g;
+                    const caseRegex = new RegExp(`---SARATHI_CASE_${marker}_START:(\\d+)---([\\s\\S]*?)---SARATHI_CASE_${marker}_END:\\1---`, 'g');
                     const caseResultsMap = {};
                     let match;
 
@@ -547,23 +604,16 @@ public class Main {
 
                         if (parsed.status === 'RUNTIME_ERROR') {
                             caseStatus = 'Runtime Error';
-                        } else if (normOut === normExp || normOut.toLowerCase() === normExp.toLowerCase() || unquote(normOut) === unquote(normExp)) {
+                        } else if (!normExp) {
+                            caseStatus = 'Executed';
+                        } else if (this.outputsMatch(actualOut, expectedOut, tc.anyOrder)) {
                             passed = true;
                             caseStatus = 'Accepted';
-                        } else {
-                            try {
-                                const jOut = JSON.parse(normOut.toLowerCase());
-                                const jExp = JSON.parse(normExp.toLowerCase());
-                                if (JSON.stringify(jOut) === JSON.stringify(jExp)) {
-                                    passed = true;
-                                    caseStatus = 'Accepted';
-                                }
-                            } catch (e) {}
                         }
 
                         if (passed) {
                             passedCount++;
-                        } else {
+                        } else if (caseStatus !== 'Executed') {
                             if (caseStatus === 'Runtime Error' && overallStatus !== 'Compilation Error') {
                                 overallStatus = 'Runtime Error';
                             } else if (overallStatus === 'Accepted') {
@@ -597,6 +647,7 @@ public class Main {
 
     executeBatchPython(code, cases) {
         return new Promise((resolve) => {
+            const marker = crypto.randomBytes(8).toString('hex');
             const uniqueId = `sarathi_pybatch_${Date.now()}_${Math.random().toString(36).substring(7)}`;
             const tmpFile = path.join(os.tmpdir(), `${uniqueId}.py`);
 
@@ -749,10 +800,10 @@ if __name__ == "__main__":
                     break
 
         if not __func:
-            print(f"---SARATHI_CASE_START:{__idx}---")
+            print(f"---SARATHI_CASE_${marker}_START:{__idx}---")
             print("STATUS:RUNTIME_ERROR")
             print("ERROR:No executable solution function found")
-            print(f"---SARATHI_CASE_END:{__idx}---")
+            print(f"---SARATHI_CASE_${marker}_END:{__idx}---")
             continue
 
         try:
@@ -772,29 +823,29 @@ if __name__ == "__main__":
             __res = __func(*__args)
             __dur = int((time.perf_counter() - __t0) * 1000)
             __out = __serialize_res(__res)
-            print(f"---SARATHI_CASE_START:{__idx}---")
+            print(f"---SARATHI_CASE_${marker}_START:{__idx}---")
             print("STATUS:OK")
             print(f"DURATION:{__dur}")
             print(f"OUTPUT:{__out}")
-            print(f"---SARATHI_CASE_END:{__idx}---")
+            print(f"---SARATHI_CASE_${marker}_END:{__idx}---")
         except Exception as __ex:
             __dur = int((time.perf_counter() - __t0) * 1000)
-            print(f"---SARATHI_CASE_START:{__idx}---")
+            print(f"---SARATHI_CASE_${marker}_START:{__idx}---")
             print("STATUS:RUNTIME_ERROR")
             print(f"DURATION:{__dur}")
             print(f"ERROR:{str(__ex)}")
-            print(f"---SARATHI_CASE_END:{__idx}---")
+            print(f"---SARATHI_CASE_${marker}_END:{__idx}---")
 `;
 
             fs.writeFileSync(tmpFile, finalCode, 'utf-8');
             const startTime = Date.now();
 
-            exec(`python "${tmpFile}"`, { timeout: 4500, maxBuffer: this.maxBuffer }, (err, stdout, stderr) => {
+            exec(`python "${tmpFile}"`, { timeout: 4500, maxBuffer: this.maxBuffer, env: this.childEnv() }, (err, stdout, stderr) => {
                 const totalDuration = Date.now() - startTime;
                 try { fs.unlinkSync(tmpFile); } catch (e) {}
 
                 const outText = stdout || '';
-                const caseRegex = /---SARATHI_CASE_START:(\d+)---([\s\S]*?)---SARATHI_CASE_END:\1---/g;
+                const caseRegex = new RegExp(`---SARATHI_CASE_${marker}_START:(\\d+)---([\\s\\S]*?)---SARATHI_CASE_${marker}_END:\\1---`, 'g');
                 const caseResultsMap = {};
                 let match;
 
@@ -830,23 +881,16 @@ if __name__ == "__main__":
 
                     if (parsed.status === 'RUNTIME_ERROR') {
                         caseStatus = 'Runtime Error';
-                    } else if (normOut === normExp || normOut.toLowerCase() === normExp.toLowerCase() || unquote(normOut) === unquote(normExp)) {
+                    } else if (!normExp) {
+                        caseStatus = 'Executed';
+                    } else if (this.outputsMatch(actualOut, expectedOut, tc.anyOrder)) {
                         passed = true;
                         caseStatus = 'Accepted';
-                    } else {
-                        try {
-                            const jOut = JSON.parse(normOut.toLowerCase());
-                            const jExp = JSON.parse(normExp.toLowerCase());
-                            if (JSON.stringify(jOut) === JSON.stringify(jExp)) {
-                                passed = true;
-                                caseStatus = 'Accepted';
-                            }
-                        } catch (e) {}
                     }
 
                     if (passed) {
                         passedCount++;
-                    } else {
+                    } else if (caseStatus !== 'Executed') {
                         if (caseStatus === 'Runtime Error' && overallStatus !== 'Compilation Error') {
                             overallStatus = 'Runtime Error';
                         } else if (overallStatus === 'Accepted') {
@@ -879,6 +923,7 @@ if __name__ == "__main__":
 
     executeBatchJavaScript(code, cases) {
         return new Promise((resolve) => {
+            const marker = crypto.randomBytes(8).toString('hex');
             const uniqueId = `sarathi_jsbatch_${Date.now()}_${Math.random().toString(36).substring(7)}`;
             const tmpFile = path.join(os.tmpdir(), `${uniqueId}.js`);
 
@@ -1003,10 +1048,10 @@ ${code}
             const t0 = Date.now();
 
             if (!func) {
-                console.log("---SARATHI_CASE_START:" + caseIdx + "---");
+                console.log("---SARATHI_CASE_${marker}_START:" + caseIdx + "---");
                 console.log("STATUS:RUNTIME_ERROR");
                 console.log("ERROR:No executable solution function found");
-                console.log("---SARATHI_CASE_END:" + caseIdx + "---");
+                console.log("---SARATHI_CASE_${marker}_END:" + caseIdx + "---");
                 continue;
             }
 
@@ -1056,18 +1101,18 @@ ${code}
                 const res = func.apply(null, args);
                 const dur = Date.now() - t0;
                 const outStr = __serializeRes(res);
-                console.log("---SARATHI_CASE_START:" + caseIdx + "---");
+                console.log("---SARATHI_CASE_${marker}_START:" + caseIdx + "---");
                 console.log("STATUS:OK");
                 console.log("DURATION:" + dur);
                 console.log("OUTPUT:" + outStr);
-                console.log("---SARATHI_CASE_END:" + caseIdx + "---");
+                console.log("---SARATHI_CASE_${marker}_END:" + caseIdx + "---");
             } catch (err) {
                 const dur = Date.now() - t0;
-                console.log("---SARATHI_CASE_START:" + caseIdx + "---");
+                console.log("---SARATHI_CASE_${marker}_START:" + caseIdx + "---");
                 console.log("STATUS:RUNTIME_ERROR");
                 console.log("DURATION:" + dur);
                 console.log("ERROR:" + (err.message || String(err)));
-                console.log("---SARATHI_CASE_END:" + caseIdx + "---");
+                console.log("---SARATHI_CASE_${marker}_END:" + caseIdx + "---");
             }
         }
     } catch(e) {
@@ -1079,12 +1124,12 @@ ${code}
             fs.writeFileSync(tmpFile, finalCode, 'utf-8');
             const startTime = Date.now();
 
-            exec(`node "${tmpFile}"`, { timeout: 4500, maxBuffer: this.maxBuffer }, (err, stdout, stderr) => {
+            exec(`node "${tmpFile}"`, { timeout: 4500, maxBuffer: this.maxBuffer, env: this.childEnv() }, (err, stdout, stderr) => {
                 const totalDuration = Date.now() - startTime;
                 try { fs.unlinkSync(tmpFile); } catch (e) {}
 
                 const outText = stdout || '';
-                const caseRegex = /---SARATHI_CASE_START:(\d+)---([\s\S]*?)---SARATHI_CASE_END:\1---/g;
+                const caseRegex = new RegExp(`---SARATHI_CASE_${marker}_START:(\\d+)---([\\s\\S]*?)---SARATHI_CASE_${marker}_END:\\1---`, 'g');
                 const caseResultsMap = {};
                 let match;
 
@@ -1120,23 +1165,16 @@ ${code}
 
                     if (parsed.status === 'RUNTIME_ERROR') {
                         caseStatus = 'Runtime Error';
-                    } else if (normOut === normExp || normOut.toLowerCase() === normExp.toLowerCase() || unquote(normOut) === unquote(normExp)) {
+                    } else if (!normExp) {
+                        caseStatus = 'Executed';
+                    } else if (this.outputsMatch(actualOut, expectedOut, tc.anyOrder)) {
                         passed = true;
                         caseStatus = 'Accepted';
-                    } else {
-                        try {
-                            const jOut = JSON.parse(normOut.toLowerCase());
-                            const jExp = JSON.parse(normExp.toLowerCase());
-                            if (JSON.stringify(jOut) === JSON.stringify(jExp)) {
-                                passed = true;
-                                caseStatus = 'Accepted';
-                            }
-                        } catch (e) {}
                     }
 
                     if (passed) {
                         passedCount++;
-                    } else {
+                    } else if (caseStatus !== 'Executed') {
                         if (caseStatus === 'Runtime Error' && overallStatus !== 'Compilation Error') {
                             overallStatus = 'Runtime Error';
                         } else if (overallStatus === 'Accepted') {
@@ -1183,7 +1221,7 @@ ${code}
 
             if (resCase.passed) {
                 passedCount++;
-            } else {
+            } else if (resCase.status !== 'Executed') {
                 if (resCase.status === 'Compilation Error') {
                     overallStatus = 'Compilation Error';
                 } else if (resCase.status === 'Runtime Error' && overallStatus !== 'Compilation Error') {
@@ -1410,7 +1448,10 @@ if __name__ == "__main__":
                 pass
 
         try:
-            __res = __func(*__args)
+            # Debug prints from the solution go to stderr so they never pollute the graded output
+            import contextlib
+            with contextlib.redirect_stdout(sys.stderr):
+                __res = __func(*__args)
             if __res is not None:
                 if isinstance(__res, TreeNode):
                     print(__serialize_tree(__res))
@@ -1433,7 +1474,8 @@ if __name__ == "__main__":
 
             const child = exec(`python "${tmpFile}"`, {
                 timeout: this.timeoutMs,
-                maxBuffer: this.maxBuffer
+                maxBuffer: this.maxBuffer,
+                env: this.childEnv()
             }, (error, stdout, stderr) => {
                 const duration = Date.now() - startTime;
                 try { fs.unlinkSync(tmpFile); } catch (e) {}
@@ -1453,7 +1495,7 @@ if __name__ == "__main__":
             const uniqueId = `sarathi_${Date.now()}_${Math.random().toString(36).substring(7)}`;
             const tmpFile = path.join(os.tmpdir(), `${uniqueId}.js`);
 
-            const hasMain = code.includes('readline') || code.includes('process.stdin') || code.includes('console.log(');
+            const hasMain = code.includes('readline') || code.includes('process.stdin');
             let finalCode = code;
 
             if (!hasMain && (code.includes('class Solution') || code.includes('var ') || code.includes('function ') || code.includes('const ') || code.includes('let '))) {
@@ -1622,7 +1664,11 @@ ${code}
             }
         }
 
-        const res = func(...args);
+        // Debug prints from the solution go to stderr so they never pollute the graded output
+        const __stdoutLog = console.log;
+        console.log = (...a) => process.stderr.write(a.map(String).join(' ') + '\\n');
+        let res;
+        try { res = func(...args); } finally { console.log = __stdoutLog; }
         if (res !== undefined) {
             if (res instanceof TreeNode) {
                 console.log(__serializeTree(res));
@@ -1646,7 +1692,8 @@ ${code}
 
             const child = exec(`node "${tmpFile}"`, {
                 timeout: this.timeoutMs,
-                maxBuffer: this.maxBuffer
+                maxBuffer: this.maxBuffer,
+                env: this.childEnv()
             }, (error, stdout, stderr) => {
                 const duration = Date.now() - startTime;
                 try { fs.unlinkSync(tmpFile); } catch (e) {}
@@ -2108,7 +2155,7 @@ public class Main {
             const startTime = Date.now();
 
             // Compile first
-            exec(`javac "${javaFile}"`, { timeout: 6000, maxBuffer: this.maxBuffer }, (compileErr, compOut, compErr) => {
+            exec(`javac "${javaFile}"`, { timeout: 6000, maxBuffer: this.maxBuffer, env: this.childEnv() }, (compileErr, compOut, compErr) => {
                 if (compileErr) {
                     const duration = Date.now() - startTime;
                     this.cleanupDir(tmpDir);
@@ -2124,7 +2171,8 @@ public class Main {
                 // Run compiled bytecode
                 const child = exec(`java -cp "${tmpDir}" ${className}`, {
                     timeout: this.timeoutMs,
-                    maxBuffer: this.maxBuffer
+                    maxBuffer: this.maxBuffer,
+                    env: this.childEnv()
                 }, (runErr, stdout, stderr) => {
                     const duration = Date.now() - startTime;
                     this.cleanupDir(tmpDir);
@@ -2141,9 +2189,7 @@ public class Main {
 
     executeCpp(code, input, expectedOutput) {
         return new Promise(async (resolve) => {
-            const minGwBin = 'C:\\Program Files\\CodeBlocks\\MinGW\\bin';
-            const localGxx = path.join(minGwBin, 'g++.exe');
-            const hasLocalGxx = fs.existsSync(localGxx);
+            const { gxx: localGxx, binDir } = this.resolveGxx();
 
             const hasMain = code.includes('int main(') || code.includes('void main(') || code.includes('int main (');
             let finalCode = code;
@@ -2193,7 +2239,17 @@ public class Main {
 #include <string>
 #include <sstream>
 #include <queue>
+#include <stack>
+#include <deque>
 #include <algorithm>
+#include <unordered_map>
+#include <unordered_set>
+#include <map>
+#include <set>
+#include <climits>
+#include <cmath>
+#include <numeric>
+#include <functional>
 
 using namespace std;
 
@@ -2443,7 +2499,7 @@ static void __printRes(ListNode* head) {
 
 int main() {
     Solution sol;
-    string raw = "${(input || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') }";
+    string raw = ${JSON.stringify(input || '')};
     vector<string> parts;
     string cur = "";
     int bDepth = 0;
@@ -2469,7 +2525,7 @@ int main() {
 `;
             }
 
-            if (hasLocalGxx) {
+            {
                 const uniqueId = `sarathi_${Date.now()}_${Math.random().toString(36).substring(7)}`;
                 const tmpDir = path.join(os.tmpdir(), uniqueId);
                 fs.mkdirSync(tmpDir, { recursive: true });
@@ -2484,11 +2540,20 @@ int main() {
                 execFile(localGxx, ['-std=c++17', '-static', '-static-libgcc', '-static-libstdc++', '-O2', srcFile, '-o', exeFile], {
                     timeout: 8000,
                     maxBuffer: this.maxBuffer,
-                    env: { ...process.env, PATH: minGwBin + ';' + (process.env.PATH || '') }
+                    env: this.childEnv(binDir)
                 }, (compileErr, compOut, compErr) => {
                     if (compileErr) {
                         const duration = Date.now() - startTime;
                         this.cleanupDir(tmpDir);
+                        if (compileErr.code === 'ENOENT') {
+                            return resolve({
+                                status: 'Environment Error',
+                                output: '',
+                                error: 'C++ compiler (g++) is not installed on the server. Set GXX_PATH in backend/.env.',
+                                duration: 0,
+                                passed: false
+                            });
+                        }
                         return resolve({
                             status: 'Compilation Error',
                             output: '',
@@ -2502,7 +2567,7 @@ int main() {
                     const child = exec(`"${exeFile}"`, {
                         timeout: this.timeoutMs,
                         maxBuffer: this.maxBuffer,
-                        env: { ...process.env, PATH: minGwBin + ';' + (process.env.PATH || '') }
+                        env: this.childEnv(binDir)
                     }, (runErr, stdout, stderr) => {
                         const duration = Date.now() - startTime;
                         this.cleanupDir(tmpDir);
@@ -2515,34 +2580,35 @@ int main() {
                         child.stdin.end();
                     }
                 });
-            } else {
-                // Fallback to Judge0
-                try {
-                    const startTime = Date.now();
-                    const response = await fetch('https://judge0-ce.p.rapidapi.com/submissions?base64_encoded=false&wait=true', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            source_code: finalCode,
-                            input: input || '',
-                            language: 'cpp',
-                            api_key: 'guest'
-                        })
-                    });
-                    const data = await response.json();
-                    const duration = Date.now() - startTime;
-                    resolve(this.formatResult(null, data.stdout || '', data.stderr || data.compile_output || '', duration, expectedOutput));
-                } catch (apiErr) {
-                    resolve({
-                        status: 'Environment Error',
-                        output: '',
-                        error: 'Local MinGW g++ not found and remote compiler unavailable: ' + apiErr.message,
-                        duration: 0,
-                        passed: false
-                    });
-                }
             }
         });
+    }
+
+    /**
+     * Compares program output with the expected output: whitespace, quote and case tolerant,
+     * JSON-aware. With `anyOrder`, arrays are compared as multisets at every level, for problems
+     * that say "return the answer in any order".
+     */
+    outputsMatch(actual, expected, anyOrder = false) {
+        const norm = v => String(v).replace(/\r\n/g, '\n').replace(/\s*,\s*/g, ',').replace(/\s+/g, ' ').trim();
+        const unquote = v => ((v.startsWith('"') && v.endsWith('"') && v.length >= 2) || (v.startsWith("'") && v.endsWith("'") && v.length >= 2)) ? v.slice(1, -1) : v;
+        const a = norm(actual);
+        const e = norm(expected);
+        if (!e) return false;
+        if (a === e || a.toLowerCase() === e.toLowerCase() || unquote(a) === unquote(e)) return true;
+
+        const canonical = (value) => {
+            if (!Array.isArray(value)) return value;
+            const items = value.map(canonical);
+            return anyOrder ? items.sort((x, y) => JSON.stringify(x).localeCompare(JSON.stringify(y))) : items;
+        };
+        try {
+            const parsedA = canonical(JSON.parse(a.toLowerCase()));
+            const parsedE = canonical(JSON.parse(e.toLowerCase()));
+            return JSON.stringify(parsedA) === JSON.stringify(parsedE);
+        } catch (err) {
+            return false;
+        }
     }
 
     cleanupDir(dir) {
@@ -2576,13 +2642,11 @@ int main() {
 
         const cleanOutput = stdout.trim();
         let passed = false;
-        let status = 'Accepted';
+        // Without an expected output there is nothing to grade against
+        let status = 'Executed';
 
         if (expectedOutput && expectedOutput.trim()) {
-            const normOut = cleanOutput.replace(/\r\n/g, '\n').replace(/\s*,\s*/g, ',').replace(/\s+/g, ' ').trim();
-            const normExp = expectedOutput.replace(/\r\n/g, '\n').replace(/\s*,\s*/g, ',').replace(/\s+/g, ' ').trim();
-            const unquote = s => ((s.startsWith('"') && s.endsWith('"') && s.length >= 2) || (s.startsWith("'") && s.endsWith("'") && s.length >= 2)) ? s.slice(1, -1) : s;
-            passed = (normOut === normExp || normOut.toLowerCase() === normExp.toLowerCase() || unquote(normOut) === unquote(normExp));
+            passed = this.outputsMatch(cleanOutput, expectedOutput);
             status = passed ? 'Accepted' : 'Wrong Answer';
         }
 

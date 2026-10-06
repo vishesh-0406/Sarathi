@@ -3,7 +3,12 @@ const Company = require('../models/Company');
 
 const COMPANY_ROUNDS_CONFIG = require('../config/companyRoundsConfig');
 
-const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const { escapeRegex, errorDetail } = require('../utils/security');
+
+const DIFFICULTY_ORDER = { Easy: 0, Medium: 1, Hard: 2 };
+const byDifficultyThenTitle = (a, b) =>
+    (DIFFICULTY_ORDER[a.difficulty] ?? 3) - (DIFFICULTY_ORDER[b.difficulty] ?? 3) ||
+    String(a.title).localeCompare(String(b.title));
 
 const getCompanyRoadmap = async (req, res) => {
     try {
@@ -11,17 +16,11 @@ const getCompanyRoadmap = async (req, res) => {
         const compRegex = new RegExp(`^${escapeRegex(companyName)}$`, 'i');
 
         const companyDoc = await Company.findOne({ name: compRegex });
-        const allQuestions = await Question.find({ company: compRegex }).sort({ difficulty: 1, title: 1 });
-
-        if (!allQuestions || allQuestions.length === 0) {
-            return res.status(404).json({
-                success: false,
-                message: `No questions found for company: ${companyName}`
-            });
-        }
+        const allQuestions = await Question.find({ company: compRegex });
+        allQuestions.sort(byDifficultyThenTitle);
 
         const canonicalName = companyDoc ? companyDoc.name : companyName;
-        const companyType = companyDoc ? companyDoc.type : (allQuestions[0].companyType || 'service');
+        const companyType = companyDoc ? companyDoc.type : (allQuestions[0]?.companyType || 'service');
 
         // Look up company-specific authentic round configuration
         let config = COMPANY_ROUNDS_CONFIG[canonicalName];
@@ -117,6 +116,7 @@ const getCompanyRoadmap = async (req, res) => {
 
         return res.json({
             success: true,
+            hasData: allQuestions.length > 0,
             company: {
                 name: canonicalName,
                 type: companyType,
@@ -133,7 +133,7 @@ const getCompanyRoadmap = async (req, res) => {
         return res.status(500).json({
             success: false,
             message: 'Failed to generate company roadmap',
-            error: error.message
+            error: errorDetail(error)
         });
     }
 };

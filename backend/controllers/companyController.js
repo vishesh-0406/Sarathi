@@ -27,8 +27,12 @@ const updateCompany = async (req, res) => {
         const company = await Company.findByIdAndUpdate(
             req.params.id,
             req.body,
-            { new: true }
+            { new: true, runValidators: true }
         );
+
+        if (!company) {
+            return res.status(404).json({ message: 'Company not found' });
+        }
 
         res.json(company);
 
@@ -42,6 +46,10 @@ const updateCompany = async (req, res) => {
 const deleteCompany = async (req, res) => {
     try {
         const company = await Company.findByIdAndDelete(req.params.id);
+
+        if (!company) {
+            return res.status(404).json({ message: 'Company not found' });
+        }
 
         res.json({
             message: 'Company deleted successfully',

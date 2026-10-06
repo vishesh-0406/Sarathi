@@ -1,6 +1,14 @@
 const fs = require('fs');
 const path = require('path');
 const Question = require('../models/Question');
+const TopicReport = require('../models/TopicReport');
+const { escapeRegex } = require('../utils/security');
+
+// Reviewed output of the ETL pipeline (data/pipeline). Only these files are ever ingested.
+const APPROVED_FEED_PATH = path.join(__dirname, '../../data/pipeline/output/approved_questions.json');
+const APPROVED_TOPICS_PATH = path.join(__dirname, '../../data/pipeline/output/approved_topic_reports.json');
+
+const readFeed = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null);
 
 /**
  * Sarathi Dynamic Placement Intelligence Data Pipeline
@@ -16,20 +24,17 @@ const Question = require('../models/Question');
  *    Any other company (e.g., TCS, Wipro) containing that same problem pattern is STRICTLY UNTOUCHED.
  */
 
-// Helper to escape regex special characters
-function escapeRegex(text) {
-    if (!text) return '';
-    return text.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
-}
-
 class PipelineSyncService {
     constructor() {
-        this.currentYear = new Date().getFullYear() || 2026;
         this.schedulerInterval = null;
         this.lastRunAt = null;
         this.nextRunAt = null;
         this.isRunning = false;
         this.intervalHours = 24;
+    }
+
+    get currentYear() {
+        return new Date().getFullYear();
     }
 
     /**
@@ -38,9 +43,11 @@ class PipelineSyncService {
      * @param {number} currentYear - Reference hiring year
      */
     async enforceRollingRetention(company = null, currentYear = this.currentYear) {
+        // Only automatically ingested questions expire; curated questions are managed by hand
         const minYear = currentYear - 2; // e.g. 2026 - 2 = 2024
         const filter = {
-            year: { $lt: minYear }
+            year: { $lt: minYear },
+            dataOrigin: 'pipeline'
         };
 
         if (company) {
@@ -67,61 +74,46 @@ class PipelineSyncService {
             throw new Error('Company and question data are required for pipeline ingestion');
         }
 
-        const normalizedTitle = (questionData.title || '').trim();
-        const primaryMatchedName = questionData.matchedProblems?.[0]?.problemName;
-
-        // Query criteria strictly scoped to this single company
-        const companyCriteria = { company };
-        const identityOr = [];
-
-        if (normalizedTitle) {
-            identityOr.push({ title: new RegExp(`^${escapeRegex(normalizedTitle)}$`, 'i') });
+        const normalizedTitle = String(questionData.title || '').trim();
+        const problemStatement = String(questionData.problemStatement || questionData.selftext || '').trim();
+        if (!normalizedTitle || !problemStatement) {
+            throw new Error(`Question "${normalizedTitle || 'untitled'}" is missing a title or problem statement`);
         }
+
+        const year = Number(questionData.year) || cycleYear;
+        const payload = {
+            ...questionData,
+            title: normalizedTitle,
+            problemStatement,
+            company,
+            year,
+            batch: questionData.batch || `${year - 1}–${year}`,
+            dataOrigin: questionData.dataOrigin || 'pipeline',
+            isNovel: questionData.isNovel !== undefined
+                ? Boolean(questionData.isNovel)
+                : (!questionData.matchedProblems || questionData.matchedProblems.length === 0)
+        };
+        delete payload._id;
+        delete payload.selftext;
+
+        // Validate before touching the database so a bad record never deletes a good one
+        await new Question(payload).validate();
+
+        const primaryMatchedName = questionData.matchedProblems?.[0]?.problemName;
+        const identityOr = [{ title: new RegExp(`^${escapeRegex(normalizedTitle)}$`, 'i') }];
         if (primaryMatchedName) {
             identityOr.push({ 'matchedProblems.problemName': primaryMatchedName });
         }
 
-        let existingCompanyQuestion = null;
-        if (identityOr.length > 0) {
-            existingCompanyQuestion = await Question.findOne({
-                company,
-                $or: identityOr
-            });
+        // Scoped strictly to this company; updating in place keeps the same _id
+        const existing = await Question.findOne({ company, $or: identityOr }).select('_id');
+        if (existing) {
+            await Question.updateOne({ _id: existing._id }, { $set: payload }, { runValidators: true });
+            return { company, title: normalizedTitle, action: 'replaced', questionId: existing._id, year };
         }
 
-        let actionTaken = 'inserted';
-        let previousId = null;
-
-        if (existingCompanyQuestion) {
-            // Strictly delete the old question belonging to THIS company only
-            previousId = existingCompanyQuestion._id;
-            await Question.deleteOne({ _id: existingCompanyQuestion._id });
-            actionTaken = 'replaced';
-        }
-
-        // Prepare updated question payload
-        const updatedPayload = {
-            ...questionData,
-            company,
-            year: cycleYear,
-            batch: `${cycleYear - 1}–${cycleYear} Pattern`,
-            isNovel: questionData.isNovel !== undefined 
-                ? Boolean(questionData.isNovel) 
-                : (!questionData.matchedProblems || questionData.matchedProblems.length === 0),
-            updatedAt: new Date()
-        };
-
-        const newDoc = await Question.create(updatedPayload);
-
-        return {
-            company,
-            title: newDoc.title,
-            action: actionTaken,
-            replacedQuestionId: previousId,
-            newQuestionId: newDoc._id,
-            year: newDoc.year,
-            batch: newDoc.batch
-        };
+        const created = await Question.create(payload);
+        return { company, title: created.title, action: 'inserted', questionId: created._id, year };
     }
 
     /**
@@ -141,19 +133,25 @@ class PipelineSyncService {
             retentionWindow: `${cycleYear - 2} – ${cycleYear}`,
             inserted: 0,
             replaced: 0,
+            failed: 0,
             prunedExpired: 0,
             details: []
         };
 
-        // 1. Process and ingest questions for this company
+        // 1. Process and ingest questions for this company; one bad record never aborts the batch
         for (const q of newQuestions) {
-            const op = await this.ingestCompanyQuestion(company, q, cycleYear);
-            if (op.action === 'replaced') {
-                results.replaced++;
-            } else {
-                results.inserted++;
+            try {
+                const op = await this.ingestCompanyQuestion(company, q, cycleYear);
+                if (op.action === 'replaced') {
+                    results.replaced++;
+                } else {
+                    results.inserted++;
+                }
+                results.details.push(op);
+            } catch (err) {
+                results.failed++;
+                results.details.push({ company, title: q?.title || null, action: 'failed', error: err.message });
             }
-            results.details.push(op);
         }
 
         // 2. Enforce 2-year retention for this company only
@@ -215,32 +213,9 @@ class PipelineSyncService {
             const retention = await this.enforceRollingRetention(null, this.currentYear);
             console.log(`[PIPELINE SCHEDULER] Pruned ${retention.prunedCount} questions older than ${retention.minRetainedYear}.`);
 
-            // 2. Load latest authentic candidate collections if available
-            let syncedCompanies = 0;
-            let totalInserted = 0;
-            let totalReplaced = 0;
-
-            try {
-                const rawRedditPath = path.join(__dirname, '../../data/raw/reddit/raw_posts.json');
-                if (fs.existsSync(rawRedditPath)) {
-                    const rawData = JSON.parse(fs.readFileSync(rawRedditPath, 'utf8'));
-                    const companyMap = {};
-                    for (const item of rawData) {
-                        if (!item.company) continue;
-                        if (!companyMap[item.company]) companyMap[item.company] = [];
-                        companyMap[item.company].push(item);
-                    }
-
-                    for (const [comp, qList] of Object.entries(companyMap)) {
-                        const syncRes = await this.syncCompanyHiringCycle(comp, qList, this.currentYear);
-                        syncedCompanies++;
-                        totalInserted += syncRes.inserted;
-                        totalReplaced += syncRes.replaced;
-                    }
-                }
-            } catch (feedErr) {
-                console.warn('[PIPELINE SCHEDULER] Feed sync notice:', feedErr.message);
-            }
+            // 2. Load the reviewed ETL output
+            const loaded = await this.loadApprovedFeeds();
+            const { syncedCompanies, totalInserted, totalReplaced, totalFailed } = loaded.questions;
 
             console.log(`[PIPELINE SCHEDULER] Automated sync complete. Processed ${syncedCompanies} enterprises, ${totalReplaced} updated, ${totalInserted} new.`);
 
@@ -251,13 +226,63 @@ class PipelineSyncService {
                 prunedExpired: retention.prunedCount,
                 syncedCompanies,
                 totalReplaced,
-                totalInserted
+                totalInserted,
+                totalFailed,
+                topicReports: loaded.topicReports
             };
         } catch (err) {
             this.isRunning = false;
             console.error('[PIPELINE SCHEDULER] Error during scheduled sync:', err);
             throw err;
         }
+    }
+
+    /**
+     * Ingests output/approved_questions.json and output/approved_topic_reports.json.
+     * Used by the scheduler, POST /api/pipeline/trigger-now and the seed script.
+     */
+    async loadApprovedFeeds() {
+        const questions = { syncedCompanies: 0, totalInserted: 0, totalReplaced: 0, totalFailed: 0, feedFound: false };
+        const feed = readFeed(APPROVED_FEED_PATH);
+        if (Array.isArray(feed)) {
+            questions.feedFound = true;
+            const companyMap = {};
+            for (const item of feed) {
+                if (!item.company) continue;
+                (companyMap[item.company] ||= []).push(item);
+            }
+            for (const [comp, qList] of Object.entries(companyMap)) {
+                const syncRes = await this.syncCompanyHiringCycle(comp, qList, this.currentYear);
+                questions.syncedCompanies++;
+                questions.totalInserted += syncRes.inserted;
+                questions.totalReplaced += syncRes.replaced;
+                questions.totalFailed += syncRes.failed;
+            }
+        }
+
+        const reports = readFeed(APPROVED_TOPICS_PATH);
+        const topicReports = await this.syncTopicReports(Array.isArray(reports) ? reports : []);
+        return { questions, topicReports: { ...topicReports, feedFound: Array.isArray(reports) } };
+    }
+
+    /**
+     * Upserts topic reports by their source post URL and prunes ones older than two years.
+     */
+    async syncTopicReports(reports) {
+        let upserted = 0;
+        let failed = 0;
+        for (const report of reports) {
+            try {
+                await new TopicReport(report).validate();
+                await TopicReport.updateOne({ sourceUrl: report.sourceUrl }, { $set: report }, { upsert: true, runValidators: true });
+                upserted++;
+            } catch (err) {
+                failed++;
+            }
+        }
+        const cutoff = new Date(Date.now() - 2 * 365 * 24 * 60 * 60 * 1000);
+        const pruned = (await TopicReport.deleteMany({ postedAt: { $lt: cutoff } })).deletedCount;
+        return { upserted, failed, pruned };
     }
 
     /**
@@ -296,11 +321,9 @@ class PipelineSyncService {
             nextRunAt: this.nextRunAt,
             isCurrentlyRunning: this.isRunning,
             retentionPolicy: 'Past 2 Years (Rolling)',
-            monitoredSources: [
-                'Reddit (r/developersIndia, r/leetcode, r/cscareerquestions)',
-                'LinkedIn (STAR interview debriefs & HR rounds)',
-                'X / Twitter (NQT & OA quantitative aptitude and reasoning)'
-            ]
+            feedPath: path.relative(path.join(__dirname, '../..'), APPROVED_FEED_PATH),
+            feedAvailable: fs.existsSync(APPROVED_FEED_PATH),
+            topicFeedAvailable: fs.existsSync(APPROVED_TOPICS_PATH)
         };
     }
 }

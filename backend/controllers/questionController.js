@@ -1,24 +1,11 @@
+const mongoose = require('mongoose');
 const Question = require('../models/Question');
 
-const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const { escapeRegex, errorDetail } = require('../utils/security');
 
-const TOPIC_REGEX_MAP = {
-    'HR & Behavioral': /HR|Behavioral|Managerial|Culture|Values/i,
-    'Core CS (DBMS)': /DBMS|Database/i,
-    'Core CS (Operating Systems)': /Operating System/i,
-    'Core CS (OOP Concepts)': /OOP|Language Internals/i,
-    'Core CS (Computer Networks & Web)': /Network|Web|API|Security/i,
-    'System Design': /System Design|Cloud|Distributed/i,
-    'Leadership Principles (LP)': /Leadership Principles|LP/i,
-    'Googleyness & Behavioral': /Googleyness/i
-};
-
+// Topics come from the pipeline's fixed list (data/pipeline/lib/extractionSchema.js), so match exactly
 function buildTopicRegex(topicStr) {
-    const trimmed = topicStr.trim();
-    if (TOPIC_REGEX_MAP[trimmed]) {
-        return TOPIC_REGEX_MAP[trimmed];
-    }
-    return new RegExp(escapeRegex(trimmed), 'i');
+    return new RegExp(`^${escapeRegex(topicStr.trim())}$`, 'i');
 }
 
 // Balanced alternating company distribution: top product leaders & premier services
@@ -101,7 +88,7 @@ const getQuestions = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             message: 'Failed to fetch questions',
-            error: error.message
+            error: errorDetail(error)
         });
     }
 };
@@ -139,8 +126,23 @@ const getRandomQuestion = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             message: 'Failed to fetch random question',
-            error: error.message
+            error: errorDetail(error)
         });
+    }
+};
+
+const getQuestionById = async (req, res) => {
+    try {
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid question id' });
+        }
+        const question = await Question.findById(req.params.id).lean();
+        if (!question) {
+            return res.status(404).json({ message: 'Question not found' });
+        }
+        res.json(question);
+    } catch (error) {
+        res.status(500).json({ message: 'Failed to fetch question', error: errorDetail(error) });
     }
 };
 
@@ -157,7 +159,7 @@ const createQuestion = async (req, res) => {
     } catch (error) {
         res.status(400).json({
             message: 'Failed to create question',
-            error: error.message
+            error: errorDetail(error)
         });
     }
 };
@@ -167,7 +169,7 @@ const updateQuestion = async (req, res) => {
         const question = await Question.findByIdAndUpdate(
             req.params.id,
             req.body,
-            { new: true }
+            { new: true, runValidators: true }
         );
 
         if (!question) {
@@ -179,7 +181,7 @@ const updateQuestion = async (req, res) => {
     } catch (error) {
         res.status(400).json({
             message: 'Failed to update question',
-            error: error.message
+            error: errorDetail(error)
         });
     }
 };
@@ -200,7 +202,7 @@ const deleteQuestion = async (req, res) => {
     } catch (error) {
         res.status(400).json({
             message: 'Failed to delete question',
-            error: error.message
+            error: errorDetail(error)
         });
     }
 };
@@ -208,6 +210,7 @@ const deleteQuestion = async (req, res) => {
 module.exports = {
     getQuestions,
     getRandomQuestion,
+    getQuestionById,
     createQuestion,
     updateQuestion,
     deleteQuestion

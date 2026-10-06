@@ -1,56 +1,60 @@
+const mongoose = require('mongoose');
 const codeExecutionService = require('../services/codeExecutionService');
 const complexityAnalyzerService = require('../services/complexityAnalyzerService');
+const { getHiddenTestCases } = require('../services/hiddenTestCasesService');
+const Question = require('../models/Question');
+const User = require('../models/User');
+const { errorDetail } = require('../utils/security');
+
+const SUPPORTED_LANGUAGES = ['python', 'py', 'python3', 'javascript', 'js', 'node', 'java', 'cpp', 'c++'];
+
+// Shared validation for every execution endpoint; returns an error message or null
+const validatePayload = (language, code, cases = []) => {
+    if (!language || typeof language !== 'string' || !SUPPORTED_LANGUAGES.includes(language.toLowerCase())) {
+        return 'Programming language must be one of: python, javascript, java, cpp.';
+    }
+    if (!code || typeof code !== 'string' || !code.trim()) {
+        return 'Code payload cannot be empty.';
+    }
+    return codeExecutionService.validateSubmission(code, cases);
+};
+
+const normalizeCases = (cases) => (Array.isArray(cases) ? cases : [])
+    .map(tc => ({ input: String(tc?.input ?? ''), output: String(tc?.output ?? ''), anyOrder: Boolean(tc?.anyOrder) }));
 
 const runCode = async (req, res) => {
     try {
         const { language, code, input, expectedOutput } = req.body;
 
-        if (!language || typeof language !== 'string') {
-            return res.status(400).json({
-                status: 'Error',
-                message: 'Programming language must be specified.'
-            });
+        const invalid = validatePayload(language, code);
+        if (invalid) {
+            return res.status(400).json({ status: 'Error', message: invalid });
         }
 
-        if (!code || typeof code !== 'string') {
-            return res.status(400).json({
-                status: 'Error',
-                message: 'Code payload cannot be empty.'
-            });
-        }
-
-        const result = await codeExecutionService.execute(language, code, input, expectedOutput);
+        const result = await codeExecutionService.execute(language, code, String(input ?? ''), String(expectedOutput ?? ''));
         res.json(result);
     } catch (error) {
         res.status(500).json({
             status: 'Server Error',
             message: 'Internal execution service error',
-            error: error.message
+            error: errorDetail(error)
         });
     }
 };
 
+// "Run" button: executes the visible sample cases (plus any custom case) the client sends
 const runAllCode = async (req, res) => {
     try {
-        const { language, code, testCases } = req.body;
-
-        if (!language || typeof language !== 'string') {
-            return res.status(400).json({
-                status: 'Error',
-                message: 'Programming language must be specified.'
-            });
+        const { language, code } = req.body;
+        const cases = normalizeCases(req.body.testCases);
+        if (cases.length === 0) {
+            cases.push({ input: String(req.body.input ?? ''), output: String(req.body.expectedOutput ?? '') });
         }
 
-        if (!code || typeof code !== 'string') {
-            return res.status(400).json({
-                status: 'Error',
-                message: 'Code payload cannot be empty.'
-            });
+        const invalid = validatePayload(language, code, cases);
+        if (invalid) {
+            return res.status(400).json({ status: 'Error', message: invalid });
         }
-
-        const cases = Array.isArray(testCases) && testCases.length > 0
-            ? testCases
-            : [{ input: req.body.input || '', output: req.body.expectedOutput || '' }];
 
         const batchRes = await codeExecutionService.executeBatch(language, code, cases);
         res.json(batchRes);
@@ -58,90 +62,84 @@ const runAllCode = async (req, res) => {
         res.status(500).json({
             status: 'Server Error',
             message: 'Internal multi-testcase execution service error',
-            error: error.message
+            error: errorDetail(error)
         });
     }
 };
 
+/**
+ * "Submit" button: grades against the question's stored sample + hidden test cases.
+ * Test cases sent by the client are ignored so a submission cannot grade itself.
+ */
 const submitCode = async (req, res) => {
     try {
-        const { language, code, question, testCases } = req.body;
+        const { language, code } = req.body;
+        const questionId = req.body.questionId || req.body.question?._id;
 
-        if (!language || typeof language !== 'string') {
-            return res.status(400).json({
-                status: 'Error',
-                message: 'Programming language must be specified.'
+        if (!questionId || !mongoose.isValidObjectId(questionId)) {
+            return res.status(400).json({ status: 'Error', message: 'A valid questionId is required to submit.' });
+        }
+
+        const question = await Question.findById(questionId).select('+hiddenTestCases').lean();
+        if (!question) {
+            return res.status(404).json({ status: 'Error', message: 'Question not found.' });
+        }
+
+        const gradable = tc => tc.output.trim();
+        const sampleCases = normalizeCases(question.testCases).filter(gradable);
+        const hiddenCases = normalizeCases(getHiddenTestCases(question)).filter(gradable);
+        const cases = [...sampleCases, ...hiddenCases];
+
+        if (cases.length === 0) {
+            return res.status(422).json({
+                status: 'Not Gradable',
+                message: 'This question has no verified test cases yet, so submissions cannot be graded. Use Run to test your code.'
             });
         }
 
-        if (!code || typeof code !== 'string') {
-            return res.status(400).json({
-                status: 'Error',
-                message: 'Code payload cannot be empty.'
-            });
+        const invalid = validatePayload(language, code, cases);
+        if (invalid) {
+            return res.status(400).json({ status: 'Error', message: invalid });
         }
-
-        const cases = Array.isArray(testCases) && testCases.length > 0
-            ? testCases
-            : (Array.isArray(question?.testCases) && question.testCases.length > 0
-                ? question.testCases
-                : [{ input: '', output: '' }]);
 
         const batchRes = await codeExecutionService.executeBatch(language, code, cases);
         const overallStatus = batchRes.status;
-        const totalDuration = batchRes.duration;
-        const passedCount = batchRes.passedCount;
         const results = batchRes.cases || [];
-        const failingCase = results.find(c => !c.passed) || null;
         const maxDuration = Math.max(0, ...results.map(c => c.duration || 0));
+        const accepted = overallStatus === 'Accepted' && batchRes.passedCount === cases.length;
 
-        // Evaluate complexity
-        const complexityReport = complexityAnalyzerService.evaluateSubmission(
-            code,
-            language,
-            question,
-            maxDuration
-        );
+        // Hidden cases are graded but their inputs/outputs are never revealed
+        const visibleResults = results.map((c, idx) => (idx < sampleCases.length
+            ? c
+            : { caseIdx: c.caseIdx, status: c.status, passed: c.passed, isHidden: true, duration: c.duration }));
+        const firstFailIdx = results.findIndex(c => !c.passed);
+        const failingCase = firstFailIdx === -1 ? null : visibleResults[firstFailIdx];
 
-        const totalOfficialTestcases = complexityReport.totalTestcases || cases.length;
-        const officialPassedCount = overallStatus === 'Accepted'
-            ? totalOfficialTestcases
-            : Math.max(1, Math.floor(totalOfficialTestcases * (passedCount / cases.length)));
+        const complexityReport = complexityAnalyzerService.evaluateSubmission(code, language, question, maxDuration);
 
-        // Automatically record solved question to authenticated user profile
+        // Record solved question to the signed-in user's profile
         let userRecorded = false;
-        if (req.user && overallStatus === 'Accepted') {
+        if (accepted) {
             try {
-                const User = require('../models/User');
-                const Question = require('../models/Question');
-
-                let targetQId = question?._id;
-                if (!targetQId && question?.title) {
-                    const foundQ = await Question.findOne({ title: question.title }).select('_id');
-                    if (foundQ) targetQId = foundQ._id;
-                }
-
-                if (targetQId) {
-                    const userDoc = await User.findById(req.user._id);
-                    if (userDoc) {
-                        const existingIdx = userDoc.solvedQuestions.findIndex(
-                            sq => sq.questionId && sq.questionId.toString() === targetQId.toString()
-                        );
-                        if (existingIdx > -1) {
-                            userDoc.solvedQuestions[existingIdx].status = 'Accepted';
-                            userDoc.solvedQuestions[existingIdx].language = language;
-                            userDoc.solvedQuestions[existingIdx].solvedAt = new Date();
-                        } else {
-                            userDoc.solvedQuestions.push({
-                                questionId: targetQId,
-                                status: 'Accepted',
-                                language,
-                                solvedAt: new Date()
-                            });
-                        }
-                        await userDoc.save();
-                        userRecorded = true;
+                const userDoc = await User.findById(req.user._id);
+                if (userDoc) {
+                    const existing = userDoc.solvedQuestions.find(
+                        sq => sq.questionId && sq.questionId.toString() === question._id.toString()
+                    );
+                    if (existing) {
+                        existing.status = 'Accepted';
+                        existing.language = language;
+                        existing.solvedAt = new Date();
+                    } else {
+                        userDoc.solvedQuestions.push({
+                            questionId: question._id,
+                            status: 'Accepted',
+                            language,
+                            solvedAt: new Date()
+                        });
                     }
+                    await userDoc.save();
+                    userRecorded = true;
                 }
             } catch (saveErr) {
                 console.error('Error saving user solved progress:', saveErr.message);
@@ -149,25 +147,25 @@ const submitCode = async (req, res) => {
         }
 
         res.json({
-            status: overallStatus,
-            passed: overallStatus === 'Accepted',
-            passedCount: officialPassedCount,
-            totalCount: totalOfficialTestcases,
-            duration: complexityReport.runtimeMs !== undefined ? complexityReport.runtimeMs : totalDuration,
-            runtimeDisplay: complexityReport.runtimeDisplay || `${complexityReport.runtimeMs || 0} ms`,
-            memoryDisplay: complexityReport.memoryDisplay || `${complexityReport.memoryMB || 44.2} MB`,
+            status: accepted ? 'Accepted' : (overallStatus === 'Accepted' ? 'Wrong Answer' : overallStatus),
+            passed: accepted,
+            passedCount: batchRes.passedCount,
+            totalCount: cases.length,
+            sampleCount: sampleCases.length,
+            hiddenCount: hiddenCases.length,
+            duration: maxDuration,
+            runtimeDisplay: `${maxDuration} ms`,
             submittedAt: new Date().toISOString(),
             failingCase,
-            cases: results,
+            cases: visibleResults,
             complexity: complexityReport,
             userRecorded
         });
-
     } catch (error) {
         res.status(500).json({
             status: 'Server Error',
             message: 'Internal submission service error',
-            error: error.message
+            error: errorDetail(error)
         });
     }
 };

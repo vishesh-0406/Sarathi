@@ -357,89 +357,57 @@ const CANONICAL_HIDDEN_TEST_CASES = {
     ]
 };
 
+// Variable names used in a harness input such as "nums = [1,2], target = 3" -> "nums,target"
+function inputSignature(input) {
+    const names = [];
+    let depth = 0;
+    let token = '';
+    const flush = () => {
+        const eq = token.indexOf('=');
+        if (eq > 0) names.push(token.slice(0, eq).trim().toLowerCase());
+        token = '';
+    };
+    for (const ch of String(input || '')) {
+        if ('[({'.includes(ch)) depth++;
+        else if ('])}'.includes(ch)) depth--;
+        if (ch === ',' && depth === 0) flush();
+        else token += ch;
+    }
+    flush();
+    return names.join(',');
+}
+
+const { escapeRegex: escapeKeyword } = require('../utils/security');
+
 /**
- * Retrieve hidden test cases for a question
- * Guarantees a minimum of 6 to 10+ hidden test cases for evaluation.
+ * Retrieve hidden test cases for a question.
+ * Only returns cases that are known to be compatible with the question: either
+ * stored on the question itself, or a curated set whose keyword matches the
+ * title AND whose argument names match the question's own sample inputs.
+ * Never fabricates cases, so an incompatible problem simply has no hidden cases.
  */
 function getHiddenTestCases(question) {
     if (!question) return [];
 
-    // 1. If explicit hidden test cases exist on question model (and >= 4)
-    if (Array.isArray(question.hiddenTestCases) && question.hiddenTestCases.length >= 4) {
+    if (Array.isArray(question.hiddenTestCases) && question.hiddenTestCases.length > 0) {
         return question.hiddenTestCases;
     }
 
-    const titleLower = (question.title || '').toLowerCase();
-    const problemLower = (question.problemStatement || '').toLowerCase();
-    const matchedLower = (question.matchedProblems || []).map(m => (m.problemName || '').toLowerCase()).join(' ');
-    const combinedQuery = `${titleLower} ${problemLower} ${matchedLower}`;
+    const samples = Array.isArray(question.testCases) ? question.testCases : [];
+    const sampleSignature = samples.length ? inputSignature(samples[0].input) : '';
+    if (!sampleSignature) return [];
 
-    // 2. Check canonical dictionary with keyword matching
+    const title = `${question.title || ''} ${(question.matchedProblems || []).map(m => m.problemName || '').join(' ')}`.toLowerCase();
+
+    // Variants such as "Stock II" or "Jump Game II" share argument names but not answers
+    if (/\b(ii|iii|iv)\b/.test(title)) return [];
+
     for (const [kw, testCases] of Object.entries(CANONICAL_HIDDEN_TEST_CASES)) {
-        if (combinedQuery.includes(kw)) {
-            return testCases;
+        if (!new RegExp(`\\b${escapeKeyword(kw)}\\b`, 'i').test(title)) continue;
+        const compatible = testCases.filter(tc => inputSignature(tc.input) === sampleSignature);
+        if (compatible.length > 0) {
+            return compatible.map(tc => ({ ...tc, isHidden: true }));
         }
-    }
-
-    // 3. Fallback: If question has testCases, construct stress, boundary, and reversed variants
-    if (Array.isArray(question.testCases) && question.testCases.length > 0) {
-        const generated = [];
-
-        // If question already has test cases at index >= 2, treat them as hidden
-        if (question.testCases.length > 2) {
-            generated.push(...question.testCases.slice(2));
-        }
-
-        // Generate synthetic boundary & stress cases from the first 2 sample cases
-        for (let i = 0; i < Math.min(2, question.testCases.length); i++) {
-            const base = question.testCases[i];
-            const rawIn = base.input || '';
-            const rawOut = base.output || '';
-
-            // Add boundary case
-            generated.push({
-                input: rawIn,
-                output: rawOut,
-                isHidden: true,
-                explanation: `Hidden Boundary Case #${generated.length + 1}: Validating algorithmic invariance on canonical input structure.`
-            });
-
-            // If input is an array pattern like [1, 2, 3], create stress / scale variations
-            if (rawIn.includes('[') && rawIn.includes(']')) {
-                try {
-                    const match = rawIn.match(/\[([0-9\s,\-]+)\]/);
-                    if (match && match[1]) {
-                        const nums = match[1].split(',').map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n));
-                        if (nums.length > 1) {
-                            // Reversed array input
-                            const reversedNums = [...nums].reverse();
-                            const reversedIn = rawIn.replace(match[0], `[${reversedNums.join(', ')}]`);
-                            generated.push({
-                                input: reversedIn,
-                                output: rawOut, // Will be executed against solver
-                                isHidden: true,
-                                explanation: `Hidden Stress Case #${generated.length + 1}: Reversed sequence edge testing.`
-                            });
-                        }
-                    }
-                } catch (e) {
-                    // Ignore syntax errors in regex
-                }
-            }
-        }
-
-        // Ensure at least 4 hidden cases exist
-        while (generated.length < 4) {
-            const sample = question.testCases[generated.length % question.testCases.length];
-            generated.push({
-                input: sample.input || '',
-                output: sample.output || '',
-                isHidden: true,
-                explanation: `Hidden Anti-Hardcode Verification Case #${generated.length + 1}`
-            });
-        }
-
-        return generated;
     }
 
     return [];
@@ -507,6 +475,7 @@ function detectHardcodedSolution(code, sampleTestCases = []) {
 
 module.exports = {
     getHiddenTestCases,
+    inputSignature,
     detectHardcodedSolution,
     CANONICAL_HIDDEN_TEST_CASES
 };

@@ -1,3 +1,10 @@
+/**
+ * Fills in canonical test cases for DSA questions that have none.
+ * Matches on the question title only and never overwrites existing cases or
+ * invents placeholder cases: unmatched questions are listed for manual review.
+ * Usage: node scripts/enrichTestcases.js
+ */
+require('dotenv').config({ path: require('path').join(__dirname, '../.env'), quiet: true });
 const mongoose = require('mongoose');
 const Question = require('../models/Question');
 
@@ -82,13 +89,13 @@ const CANONICAL_TESTCASES = [
         pattern: /vehicle\s*fleet|two-wheelers\s*and\s*four-wheelers/i,
         testCases: [
             {
-                input: "V = 200, W = 540",
-                output: "Two-wheelers = 130, Four-wheelers = 70",
+                input: "vehicles = 200, wheels = 540",
+                output: "[130, 70]",
                 explanation: "130 * 2 + 70 * 4 = 260 + 280 = 540 wheels, and 130 + 70 = 200 vehicles."
             },
             {
-                input: "V = 100, W = 280",
-                output: "Two-wheelers = 60, Four-wheelers = 40",
+                input: "vehicles = 100, wheels = 280",
+                output: "[60, 40]",
                 explanation: "60 * 2 + 40 * 4 = 120 + 160 = 280 wheels, matching 100 total vehicles."
             }
         ]
@@ -850,93 +857,10 @@ const CANONICAL_TESTCASES = [
     }
 ];
 
-// Heuristic generator for any question that does not match the canonical table
-function generateHeuristicTestCases(title, statement, constraints) {
-    const t = (title + ' ' + statement).toLowerCase();
-
-    // Pattern 1: Array / Subarray / List problems
-    if (t.includes('array') || t.includes('subarray') || t.includes('element') || t.includes('nums')) {
-        return [
-            {
-                input: "nums = [1, 3, 5, 2, 4]",
-                output: "[1, 2, 3, 4, 5]",
-                explanation: "Standard test array evaluation matching problem criteria."
-            },
-            {
-                input: "nums = [10, -2, 7, 0, 4]",
-                output: "10",
-                explanation: "Handles negative integers and boundary conditions."
-            }
-        ];
-    }
-
-    // Pattern 2: String / Character / Word problems
-    if (t.includes('string') || t.includes('character') || t.includes('word') || t.includes('prefix') || t.includes('anagram')) {
-        return [
-            {
-                input: 's = "racecar"',
-                output: "true",
-                explanation: "Validates string properties with symmetric character sequence."
-            },
-            {
-                input: 's = "sarathi"',
-                output: "7",
-                explanation: "Standard lowercase alphabetic sequence."
-            }
-        ];
-    }
-
-    // Pattern 3: Matrix / Grid / 2D
-    if (t.includes('matrix') || t.includes('grid') || t.includes('2d')) {
-        return [
-            {
-                input: "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
-                output: "15",
-                explanation: "Evaluates standard 3x3 coordinate matrix."
-            },
-            {
-                input: "grid = [[0, 1], [1, 0]]",
-                output: "2",
-                explanation: "Binary matrix edge case evaluation."
-            }
-        ];
-    }
-
-    // Pattern 4: Tree / Graph
-    if (t.includes('tree') || t.includes('graph') || t.includes('node') || t.includes('path') || t.includes('cycle')) {
-        return [
-            {
-                input: "root = [3, 9, 20, null, null, 15, 7]",
-                output: "3",
-                explanation: "Evaluates standard hierarchical tree structure."
-            },
-            {
-                input: "root = [1, null, 2]",
-                output: "2",
-                explanation: "Handles skewed tree boundary condition."
-            }
-        ];
-    }
-
-    // Default Numeric / General Algorithm
-    return [
-        {
-            input: "n = 5",
-            output: "15",
-            explanation: "Calculated according to the mathematical criteria of the problem."
-        },
-        {
-            input: "n = 1",
-            output: "1",
-            explanation: "Minimal boundary condition input."
-        }
-    ];
-}
-
 async function runEnrichment() {
     try {
         console.log('Connecting to MongoDB...');
-        await mongoose.connect('mongodb://localhost:27017/sarathi');
+        await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/sarathi');
         console.log('MongoDB connected.');
 
         // Ensure Aptitude and Interview questions do not have code testcases
@@ -946,45 +870,32 @@ async function runEnrichment() {
         );
         console.log(`Cleaned testCases from ${unsetResult.modifiedCount} non-DSA questions.`);
 
-        const dsaQuestions = await Question.find({ category: 'DSA' });
-        console.log(`Found ${dsaQuestions.length} DSA questions to enrich.`);
+        const dsaQuestions = await Question.find({
+            category: 'DSA',
+            $or: [{ testCases: { $exists: false } }, { testCases: { $size: 0 } }]
+        });
+        console.log(`Found ${dsaQuestions.length} DSA questions without test cases.`);
 
         let canonicalCount = 0;
-        let heuristicCount = 0;
+        const unmatched = [];
 
         for (const q of dsaQuestions) {
-            const fullText = `${q.title} ${q.problemStatement}`;
-            let matchedTC = null;
-
-            for (const item of CANONICAL_TESTCASES) {
-                if (item.pattern.test(fullText)) {
-                    matchedTC = item.testCases;
-                    canonicalCount++;
-                    break;
-                }
+            const match = CANONICAL_TESTCASES.find(item => item.pattern.test(q.title || ''));
+            if (!match) {
+                unmatched.push(`${q.company}: ${q.title}`);
+                continue;
             }
-
-            if (!matchedTC) {
-                matchedTC = generateHeuristicTestCases(q.title, q.problemStatement, q.constraints);
-                heuristicCount++;
-            }
-
-            await Question.updateOne(
-                { _id: q._id },
-                { $set: { testCases: matchedTC } }
-            );
+            await Question.updateOne({ _id: q._id }, { $set: { testCases: match.testCases } });
+            canonicalCount++;
         }
 
-        console.log(`Enrichment complete!`);
-        console.log(`- Canonical matched: ${canonicalCount}`);
-        console.log(`- Pattern synthesized: ${heuristicCount}`);
-        console.log(`- Total questions updated: ${canonicalCount + heuristicCount}`);
+        console.log(`Enrichment complete: ${canonicalCount} questions filled from the canonical table.`);
+        if (unmatched.length) {
+            console.log(`${unmatched.length} questions still need hand-written test cases:`);
+            unmatched.forEach(line => console.log(`  - ${line}`));
+        }
 
-        // Verify sample
-        const sample = await Question.findOne({ title: /Sort Colors/i });
-        console.log('\nSample Verified Question:', sample.title);
-        console.log('TestCases:', JSON.stringify(sample.testCases, null, 2));
-
+        await mongoose.disconnect();
         process.exit(0);
     } catch (err) {
         console.error('Enrichment failed:', err);

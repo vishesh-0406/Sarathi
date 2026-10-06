@@ -1,7 +1,7 @@
-﻿const express = require('express');
+const express = require('express');
 const router = express.Router();
 
-const { 
+const {
     getCompanies,
     createCompany,
     updateCompany,
@@ -9,11 +9,14 @@ const {
 } = require('../controllers/companyController');
 
 const { getCompanyRoadmap } = require('../controllers/roadmapController');
+const { getCompanyTrends } = require('../controllers/trendsController');
+const { protect, adminOnly } = require('../middleware/authMiddleware');
 
 router.get('/', getCompanies);
 router.get('/:company/roadmap', getCompanyRoadmap);
-router.post('/', createCompany);
-router.put('/:id', updateCompany);
-router.delete('/:id', deleteCompany);
+router.get('/:company/trends', getCompanyTrends);
+router.post('/', protect, adminOnly, createCompany);
+router.put('/:id', protect, adminOnly, updateCompany);
+router.delete('/:id', protect, adminOnly, deleteCompany);
 
 module.exports = router;

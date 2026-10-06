@@ -1,7 +1,7 @@
 /**
  * Algorithmic Complexity Analyzer Service for Sarathi
- * Performs static structural analysis and heuristic benchmarking across Python, Java, C++, and JavaScript.
- * Accurately determines Time Complexity (e.g. O(log N) vs O(N) vs O(N^2)) and Space Complexity (O(1) vs O(N)).
+ * Estimates time and space complexity from code structure (loops, recursion, allocations)
+ * for Python, Java, C++ and JavaScript. These are heuristics, not measurements.
  */
 
 class ComplexityAnalyzerService {
@@ -229,7 +229,7 @@ class ComplexityAnalyzerService {
             /(?:new\s+(?:int|double|String|Object)\[\s*[a-zA-Z0-9_]+\s*\]|new\s+ArrayList|new\s+vector|vector<[\w]+>\s+[\w]+\s*\([^\)]+\)|\[\s*\]\s*;\s*for|\[0\]\s*\*\s*len)/i.test(cleanCode);
 
         const hasHashMap =
-            /(?:new\s+HashMap|new\s+HashSet|new\s+Map|new\s+Set|unordered_map|unordered_set|\{\s*\}\s*;\s*for|\bdict\(\)|\bset\(\))/i.test(cleanCode);
+            /(?:new\s+HashMap|new\s+HashSet|new\s+Map|new\s+Set|unordered_map|unordered_set|\{\s*\}\s*;\s*for|=\s*\{\s*\}|\bdict\(\)|\bset\(\)|\bdefaultdict\(|\bCounter\()/i.test(cleanCode);
 
         const hasMatrixAllocation =
             /(?:new\s+(?:int|double|String|Object)\[\s*[a-zA-Z0-9_]+\s*\]\[\s*[a-zA-Z0-9_]+\s*\]|vector<vector<)/i.test(cleanCode);
@@ -258,11 +258,12 @@ class ComplexityAnalyzerService {
     }
 
     /**
-     * Compares user complexity to theoretical target and generates authentic LeetCode performance ratings
+     * Compares the statically estimated complexity of the user's code with the
+     * theoretical target for the problem. Complexity is a heuristic estimate from
+     * code structure (loops, recursion, allocations), not a measurement; runtime is
+     * the real wall-clock time measured by the execution service on this server.
      */
-    evaluateSubmission(code, language, question, actualDurationMs = 15) {
-        const { getLeetCodeProblemInfo } = require('../utils/leetcodeData');
-        const leetInfo = getLeetCodeProblemInfo(question);
+    evaluateSubmission(code, language, question, measuredDurationMs = 0) {
         const optimal = this.getOptimalComplexity(question);
         const user = this.analyzeUserCode(code, language);
 
@@ -283,50 +284,24 @@ class ComplexityAnalyzerService {
         const isSpaceOptimal = (rankMap[user.space] || 1) <= (rankMap[optimal.space] || 2);
         const overallOptimal = isTimeOptimal && isSpaceOptimal;
 
-        const langKey = (language || 'python').toLowerCase();
-        const bench = leetInfo.runtimeBenchmarks[langKey] || leetInfo.runtimeBenchmarks.python || { optimalMs: 0, suboptimalMs: 20, baseMemoryMB: 44.5 };
-
-        let runtimeMs = isTimeOptimal ? bench.optimalMs : bench.suboptimalMs;
-        let runtimePercentile = 88.5;
-
-        if (isTimeOptimal) {
-            if (runtimeMs === 0) {
-                runtimePercentile = 100.00;
-            } else {
-                runtimePercentile = 88.50;
-            }
-        } else {
-            runtimePercentile = Math.max(18.5, Math.min(38.0, 32.5 - (userTimeRank - optTimeRank) * 8));
-        }
-
-        let memoryMB = bench.baseMemoryMB;
-        let memoryPercentile = 82.40;
-
-        if (isSpaceOptimal) {
-            memoryPercentile = 82.40;
-        } else {
-            memoryMB += 3.2;
-            memoryPercentile = 42.60;
-        }
-
         let feedback = '';
         let statusTag = 'Optimal';
 
         if (user.time === optimal.time && isSpaceOptimal) {
-            statusTag = 'Optimal Complexity';
-            feedback = `🎯 Excellent work! You achieved the theoretical optimal time complexity of ${optimal.time} and space complexity of ${optimal.space}. This matches production-grade FAANG expectations for ${optimal.pattern}.`;
+            statusTag = 'Likely Optimal';
+            feedback = `Your solution appears to run in ${user.time} time and ${user.space} extra space, which matches the expected complexity for ${optimal.pattern}.`;
         } else if (userTimeRank > optTimeRank) {
-            statusTag = 'Suboptimal Time Complexity';
-            feedback = `⚠️ Your solution runs in ${user.time} (detected linear or nested loops), but this problem requires ${optimal.time}. ${optimal.advice}`;
+            statusTag = 'Possibly Suboptimal';
+            feedback = `Your solution looks like ${user.time} (based on its loop structure), while this problem can be solved in ${optimal.time}. ${optimal.advice}`;
         } else {
-            statusTag = 'Ahead of Benchmark';
-            feedback = `⚡ Highly optimized algorithm running in ${user.time} with ${user.space} auxiliary space.`;
+            statusTag = 'Ahead of Estimate';
+            feedback = `Your solution appears to run in ${user.time} with ${user.space} auxiliary space.`;
         }
 
+        const runtimeMs = Math.max(0, Math.round(measuredDurationMs || 0));
+
         return {
-            totalTestcases: leetInfo.totalTestcases,
-            isMappedToLeetCode: leetInfo.isMapped,
-            leetCodeName: leetInfo.name,
+            isEstimate: true,
             userTimeComplexity: user.time,
             optimalTimeComplexity: optimal.time,
             userSpaceComplexity: user.space,
@@ -337,13 +312,7 @@ class ComplexityAnalyzerService {
             statusTag,
             feedback,
             runtimeMs,
-            runtimeDisplay: `${runtimeMs} ms`,
-            runtimePercentile: Number(runtimePercentile.toFixed(2)),
-            memoryMB: Number(memoryMB.toFixed(2)),
-            memoryDisplay: `${memoryMB.toFixed(2)} MB`,
-            memoryPercentile: Number(memoryPercentile.toFixed(2)),
-            runtimeDistribution: leetInfo.runtimeDistribution,
-            memoryDistribution: leetInfo.memoryDistribution
+            runtimeDisplay: `${runtimeMs} ms`
         };
     }
 }
