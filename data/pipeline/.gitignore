@@ -1,0 +1,6 @@
+# Raw Reddit posts and LLM outputs are working state: re-creatable, and the raw posts are
+# other people's content. Only the reviewed output is committed.
+state/
+output/candidates.json
+*.tmp
+*.log

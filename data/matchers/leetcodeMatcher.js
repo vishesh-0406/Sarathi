@@ -93,11 +93,18 @@ const GENERIC_SINGLE_WORDS = new Set([
     'reverse', 'invert', 'remove', 'insert', 'delete', 'clone', 'flatten', 'single'
 ]);
 
+// Order matters: specific variants must come before the generic pattern they contain
 const COMMON_ALIASES = [
-    { pattern: /\banagrams?\b/i, targetId: 242 },
+    { pattern: /\bgroup\s*(the\s*)?anagrams?\b/i, targetId: 49 },
+    { pattern: /\bfind\s*all\s*anagrams\b/i, targetId: 438 },
+    { pattern: /\b(valid\s*anagram|check\s*(if\s*)?(two\s*strings\s*are\s*)?anagrams?)\b/i, targetId: 242 },
+    { pattern: /\bconstruct\s*binary\s*tree\s*from\s*pre-?order\s*(and|&)\s*in-?order\b/i, targetId: 105 },
+    { pattern: /\bconstruct\s*binary\s*tree\s*from\s*in-?order\s*(and|&)\s*post-?order\b/i, targetId: 106 },
+    { pattern: /\btwo\s*sum\s*iv\b|\btwo\s*sum\b.*\bbst\b/i, targetId: 653 },
+    { pattern: /\btwo\s*sum\s*ii\b/i, targetId: 167 },
     { pattern: /\bsqrt\b/i, targetId: 69 },
     { pattern: /\bfizz\s*buzz\b/i, targetId: 412 },
-    { pattern: /\btwo\s*sum\b/i, targetId: 1 },
+    { pattern: /\btwo\s*sum\b(?!\s*i)/i, targetId: 1 },
     { pattern: /\b3\s*sum\b/i, targetId: 15 },
     { pattern: /\b4\s*sum\b/i, targetId: 18 },
     { pattern: /\blru\s*cache\b/i, targetId: 146 },
@@ -141,6 +148,17 @@ const COMMON_ALIASES = [
     { pattern: /\b(count\s*specific\s*digits?\s*in\s*range|digit\s*count\s*in\s*range)\b/i, targetId: 1067 },
     { pattern: /\bfind\s*duplicate\s*number\s*in\s*array\s*floyd\b/i, targetId: 287 }
 ];
+
+// Classic problems with no LeetCode equivalent; fuzzy title matching maps them to unrelated
+// problems (e.g. "0 1 Knapsack" -> "Maximum Value of a String in an Array"), so never match them.
+const NO_LEETCODE_EQUIVALENT = [
+    /\b0\s*[-/]?\s*1\s*knapsack\b/i,
+    /\bsubset\s*sum\b/i,
+    /\binversion\s*count\b|\bcount\s*inversions\b/i
+];
+
+// "Goldman Sachs - Two Sum" -> "Two Sum" (company names may contain spaces)
+const stripCompanyPrefix = (title) => String(title || '').replace(/^[A-Za-z][A-Za-z .&]*? - /, '').trim();
 
 function calculateSimilarity(qTitleTokens, pTitleTokens, qTitleLower, pTitleLower) {
     if (qTitleTokens.length === 0 || pTitleTokens.length === 0) return 0;
@@ -271,18 +289,21 @@ async function matchProblem(rawTitle, selftext = '', catalog = null) {
         return null;
     }
 
-    const cleanTitle = (rawTitle || '').replace(/^[A-Za-z]+ - /, '').trim();
+    const cleanTitle = stripCompanyPrefix(rawTitle);
     const qTitleLower = cleanTitle.toLowerCase();
-    const fullTextLower = `${cleanTitle} ${selftext || ''}`.toLowerCase();
 
     // Proprietary domain-specific questions are 100% company-exclusive by design
     if (PROPRIETARY_PATTERNS.some(p => p.test(cleanTitle))) {
         return null;
     }
 
+    if (NO_LEETCODE_EQUIVALENT.some(p => p.test(cleanTitle))) {
+        return null;
+    }
+
     // Check alias rules first
     for (const alias of COMMON_ALIASES) {
-        if (alias.pattern.test(qTitleLower) || alias.pattern.test(fullTextLower)) {
+        if (alias.pattern.test(qTitleLower)) {
             const aliasMatch = problems.find(p => p.id === alias.targetId);
             if (aliasMatch) {
                 return {
@@ -300,12 +321,30 @@ async function matchProblem(rawTitle, selftext = '', catalog = null) {
     const qTitleTokens = tokenize(cleanTitle);
     if (qTitleTokens.length === 0) return null;
 
+    const toMatch = (prob, score) => ({
+        platform: 'LeetCode',
+        problemName: `${prob.id}. ${prob.title}`,
+        problemUrl: prob.url,
+        similarityScore: score,
+        slug: prob.slug,
+        isPremium: Boolean(prob.paidOnly)
+    });
+
+    // An exact title always wins over fuzzy candidates that happen to score the same
+    const exact = problems.find(p => p.title.toLowerCase() === qTitleLower);
+    if (exact) return toMatch(exact, 0.98);
+
+    const romanSuffix = /\b(ii|iii|iv|v)$/i;
     let bestMatch = null;
     let highestScore = 0;
 
     for (const prob of problems) {
-        const pTitleTokens = tokenize(prob.title);
         const pTitleLower = prob.title.toLowerCase();
+        // "Search in Rotated Sorted Array II" is a different problem from the base one
+        const pRoman = pTitleLower.match(romanSuffix)?.[1];
+        if (pRoman && !new RegExp(`\\b${pRoman}\\b`, 'i').test(qTitleLower)) continue;
+
+        const pTitleTokens = tokenize(prob.title);
         const score = calculateSimilarity(qTitleTokens, pTitleTokens, qTitleLower, pTitleLower);
 
         if (score > highestScore) {
@@ -333,6 +372,7 @@ async function matchProblem(rawTitle, selftext = '', catalog = null) {
 }
 
 module.exports = {
+    stripCompanyPrefix,
     getLeetCodeCatalog,
     matchProblem,
     tokenize

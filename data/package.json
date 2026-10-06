@@ -1,0 +1,19 @@
+{
+  "name": "sarathi-data",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sarathi real-data pipeline: Reddit interview experiences -> reviewed questions, plus LeetCode matching",
+  "type": "commonjs",
+  "scripts": {
+    "pipeline": "node pipeline/run.js",
+    "pipeline:review": "node pipeline/review.js",
+    "test": "node --test pipeline/tests/*.test.js",
+    "pipeline:import": "node pipeline/importExtractions.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.131.0"
+  }
+}
