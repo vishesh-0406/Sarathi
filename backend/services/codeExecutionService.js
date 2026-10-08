@@ -1,29 +1,17 @@
-const { exec, execFile } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const crypto = require('crypto');
-
-// Only these variables reach user programs, so secrets in backend/.env
-// (JWT_SECRET, MONGO_URI, SMTP credentials) are never visible to submitted code.
-const CHILD_ENV_WHITELIST = new Set([
-    'PATH', 'PATHEXT', 'SYSTEMROOT', 'WINDIR', 'COMSPEC', 'TEMP', 'TMP', 'TMPDIR',
-    'HOME', 'USERPROFILE', 'JAVA_HOME', 'LANG', 'LC_ALL',
-    'NUMBER_OF_PROCESSORS', 'PROCESSOR_ARCHITECTURE'
-]);
+const sandbox = require('./sandboxRunner');
 
 const DEFAULT_MINGW_BIN = 'C:\\Program Files\\CodeBlocks\\MinGW\\bin';
 
 /**
- * Local code execution service for Sarathi.
- * Runs submissions as child processes with a timeout, an output cap and a
- * stripped environment, wrapping LeetCode-style class/function solutions in a
- * test harness (TreeNode, ListNode, arrays, strings, primitives).
- *
- * NOTE: this is NOT a security sandbox. Child processes run as the server's
- * OS user and can touch the filesystem and network. For any public deployment,
- * run this service inside a locked-down container (no network, read-only FS,
- * CPU/memory limits) or delegate to an isolated judge such as Judge0 / Piston.
+ * Code execution service for Sarathi.
+ * Wraps LeetCode-style class/function solutions in a test harness (TreeNode, ListNode,
+ * arrays, strings, primitives) and runs them through sandboxRunner: by default inside a
+ * throwaway Docker container with no network and CPU/memory/process limits, or as a local
+ * process when CODE_RUNNER=local (development only; not isolated).
  */
 class CodeExecutionService {
     constructor() {
@@ -34,15 +22,30 @@ class CodeExecutionService {
     }
 
     childEnv(extraPathDir) {
-        const env = { PYTHONIOENCODING: 'utf-8' };
-        for (const key of Object.keys(process.env)) {
-            if (CHILD_ENV_WHITELIST.has(key.toUpperCase())) env[key] = process.env[key];
-        }
-        if (extraPathDir) {
-            const pathKey = Object.keys(env).find(k => k.toUpperCase() === 'PATH') || 'PATH';
-            env[pathKey] = extraPathDir + path.delimiter + (env[pathKey] || '');
-        }
-        return env;
+        return sandbox.localEnv(extraPathDir);
+    }
+
+    // Each submission gets its own folder; in Docker mode it is the only host folder the container sees
+    makeWorkDir() {
+        return fs.mkdtempSync(path.join(os.tmpdir(), 'sarathi-run-'));
+    }
+
+    // Every program goes through the sandbox module; callback keeps the child_process shape
+    runProcess(options, callback) {
+        sandbox.run({ maxBuffer: this.maxBuffer, ...options })
+            .then(({ error, stdout, stderr }) => callback(error, stdout, stderr));
+    }
+
+    environmentError(message, cases) {
+        const result = { status: 'Environment Error', output: '', error: message, duration: 0, passed: false };
+        if (!cases) return result;
+        return {
+            status: 'Environment Error',
+            passedCount: 0,
+            totalCount: cases.length,
+            duration: 0,
+            cases: cases.map((c, i) => ({ caseIdx: i, status: 'Environment Error', passed: false, input: c.input, output: '', expected: c.output, duration: 0, error: message }))
+        };
     }
 
     resolveGxx() {
@@ -81,6 +84,9 @@ class CodeExecutionService {
     async execute(language, code, input = '', expectedOutput = '') {
         const lang = language.toLowerCase();
 
+        const sandboxStatus = await sandbox.checkAvailable();
+        if (!sandboxStatus.ok) return this.environmentError(sandboxStatus.reason);
+
         switch (lang) {
             case 'python':
             case 'py':
@@ -117,6 +123,10 @@ class CodeExecutionService {
             cases = [{ input: '', output: '' }];
         }
         cases = cases.map(c => ({ input: String(c?.input ?? ''), output: String(c?.output ?? ''), anyOrder: Boolean(c?.anyOrder) }));
+
+        const sandboxStatus = await sandbox.checkAvailable();
+        if (!sandboxStatus.ok) return this.environmentError(sandboxStatus.reason, cases);
+
         if (cases.length === 1) {
             const single = await this.execute(language, code, cases[0].input, cases[0].output);
             return {
@@ -161,9 +171,7 @@ class CodeExecutionService {
     executeBatchJava(code, cases) {
         return new Promise((resolve) => {
             const marker = crypto.randomBytes(8).toString('hex');
-            const uniqueId = `sarathi_jbatch_${Date.now()}_${Math.random().toString(36).substring(7)}`;
-            const tmpDir = path.join(os.tmpdir(), uniqueId);
-            fs.mkdirSync(tmpDir, { recursive: true });
+            const tmpDir = this.makeWorkDir();
 
             const importLines = [];
             const nonImportLines = [];
@@ -540,7 +548,7 @@ public class Main {
             fs.writeFileSync(javaFile, finalCode, 'utf-8');
             const startTime = Date.now();
 
-            exec(`javac "${javaFile}"`, { timeout: 8000, maxBuffer: this.maxBuffer, env: this.childEnv() }, (compileErr, compOut, compErr) => {
+            this.runProcess({ workDir: tmpDir, command: 'javac', args: ['Main.java'], timeoutMs: 8000 }, (compileErr, compOut, compErr) => {
                 if (compileErr) {
                     const duration = Date.now() - startTime;
                     this.cleanupDir(tmpDir);
@@ -563,7 +571,7 @@ public class Main {
                     });
                 }
 
-                exec(`java -cp "${tmpDir}" Main`, { timeout: 6000, maxBuffer: this.maxBuffer, env: this.childEnv() }, (runErr, stdout, stderr) => {
+                this.runProcess({ workDir: tmpDir, command: 'java', args: ['-cp', '.', 'Main'], timeoutMs: 6000 }, (runErr, stdout, stderr) => {
                     const totalDuration = Date.now() - startTime;
                     this.cleanupDir(tmpDir);
 
@@ -648,8 +656,8 @@ public class Main {
     executeBatchPython(code, cases) {
         return new Promise((resolve) => {
             const marker = crypto.randomBytes(8).toString('hex');
-            const uniqueId = `sarathi_pybatch_${Date.now()}_${Math.random().toString(36).substring(7)}`;
-            const tmpFile = path.join(os.tmpdir(), `${uniqueId}.py`);
+            const workDir = this.makeWorkDir();
+            const tmpFile = path.join(workDir, 'main.py');
 
             const casesInputLiteral = JSON.stringify(cases.map(c => c.input || ''));
 
@@ -840,9 +848,9 @@ if __name__ == "__main__":
             fs.writeFileSync(tmpFile, finalCode, 'utf-8');
             const startTime = Date.now();
 
-            exec(`python "${tmpFile}"`, { timeout: 4500, maxBuffer: this.maxBuffer, env: this.childEnv() }, (err, stdout, stderr) => {
+            this.runProcess({ workDir, command: 'python', args: ['main.py'], timeoutMs: 4500 }, (err, stdout, stderr) => {
                 const totalDuration = Date.now() - startTime;
-                try { fs.unlinkSync(tmpFile); } catch (e) {}
+                this.cleanupDir(workDir);
 
                 const outText = stdout || '';
                 const caseRegex = new RegExp(`---SARATHI_CASE_${marker}_START:(\\d+)---([\\s\\S]*?)---SARATHI_CASE_${marker}_END:\\1---`, 'g');
@@ -924,8 +932,8 @@ if __name__ == "__main__":
     executeBatchJavaScript(code, cases) {
         return new Promise((resolve) => {
             const marker = crypto.randomBytes(8).toString('hex');
-            const uniqueId = `sarathi_jsbatch_${Date.now()}_${Math.random().toString(36).substring(7)}`;
-            const tmpFile = path.join(os.tmpdir(), `${uniqueId}.js`);
+            const workDir = this.makeWorkDir();
+            const tmpFile = path.join(workDir, 'main.js');
 
             let funcName = null;
             const funcMatch = code.match(/(?:var|let|const|function)\s+([a-zA-Z0-9_]+)/);
@@ -1124,9 +1132,9 @@ ${code}
             fs.writeFileSync(tmpFile, finalCode, 'utf-8');
             const startTime = Date.now();
 
-            exec(`node "${tmpFile}"`, { timeout: 4500, maxBuffer: this.maxBuffer, env: this.childEnv() }, (err, stdout, stderr) => {
+            this.runProcess({ workDir, command: 'node', args: ['main.js'], timeoutMs: 4500 }, (err, stdout, stderr) => {
                 const totalDuration = Date.now() - startTime;
-                try { fs.unlinkSync(tmpFile); } catch (e) {}
+                this.cleanupDir(workDir);
 
                 const outText = stdout || '';
                 const caseRegex = new RegExp(`---SARATHI_CASE_${marker}_START:(\\d+)---([\\s\\S]*?)---SARATHI_CASE_${marker}_END:\\1---`, 'g');
@@ -1256,8 +1264,8 @@ ${code}
 
     executePython(code, input, expectedOutput) {
         return new Promise((resolve) => {
-            const uniqueId = `sarathi_${Date.now()}_${Math.random().toString(36).substring(7)}`;
-            const tmpFile = path.join(os.tmpdir(), `${uniqueId}.py`);
+            const workDir = this.makeWorkDir();
+            const tmpFile = path.join(workDir, 'main.py');
 
             const hasMain = code.includes('if __name__ ==') || code.includes('sys.stdin.read') || code.includes('input(');
             let finalCode = code;
@@ -1472,28 +1480,25 @@ if __name__ == "__main__":
             fs.writeFileSync(tmpFile, finalCode, 'utf-8');
             const startTime = Date.now();
 
-            const child = exec(`python "${tmpFile}"`, {
-                timeout: this.timeoutMs,
-                maxBuffer: this.maxBuffer,
-                env: this.childEnv()
+            this.runProcess({
+                workDir,
+                command: 'python',
+                args: ['main.py'],
+                timeoutMs: this.timeoutMs,
+                stdin: hasMain ? input : ''
             }, (error, stdout, stderr) => {
                 const duration = Date.now() - startTime;
-                try { fs.unlinkSync(tmpFile); } catch (e) {}
+                this.cleanupDir(workDir);
 
                 resolve(this.formatResult(error, stdout, stderr, duration, expectedOutput));
             });
-
-            if (input && child.stdin && hasMain) {
-                child.stdin.write(input);
-                child.stdin.end();
-            }
         });
     }
 
     executeJavaScript(code, input, expectedOutput) {
         return new Promise((resolve) => {
-            const uniqueId = `sarathi_${Date.now()}_${Math.random().toString(36).substring(7)}`;
-            const tmpFile = path.join(os.tmpdir(), `${uniqueId}.js`);
+            const workDir = this.makeWorkDir();
+            const tmpFile = path.join(workDir, 'main.js');
 
             const hasMain = code.includes('readline') || code.includes('process.stdin');
             let finalCode = code;
@@ -1690,29 +1695,24 @@ ${code}
             fs.writeFileSync(tmpFile, finalCode, 'utf-8');
             const startTime = Date.now();
 
-            const child = exec(`node "${tmpFile}"`, {
-                timeout: this.timeoutMs,
-                maxBuffer: this.maxBuffer,
-                env: this.childEnv()
+            this.runProcess({
+                workDir,
+                command: 'node',
+                args: ['main.js'],
+                timeoutMs: this.timeoutMs,
+                stdin: hasMain ? input : ''
             }, (error, stdout, stderr) => {
                 const duration = Date.now() - startTime;
-                try { fs.unlinkSync(tmpFile); } catch (e) {}
+                this.cleanupDir(workDir);
 
                 resolve(this.formatResult(error, stdout, stderr, duration, expectedOutput));
             });
-
-            if (input && child.stdin && hasMain) {
-                child.stdin.write(input);
-                child.stdin.end();
-            }
         });
     }
 
     executeJava(code, input, expectedOutput) {
         return new Promise((resolve) => {
-            const uniqueId = `sarathi_${Date.now()}_${Math.random().toString(36).substring(7)}`;
-            const tmpDir = path.join(os.tmpdir(), uniqueId);
-            fs.mkdirSync(tmpDir, { recursive: true });
+            const tmpDir = this.makeWorkDir();
 
             const hasMain = code.includes('static void main(') || code.includes('static public void main(');
             let finalCode = code;
@@ -2155,7 +2155,7 @@ public class Main {
             const startTime = Date.now();
 
             // Compile first
-            exec(`javac "${javaFile}"`, { timeout: 6000, maxBuffer: this.maxBuffer, env: this.childEnv() }, (compileErr, compOut, compErr) => {
+            this.runProcess({ workDir: tmpDir, command: 'javac', args: [path.basename(javaFile)], timeoutMs: 6000 }, (compileErr, compOut, compErr) => {
                 if (compileErr) {
                     const duration = Date.now() - startTime;
                     this.cleanupDir(tmpDir);
@@ -2169,20 +2169,17 @@ public class Main {
                 }
 
                 // Run compiled bytecode
-                const child = exec(`java -cp "${tmpDir}" ${className}`, {
-                    timeout: this.timeoutMs,
-                    maxBuffer: this.maxBuffer,
-                    env: this.childEnv()
+                this.runProcess({
+                    workDir: tmpDir,
+                    command: 'java',
+                    args: ['-cp', '.', className],
+                    timeoutMs: this.timeoutMs,
+                    stdin: hasMain ? input : ''
                 }, (runErr, stdout, stderr) => {
                     const duration = Date.now() - startTime;
                     this.cleanupDir(tmpDir);
                     resolve(this.formatResult(runErr, stdout, stderr, duration, expectedOutput));
                 });
-
-                if (input && child.stdin && hasMain) {
-                    child.stdin.write(input);
-                    child.stdin.end();
-                }
             });
         });
     }
@@ -2526,21 +2523,28 @@ int main() {
             }
 
             {
-                const uniqueId = `sarathi_${Date.now()}_${Math.random().toString(36).substring(7)}`;
-                const tmpDir = path.join(os.tmpdir(), uniqueId);
-                fs.mkdirSync(tmpDir, { recursive: true });
+                const tmpDir = this.makeWorkDir();
+                const inDocker = sandbox.mode() !== 'local';
+                // Windows needs .exe and static linking for MinGW; the Linux image needs neither
+                const exeName = inDocker ? 'solution' : 'solution.exe';
 
                 const srcFile = path.join(tmpDir, 'solution.cpp');
-                const exeFile = path.join(tmpDir, 'solution.exe');
+                const exeFile = path.join(tmpDir, exeName);
 
                 fs.writeFileSync(srcFile, finalCode, 'utf-8');
                 const startTime = Date.now();
 
-                // 1. Compile C++ with MinGW g++
-                execFile(localGxx, ['-std=c++17', '-static', '-static-libgcc', '-static-libstdc++', '-O2', srcFile, '-o', exeFile], {
-                    timeout: 8000,
-                    maxBuffer: this.maxBuffer,
-                    env: this.childEnv(binDir)
+                // 1. Compile C++ with g++ (inside the image, or the local MinGW/g++)
+                const compileArgs = inDocker
+                    ? ['-std=c++17', '-O2', 'solution.cpp', '-o', exeName]
+                    : ['-std=c++17', '-static', '-static-libgcc', '-static-libstdc++', '-O2', 'solution.cpp', '-o', exeName];
+                this.runProcess({
+                    workDir: tmpDir,
+                    command: 'g++',
+                    localCommand: localGxx,
+                    localPathDir: binDir,
+                    args: compileArgs,
+                    timeoutMs: 8000
                 }, (compileErr, compOut, compErr) => {
                     if (compileErr) {
                         const duration = Date.now() - startTime;
@@ -2564,21 +2568,18 @@ int main() {
                     }
 
                     // 2. Run compiled binary
-                    const child = exec(`"${exeFile}"`, {
-                        timeout: this.timeoutMs,
-                        maxBuffer: this.maxBuffer,
-                        env: this.childEnv(binDir)
+                    this.runProcess({
+                        workDir: tmpDir,
+                        command: `./${exeName}`,
+                        localCommand: exeFile,
+                        localPathDir: binDir,
+                        timeoutMs: this.timeoutMs,
+                        stdin: hasMain ? input : ''
                     }, (runErr, stdout, stderr) => {
                         const duration = Date.now() - startTime;
                         this.cleanupDir(tmpDir);
                         resolve(this.formatResult(runErr, stdout, stderr, duration, expectedOutput));
                     });
-
-
-                    if (input && child.stdin && hasMain) {
-                        child.stdin.write(input);
-                        child.stdin.end();
-                    }
                 });
             }
         });
@@ -2627,6 +2628,16 @@ int main() {
                     output: stdout.trim(),
                     error: `Execution timed out after ${this.timeoutMs / 1000}s limit. Check for infinite loops or non-terminating recursion.`,
                     duration: this.timeoutMs,
+                    passed: false
+                };
+            }
+
+            if (error.memoryExceeded) {
+                return {
+                    status: 'Memory Limit Exceeded',
+                    output: stdout.trim(),
+                    error: `Your program used more than the ${sandbox.LIMITS.memory} memory limit and was stopped.`,
+                    duration,
                     passed: false
                 };
             }

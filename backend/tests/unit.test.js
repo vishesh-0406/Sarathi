@@ -1,4 +1,6 @@
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'unit-test-secret-at-least-16-chars';
+// Harness tests run programs as local processes; tests/sandbox.test.js covers the Docker mode
+process.env.CODE_RUNNER = 'local';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');

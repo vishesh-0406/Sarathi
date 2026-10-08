@@ -97,9 +97,33 @@ cd backend && npm test     # unit + API tests against a separate "sarathi_test" 
 cd data && npm test        # pipeline tests (fixtures, no network)
 ```
 
-## Security notes
+## Code execution sandbox
 
-- Code runs as local child processes with a timeout, output cap and **no access to server secrets**, but it is **not a sandbox**. Before deploying publicly, run the execution service in a locked-down container (no network, read-only filesystem, CPU/memory limits) or use an isolated judge such as Judge0 or Piston.
+Students' code never runs directly on the server. Every Run/Submit starts a throwaway Docker
+container from the `sarathi-runner` image (`backend/sandbox/Dockerfile`: Python 3.11, Node 18,
+OpenJDK 17, g++ 12) with:
+
+| Limit | Docker option | Protects against |
+|---|---|---|
+| No network | `--network none` | Sending data out, downloading tools |
+| 512 MB RAM, no swap | `--memory`, `--memory-swap` | Exhausting server memory ("Memory Limit Exceeded") |
+| 1 CPU | `--cpus 1` | Starving other users |
+| 128 processes | `--pids-limit` | Fork bombs |
+| Read-only image, in-memory `/tmp` | `--read-only`, `--tmpfs` | Tampering with the runtime |
+| Unprivileged user, no capabilities | `--user 10001`, `--cap-drop ALL`, `no-new-privileges` | Privilege escalation |
+| Time limit | `timeout` inside the container | Infinite loops ("Time Limit Exceeded") |
+| Only its own folder | `-v <run folder>:/code`, `--rm` | Reading other files; leftovers between runs |
+
+```bash
+docker build -t sarathi-runner backend/sandbox   # once (≈1 GB)
+cd backend && npm run test:sandbox                # attacks each limit to prove it holds
+```
+
+Set `CODE_RUNNER=local` to run code as plain local processes during development without Docker (not isolated).
+Containers share the host kernel, so this is the standard protection for a project like this, not a
+guarantee against kernel exploits; large judges add stronger layers (gVisor, Firecracker microVMs).
+
+## Security notes
 - Write endpoints for questions, companies and the pipeline require an admin account (`npm run make-admin -- you@example.com`).
 
 ## License

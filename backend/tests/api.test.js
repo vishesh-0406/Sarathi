@@ -5,6 +5,7 @@
  */
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'api-test-secret-at-least-16-chars';
 process.env.NODE_ENV = 'test';
+process.env.CODE_RUNNER = 'local';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
