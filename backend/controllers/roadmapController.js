@@ -4,6 +4,7 @@ const Company = require('../models/Company');
 const COMPANY_ROUNDS_CONFIG = require('../config/companyRoundsConfig');
 
 const { escapeRegex, errorDetail } = require('../utils/security');
+const { partitionByRound } = require('../services/roundAssignment');
 
 const DIFFICULTY_ORDER = { Easy: 0, Medium: 1, Hard: 2 };
 const byDifficultyThenTitle = (a, b) =>
@@ -36,56 +37,21 @@ const getCompanyRoadmap = async (req, res) => {
             });
         }
 
-        // Partition the 100 questions into the company's authentic rounds without dropping any questions
-        const assignedQuestions = new Set();
-        const milestoneRounds = [];
-
-        // Track questions categorized
-        const remainingPool = [...allQuestions];
-
-        config.rounds.forEach((roundDef, idx) => {
-            const isLastRound = idx === config.rounds.length - 1;
-            let matchedQuestions = [];
-
-            if (isLastRound) {
-                // Any questions not yet assigned fall into the final round
-                matchedQuestions = remainingPool.filter(q => !assignedQuestions.has(q._id.toString()));
-            } else {
-                matchedQuestions = remainingPool.filter(q => {
-                    if (assignedQuestions.has(q._id.toString())) return false;
-                    return roundDef.filter(q);
-                });
-            }
-
-            matchedQuestions.forEach(q => assignedQuestions.add(q._id.toString()));
-
-            milestoneRounds.push({
-                roundNumber: roundDef.roundNumber,
-                id: roundDef.id,
-                name: roundDef.name,
-                subtitle: roundDef.subtitle,
-                estimatedTime: roundDef.estimatedTime,
-                focusPillars: roundDef.focusPillars,
-                questionsCount: matchedQuestions.length,
-                questions: matchedQuestions.map(q => ({
-                    ...q.toObject(),
-                    roundStageName: roundDef.name
-                }))
-            });
-        });
-
-        // Ensure any leftovers are safely placed in round with matching category
-        if (assignedQuestions.size < allQuestions.length) {
-            allQuestions.forEach(q => {
-                if (!assignedQuestions.has(q._id.toString())) {
-                    // Place in round 3 (Technical) or round 4 (HR)
-                    const targetRound = q.category === 'Interview' ? milestoneRounds[milestoneRounds.length - 1] : milestoneRounds[milestoneRounds.length - 2];
-                    targetRound.questions.push(q.toObject());
-                    targetRound.questionsCount = targetRound.questions.length;
-                    assignedQuestions.add(q._id.toString());
-                }
-            });
-        }
+        // Every question goes to exactly one round, decided by the shared round-assignment rules
+        const groups = partitionByRound(allQuestions, config.rounds);
+        const milestoneRounds = config.rounds.map(roundDef => ({
+            roundNumber: roundDef.roundNumber,
+            id: roundDef.id,
+            name: roundDef.name,
+            subtitle: roundDef.subtitle,
+            estimatedTime: roundDef.estimatedTime,
+            focusPillars: roundDef.focusPillars,
+            questionsCount: groups[roundDef.roundNumber].length,
+            questions: groups[roundDef.roundNumber].map(q => ({
+                ...q.toObject(),
+                roundStageName: roundDef.name
+            }))
+        }));
 
         const dsaQuestions = allQuestions.filter(q => q.category === 'DSA');
         const aptitudeQuestions = allQuestions.filter(q => q.category === 'Aptitude');

@@ -4,6 +4,7 @@ const COMPANY_ROUNDS_CONFIG = require('../config/companyRoundsConfig');
 
 const codeExecutionService = require('../services/codeExecutionService');
 const { getHiddenTestCases, detectHardcodedSolution } = require('../services/hiddenTestCasesService');
+const { assignRound } = require('../services/roundAssignment');
 const { escapeRegex, errorDetail } = require('../utils/security');
 
 // Grace period for network latency / auto-submit after the timer hits zero
@@ -91,7 +92,6 @@ const startMockTest = async (req, res) => {
         const compConfig = COMPANY_ROUNDS_CONFIG[company];
         const rounds = compConfig?.rounds || [];
         const targetRound = rounds.find(r => r.roundNumber === roundNumber) || rounds[0];
-        const isLastRound = targetRound && targetRound === rounds[rounds.length - 1];
 
         const allQuestions = (await Question.find({ company: new RegExp(`^${escapeRegex(company)}$`, 'i') }).lean())
             .filter(q => q.category !== 'Aptitude' || (q.options?.length >= 2 && q.correctOption));
@@ -99,6 +99,7 @@ const startMockTest = async (req, res) => {
             return res.status(404).json({ message: `No real interview reports for ${company} yet, so a mock test can't be built. Check back after the next data update.` });
         }
         let questions = [];
+        let mockNote = null;
 
         if (isComprehensive) {
             // Comprehensive Simulation: Select 10 diverse questions across all categories randomly
@@ -119,32 +120,17 @@ const startMockTest = async (req, res) => {
         } else {
             // Per-Round Mock Assessment: filter authentic round questions using company configuration
             const roundTitle = targetRound?.name || targetRound?.roundTitle || `Round ${roundNumber}`;
-            let roundCandidates = [];
+            // Questions that belong to this round under the shared round rules
+            const inRound = allQuestions.filter(q => assignRound(q, rounds) === targetRound.roundNumber);
+            let roundCandidates = shuffleArray(inRound);
 
-            if (targetRound?.filter && typeof targetRound.filter === 'function') {
-                roundCandidates = allQuestions.filter(q => {
-                    try {
-                        return targetRound.filter(q);
-                    } catch (e) {
-                        return false;
-                    }
-                });
-            }
-
-            if (roundCandidates.length < 4) {
-                // Secondary fallback matching on round name keywords
-                const roundKeywords = (roundTitle || '').toLowerCase().split(/[\s:,-]+/);
-                roundCandidates = allQuestions.filter(q => {
-                    const qRound = (q.round || '').toLowerCase();
-                    return roundKeywords.some(kw => kw.length > 3 && qRound.includes(kw));
-                });
-            }
-
-            if (roundCandidates.length < 4) {
-                const primaryCat = roundNumber === 1 ? 'Aptitude' : isLastRound ? 'Interview' : 'DSA';
-                const catQs = allQuestions.filter(q => q.category === primaryCat);
-                const otherQs = allQuestions.filter(q => q.category !== primaryCat);
-                roundCandidates = [...catQs, ...otherQs];
+            // Real data is sparse: top up with this company's other questions, and say so
+            if (roundCandidates.length < 6) {
+                const others = shuffleArray(allQuestions.filter(q => !inRound.includes(q)));
+                roundCandidates = [...roundCandidates, ...others];
+                if (inRound.length < 6) {
+                    mockNote = `Only ${inRound.length} reported question(s) belong to ${roundTitle}, so this test also includes other ${company} questions.`;
+                }
             }
 
             if (roundCandidates.length === 0) {
@@ -152,8 +138,7 @@ const startMockTest = async (req, res) => {
             }
 
             // Shuffle pool and select 6 questions dynamically
-            const randomized = shuffleArray(roundCandidates);
-            questions = randomized.slice(0, 6);
+            questions = roundCandidates.slice(0, 6);
         }
 
         if (!questions || questions.length === 0) {
@@ -207,6 +192,7 @@ const startMockTest = async (req, res) => {
                 isComprehensive: Boolean(isComprehensive),
                 durationMinutes,
                 totalQuestions: sanitizedQuestions.length,
+                note: mockNote,
                 questions: sanitizedQuestions
             }
         });

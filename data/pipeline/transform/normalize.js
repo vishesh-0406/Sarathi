@@ -101,6 +101,7 @@ async function normalizeExtraction(post, extraction, { catalog, model, offline =
                     topic,
                     difficulty,
                     round: roundName,
+                    roundType: round.round_type,
                     recollectionType: q.detail_level === 'full_statement' ? 'original' : 'randomised',
                     year,
                     batch: `${year - 1}–${year}`,

@@ -1,6 +1,7 @@
 const Question = require('../models/Question');
 const COMPANY_ROUNDS_CONFIG = require('../config/companyRoundsConfig');
 const { escapeRegex } = require('../utils/security');
+const { partitionByRound } = require('./roundAssignment');
 
 // Official hiring stage definitions fallback
 const COMPANY_ROUND_SCHEMAS = {
@@ -311,23 +312,8 @@ async function computeRoundClearanceProbabilities(targetCompany, solvedDocList, 
         company: new RegExp(`^${escapeRegex(targetCompany)}$`, 'i')
     }).sort({ difficulty: 1, title: 1 }).lean();
 
-    const assignedQuestions = new Set();
-    const roundQuestionsMap = {};
-
-    config.rounds.forEach((roundDef, idx) => {
-        const isLastRound = idx === config.rounds.length - 1;
-        let matched = [];
-        if (isLastRound) {
-            matched = allCompanyQuestions.filter(q => !assignedQuestions.has(q._id.toString()));
-        } else {
-            matched = allCompanyQuestions.filter(q => {
-                if (assignedQuestions.has(q._id.toString())) return false;
-                return roundDef.filter(q);
-            });
-        }
-        matched.forEach(q => assignedQuestions.add(q._id.toString()));
-        roundQuestionsMap[roundDef.roundNumber] = matched;
-    });
+    // Same round rules as the roadmap, so both views always agree
+    const roundQuestionsMap = partitionByRound(allCompanyQuestions, config.rounds);
 
     const solvedIdsSet = new Set(solvedDocList.map(q => q._id.toString()));
 

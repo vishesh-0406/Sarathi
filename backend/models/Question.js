@@ -75,6 +75,11 @@ const questionSchema = new mongoose.Schema({
         type: String,
         default: 'Technical Round'
     },
+    // Kind of round the post says this was asked in; used to place it in the company's rounds
+    roundType: {
+        type: String,
+        enum: ['online_assessment', 'technical', 'managerial', 'hr', 'group_discussion', 'other']
+    },
     // For Aptitude MCQs
     options: [{
         type: String
