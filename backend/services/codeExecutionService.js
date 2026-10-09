@@ -6,6 +6,14 @@ const sandbox = require('./sandboxRunner');
 
 const DEFAULT_MINGW_BIN = 'C:\\Program Files\\CodeBlocks\\MinGW\\bin';
 
+// Compiling runs only the trusted compiler (never the student's program), so it may use 2 CPUs and
+// more time: on a laptop core a cold javac start-up alone takes 7-11 s. The program itself keeps
+// the strict per-run limits.
+const COMPILE_LIMITS = { timeoutMs: 20000, cpus: 2 };
+// Faster JVM start-up for the compiler and the harness (C1-only JIT for javac, single-threaded GC)
+const JAVAC_FLAGS = ['-J-XX:TieredStopAtLevel=1', '-J-XX:+UseSerialGC'];
+const JAVA_RUN_FLAGS = ['-XX:+UseSerialGC'];
+
 /**
  * Code execution service for Sarathi.
  * Wraps LeetCode-style class/function solutions in a test harness (TreeNode, ListNode,
@@ -301,7 +309,7 @@ public class Main {
                         }
                     }
 
-                    Object res = target.invoke(sol, invokeArgs);
+                    Object res = target.invoke(sol, invokeArgs); if (res == null && target.getReturnType() == void.class && invokeArgs.length > 0) res = invokeArgs[0]; /* modify-in-place problems */
                     long tEnd = System.currentTimeMillis();
                     String outStr = "";
                     if (res != null) {
@@ -313,6 +321,7 @@ public class Main {
                             if (res instanceof int[]) outStr = Arrays.toString((int[]) res).replaceAll("\\\\s+", "");
                             else if (res instanceof long[]) outStr = Arrays.toString((long[]) res).replaceAll("\\\\s+", "");
                             else if (res instanceof double[]) outStr = Arrays.toString((double[]) res).replaceAll("\\\\s+", "");
+                            else if (res instanceof char[]) outStr = charArrayToJson((char[]) res);
                             else outStr = Arrays.deepToString((Object[]) res).replaceAll("\\\\s+", "");
                         } else if (res instanceof Collection) {
                             outStr = res.toString().replaceAll("\\\\s+", "");
@@ -355,6 +364,22 @@ public class Main {
         if (type == char.class || type == Character.class) return ' ';
         if (type == String.class) return "";
         return null;
+    }
+
+    // ["h","e"] <-> char[] (e.g. Reverse String); (char) 34 is the double-quote character
+    private static char[] toCharArray(String[] items) {
+        char[] out = new char[items.length];
+        for (int i = 0; i < items.length; i++) out[i] = items[i].isEmpty() ? (char) 32 : items[i].charAt(0);
+        return out;
+    }
+
+    private static String charArrayToJson(char[] arr) {
+        StringBuilder sb = new StringBuilder("[");
+        for (int i = 0; i < arr.length; i++) {
+            if (i > 0) sb.append(",");
+            sb.append((char) 34).append(arr[i]).append((char) 34);
+        }
+        return sb.append("]").toString();
     }
 
     private static Object parseArg(String str, Class<?> type) {
@@ -420,6 +445,8 @@ public class Main {
                     return rows.toArray(new int[0][]);
                 }
                 return new int[0][0];
+            } else if (type == char[].class) {
+                return toCharArray((String[]) parseArg(str, String[].class));
             } else if (type == String[].class) {
                 int s = str.indexOf('['), e = str.lastIndexOf(']');
                 if (s != -1 && e != -1 && e > s) {
@@ -554,7 +581,7 @@ public class Main {
             fs.writeFileSync(javaFile, finalCode, 'utf-8');
             const startTime = Date.now();
 
-            this.runProcess({ workDir: tmpDir, command: 'javac', args: ['Main.java'], timeoutMs: 8000 }, (compileErr, compOut, compErr) => {
+            this.runProcess({ workDir: tmpDir, command: 'javac', args: [...JAVAC_FLAGS, 'Main.java'], ...COMPILE_LIMITS }, (compileErr, compOut, compErr) => {
                 if (compileErr) {
                     const duration = Date.now() - startTime;
                     this.cleanupDir(tmpDir);
@@ -577,7 +604,7 @@ public class Main {
                     });
                 }
 
-                this.runProcess({ workDir: tmpDir, command: 'java', args: ['-cp', '.', 'Main'], timeoutMs: 6000 }, (runErr, stdout, stderr) => {
+                this.runProcess({ workDir: tmpDir, command: 'java', args: [...JAVA_RUN_FLAGS, '-cp', '.', 'Main'], timeoutMs: 6000 }, (runErr, stdout, stderr) => {
                     const totalDuration = Date.now() - startTime;
                     this.cleanupDir(tmpDir);
 
@@ -839,6 +866,8 @@ if __name__ == "__main__":
                     __args.append(__val)
 
             __res = __func(*__args)
+            if __res is None and __args:
+                __res = __args[0]  # "modify in place" problems: judge the modified first argument
             __dur = int((time.perf_counter() - __t0) * 1000)
             __out = __serialize_res(__res)
             print(f"---SARATHI_CASE_${marker}_START:{__idx}---")
@@ -1119,7 +1148,9 @@ ${code}
                     }
                 }
 
-                const res = func.apply(null, args);
+                let res = func.apply(null, args);
+                // "modify in place" problems: judge the modified first argument
+                if (res === undefined && args.length) res = args[0];
                 const dur = Date.now() - t0;
                 const outStr = __serializeRes(res);
                 console.log("---SARATHI_CASE_${marker}_START:" + caseIdx + "---");
@@ -1477,6 +1508,8 @@ if __name__ == "__main__":
             import contextlib
             with contextlib.redirect_stdout(sys.stderr):
                 __res = __func(*__args)
+            if __res is None and __args:
+                __res = __args[0]  # "modify in place" problems: judge the modified first argument
             if __res is not None:
                 if isinstance(__res, TreeNode):
                     print(__serialize_tree(__res))
@@ -1694,6 +1727,8 @@ ${code}
         console.log = (...a) => process.stderr.write(a.map(String).join(' ') + '\\n');
         let res;
         try { res = func(...args); } finally { console.log = __stdoutLog; }
+        // "modify in place" problems: judge the modified first argument
+        if (res === undefined && args.length) res = args[0];
         if (res !== undefined) {
             if (res instanceof TreeNode) {
                 console.log(__serializeTree(res));
@@ -1854,7 +1889,7 @@ public class Main {
                 }
             }
 
-            Object res = target.invoke(sol, invokeArgs);
+            Object res = target.invoke(sol, invokeArgs); if (res == null && target.getReturnType() == void.class && invokeArgs.length > 0) res = invokeArgs[0]; /* modify-in-place problems */
             if (res != null) {
                 if (res instanceof TreeNode) {
                     System.out.println(serializeTree((TreeNode) res));
@@ -1864,6 +1899,7 @@ public class Main {
                     if (res instanceof int[]) System.out.println(Arrays.toString((int[]) res).replaceAll("\\\\s+", ""));
                     else if (res instanceof long[]) System.out.println(Arrays.toString((long[]) res).replaceAll("\\\\s+", ""));
                     else if (res instanceof double[]) System.out.println(Arrays.toString((double[]) res).replaceAll("\\\\s+", ""));
+                    else if (res instanceof char[]) System.out.println(charArrayToJson((char[]) res));
                     else System.out.println(Arrays.deepToString((Object[]) res).replaceAll("\\\\s+", ""));
                 } else if (res instanceof Collection) {
                     System.out.println(res.toString().replaceAll("\\\\s+", ""));
@@ -1901,6 +1937,22 @@ public class Main {
         return null;
     }
 
+    // ["h","e"] <-> char[] (e.g. Reverse String); (char) 34 is the double-quote character
+    private static char[] toCharArray(String[] items) {
+        char[] out = new char[items.length];
+        for (int i = 0; i < items.length; i++) out[i] = items[i].isEmpty() ? (char) 32 : items[i].charAt(0);
+        return out;
+    }
+
+    private static String charArrayToJson(char[] arr) {
+        StringBuilder sb = new StringBuilder("[");
+        for (int i = 0; i < arr.length; i++) {
+            if (i > 0) sb.append(",");
+            sb.append((char) 34).append(arr[i]).append((char) 34);
+        }
+        return sb.append("]").toString();
+    }
+
     private static Object parseArg(String str, Class<?> type) {
         if (str == null) return getDefaultValue(type);
         str = str.trim();
@@ -1928,6 +1980,8 @@ public class Main {
                     return str.substring(1, str.length() - 1);
                 }
                 return str;
+            } else if (type == char[].class) {
+                return toCharArray((String[]) parseArg(str, String[].class));
             } else if (type == String[].class) {
                 int s = str.indexOf('['), e = str.lastIndexOf(']');
                 if (s != -1 && e != -1 && e > s) {
@@ -2184,7 +2238,7 @@ public class Main {
             const startTime = Date.now();
 
             // Compile first
-            this.runProcess({ workDir: tmpDir, command: 'javac', args: [path.basename(javaFile)], timeoutMs: 6000 }, (compileErr, compOut, compErr) => {
+            this.runProcess({ workDir: tmpDir, command: 'javac', args: [...JAVAC_FLAGS, path.basename(javaFile)], ...COMPILE_LIMITS }, (compileErr, compOut, compErr) => {
                 if (compileErr) {
                     const duration = Date.now() - startTime;
                     this.cleanupDir(tmpDir);
@@ -2201,7 +2255,7 @@ public class Main {
                 this.runProcess({
                     workDir: tmpDir,
                     command: 'java',
-                    args: ['-cp', '.', className],
+                    args: [...JAVA_RUN_FLAGS, '-cp', '.', className],
                     timeoutMs: this.timeoutMs,
                     stdin: hasMain ? input : ''
                 }, (runErr, stdout, stderr) => {
@@ -2224,6 +2278,8 @@ public class Main {
                 const methodMatch = code.match(/(?:int|long\s+long|double|string|bool|void|auto|TreeNode\*|ListNode\*|vector<[\w\s<>]+>)\s+([a-zA-Z0-9_]+)\s*\(([^)]*)\)/);
                 const methodName = methodMatch ? methodMatch[1] : 'solve';
                 const paramsSig = methodMatch ? methodMatch[2].trim() : '';
+                // "Modify in place" problems return void: print the (modified) first argument instead
+                const returnsVoid = methodMatch ? /^void\b/.test(methodMatch[0]) : false;
 
                 let driverCall = '';
                 if (!paramsSig) {
@@ -2243,6 +2299,8 @@ public class Main {
                             decls.push(`auto ${varName} = __parse2DStringVector(parts.size() > ${i} ? parts[${i}] : "");`);
                         } else if (p.includes('vector<vector')) {
                             decls.push(`auto ${varName} = __parse2DVector(parts.size() > ${i} ? parts[${i}] : "");`);
+                        } else if (p.includes('vector<char>')) {
+                            decls.push(`auto ${varName} = __parseCharVector(parts.size() > ${i} ? parts[${i}] : "");`);
                         } else if (p.includes('vector') && p.includes('string')) {
                             decls.push(`auto ${varName} = __parseStringVector(parts.size() > ${i} ? parts[${i}] : "");`);
                         } else if (p.includes('vector')) {
@@ -2254,7 +2312,9 @@ public class Main {
                         }
                         callArgs.push(varName);
                     }
-                    driverCall = `${decls.join('\n        ')}\n        __printRes(sol.${methodName}(${callArgs.join(', ')}));`;
+                    driverCall = returnsVoid
+                        ? `${decls.join('\n        ')}\n        sol.${methodName}(${callArgs.join(', ')});\n        __printRes(${callArgs[0]});`
+                        : `${decls.join('\n        ')}\n        __printRes(sol.${methodName}(${callArgs.join(', ')}));`;
                 }
 
                 const hasTreeNode = code.includes('struct TreeNode');
@@ -2379,6 +2439,13 @@ static vector<int> __parseVector(string s) {
     return res;
 }
 
+static vector<string> __parseStringVector(string s);
+// ["h","e","l"] -> {'h','e','l'} (e.g. Reverse String)
+static vector<char> __parseCharVector(const string& s) {
+    vector<char> res;
+    for (const string& item : __parseStringVector(s)) res.push_back(item.empty() ? ' ' : item[0]);
+    return res;
+}
 static vector<string> __parseStringVector(string s) {
     if (s.find('=') != string::npos) s = s.substr(s.find('=') + 1);
     size_t start = s.find('['), end = s.rfind(']');
@@ -2468,6 +2535,11 @@ static void __printRes(const vector<int>& vec) {
     for (size_t i = 0; i < vec.size(); ++i) {
         cout << vec[i] << (i + 1 < vec.size() ? "," : "");
     }
+    cout << "]" << endl;
+}
+static void __printRes(const vector<char>& vec) {
+    cout << "[";
+    for (size_t i = 0; i < vec.size(); ++i) cout << "\\"" << vec[i] << "\\"" << (i + 1 < vec.size() ? "," : "");
     cout << "]" << endl;
 }
 static void __printRes(const vector<string>& vec) {
@@ -2582,7 +2654,7 @@ int main() {
                     localCommand: localGxx,
                     localPathDir: binDir,
                     args: compileArgs,
-                    timeoutMs: 8000
+                    ...COMPILE_LIMITS
                 }, (compileErr, compOut, compErr) => {
                     if (compileErr) {
                         const duration = Date.now() - startTime;

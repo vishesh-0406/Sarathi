@@ -54,6 +54,42 @@ const REFERENCE_SOLUTIONS = {
         '            count += 1 if x == cand else -1',
         '        return cand'
     ]),
+    // In-place problems: the method returns nothing; the harness judges the modified first argument
+    'move zeroes': py([
+        'class Solution:',
+        '    def moveZeroes(self, nums):',
+        '        k = 0',
+        '        for x in nums:',
+        '            if x != 0:',
+        '                nums[k] = x; k += 1',
+        '        for i in range(k, len(nums)):',
+        '            nums[i] = 0'
+    ]),
+    'sort colors': py([
+        'class Solution:',
+        '    def sortColors(self, nums):',
+        '        lo, mid, hi = 0, 0, len(nums) - 1',
+        '        while mid <= hi:',
+        '            if nums[mid] == 0:',
+        '                nums[lo], nums[mid] = nums[mid], nums[lo]; lo += 1; mid += 1',
+        '            elif nums[mid] == 1:',
+        '                mid += 1',
+        '            else:',
+        '                nums[mid], nums[hi] = nums[hi], nums[mid]; hi -= 1'
+    ]),
+    'next permutation': py([
+        'class Solution:',
+        '    def nextPermutation(self, nums):',
+        '        i = len(nums) - 2',
+        '        while i >= 0 and nums[i] >= nums[i + 1]:',
+        '            i -= 1',
+        '        if i >= 0:',
+        '            j = len(nums) - 1',
+        '            while nums[j] <= nums[i]:',
+        '                j -= 1',
+        '            nums[i], nums[j] = nums[j], nums[i]',
+        '        nums[i + 1:] = reversed(nums[i + 1:])'
+    ]),
     'trapping rain water': py([
         'class Solution:',
         '    def trap(self, height):',

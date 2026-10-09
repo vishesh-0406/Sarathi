@@ -101,6 +101,16 @@ test('commas inside string arguments do not split the input (LeetCode\'s own Val
     }
 });
 
+test('"modify in place" problems are judged by the modified first argument', { timeout: 30000 }, async () => {
+    const cases = [{ input: 'nums = [0,1,0,3,12]', output: '[1,3,12,0,0]' }, { input: 'nums = [0]', output: '[0]' }];
+    const py = 'class Solution:\n    def moveZeroes(self, nums):\n        k = 0\n        for x in nums:\n            if x != 0:\n                nums[k] = x; k += 1\n        for i in range(k, len(nums)):\n            nums[i] = 0\n';
+    const js = 'var moveZeroes = function(nums) { let k = 0; for (const x of nums) if (x !== 0) nums[k++] = x; while (k < nums.length) nums[k++] = 0; };';
+    for (const [language, code] of [['python', py], ['javascript', js]]) {
+        const res = await codeExecutionService.executeBatch(language, code, cases);
+        assert.equal(res.status, 'Accepted', `${language}: ${JSON.stringify(res.cases)}`);
+    }
+});
+
 test('python and javascript harnesses grade LeetCode-style solutions', { timeout: 30000 }, async () => {
     const cases = [
         { input: 'nums = [2,7,11,15], target = 9', output: '[0,1]' },

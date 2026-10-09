@@ -65,6 +65,28 @@ test('quoted arguments containing commas work in all four languages', { timeout:
     }
 });
 
+test('in-place problems (void methods, char arrays) work in Java and C++', { timeout: 300000 }, async (t) => {
+    if (skipIfNoDocker(t)) return;
+    const problems = [
+        {
+            cases: [{ input: 'nums = [0,1,0,3,12]', output: '[1,3,12,0,0]' }],
+            java: 'class Solution { public void moveZeroes(int[] nums) { int k = 0; for (int x : nums) if (x != 0) nums[k++] = x; while (k < nums.length) nums[k++] = 0; } }',
+            cpp: 'class Solution { public: void moveZeroes(vector<int>& nums) { int k = 0; for (int x : nums) if (x != 0) nums[k++] = x; while (k < (int)nums.size()) nums[k++] = 0; } };'
+        },
+        {
+            cases: [{ input: 's = ["h","e","l","l","o"]', output: '["o","l","l","e","h"]' }],
+            java: 'class Solution { public void reverseString(char[] s) { for (int i = 0, j = s.length - 1; i < j; i++, j--) { char t = s[i]; s[i] = s[j]; s[j] = t; } } }',
+            cpp: 'class Solution { public: void reverseString(vector<char>& s) { reverse(s.begin(), s.end()); } };'
+        }
+    ];
+    for (const p of problems) {
+        for (const language of ['java', 'cpp']) {
+            const res = await codeExecutionService.executeBatch(language, p[language], p.cases);
+            assert.equal(res.status, 'Accepted', `${language}: ${JSON.stringify(res.cases)}`);
+        }
+    }
+});
+
 test('wall 1 - no network: code cannot reach the internet', { timeout: 120000 }, async (t) => {
     if (skipIfNoDocker(t)) return;
     const res = await runPython([

@@ -65,6 +65,34 @@ const CANONICAL_HIDDEN_TEST_CASES = {
         { input: 'nums = [10, 10, 10, 20, 20]', output: '10', explanation: 'Hidden Test 6: 10 occurs 3 times' },
         { input: 'nums = [-1, -1, 2147483647]', output: '-1', explanation: 'Hidden Test 7 (Edge): Negative majority' }
     ],
+    'move zeroes': [
+        { input: 'nums = [0]', output: '[0]', explanation: 'Hidden Test 1 (Edge): Single zero' },
+        { input: 'nums = [1, 0, 1]', output: '[1, 1, 0]', explanation: 'Hidden Test 2: Zero between ones' },
+        { input: 'nums = [4, 2, 4, 0, 0, 3, 0, 5, 1, 0]', output: '[4, 2, 4, 3, 5, 1, 0, 0, 0, 0]', explanation: 'Hidden Test 3: Multiple interleaved zeroes' },
+        { input: 'nums = [1, 2, 3]', output: '[1, 2, 3]', explanation: 'Hidden Test 4: Array with no zeroes' },
+        { input: 'nums = [0, 0, 1]', output: '[1, 0, 0]', explanation: 'Hidden Test 5: Leading zeroes' },
+        { input: 'nums = [2, 1]', output: '[2, 1]', explanation: 'Hidden Test 6: Two non-zero elements' },
+        { input: 'nums = [0, 0, 0, 0]', output: '[0, 0, 0, 0]', explanation: 'Hidden Test 7: All zeroes' },
+        { input: 'nums = [1, 0, 0, 2, 0, 3]', output: '[1, 2, 3, 0, 0, 0]', explanation: 'Hidden Test 8: Dispersed zeroes' }
+    ],
+    'sort colors': [
+        { input: 'nums = [2, 0, 2, 1, 1, 0]', output: '[0, 0, 1, 1, 2, 2]', explanation: 'Hidden Test 1: Dutch national flag mixed' },
+        { input: 'nums = [2, 0, 1]', output: '[0, 1, 2]', explanation: 'Hidden Test 2: 3 colors' },
+        { input: 'nums = [0]', output: '[0]', explanation: 'Hidden Test 3 (Edge): Single color' },
+        { input: 'nums = [1]', output: '[1]', explanation: 'Hidden Test 4 (Edge): Single 1' },
+        { input: 'nums = [2, 2, 0, 0]', output: '[0, 0, 2, 2]', explanation: 'Hidden Test 5: Missing color 1' },
+        { input: 'nums = [1, 2, 0]', output: '[0, 1, 2]', explanation: 'Hidden Test 6: Inverted colors' },
+        { input: 'nums = [0, 0, 0]', output: '[0, 0, 0]', explanation: 'Hidden Test 7: Monochromatic' }
+    ],
+    'next permutation': [
+        { input: 'nums = [3, 2, 1]', output: '[1, 2, 3]', explanation: 'Hidden Test 1: Reverse sorted wraps to smallest' },
+        { input: 'nums = [1, 1, 5]', output: '[1, 5, 1]', explanation: 'Hidden Test 2: Duplicates' },
+        { input: 'nums = [1]', output: '[1]', explanation: 'Hidden Test 3 (Edge): Single element' },
+        { input: 'nums = [1, 3, 2]', output: '[2, 1, 3]', explanation: 'Hidden Test 4: Peak in middle' },
+        { input: 'nums = [2, 3, 1]', output: '[3, 1, 2]', explanation: 'Hidden Test 5: Stepped permutation' },
+        { input: 'nums = [1, 5, 1]', output: '[5, 1, 1]', explanation: 'Hidden Test 6: Pivot at index 0' },
+        { input: 'nums = [4, 2, 0, 2, 3, 2, 0]', output: '[4, 2, 0, 3, 0, 2, 2]', explanation: 'Hidden Test 7: Multi-digit complex permutation' }
+    ],
     'trapping rain water': [
         { input: 'height = [2, 0, 2]', output: '2', explanation: 'Hidden Test 1: Simple valley between two walls' },
         { input: 'height = [3, 0, 0, 2, 0, 4]', output: '10', explanation: 'Hidden Test 2: Multi-dip valley' },

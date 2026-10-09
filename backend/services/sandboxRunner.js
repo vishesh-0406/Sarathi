@@ -97,14 +97,16 @@ async function runLocal({ workDir, command, args = [], stdin, timeoutMs, maxBuff
     }, stdin);
 }
 
-async function runDocker({ workDir, command, args = [], stdin, timeoutMs, maxBuffer }) {
+// `cpus` can be raised for trusted compile steps (javac/g++): only the compiler runs there, never
+// the student's program, and a 1-core JVM start-up alone can exceed the compile time limit.
+async function runDocker({ workDir, command, args = [], stdin, timeoutMs, maxBuffer, cpus = LIMITS.cpus }) {
     const name = `sarathi-run-${crypto.randomBytes(6).toString('hex')}`;
     const seconds = (timeoutMs / 1000).toFixed(1);
     const dockerArgs = [
         'run', '--rm', '-i', '--name', name,
         '--network', 'none',
         '--memory', LIMITS.memory, '--memory-swap', LIMITS.memory,
-        '--cpus', LIMITS.cpus,
+        '--cpus', String(cpus),
         '--pids-limit', LIMITS.pids,
         '--read-only', '--tmpfs', '/tmp:rw,exec,size=64m',
         '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
