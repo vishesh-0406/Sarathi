@@ -9,6 +9,8 @@ const ROUND_TYPES = ['online_assessment', 'technical', 'managerial', 'hr', 'grou
 
 // Older records may only have the free-text round name; infer the type from common wording
 function inferRoundType(question) {
+    // Aptitude is asked in assessments; the schema's default round name ("Technical Round") says nothing
+    if (question.category === 'Aptitude') return 'online_assessment';
     const name = String(question.round || '').toLowerCase();
     if (/online|assessment|\boa\b|test|screening|hackerrank|codility|nqt/.test(name)) return 'online_assessment';
     if (/\bhr\b|human resource|behaviou?ral|culture/.test(name)) return 'hr';

@@ -268,6 +268,42 @@ test('trends count distinct reports per topic and stats are computed, not hardco
     }
 });
 
+test('tracker numbers are honest: no free points, goals capped by real questions, coverage not probability', async (t) => {
+    if (skipIfNoDb(t)) return;
+    // A brand-new verified user, so earlier tests' activity doesn't affect the numbers
+    const email = 'tracker.tester@gmail.com';
+    await User.create({ name: 'Tracker Tester', email, password: PASSWORD, isEmailVerified: true, targetCompany: 'Amazon' });
+    const login = await api('POST', '/auth/login', { body: { email, password: PASSWORD } });
+    const fresh = login.data.token;
+
+    const before = (await api('GET', '/user/tracker', { token: fresh })).data.tracker;
+    assert.equal(before.readinessScore, 0, 'no free points before any practice');
+
+    // Amazon fixtures: Two Sum (DSA with test cases) + 2 aptitude MCQs = 3 gradable questions
+    assert.equal(before.stats.targetCompanyGradable, 3);
+    assert.equal(before.countdown.targetBenchmark, 3, 'countdown goal capped by real questions (not 25)');
+    for (const pillar of Object.values(before.topicMastery)) {
+        assert.ok(pillar.target <= pillar.available, 'pillar goal never exceeds available questions');
+    }
+    for (const round of before.roundClearance) {
+        assert.equal('clearanceProbability' in round, false, 'no fake probability');
+        assert.ok(round.coveragePercent >= 0 && round.coveragePercent <= 100);
+    }
+    assert.doesNotMatch(before.insights.strategicAdvice, /\d+%/, 'advice contains no invented percentages');
+
+    // Practising both MCQs correctly moves the score; goals stay achievable
+    const mcqs = await Question.find({ company: 'Amazon', category: 'Aptitude' });
+    for (const q of mcqs) {
+        await api('POST', '/user/quiz-attempt', { token: fresh, body: { questionId: q._id, selectedOption: q.correctOption } });
+    }
+    const after = (await api('GET', '/user/tracker', { token: fresh })).data.tracker;
+    assert.ok(after.readinessScore > 0);
+    assert.equal(after.topicMastery['Aptitude & Logical'].solved, 2);
+    assert.equal(after.topicMastery['Aptitude & Logical'].isMastered, true, 'all available aptitude practised = goal reached');
+    const r1 = after.roundClearance.find(r => r.roundNumber === 1);
+    assert.equal(r1.practisedCount, 2);
+});
+
 test('quiz attempts are graded by the server, not by the client', async (t) => {
     if (skipIfNoDb(t)) return;
     const q = await Question.findOne({ title: 'Percentages' });

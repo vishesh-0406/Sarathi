@@ -21,7 +21,7 @@ Goldman Sachs.
 - **Hiring trends per company (last 24 months).** Which topics come up and how often, which are rising or falling, the usual round mix, and when reports peak (hiring seasons).
 - **Coding IDE.** Monaco editor with Python, JavaScript, Java and C++. LeetCode-style solutions run in a test harness (arrays, strings, `TreeNode`, `ListNode`). DSA questions that match a LeetCode problem are graded against LeetCode's official examples, including "answer in any order" problems.
 - **Company roadmaps and mock tests** built from the same real questions.
-- **Sankalp tracker.** Readiness score, round-clearance estimates, activity heatmap and countdown, computed by a transparent formula (`backend/services/aiReadinessService.js`).
+- **Sankalp tracker.** Readiness score, per-round practice coverage, activity heatmap and countdown, computed by a transparent formula whose goals are capped by the real questions available (`backend/services/readinessService.js`).
 - **Secure accounts.** Email OTP (hashed codes, attempt limits, cooldowns), JWT, rate limiting, admin-only data writes, and code execution that cannot read server secrets.
 
 ## The data pipeline

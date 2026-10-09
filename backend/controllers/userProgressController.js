@@ -1,7 +1,7 @@
 const User = require('../models/User');
 const Question = require('../models/Question');
 const mongoose = require('mongoose');
-const { computeReadinessMetrics } = require('../services/aiReadinessService');
+const { computeReadinessMetrics } = require('../services/readinessService');
 const { errorDetail } = require('../utils/security');
 
 // "B) 10" or "b" -> "B"

@@ -204,22 +204,20 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             </div>
                         </div>
                         <h3>Dream Target: Amazon</h3>
-                        <p className="preview-sub">Track your estimated likelihood of clearing OA and technical rounds.</p>
+                        <p className="preview-sub">Track how much of your target company's real interview questions you have practised.</p>
                     </div>
 
                     <div className="preview-card">
-                        <h3><TargetIcon size={18} /> Round-by-Round Clearance Probability</h3>
+                        <h3><TargetIcon size={18} /> Round Practice Coverage</h3>
                         <ul className="preview-milestone-list">
-                            <li><span className="dot dot-high"></span> Round 1: OA on HackerRank (82% High)</li>
-                            <li><span className="dot dot-med"></span> Round 2: Tech Round 1 — Core DSA (60% Moderate)</li>
-                            <li><span className="dot dot-low"></span> Round 3: Tech Round 2 — Systems (35% Focus)</li>
-                            <li><span className="dot dot-high"></span> Round 4: Bar Raiser (75% High)</li>
+                            <li><span className="dot dot-med"></span> See how many real questions you have practised in each hiring round</li>
+                            <li><span className="dot dot-low"></span> Rounds are built from candidates' own interview reports</li>
                         </ul>
                     </div>
 
                     <div className="preview-card">
                         <h3><FlameIcon size={18} /> Daily Activity Heatmap & Countdown</h3>
-                        <p className="preview-sub" style={{ marginBottom: '10px' }}>Target: Campus Drives in 45 Days (2 Problems/Day)</p>
+                        <p className="preview-sub" style={{ marginBottom: '10px' }}>Example: set your drive date to get a daily practice pace</p>
                         <div className="preview-heatmap-grid">
                             {Array.from({ length: 28 * 7 }).map((_, i) => (
                                 <div key={i} className={`mini-cell lvl-${(i % 5 === 0) ? 2 : (i % 7 === 0) ? 4 : (i % 3 === 0) ? 1 : 0}`}></div>
@@ -270,7 +268,13 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
     // Countdown values: use ?? so a real 0 is shown; "—" when no target date is set
     const dayNumber = trackerData.dayNumber ?? 1;
     const daysRemaining = countdown?.daysRemaining ?? null;
-    const dailyPace = countdown?.dailyTargetPace ?? 1;
+    const dailyPace = countdown?.dailyTargetPace ?? 0;
+    // Pace is based on the target company's gradable real questions (capped benchmark)
+    const paceLabel = (countdown?.targetBenchmark ?? 0) === 0
+        ? 'no gradable questions yet'
+        : dailyPace === 0
+            ? 'goal reached'
+            : `${dailyPace} problem${dailyPace === 1 ? '' : 's'}/day`;
     const targetDateLabel = countdown?.formattedTargetDate ?? 'Not set';
     const quizAccuracy = stats.totalQuizzesAttempted > 0
         ? `${Math.round(((stats.correctQuizzes ?? 0) / stats.totalQuizzesAttempted) * 100)}%`
@@ -329,7 +333,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             ) : (
                                 <>Day {dayNumber} • <strong>No campus drive date set</strong> • </>
                             )}
-                            Recommended pace: <strong>{dailyPace} problem{dailyPace === 1 ? '' : 's'}/day</strong>
+                            Recommended pace: <strong>{paceLabel}</strong>
                         </p>
                     </div>
                 </div>
@@ -383,8 +387,9 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             </span>
                         </div>
                         <p className="hero-description">
-                            Calculated dynamically based on your algorithmic depth, target company problem frequency,
-                            and accuracy across official hiring rounds.
+                            A simple formula: target-company questions solved, difficulty mix, aptitude accuracy and
+                            topic spread. Every goal is capped by the real questions available, so practising all of
+                            them counts as full marks.
                         </p>
 
                         <div className="hero-action-pills-row">
@@ -440,7 +445,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             {/* Daily Pace Recommended */}
                             <div className="pace-display-pill">
                                 <FlameIcon size={16} color="#f97316" />
-                                <span>Pace: <strong>{dailyPace} problem{dailyPace === 1 ? '' : 's'}/day</strong></span>
+                                <span>Pace: <strong>{paceLabel}</strong></span>
                             </div>
                         </div>
                     </div>
@@ -627,13 +632,14 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                 </div>
             </div>
 
-            {/* 3. ROUND-BY-ROUND CLEARANCE PROBABILITY BREAKDOWN (OPTION B) */}
+            {/* 3. ROUND-BY-ROUND PRACTICE COVERAGE */}
             <div className="tracker-card round-clearance-card">
                 <div className="card-header-clean">
                     <div>
-                        <h3><TargetIcon size={20} color="#34d399" /> Recruitment Round Clearance Estimate</h3>
+                        <h3><TargetIcon size={20} color="#34d399" /> Round Practice Coverage</h3>
                         <p className="card-sub-explain">
-                            Estimated likelihood of clearing each hiring round at <strong>{targetCompany}</strong>, calculated from your problem coverage against round targets.
+                            How many of the gradable questions reported for each <strong>{targetCompany}</strong> round you have practised.
+                            This measures your coverage of real questions, not a probability of clearing the round.
                         </p>
                     </div>
                     <span className="header-meta-tag">{roundClearance.length} Hiring Stages</span>
@@ -652,21 +658,23 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             <h4 className="round-prob-name">{rc.name}</h4>
                             <p className="round-prob-sub">{rc.subtitle}</p>
 
-                            {/* Large Clearance Meter */}
+                            {/* Coverage meter: practised / gradable real questions in this round */}
                             <div className="clearance-meter-wrap">
                                 <div className="clearance-meter-header">
                                     <span className="prob-value" style={{ color: rc.statusColor }}>
-                                        {rc.clearanceProbability}%
+                                        {rc.gradableQuestions > 0 ? `${rc.coveragePercent}%` : '—'}
                                     </span>
-                                    <span className="quota-tag" title="Practice goal for this round, not the number of questions available">
-                                        {rc.solvedCount} solved · goal {rc.targetQuota}
+                                    <span className="quota-tag">
+                                        {rc.gradableQuestions > 0
+                                            ? `${rc.practisedCount} of ${rc.gradableQuestions} gradable practised`
+                                            : `${rc.totalQuestions} question${rc.totalQuestions === 1 ? '' : 's'} to rehearse`}
                                     </span>
                                 </div>
                                 <div className="meter-bar-track">
                                     <div
                                         className="meter-bar-fill"
                                         style={{
-                                            width: `${Math.min(100, rc.clearanceProbability)}%`,
+                                            width: `${Math.min(100, rc.coveragePercent)}%`,
                                             backgroundColor: rc.statusColor
                                         }}
                                     ></div>
@@ -689,13 +697,13 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             <div className="round-actions-stack">
                                 <button
                                     type="button"
-                                    className={`round-mock-trigger-btn ${rc.clearanceProbability >= 100 ? 'unlocked-ready' : ''}`}
+                                    className={`round-mock-trigger-btn ${rc.gradableQuestions > 0 && rc.coveragePercent >= 100 ? 'unlocked-ready' : ''}`}
                                     onClick={() => handleOpenMockTest(rc.roundNumber, `${rc.name} Mock Assessment`, false)}
                                 >
                                     <TargetIcon size={14} />
                                     <span>
-                                        {rc.clearanceProbability >= 100 
-                                            ? `🎯 Take Round ${rc.roundNumber} Mock Test (100% Ready)` 
+                                        {rc.gradableQuestions > 0 && rc.coveragePercent >= 100
+                                            ? `🎯 Take Round ${rc.roundNumber} Mock Test (all practised)`
                                             : `Take Round ${rc.roundNumber} Mock Test`}
                                     </span>
                                 </button>
@@ -755,15 +763,16 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                 </div>
                 <div className="mastery-grid">
                     {Object.entries(topicMastery).map(([topicName, info]) => {
-                        const target = Math.max(info.target || 10, info.solved);
-                        const pct = Math.min(100, Math.round((info.solved / target) * 100));
+                        // Goals are capped by the real gradable questions available for each pillar
+                        const target = info.target ?? 0;
+                        const pct = target > 0 ? Math.min(100, Math.round((info.solved / target) * 100)) : 0;
                         return (
                             <div key={topicName} className="mastery-item">
                                 <div className="mastery-item-head">
                                     <span className="topic-name">{topicName}</span>
-                                    <span className="topic-counts" title="Practice goal, not the number of questions available">
-                                        {info.solved} solved · goal {target}
-                                        {info.isMastered && <span className="mastery-tier-badge" title="Placement Target Milestone Achieved">★ Tier 2</span>}
+                                    <span className="topic-counts" title={`${info.available ?? 0} gradable real question(s) available`}>
+                                        {target > 0 ? `${info.solved} practised · goal ${target}` : 'No gradable questions yet'}
+                                        {info.isMastered && <span className="mastery-tier-badge" title="Goal reached">★ Goal reached</span>}
                                     </span>
                                 </div>
                                 <div className="mastery-bar-wrap">
