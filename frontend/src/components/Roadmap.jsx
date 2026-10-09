@@ -215,7 +215,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                             <CompanyLogo name={roadmapData.company.name} size={54} className="blueprint-company-logo" />
                             <div>
                                 <span className={`company-tier-tag ${roadmapData.company.type}`}>
-                                    {roadmapData.company.tier || (roadmapData.company.type === 'product' ? 'Top Product Firm' : 'Global IT Services Leader')}
+                                    {roadmapData.company.type === 'product' ? 'Product company' : 'Service company'}
                                 </span>
                                 <h2 style={{ margin: '4px 0 0 0' }}>{roadmapData.company.name} Placement Blueprint</h2>
                             </div>
@@ -243,7 +243,11 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
 
                         {/* Visual Hiring Stages Pipeline */}
                         <div className="hiring-pipeline-section">
-                            <h3>Recruitment Pipeline ({rounds.length} Rounds)</h3>
+                            <h3>Round Layout ({rounds.length} Rounds)</h3>
+                            <p className="pipeline-note">
+                                A general template for organising practice, not an official process: companies change
+                                their rounds by year, role and campus. Each question is placed by the round its post reported.
+                            </p>
                             <div className="pipeline-steps">
                                 {roadmapData.company.hiringProcess?.map((step, idx) => (
                                     <div key={idx} className="pipeline-step-card">
@@ -258,11 +262,15 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                         {/* Key Focus Pillars & Difficulty Mix */}
                         <div className="blueprint-footer">
                             <div className="focus-pillars-box">
-                                <span className="box-title">Key Evaluated Pillars:</span>
+                                <span className="box-title">Most Reported Topics:</span>
                                 <div className="pill-tags">
-                                    {roadmapData.company.focusAreas?.map((area, i) => (
-                                        <span key={i} className="focus-tag">{area}</span>
-                                    ))}
+                                    {roadmapData.company.topReportedTopics?.length ? (
+                                        roadmapData.company.topReportedTopics.map(({ topic, count }) => (
+                                            <span key={topic} className="focus-tag">{topic} ({count})</span>
+                                        ))
+                                    ) : (
+                                        <span className="focus-tag">No real reports yet</span>
+                                    )}
                                 </div>
                             </div>
 
@@ -336,15 +344,17 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                     >
                                         <div className="milestone-badge-box">
                                             <span className="level-number">Round {rNum}</span>
-                                            <span className="timeline-est">{roundItem.estimatedTime}</span>
                                         </div>
 
                                         <div className="milestone-headings">
                                             <h3>{roundItem.name || roundItem.title}</h3>
-                                            <p>{roundItem.subtitle}</p>
+                                            <p>{roundItem.description}</p>
+                                            <p className="milestone-placement-rule">{roundItem.placementRule}</p>
                                             <div className="milestone-focus-strip">
-                                                {roundItem.focusPillars?.map((p, idx) => (
-                                                    <span key={idx} className="focus-pill">{p}</span>
+                                                {roundItem.reportedTopics?.map(({ topic, count }) => (
+                                                    <span key={topic} className="focus-pill" title={`Reported ${count} time${count === 1 ? '' : 's'} in this round`}>
+                                                        {topic} ({count})
+                                                    </span>
                                                 ))}
                                             </div>
                                         </div>

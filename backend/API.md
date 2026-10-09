@@ -59,7 +59,7 @@ Hidden grading cases (`hiddenTestCases`) are never returned by these endpoints.
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | GET | `/` | Public | All companies. |
-| GET | `/:company/roadmap` | Public | Questions grouped into that company's hiring rounds, plus stats. Returns 200 with `hasData: false` and empty rounds when no real reports exist yet. |
+| GET | `/:company/roadmap` | Public | Questions grouped into that company's rounds (a practice template, not an official process), plus stats. Each round's `description`, `placementRule` and `reportedTopics` are computed from the real questions placed in it; `company.topReportedTopics` likewise. Returns 200 with `hasData: false` and empty rounds when no real reports exist yet. |
 | GET | `/:company/trends` | Public | Hiring trends for the last 24 months from reviewed Reddit reports: topic frequency per category (with rising/falling labels once each half-year has ≥ 3 reports), round mix, reports per quarter, most-reported questions, latest source posts. |
 | POST | `/` | Admin | `{ name, type }` |
 | PUT | `/:id` | Admin | Update. |

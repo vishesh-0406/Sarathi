@@ -656,7 +656,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             </div>
 
                             <h4 className="round-prob-name">{rc.name}</h4>
-                            <p className="round-prob-sub">{rc.subtitle}</p>
+                            <p className="round-prob-sub">{rc.description}</p>
 
                             {/* Coverage meter: practised / gradable real questions in this round */}
                             <div className="clearance-meter-wrap">
@@ -681,10 +681,10 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                                 </div>
                             </div>
 
-                            {/* Evaluated Focus Pillars */}
+                            {/* Topics reported in this round's real questions */}
                             <div className="round-focus-strip">
-                                {rc.focusPillars?.map((p, idx) => (
-                                    <span key={idx} className="focus-pill">{p}</span>
+                                {rc.reportedTopics?.map(({ topic, count }) => (
+                                    <span key={topic} className="focus-pill">{topic} ({count})</span>
                                 ))}
                             </div>
 

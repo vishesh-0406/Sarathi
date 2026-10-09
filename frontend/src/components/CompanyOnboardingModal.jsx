@@ -182,7 +182,7 @@ function CompanyOnboardingModal({ isOpen, onClose, onComplete }) {
                         <div>
                             <h4 className="summary-comp-name">{selectedCompany} Placement Roadmap</h4>
                             <p className="summary-rounds-info">
-                                {selectedCompObj.rounds} Official Rounds • {selectedCompObj.role} • 
+                                {selectedCompObj.rounds} rounds (usual process) •{selectedCompObj.role} • 
                                 {isCustomDate ? ` Target Date: ${customDate || 'Selected'}` : ` ${selectedDays} Days Timeline`}
                             </p>
                         </div>

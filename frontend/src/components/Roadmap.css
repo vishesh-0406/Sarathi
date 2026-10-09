@@ -256,6 +256,13 @@
     font-weight: 700;
 }
 
+.pipeline-note {
+    margin: -6px 0 14px 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
 .pipeline-steps {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -486,12 +493,6 @@
     text-transform: uppercase;
 }
 
-.timeline-est {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    font-weight: 600;
-}
-
 .milestone-headings {
     flex: 1;
 }
@@ -508,6 +509,11 @@
     font-size: 0.88rem;
     color: var(--text-secondary);
     line-height: 1.4;
+}
+
+.milestone-headings p.milestone-placement-rule {
+    font-size: 0.78rem;
+    color: var(--text-muted);
 }
 
 .milestone-focus-strip {

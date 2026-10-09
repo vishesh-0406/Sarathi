@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const path = require('path');
 const COMPANY_ROUNDS_CONFIG = require('../config/companyRoundsConfig');
 const { assignRound, partitionByRound, ROUND_TYPES } = require('../services/roundAssignment');
+const { summariseRound } = require('../services/roundSummary');
 const { TOPICS } = require(path.join(__dirname, '..', '..', 'data', 'pipeline', 'lib', 'extractionSchema'));
 
 const amazon = COMPANY_ROUNDS_CONFIG.Amazon.rounds;
@@ -63,4 +64,53 @@ test('partition puts every question in exactly one round', () => {
     const groups = partitionByRound(questions, amazon);
     assert.deepEqual(Object.keys(groups).map(Number), [1, 2, 3, 4]);
     assert.equal(Object.values(groups).flat().length, questions.length);
+});
+
+test('round config holds structure only, no hand-written claims about companies', () => {
+    const allowed = new Set(['roundNumber', 'id', 'name', 'accepts']);
+    for (const [company, cfg] of Object.entries(COMPANY_ROUNDS_CONFIG)) {
+        assert.deepEqual(Object.keys(cfg), ['rounds'], `${company}: only rounds expected`);
+        for (const round of cfg.rounds) {
+            Object.keys(round).forEach(k => assert.ok(allowed.has(k), `${company} round ${round.roundNumber}: unexpected field "${k}"`));
+            assert.match(round.name, /^Round \d+: /);
+        }
+    }
+});
+
+test('round summaries describe only the real questions placed in the round', () => {
+    const post = (n) => ({ url: `https://www.reddit.com/r/test/comments/${n}/` });
+    const questions = [
+        { dataOrigin: 'pipeline', topic: 'Trees', round: 'Technical Round 1', provenance: { sources: [post('a'), post('b')] } },
+        { dataOrigin: 'pipeline', topic: 'Trees', round: 'Technical Round 1', provenance: { sources: [post('a')] } },
+        { dataOrigin: 'pipeline', topic: 'Arrays', round: 'Coding interview', sourceUrl: 'https://www.reddit.com/r/test/comments/c/' }
+    ];
+    const summary = summariseRound(amazon[1], questions, amazon);
+    assert.equal(summary.postCount, 3);
+    assert.equal(summary.description, '3 real questions from 3 posts. Posts called the round: "Technical Round 1", "Coding interview".');
+    assert.deepEqual(summary.reportedTopics, [{ topic: 'Trees', count: 2 }, { topic: 'Arrays', count: 1 }]);
+    // The general technical round says which topics are grouped in the later technical round
+    assert.match(summary.placementRule, /technical interviews \(some topics are grouped in Round 3 instead\)\.$/);
+
+    const empty = summariseRound(amazon[0], [], amazon);
+    assert.equal(empty.description, 'No real reports placed in this round yet.');
+    assert.deepEqual(empty.reportedTopics, []);
+
+    const tcsAptitude = summariseRound(COMPANY_ROUNDS_CONFIG.TCS.rounds[0], [], COMPANY_ROUNDS_CONFIG.TCS.rounds);
+    assert.equal(tcsAptitude.placementRule, 'Holds aptitude and interview (HR, projects, core CS) questions that posts reported from online assessments.');
+});
+
+test('the schema default topic "General" is never shown as a reported topic', () => {
+    const questions = [{ topic: 'General' }, { topic: 'General' }, { topic: 'Arrays' }].map(q => ({ ...q, dataOrigin: 'pipeline' }));
+    assert.deepEqual(summariseRound(amazon[1], questions, amazon).reportedTopics, [{ topic: 'Arrays', count: 1 }]);
+});
+
+test('questions that did not come through the pipeline are never called real', () => {
+    const questions = [
+        { dataOrigin: 'curated', topic: 'Arrays', round: 'Amazon SDE-1 OA', sourceUrl: 'https://example.com/a' },
+        { topic: 'Trees', round: 'Amazon SDE-1 OA' }
+    ];
+    const summary = summariseRound(amazon[0], questions, amazon);
+    assert.equal(summary.description, 'No real reports placed in this round yet. Also holds 2 questions not taken from real posts.');
+    assert.deepEqual(summary.reportedTopics, []);
+    assert.equal(summary.postCount, 0);
 });

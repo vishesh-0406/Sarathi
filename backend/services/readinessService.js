@@ -14,6 +14,7 @@ const TopicReport = require('../models/TopicReport');
 const COMPANY_ROUNDS_CONFIG = require('../config/companyRoundsConfig');
 const { escapeRegex } = require('../utils/security');
 const { partitionByRound } = require('./roundAssignment');
+const { summariseRound, reportedTopicsOf, isReal } = require('./roundSummary');
 
 // Six practice pillars built from the pipeline's fixed topic list
 const PILLAR_TOPICS = {
@@ -212,18 +213,17 @@ function computeRoundCoverage(targetCompany, companyQuestions, practisedIds) {
             statusColor = '#fbbf24';
         }
 
-        const topTopics = topCounts(questions.map(q => q.topic).filter(Boolean), 3);
-        const typeTip = ROUND_TYPE_TIPS[round.accepts?.roundTypes?.[0]] || ROUND_TYPE_TIPS.other;
-        const roundTip = topTopics.length
-            ? `Reported topics in this round: ${topTopics.join(', ')}. ${typeTip}`
-            : typeTip;
+        // Description and topics come from the real questions; the tip is general advice for the kind of round
+        const summary = summariseRound(round, questions, config.rounds);
+        const roundTip = ROUND_TYPE_TIPS[round.accepts?.roundTypes?.[0]] || ROUND_TYPE_TIPS.other;
 
         return {
             roundNumber: round.roundNumber,
             id: round.id,
             name: round.name,
-            subtitle: round.subtitle,
-            focusPillars: round.focusPillars || [],
+            description: summary.description,
+            placementRule: summary.placementRule,
+            reportedTopics: summary.reportedTopics,
             totalQuestions: questions.length,
             gradableQuestions: gradable.length,
             practisedCount: practised,
@@ -269,12 +269,16 @@ async function companyAdvice(targetCompany, companyQuestions) {
     const since = new Date(Date.now() - 24 * 30.44 * 24 * 60 * 60 * 1000);
     const reports = await TopicReport.find({ company: new RegExp(`^${escapeRegex(targetCompany)}$`, 'i'), postedAt: { $gte: since } })
         .select('signals').lean();
-    if (reports.length === 0 && companyQuestions.length === 0) {
+    const realQuestions = companyQuestions.filter(isReal).length;
+    if (reports.length === 0 && realQuestions === 0) {
         return `No real interview reports for ${targetCompany} yet. Practise core topics, and check back after the next data update.`;
     }
     const perReportTopics = reports.flatMap(r => [...new Set(r.signals.map(s => s.topic))]);
-    const topics = topCounts(perReportTopics.length ? perReportTopics : companyQuestions.map(q => q.topic).filter(Boolean), 3);
-    const basis = reports.length ? `${reports.length} real report${reports.length === 1 ? '' : 's'}` : `${companyQuestions.length} reported questions`;
+    const topics = topCounts(perReportTopics.length ? perReportTopics : reportedTopicsOf(companyQuestions), 3);
+    const basis = reports.length
+        ? `${reports.length} real report${reports.length === 1 ? '' : 's'}`
+        : `${realQuestions} real question${realQuestions === 1 ? '' : 's'}`;
+    if (!topics.length) return `Based on ${basis} for ${targetCompany}, no topic has been reported often enough to highlight yet.`;
     return `Based on ${basis} for ${targetCompany}, the most mentioned topics are ${topics.join(', ')}.`;
 }
 

@@ -5,6 +5,7 @@ const COMPANY_ROUNDS_CONFIG = require('../config/companyRoundsConfig');
 
 const { escapeRegex, errorDetail } = require('../utils/security');
 const { partitionByRound } = require('../services/roundAssignment');
+const { summariseRound, topReportedTopics } = require('../services/roundSummary');
 
 const DIFFICULTY_ORDER = { Easy: 0, Medium: 1, Hard: 2 };
 const byDifficultyThenTitle = (a, b) =>
@@ -23,7 +24,7 @@ const getCompanyRoadmap = async (req, res) => {
         const canonicalName = companyDoc ? companyDoc.name : companyName;
         const companyType = companyDoc ? companyDoc.type : (allQuestions[0]?.companyType || 'service');
 
-        // Look up company-specific authentic round configuration
+        // Look up the company's round layout
         let config = COMPANY_ROUNDS_CONFIG[canonicalName];
         if (!config) {
             const matchedKey = Object.keys(COMPANY_ROUNDS_CONFIG).find(k => k.toLowerCase() === canonicalName.toLowerCase());
@@ -39,19 +40,24 @@ const getCompanyRoadmap = async (req, res) => {
 
         // Every question goes to exactly one round, decided by the shared round-assignment rules
         const groups = partitionByRound(allQuestions, config.rounds);
-        const milestoneRounds = config.rounds.map(roundDef => ({
-            roundNumber: roundDef.roundNumber,
-            id: roundDef.id,
-            name: roundDef.name,
-            subtitle: roundDef.subtitle,
-            estimatedTime: roundDef.estimatedTime,
-            focusPillars: roundDef.focusPillars,
-            questionsCount: groups[roundDef.roundNumber].length,
-            questions: groups[roundDef.roundNumber].map(q => ({
-                ...q.toObject(),
-                roundStageName: roundDef.name
-            }))
-        }));
+        // Round descriptions and topics are computed from the questions placed in each round
+        const milestoneRounds = config.rounds.map(roundDef => {
+            const questions = groups[roundDef.roundNumber];
+            const summary = summariseRound(roundDef, questions, config.rounds);
+            return {
+                roundNumber: roundDef.roundNumber,
+                id: roundDef.id,
+                name: roundDef.name,
+                description: summary.description,
+                placementRule: summary.placementRule,
+                reportedTopics: summary.reportedTopics,
+                questionsCount: questions.length,
+                questions: questions.map(q => ({
+                    ...q.toObject(),
+                    roundStageName: roundDef.name
+                }))
+            };
+        });
 
         const dsaQuestions = allQuestions.filter(q => q.category === 'DSA');
         const aptitudeQuestions = allQuestions.filter(q => q.category === 'Aptitude');
@@ -73,11 +79,11 @@ const getCompanyRoadmap = async (req, res) => {
             }
         };
 
-        // Create recruitment pipeline stages for the blueprint card
+        // Round layout for the blueprint card (a practice template, not an official process)
         const recruitmentPipeline = milestoneRounds.map(r => ({
             step: `Round ${r.roundNumber}`,
             name: r.name.replace(/^Round \d+:\s*/i, ''),
-            desc: r.subtitle
+            desc: r.description
         }));
 
         return res.json({
@@ -86,8 +92,7 @@ const getCompanyRoadmap = async (req, res) => {
             company: {
                 name: canonicalName,
                 type: companyType,
-                tier: config.tier,
-                focusAreas: config.focusAreas,
+                topReportedTopics: topReportedTopics(allQuestions),
                 hiringProcess: recruitmentPipeline
             },
             stats,

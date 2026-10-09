@@ -263,6 +263,22 @@ test('trends count distinct reports per topic and stats are computed, not hardco
         assert.equal(empty.status, 200, 'a company without reports still shows its rounds');
         assert.equal(empty.data.hasData, false);
         assert.ok(empty.data.rounds.length > 0);
+        assert.ok(empty.data.rounds.every(r => r.description === 'No real reports placed in this round yet.'));
+        assert.deepEqual(empty.data.company.topReportedTopics, []);
+
+        // Round text comes from the real questions, not from hand-written claims
+        const amazon = (await api('GET', '/companies/amazon/roadmap')).data;
+        assert.equal('tier' in amazon.company, false);
+        assert.equal('focusAreas' in amazon.company, false);
+        for (const round of amazon.rounds) {
+            assert.equal('focusPillars' in round, false);
+            // Only pipeline questions are counted (and described) as real
+            const real = round.questions.filter(q => q.dataOrigin === 'pipeline').length;
+            const reported = round.reportedTopics.reduce((sum, t) => sum + t.count, 0);
+            assert.ok(reported <= real, 'topic counts come from the round\'s own real questions');
+            assert.match(round.description, real ? new RegExp(`^${real} real question`) : /^No real reports/);
+            if (round.questionsCount > real) assert.match(round.description, /not taken from real posts\.$/);
+        }
     } finally {
         await TopicReport.deleteMany({});
     }
