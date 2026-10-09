@@ -186,7 +186,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                         <h2>Sankalp — Personalized Placement Readiness & Milestone Tracker</h2>
                         <p>
                             Sign in to get a formula-based 0–100% placement readiness score tailored to your dream company,
-                            view round-by-round clearance estimates, track your daily solving heatmap, and maintain a consistent prep streak.
+                            see how many real questions you have practised in each round, track your daily solving heatmap, and maintain a consistent prep streak.
                         </p>
                     </div>
                     <button className="guest-auth-btn" onClick={() => onOpenAuth('login')}>
@@ -1043,9 +1043,9 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                                                 <h4 className="past-report-title">{rep.roundTitle}</h4>
                                             </div>
                                             <div className="past-report-score">
-                                                <span className="score-val">{rep.score}%</span>
+                                                <span className="score-val">{rep.score == null ? '—' : `${rep.score}%`}</span>
                                                 <span className={`score-sub ${rep.passed ? 'pass' : 'fail'}`}>
-                                                    {rep.passed ? 'Passed' : 'Needs Practice'}
+                                                    {rep.passed ? 'Passed' : rep.score == null ? 'Self-review only' : 'Needs Practice'}
                                                 </span>
                                             </div>
                                         </div>

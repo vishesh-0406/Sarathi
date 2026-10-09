@@ -142,9 +142,12 @@ const userSchema = new mongoose.Schema({
         roundNumber: { type: Number, default: 1 },
         roundTitle: { type: String, default: 'Mock Assessment' },
         isComprehensive: { type: Boolean, default: false },
+        // Percentage of auto-graded questions answered correctly; null when nothing could be graded
         score: { type: Number, default: 0 },
         passed: { type: Boolean, default: false },
         totalQuestions: { type: Number, default: 0 },
+        gradedCount: { type: Number },
+        selfReviewCount: { type: Number, default: 0 },
         correctCount: { type: Number, default: 0 },
         timeSpentSeconds: { type: Number, default: 0 },
         strongZones: [{ type: String }],

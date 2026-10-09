@@ -5,10 +5,23 @@ const COMPANY_ROUNDS_CONFIG = require('../config/companyRoundsConfig');
 const codeExecutionService = require('../services/codeExecutionService');
 const { getHiddenTestCases, detectHardcodedSolution } = require('../services/hiddenTestCasesService');
 const { assignRound } = require('../services/roundAssignment');
+const { answerGuideFor } = require('../services/answerGuides');
 const { escapeRegex, errorDetail } = require('../utils/security');
 
 // Grace period for network latency / auto-submit after the timer hits zero
 const SUBMIT_GRACE_SECONDS = 120;
+
+const PASS_MARK = 70;
+
+/**
+ * Only answers that can be checked objectively are graded: MCQs with a correct option, and DSA
+ * questions with test cases that have expected outputs. Interview questions have no stored model
+ * answer, so they (and DSA questions without test cases) are self-reviewed with a checklist.
+ */
+const hasExpectedOutputs = (cases) => (cases || []).some(tc => String(tc.output ?? '').trim());
+const isAutoGradable = (q) =>
+    (q.category === 'Aptitude' && q.options?.length >= 2 && Boolean(q.correctOption)) ||
+    (q.category === 'DSA' && hasExpectedOutputs(q.testCases));
 
 const resolveCompanyName = (name) => {
     const wanted = String(name || '').trim().toLowerCase();
@@ -147,6 +160,8 @@ const startMockTest = async (req, res) => {
 
         // Strip confidential answers & explanations before sending test questions to client
         const sanitizedQuestions = questions.map(q => ({
+            autoGraded: isAutoGradable(q),
+            answerGuide: isAutoGradable(q) ? null : answerGuideFor(q),
             _id: q._id,
             title: q.title,
             category: q.category,
@@ -203,7 +218,7 @@ const startMockTest = async (req, res) => {
 };
 
 /**
- * @desc    Submit & Evaluate Mock Test, Generate AI Diagnostic Report
+ * @desc    Submit a mock test: grade MCQs and DSA with test cases, return self-review checklists for the rest
  * @route   POST /api/user/mock-test/submit
  * @access  Private
  */
@@ -238,7 +253,8 @@ const submitMockTest = async (req, res) => {
         }
 
         let correctCount = 0;
-        const topicStats = {}; // { [topic]: { total: 0, correct: 0 } }
+        let gradedCount = 0;
+        const topicStats = {}; // { [topic]: { total: 0, correct: 0 } }, graded questions only
         const questionDiagnostics = [];
 
         for (const q of realQuestions) {
@@ -246,11 +262,8 @@ const submitMockTest = async (req, res) => {
             const userSubmission = answers[qIdStr] || {};
             const topic = q.topic || q.category || 'Problem Solving';
 
-            if (!topicStats[topic]) {
-                topicStats[topic] = { total: 0, correct: 0 };
-            }
-            topicStats[topic].total += 1;
-
+            // graded = an objective check exists; otherwise the student self-reviews with a checklist
+            let graded = q.category === 'Aptitude';
             let isCorrect = false;
             let userAnswerText = 'Unanswered';
             let correctOptionText = q.correctOption || null;
@@ -269,8 +282,14 @@ const submitMockTest = async (req, res) => {
                 const rawCode = (userSubmission.codeAnswer || '').trim();
                 const language = (userSubmission.language || 'python').toLowerCase();
                 const isUntouched = userSubmission.hasUserWrittenCode === false || isUntouchedBoilerplate(rawCode, language);
+                graded = hasExpectedOutputs(q.testCases);
 
-                if (isUntouched) {
+                if (!graded) {
+                    // No verified test cases: running the code would prove nothing, so don't mark it wrong
+                    userAnswerText = isUntouched
+                        ? 'No code written'
+                        : `Code written in ${language.toUpperCase()}. Not auto-graded: this question has no verified test cases.`;
+                } else if (isUntouched) {
                     isCorrect = false;
                     userAnswerText = 'No code written (Starter template untouched)';
                 } else {
@@ -326,47 +345,26 @@ const submitMockTest = async (req, res) => {
                     }
                 }
 
-                const hiddenCount = getHiddenTestCases(q).length;
-                const totalCasesCount = (q.testCases?.length || 0) + hiddenCount;
-                if (totalCasesCount > 0) {
+                if (graded) {
+                    const hiddenCount = getHiddenTestCases(q).length;
+                    const totalCasesCount = (q.testCases?.length || 0) + hiddenCount;
                     correctOptionText = `All ${totalCasesCount} test cases pass (${q.testCases?.length || 0} sample + ${hiddenCount} hidden)`;
                 }
             } else if (q.category === 'Interview') {
-                const text = (userSubmission.responseText || '').trim();
-                const words = text.split(/\s+/).filter(Boolean);
-
-                if (words.length < 20) {
-                    isCorrect = false;
-                    userAnswerText = words.length === 0 ? 'Unanswered' : `Incomplete response (${words.length} words, minimum 20 required)`;
-                } else {
-                    const lower = text.toLowerCase();
-                    const hasSTARKeywords = (
-                        lower.includes('situation') || 
-                        lower.includes('task') || 
-                        lower.includes('action') || 
-                        lower.includes('result') ||
-                        lower.includes('project') ||
-                        lower.includes('team') ||
-                        lower.includes('challenge') ||
-                        lower.includes('implemented') ||
-                        lower.includes('optimized')
-                    );
-                    const uniqueWords = new Set(words.map(w => w.toLowerCase()));
-                    const uniqueRatio = uniqueWords.size / words.length;
-
-                    if (words.length >= 25 && hasSTARKeywords && uniqueRatio >= 0.45) {
-                        isCorrect = true;
-                        userAnswerText = `Structured STAR Response (${words.length} words)`;
-                    } else {
-                        isCorrect = false;
-                        userAnswerText = `Needs Improvement (${words.length} words, lacks structured STAR detail)`;
-                    }
-                }
+                // No model answer is stored for interview questions, so counting keywords would only
+                // reward buzzwords. The student compares their own answer with the checklist instead.
+                const text = String(userSubmission.responseText || '').trim();
+                userAnswerText = text || 'Unanswered';
             }
 
-            if (isCorrect) {
-                correctCount += 1;
-                topicStats[topic].correct += 1;
+            if (graded) {
+                gradedCount += 1;
+                if (!topicStats[topic]) topicStats[topic] = { total: 0, correct: 0 };
+                topicStats[topic].total += 1;
+                if (isCorrect) {
+                    correctCount += 1;
+                    topicStats[topic].correct += 1;
+                }
             }
 
             questionDiagnostics.push({
@@ -375,10 +373,12 @@ const submitMockTest = async (req, res) => {
                 category: q.category,
                 topic,
                 difficulty: q.difficulty,
-                isCorrect,
+                graded,
+                isCorrect: graded ? isCorrect : null,
                 userAnswer: userAnswerText,
                 correctOption: correctOptionText,
-                explanation: q.explanation || q.answer || q.answerTips || 'Refer to company preparation blueprint.',
+                answerGuide: graded ? null : answerGuideFor(q),
+                explanation: q.explanation || q.answerTips || null,
                 recollectionType: q.recollectionType || 'original',
                 isNovel: Boolean(q.isNovel),
                 matchedProblems: q.matchedProblems || [],
@@ -397,9 +397,11 @@ const submitMockTest = async (req, res) => {
             }
         }
 
-        // Submissions after the timer (plus grace) are recorded but cannot pass
-        const score = Math.round((correctCount / totalQuestions) * 100);
-        const passed = score >= 70 && !isLate;
+        // The score covers auto-graded questions only (null when none could be graded).
+        // Submissions after the timer (plus grace) are recorded but cannot pass.
+        const selfReviewCount = totalQuestions - gradedCount;
+        const score = gradedCount ? Math.round((correctCount / gradedCount) * 100) : null;
+        const passed = score !== null && score >= PASS_MARK && !isLate;
 
         // Categorize into Strong Zones vs Weak Zones
         const strongZones = [];
@@ -414,16 +416,18 @@ const submitMockTest = async (req, res) => {
             }
         });
 
-        // Determine Verdict
-        let verdict = 'Moderate — Targeted Practice Required';
+        // Verdict describes this practice test only; it is not a prediction about the real round
+        let verdict = 'Close to the pass mark: practise the weak topics below';
         if (isLate) {
-            verdict = 'Submitted after the time limit — not counted as a pass';
+            verdict = 'Submitted after the time limit: not counted as a pass';
+        } else if (score === null) {
+            verdict = 'Self-review only: none of these questions can be graded automatically';
         } else if (score >= 85) {
-            verdict = '🎯 Placement Ready — High Probability of Round Clearance';
-        } else if (score >= 70) {
-            verdict = '✅ Clearance Likely — Solid Performance';
+            verdict = 'Strong result on the auto-graded questions';
+        } else if (score >= PASS_MARK) {
+            verdict = `Passed the ${PASS_MARK}% practice mark`;
         } else if (score < 50) {
-            verdict = '⚠️ Foundational Reinforcement Required';
+            verdict = 'Below half: revisit these topics before retaking';
         }
 
         // Fetch 3 recommended remediation questions targeting weak topics
@@ -451,6 +455,8 @@ const submitMockTest = async (req, res) => {
             score,
             passed,
             totalQuestions,
+            gradedCount,
+            selfReviewCount,
             correctCount,
             timeSpentSeconds: Math.min(elapsedSeconds, allowedSeconds),
             strongZones,

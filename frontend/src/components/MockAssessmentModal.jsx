@@ -31,9 +31,6 @@ const SUPPORTED_LANGUAGES = [
 
 const DEFAULT_LANGUAGE = 'python';
 
-// Interview answers need at least this many words to receive credit (matches the server's grading rule)
-const MIN_INTERVIEW_WORDS = 20;
-
 const countWords = (text) => (text || '').trim().split(/\s+/).filter(Boolean).length;
 
 function isCodeModifiedByUser(code, language, question) {
@@ -415,7 +412,7 @@ function MockAssessmentModal({
             return Boolean(a.hasUserWrittenCode);
         }
         if (q.category === 'Interview') {
-            return countWords(a.responseText) >= MIN_INTERVIEW_WORDS;
+            return countWords(a.responseText) > 0;
         }
         return false;
     };
@@ -628,6 +625,13 @@ function MockAssessmentModal({
                                 {currentQ.problemStatement}
                             </div>
 
+                            {currentQ.category === 'DSA' && currentQ.autoGraded === false && (
+                                <p className="self-review-note">
+                                    No verified test cases for this question, so it is not auto-graded and does not
+                                    affect your score. Write your solution, then review it with the checklist in your report.
+                                </p>
+                            )}
+
                             {currentQ.constraints && currentQ.constraints.length > 0 && (
                                 <div className="problem-section-block">
                                     <h4 className="section-block-title">Constraints</h4>
@@ -643,7 +647,7 @@ function MockAssessmentModal({
                                 <div className="problem-section-block">
                                     <h4 className="section-block-title">Sample Testcases & Format</h4>
                                     {sampleCases.length === 0 ? (
-                                        <p className="no-sample-cases-note">No sample test cases for this question. Your code is graded on hidden test cases when you submit.</p>
+                                        <p className="no-sample-cases-note">No sample test cases for this question. Try your code with inputs of your own.</p>
                                     ) : sampleCases.map((tc, tcIdx) => (
                                         <div key={tcIdx} className="sample-case-box">
                                             <span className="case-box-label">Example {tcIdx + 1}:</span>
@@ -941,42 +945,39 @@ function MockAssessmentModal({
                             </div>
                         )}
 
-                        {/* MODE 3: TECHNICAL & HR INTERVIEW (STAR FORMAT) */}
+                        {/* MODE 3: INTERVIEW ANSWER (self-reviewed against a checklist for the topic) */}
                         {currentQ.category === 'Interview' && (
                             <div className="arena-star-wrapper">
                                 <div className="star-console-header">
                                     <div className="star-header-left">
-                                        <span className="star-framework-tag">STAR Behavioral Framework</span>
-                                        <h4>Structured Response Workspace</h4>
+                                        <span className="star-framework-tag">{currentQ.answerGuide?.label || 'Answer checklist'}</span>
+                                        <h4>Your Answer</h4>
                                     </div>
-                                    <span
-                                        className={`star-word-counter ${interviewWords >= MIN_INTERVIEW_WORDS ? 'met' : ''}`}
-                                        title={`Answers need at least ${MIN_INTERVIEW_WORDS} words to receive credit`}
-                                    >
-                                        {interviewWords} / {MIN_INTERVIEW_WORDS} words minimum
+                                    <span className="star-word-counter">
+                                        {interviewWords} word{interviewWords === 1 ? '' : 's'}
                                     </span>
                                 </div>
 
-                                <div className="star-guidance-strip">
-                                    <div className="star-pillar"><strong>S</strong>: Situation</div>
-                                    <div className="star-pillar"><strong>T</strong>: Task</div>
-                                    <div className="star-pillar"><strong>A</strong>: Action Taken</div>
-                                    <div className="star-pillar"><strong>R</strong>: Measurable Result</div>
-                                </div>
+                                {currentQ.answerGuide?.points?.length > 0 && (
+                                    <ul className="star-guidance-strip">
+                                        {currentQ.answerGuide.points.map(point => (
+                                            <li key={point} className="star-pillar">{point}</li>
+                                        ))}
+                                    </ul>
+                                )}
 
                                 <textarea
                                     className="star-response-editor"
                                     rows={14}
                                     aria-label="Your interview answer"
-                                    placeholder={`Structure your interview response using the STAR framework (at least ${MIN_INTERVIEW_WORDS} words):\n\nSituation: Detail the engineering or operational context...\nTask: What challenge or objective were you tasked with?\nAction: What concrete architectural or technical decisions did you make?\nResult: What quantifiable metric or outcome was achieved?`}
+                                    placeholder="Write your answer as you would say it in the interview."
                                     value={currentAnswer?.responseText || ''}
                                     onChange={e => handleResponseChange(currentQ._id, e.target.value)}
                                 />
-                                {interviewWords > 0 && interviewWords < MIN_INTERVIEW_WORDS && (
-                                    <p className="star-min-words-hint">
-                                        Write at least {MIN_INTERVIEW_WORDS - interviewWords} more word{MIN_INTERVIEW_WORDS - interviewWords === 1 ? '' : 's'} for this answer to count.
-                                    </p>
-                                )}
+                                <p className="star-min-words-hint">
+                                    Not auto-graded: Sarathi has no model answer for interview questions. After submitting,
+                                    compare your answer with the checklist above.
+                                </p>
                             </div>
                         )}
                     </section>
@@ -992,18 +993,26 @@ function MockAssessmentModal({
                         <div className={`report-score-hero ${diagnosticReport.passed ? 'passed' : 'needs-work'}`}>
                             <div className="score-meter-wrap">
                                 <div className="score-circle">
-                                    <span className="score-number">{diagnosticReport.score}%</span>
-                                    <span className="score-label">Score</span>
+                                    <span className="score-number">
+                                        {diagnosticReport.score === null ? '—' : `${diagnosticReport.score}%`}
+                                    </span>
+                                    <span className="score-label">Graded</span>
                                 </div>
                             </div>
 
                             <div className="score-details">
                                 <div className="verdict-tag">
-                                    {diagnosticReport.passed ? '✅ ROUND CLEARANCE ACHIEVED' : '⚠️ TARGETED PRACTICE NEEDED'}
+                                    {diagnosticReport.passed
+                                        ? '✅ PASSED THIS PRACTICE TEST'
+                                        : diagnosticReport.score === null ? '📝 SELF-REVIEW' : '⚠️ MORE PRACTICE NEEDED'}
                                 </div>
                                 <h3 className="verdict-headline">{diagnosticReport.verdict}</h3>
                                 <p className="verdict-sub">
-                                    {company} • {diagnosticReport.roundTitle} • Solved {diagnosticReport.correctCount} of {diagnosticReport.totalQuestions} Questions Correctly
+                                    {company} • {diagnosticReport.roundTitle} • {diagnosticReport.correctCount} of {diagnosticReport.gradedCount} auto-graded correct
+                                    {diagnosticReport.selfReviewCount > 0 && ` • ${diagnosticReport.selfReviewCount} to self-review`}
+                                </p>
+                                <p className="verdict-sub">
+                                    A practice result on reported questions, not a prediction of the real round.
                                 </p>
                             </div>
                         </div>
@@ -1037,7 +1046,7 @@ function MockAssessmentModal({
                                             <span className="zone-icon">🟢</span>
                                             <h4>Demonstrated Strong Zones</h4>
                                         </div>
-                                        <p className="zone-sub">Topics where your accuracy was above 70%.</p>
+                                        <p className="zone-sub">Topics where you got at least 70% of the auto-graded questions right.</p>
                                         <div className="zone-chips-wrap">
                                             {diagnosticReport.strongZones && diagnosticReport.strongZones.length > 0 ? (
                                                 diagnosticReport.strongZones.map((sz, idx) => (
@@ -1111,11 +1120,11 @@ function MockAssessmentModal({
                             <div className="report-tab-pane">
                                 <div className="diagnostics-list">
                                     {(diagnosticReport.questionDiagnostics || []).map((qd, qIdx) => (
-                                        <div key={qd.questionId || qIdx} className={`diag-item ${qd.isCorrect ? 'correct' : 'incorrect'}`}>
+                                        <div key={qd.questionId || qIdx} className={`diag-item ${qd.graded === false ? 'self-review' : qd.isCorrect ? 'correct' : 'incorrect'}`}>
                                             <div className="diag-item-head">
                                                 <div className="diag-title-row">
-                                                    <span className={`diag-status-badge ${qd.isCorrect ? 'is-correct' : 'is-wrong'}`}>
-                                                        {qd.isCorrect ? '✓ Correct' : '✗ Needs Improvement'}
+                                                    <span className={`diag-status-badge ${qd.graded === false ? 'is-self-review' : qd.isCorrect ? 'is-correct' : 'is-wrong'}`}>
+                                                        {qd.graded === false ? '📝 Self-review' : qd.isCorrect ? '✓ Correct' : '✗ Incorrect'}
                                                     </span>
                                                     <h5 className="diag-q-title">Q{qIdx + 1}: {qd.title}</h5>
                                                 </div>
@@ -1153,16 +1162,28 @@ function MockAssessmentModal({
                                                 </div>
                                                 {qd.correctOption && (
                                                     <div className="diag-ans-row">
-                                                        <span className="ans-label">Correct Option:</span>
+                                                        <span className="ans-label">{qd.category === 'DSA' ? 'To pass:' : 'Correct Option:'}</span>
                                                         <span className="ans-val correct-val">{qd.correctOption}</span>
                                                     </div>
                                                 )}
                                             </div>
 
-                                            <div className="diag-explanation">
-                                                <span className="exp-label">Explanation & Blueprint:</span>
-                                                <p className="exp-text">{qd.explanation}</p>
-                                            </div>
+                                            {qd.answerGuide && (
+                                                <div className="diag-explanation">
+                                                    <span className="exp-label">{qd.answerGuide.label}: does your answer cover these?</span>
+                                                    <ul className="diag-guide-list">
+                                                        {qd.answerGuide.points.map(point => <li key={point}>{point}</li>)}
+                                                    </ul>
+                                                    <p className="exp-text">A general checklist, not the company's model answer.</p>
+                                                </div>
+                                            )}
+
+                                            {qd.explanation && (
+                                                <div className="diag-explanation">
+                                                    <span className="exp-label">Explanation:</span>
+                                                    <p className="exp-text">{qd.explanation}</p>
+                                                </div>
+                                            )}
                                         </div>
                                     ))}
                                 </div>

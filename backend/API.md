@@ -89,8 +89,8 @@ Hidden grading cases (`hiddenTestCases`) are never returned by these endpoints.
 
 | Method | Path | Description |
 |---|---|---|
-| POST | `/start` | `{ company, roundNumber, isComprehensive }` → `{ testSession }` (answers stripped). The server remembers which questions were served. |
-| POST | `/submit` | `{ answers: { [questionId]: { selectedOption \| codeAnswer + language \| responseText } } }`. Every served question counts; unanswered = wrong. Late submissions (after time limit + 2 min) are recorded but cannot pass. |
+| POST | `/start` | `{ company, roundNumber, isComprehensive }` → `{ testSession }` (answers stripped). Each question has `autoGraded`, and an `answerGuide` checklist when it is not auto-graded. The server remembers which questions were served. |
+| POST | `/submit` | `{ answers: { [questionId]: { selectedOption \| codeAnswer + language \| responseText } } }`. Only MCQs and DSA questions with test cases are graded; every one of those that was served counts (unanswered = wrong). Interview questions (no model answer is stored) and DSA questions without test cases are returned for self-review with `graded: false`, `isCorrect: null` and the checklist. `score` is the percentage of graded questions correct, or `null` if none were graded; the report also has `gradedCount` and `selfReviewCount`. Late submissions (after time limit + 2 min) are recorded but cannot pass. |
 | GET | `/reports` | Past reports. |
 | POST | `/onboarding` | `{ targetCompany, targetPlacementDate? }` |
 
