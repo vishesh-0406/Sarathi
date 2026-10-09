@@ -49,6 +49,22 @@ test('all four languages work in the image', { timeout: 300000 }, async (t) => {
     }
 });
 
+test('quoted arguments containing commas work in all four languages', { timeout: 300000 }, async (t) => {
+    if (skipIfNoDocker(t)) return;
+    const cases = [
+        { input: 's = "A man, a plan, a canal: Panama"', output: 'true' },
+        { input: 's = "race a car"', output: 'false' }
+    ];
+    const solutions = {
+        java: 'class Solution { public boolean isPalindrome(String s) { StringBuilder b = new StringBuilder(); for (char c : s.toCharArray()) if (Character.isLetterOrDigit(c)) b.append(Character.toLowerCase(c)); String t = b.toString(); return t.equals(b.reverse().toString()); } }',
+        cpp: 'class Solution { public: bool isPalindrome(string s) { string t; for (char c : s) if (isalnum((unsigned char)c)) t += tolower((unsigned char)c); string r(t.rbegin(), t.rend()); return t == r; } };'
+    };
+    for (const [language, code] of Object.entries(solutions)) {
+        const res = await codeExecutionService.executeBatch(language, code, cases);
+        assert.equal(res.status, 'Accepted', `${language}: ${JSON.stringify(res.cases)}`);
+    }
+});
+
 test('wall 1 - no network: code cannot reach the internet', { timeout: 120000 }, async (t) => {
     if (skipIfNoDocker(t)) return;
     const res = await runPython([

@@ -87,6 +87,20 @@ test('complexity report is labelled as an estimate and carries no invented bench
     }
 });
 
+test('commas inside string arguments do not split the input (LeetCode\'s own Valid Palindrome example)', { timeout: 30000 }, async () => {
+    const cases = [
+        { input: 's = "A man, a plan, a canal: Panama"', output: 'true' },
+        { input: 's = "Madam, I\'m Adam"', output: 'true' },
+        { input: 's = "race a car"', output: 'false' }
+    ];
+    const py = 'class Solution:\n    def isPalindrome(self, s):\n        t = [c.lower() for c in s if c.isalnum()]\n        return t == t[::-1]\n';
+    const js = 'var isPalindrome = function(s) { const t = s.toLowerCase().replace(/[^a-z0-9]/g, ""); return t === [...t].reverse().join(""); };';
+    for (const [language, code] of [['python', py], ['javascript', js]]) {
+        const res = await codeExecutionService.executeBatch(language, code, cases);
+        assert.equal(res.status, 'Accepted', `${language}: ${JSON.stringify(res.cases)}`);
+    }
+});
+
 test('python and javascript harnesses grade LeetCode-style solutions', { timeout: 30000 }, async () => {
     const cases = [
         { input: 'nums = [2,7,11,15], target = 9', output: '[0,1]' },

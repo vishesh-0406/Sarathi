@@ -235,11 +235,14 @@ public class Main {
                     List<String> partsList = new ArrayList<>();
                     StringBuilder curSb = new StringBuilder();
                     int bDepth = 0;
+                    int inQuote = 0;
                     for (int i = 0; i < raw.length(); i++) {
                         char c = raw.charAt(i);
-                        if (c == '[') bDepth++;
+                        if (inQuote != 0) { if (c == inQuote) inQuote = 0; }
+                        else if (c == '"' || c == 39) inQuote = c;
+                        else if (c == '[') bDepth++;
                         else if (c == ']') bDepth--;
-                        if (c == ',' && bDepth == 0) {
+                        if (c == ',' && bDepth == 0 && inQuote == 0) {
                             partsList.add(curSb.toString().trim());
                             curSb = new StringBuilder();
                         } else {
@@ -395,11 +398,14 @@ public class Main {
                     List<int[]> rows = new ArrayList<>();
                     StringBuilder cur = new StringBuilder();
                     int bDepth = 0;
+                    int inQuote = 0;
                     for (int i = 0; i < inner.length(); i++) {
                         char c = inner.charAt(i);
-                        if (c == '[') bDepth++;
+                        if (inQuote != 0) { if (c == inQuote) inQuote = 0; }
+                        else if (c == '"' || c == 39) inQuote = c;
+                        else if (c == '[') bDepth++;
                         else if (c == ']') bDepth--;
-                        if (c == ',' && bDepth == 0) {
+                        if (c == ',' && bDepth == 0 && inQuote == 0) {
                             String rowStr = cur.toString().trim();
                             if (!rowStr.isEmpty()) rows.add((int[]) parseArg(rowStr, int[].class));
                             cur = new StringBuilder();
@@ -764,10 +770,14 @@ if __name__ == "__main__":
                 __parts = []
                 __cur = ""
                 __depth = 0
+                __q = None
                 for __c in __raw_input:
-                    if __c == '[': __depth += 1
+                    if __q:
+                        if __c == __q: __q = None
+                    elif __c in ('"', "'"): __q = __c
+                    elif __c == '[': __depth += 1
                     elif __c == ']': __depth -= 1
-                    if __c == ',' and __depth == 0:
+                    if __c == ',' and __depth == 0 and not __q:
                         __parts.append(__cur.strip())
                         __cur = ""
                     else:
@@ -1069,11 +1079,14 @@ ${code}
                     const parts = [];
                     let cur = "";
                     let bDepth = 0;
+                    let inQuote = null;
                     for (let i = 0; i < raw.length; i++) {
                         const c = raw[i];
-                        if (c === '[') bDepth++;
+                        if (inQuote) { if (c === inQuote) inQuote = null; }
+                        else if (c === '"' || c === "'") inQuote = c;
+                        else if (c === '[') bDepth++;
                         else if (c === ']') bDepth--;
-                        if (c === ',' && bDepth == 0) {
+                        if (c === ',' && bDepth === 0 && !inQuote) {
                             parts.push(cur.trim());
                             cur = "";
                         } else {
@@ -1354,10 +1367,14 @@ if __name__ == "__main__":
             __parts = []
             __cur = ""
             __depth = 0
+            __q = None
             for __c in __raw_input:
-                if __c == '[': __depth += 1
+                if __q:
+                    if __c == __q: __q = None
+                elif __c in ('"', "'"): __q = __c
+                elif __c == '[': __depth += 1
                 elif __c == ']': __depth -= 1
-                if __c == ',' and __depth == 0:
+                if __c == ',' and __depth == 0 and not __q:
                     __parts.append(__cur.strip())
                     __cur = ""
                 else:
@@ -1618,11 +1635,14 @@ ${code}
                 const parts = [];
                 let cur = "";
                 let bDepth = 0;
+                let inQuote = null;
                 for (let i = 0; i < raw.length; i++) {
                     const c = raw[i];
-                    if (c === '[') bDepth++;
+                    if (inQuote) { if (c === inQuote) inQuote = null; }
+                    else if (c === '"' || c === "'") inQuote = c;
+                    else if (c === '[') bDepth++;
                     else if (c === ']') bDepth--;
-                    if (c === ',' && bDepth === 0) {
+                    if (c === ',' && bDepth === 0 && !inQuote) {
                         parts.push(cur.trim());
                         cur = "";
                     } else {
@@ -1774,11 +1794,14 @@ public class Main {
             List<String> partsList = new ArrayList<>();
             StringBuilder curSb = new StringBuilder();
             int bDepth = 0;
+            int inQuote = 0;
             for (int i = 0; i < raw.length(); i++) {
                 char c = raw.charAt(i);
-                if (c == '[') bDepth++;
+                if (inQuote != 0) { if (c == inQuote) inQuote = 0; }
+                else if (c == '"' || c == 39) inQuote = c;
+                else if (c == '[') bDepth++;
                 else if (c == ']') bDepth--;
-                if (c == ',' && bDepth == 0) {
+                if (c == ',' && bDepth == 0 && inQuote == 0) {
                     partsList.add(curSb.toString().trim());
                     curSb = new StringBuilder();
                 } else {
@@ -1965,12 +1988,15 @@ public class Main {
                     if (inner.isEmpty()) return new int[0][0];
                     List<int[]> rows = new ArrayList<>();
                     int bDepth = 0;
+                    int inQuote = 0;
                     StringBuilder cur = new StringBuilder();
                     for (int i = 0; i < inner.length(); i++) {
                         char c = inner.charAt(i);
-                        if (c == '[') bDepth++;
+                        if (inQuote != 0) { if (c == inQuote) inQuote = 0; }
+                        else if (c == '"' || c == 39) inQuote = c;
+                        else if (c == '[') bDepth++;
                         else if (c == ']') bDepth--;
-                        if (c == ',' && bDepth == 0) {
+                        if (c == ',' && bDepth == 0 && inQuote == 0) {
                             String rowStr = cur.toString().trim();
                             if (!rowStr.isEmpty()) rows.add((int[]) parseArg(rowStr, int[].class));
                             cur = new StringBuilder();
@@ -1992,12 +2018,15 @@ public class Main {
                     if (inner.isEmpty()) return new String[0][0];
                     List<String[]> rows = new ArrayList<>();
                     int bDepth = 0;
+                    int inQuote = 0;
                     StringBuilder cur = new StringBuilder();
                     for (int i = 0; i < inner.length(); i++) {
                         char c = inner.charAt(i);
-                        if (c == '[') bDepth++;
+                        if (inQuote != 0) { if (c == inQuote) inQuote = 0; }
+                        else if (c == '"' || c == 39) inQuote = c;
+                        else if (c == '[') bDepth++;
                         else if (c == ']') bDepth--;
-                        if (c == ',' && bDepth == 0) {
+                        if (c == ',' && bDepth == 0 && inQuote == 0) {
                             String rowStr = cur.toString().trim();
                             if (!rowStr.isEmpty()) rows.add((String[]) parseArg(rowStr, String[].class));
                             cur = new StringBuilder();
@@ -2373,11 +2402,14 @@ static vector<vector<int>> __parse2DVector(string s) {
     if (start == string::npos || end == string::npos || end <= start) return res;
     string inner = s.substr(start + 1, end - start - 1);
     int bDepth = 0;
+    int inQuote = 0;
     string cur = "";
     for (char c : inner) {
-        if (c == '[') bDepth++;
+        if (inQuote != 0) { if (c == inQuote) inQuote = 0; }
+        else if (c == '"' || c == 39) inQuote = c;
+        else if (c == '[') bDepth++;
         else if (c == ']') bDepth--;
-        if (c == ',' && bDepth == 0) {
+        if (c == ',' && bDepth == 0 && inQuote == 0) {
             if (!cur.empty()) res.push_back(__parseVector(cur));
             cur = "";
         } else {
@@ -2395,11 +2427,14 @@ static vector<vector<string>> __parse2DStringVector(string s) {
     if (start == string::npos || end == string::npos || end <= start) return res;
     string inner = s.substr(start + 1, end - start - 1);
     int bDepth = 0;
+    int inQuote = 0;
     string cur = "";
     for (char c : inner) {
-        if (c == '[') bDepth++;
+        if (inQuote != 0) { if (c == inQuote) inQuote = 0; }
+        else if (c == '"' || c == 39) inQuote = c;
+        else if (c == '[') bDepth++;
         else if (c == ']') bDepth--;
-        if (c == ',' && bDepth == 0) {
+        if (c == ',' && bDepth == 0 && inQuote == 0) {
             if (!cur.empty()) res.push_back(__parseStringVector(cur));
             cur = "";
         } else {
@@ -2500,10 +2535,13 @@ int main() {
     vector<string> parts;
     string cur = "";
     int bDepth = 0;
+    int inQuote = 0;
     for (char c : raw) {
-        if (c == '[') bDepth++;
+        if (inQuote != 0) { if (c == inQuote) inQuote = 0; }
+        else if (c == '"' || c == 39) inQuote = c;
+        else if (c == '[') bDepth++;
         else if (c == ']') bDepth--;
-        if (c == ',' && bDepth == 0) {
+        if (c == ',' && bDepth == 0 && inQuote == 0) {
             parts.push_back(cur);
             cur = "";
         } else {

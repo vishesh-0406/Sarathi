@@ -1,92 +1,17 @@
 /**
- * Sarathi Hidden Test Cases & Anti-Cheat Verification Engine
- * Strictly prevents hardcoding for sample testcases.
- * Enforces execution against comprehensive hidden boundary, edge, and stress test cases
- * for both canonical LeetCode-mapped problems and company-exclusive interview problems.
+ * Hidden test cases: extra edge/boundary cases a submission must pass besides the visible
+ * examples, so hardcoding the examples isn't enough.
+ *
+ * Every group below is verified by tests/hiddenCases.test.js: a known-correct reference
+ * solution must pass all of its cases. A group without a reference solution fails that test,
+ * so unverified answers can never mark a student's correct solution as wrong.
  */
 
-// Comprehensive hidden test cases mapped by canonical problem keywords
-// Each problem has 6 to 10+ edge, boundary, and stress test cases.
+// Problems whose answers may be returned in any order (graded order-insensitively)
+const ANY_ORDER_GROUPS = new Set(['two sum', '3sum']);
+
+// Hidden cases keyed by a keyword matched against the question/LeetCode title
 const CANONICAL_HIDDEN_TEST_CASES = {
-    // -------------------------------------------------------------
-    // COMPANY-EXCLUSIVE CAMPUS OA PROBLEMS (TCS, INFOSYS, ACCENTURE, etc.)
-    // -------------------------------------------------------------
-    'wheel': [
-        { input: 'vehicles = 100, wheels = 260', output: '[70, 30]', explanation: 'Hidden Test 1: 100 vehicles, 260 wheels -> 70 two-wheelers, 30 four-wheelers' },
-        { input: 'vehicles = 50, wheels = 160', output: '[20, 30]', explanation: 'Hidden Test 2: 50 vehicles, 160 wheels -> 20 two-wheelers, 30 four-wheelers' },
-        { input: 'vehicles = 4, wheels = 16', output: '[0, 4]', explanation: 'Hidden Test 3 (Boundary): All four-wheelers' },
-        { input: 'vehicles = 1, wheels = 2', output: '[1, 0]', explanation: 'Hidden Test 4 (Base Case): Single two-wheeler' },
-        { input: 'vehicles = 1, wheels = 4', output: '[0, 1]', explanation: 'Hidden Test 5 (Base Case): Single four-wheeler' },
-        { input: 'vehicles = 1000, wheels = 3000', output: '[500, 500]', explanation: 'Hidden Test 6 (Stress): Equal split on 1000 fleet' },
-        { input: 'vehicles = 250, wheels = 800', output: '[100, 150]', explanation: 'Hidden Test 7: Standard fleet calculation' },
-        { input: 'vehicles = 500, wheels = 1400', output: '[300, 200]', explanation: 'Hidden Test 8: Large scale fleet verification' }
-    ],
-    'gear ratio': [
-        { input: 'drive = 50, driven = 25', output: '"2:1"', explanation: 'Hidden Test 1: Simplifies to 2:1' },
-        { input: 'drive = 60, driven = 20', output: '"3:1"', explanation: 'Hidden Test 2: Simplifies to 3:1' },
-        { input: 'drive = 40, driven = 13', output: '"NOT_INTEGER"', explanation: 'Hidden Test 3 (Edge): Non-integer ratio' },
-        { input: 'drive = 10, driven = 10', output: '"1:1"', explanation: 'Hidden Test 4 (Boundary): 1:1 direct coupling' },
-        { input: 'drive = 84, driven = 12', output: '"7:1"', explanation: 'Hidden Test 5: 84 / 12 = 7:1' },
-        { input: 'drive = 120, driven = 30', output: '"4:1"', explanation: 'Hidden Test 6: 120 / 30 = 4:1' },
-        { input: 'drive = 100, driven = 20', output: '"5:1"', explanation: 'Hidden Test 7: 100 / 20 = 5:1' },
-        { input: 'drive = 99, driven = 9', output: '"11:1"', explanation: 'Hidden Test 8: Double digit ratio' }
-    ],
-    'washing machine': [
-        { input: 'weight = 0', output: '"Time Estimated: 0 minutes"', explanation: 'Hidden Test 1 (Edge): 0g -> 0 mins' },
-        { input: 'weight = 1500', output: '"Time Estimated: 25 minutes"', explanation: 'Hidden Test 2: 1500g in 1-2000g bracket' },
-        { input: 'weight = 2000', output: '"Time Estimated: 25 minutes"', explanation: 'Hidden Test 3 (Boundary): Exact 2000g upper bound' },
-        { input: 'weight = 3000', output: '"Time Estimated: 35 minutes"', explanation: 'Hidden Test 4: 3000g in 2001-4000g bracket' },
-        { input: 'weight = 4000', output: '"Time Estimated: 35 minutes"', explanation: 'Hidden Test 5 (Boundary): Exact 4000g upper bound' },
-        { input: 'weight = 5500', output: '"Time Estimated: 45 minutes"', explanation: 'Hidden Test 6: 5500g in 4001-7000g bracket' },
-        { input: 'weight = 7000', output: '"Time Estimated: 45 minutes"', explanation: 'Hidden Test 7 (Boundary): Exact 7000g capacity maximum' },
-        { input: 'weight = 9000', output: '"OVERLOAD"', explanation: 'Hidden Test 8 (Overload): 9000g overload threshold' },
-        { input: 'weight = -5', output: '"INVALID INPUT"', explanation: 'Hidden Test 9 (Edge): Negative weight is invalid' }
-    ],
-    'energy meter': [
-        { input: 'units = 50', output: '157.5', explanation: 'Hidden Test 1: 50*3 = 150 + 5% = 157.5' },
-        { input: 'units = 100', output: '315', explanation: 'Hidden Test 2 (Boundary): 100*3 = 300 + 5% = 315' },
-        { input: 'units = 150', output: '577.5', explanation: 'Hidden Test 3: 100*3 + 50*5 = 550 + 5% = 577.5' },
-        { input: 'units = 200', output: '840', explanation: 'Hidden Test 4 (Boundary): 100*3 + 100*5 = 800 + 5% = 840' },
-        { input: 'units = 300', output: '1680', explanation: 'Hidden Test 5: 800 + 100*8 = 1600 + 5% = 1680' },
-        { input: 'units = 500', output: '3360', explanation: 'Hidden Test 6 (Stress): 800 + 300*8 = 3200 + 5% = 3360' },
-        { input: 'units = 10', output: '31.5', explanation: 'Hidden Test 7: Low usage slab' },
-        { input: 'units = 0', output: '0', explanation: 'Hidden Test 8 (Edge): Zero units zero bill' }
-    ],
-    'monkey banana': [
-        { input: 'H = 10, U = 2, D = 1', output: '9', explanation: 'Hidden Test 1: (10-2)/(2-1) + 1 = 9 jumps' },
-        { input: 'H = 5, U = 5, D = 2', output: '1', explanation: 'Hidden Test 2 (Edge): Reaches on jump 1' },
-        { input: 'H = 50, U = 5, D = 2', output: '16', explanation: 'Hidden Test 3: 15*3 + 5 = 50 >= 50' },
-        { input: 'H = 20, U = 4, D = 2', output: '9', explanation: 'Hidden Test 4: 8*2 + 4 = 20' },
-        { input: 'H = 100, U = 10, D = 1', output: '11', explanation: 'Hidden Test 5 (Stress): 10*9 + 10 = 100' },
-        { input: 'H = 1, U = 2, D = 1', output: '1', explanation: 'Hidden Test 6 (Boundary): Tree height 1m' },
-        { input: 'H = 25, U = 3, D = 2', output: '23', explanation: 'Hidden Test 7: Net 1m climb per cycle' },
-        { input: 'H = 40, U = 6, D = 2', output: '10', explanation: 'Hidden Test 8: 9*4 + 6 = 42 >= 40' }
-    ],
-    'luggage conveyor': [
-        { input: 'bags = [10, 20, 30, 40, 50], maxWeight = 50', output: '4', explanation: 'Hidden Test 1: [10, 20], [30], [40], [50] -> 4 segments' },
-        { input: 'bags = [50], maxWeight = 50', output: '1', explanation: 'Hidden Test 2 (Edge): Single bag exact weight' },
-        { input: 'bags = [20, 20, 20, 20], maxWeight = 60', output: '2', explanation: 'Hidden Test 3: [20,20,20], [20] -> 2 segments' },
-        { input: 'bags = [5, 5, 5, 5, 5], maxWeight = 15', output: '2', explanation: 'Hidden Test 4: [5,5,5], [5,5] -> 2 segments' },
-        { input: 'bags = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], maxWeight = 15', output: '4', explanation: 'Hidden Test 5 (Stress): Multi-bag partitioning' },
-        { input: 'bags = [10, 10, 10, 10, 10, 10], maxWeight = 20', output: '3', explanation: 'Hidden Test 6: Even 2-pair chunks' }
-    ],
-    'binary string operations': [
-        { input: 'str = "1C0C1A0B1"', output: '1', explanation: 'Hidden Test 1: Sequential bitwise operations' },
-        { input: 'str = "0C1A1B1C1C1B0A1"', output: '0', explanation: 'Hidden Test 2: Multi-step expression' },
-        { input: 'str = "1A0B1"', output: '1', explanation: 'Hidden Test 3: Simple AND then OR' },
-        { input: 'str = "0A1"', output: '0', explanation: 'Hidden Test 4 (Base): 0 AND 1' },
-        { input: 'str = "1B0"', output: '1', explanation: 'Hidden Test 5 (Base): 1 OR 0' },
-        { input: 'str = "1C1"', output: '0', explanation: 'Hidden Test 6 (Base): 1 XOR 1 = 0' },
-        { input: 'str = "1A1A1A1"', output: '1', explanation: 'Hidden Test 7: All AND chain' }
-    ],
-    'autobiographical': [
-        { input: 'n = "1210"', output: '3', explanation: 'Hidden Test 1: Autobiographical with 3 distinct digits' },
-        { input: 'n = "2020"', output: '2', explanation: 'Hidden Test 2: Autobiographical with 2 distinct digits' },
-        { input: 'n = "21200"', output: '3', explanation: 'Hidden Test 3: Autobiographical length 5' },
-        { input: 'n = "123"', output: '0', explanation: 'Hidden Test 4 (Edge): Not autobiographical' },
-        { input: 'n = "3211000"', output: '4', explanation: 'Hidden Test 5 (Stress): Length 7 autobiographical' },
-        { input: 'n = "99999"', output: '0', explanation: 'Hidden Test 6: Non-autobiographical repetition' }
-    ],
 
     // -------------------------------------------------------------
     // CANONICAL LEETCODE PROBLEMS & DSA CORE TOPICS
@@ -139,16 +64,6 @@ const CANONICAL_HIDDEN_TEST_CASES = {
         { input: 'nums = [3, 3, 4]', output: '3', explanation: 'Hidden Test 5: 3 occurs twice' },
         { input: 'nums = [10, 10, 10, 20, 20]', output: '10', explanation: 'Hidden Test 6: 10 occurs 3 times' },
         { input: 'nums = [-1, -1, 2147483647]', output: '-1', explanation: 'Hidden Test 7 (Edge): Negative majority' }
-    ],
-    'move zeroes': [
-        { input: 'nums = [0]', output: '[0]', explanation: 'Hidden Test 1 (Edge): Single zero' },
-        { input: 'nums = [1, 0, 1]', output: '[1, 1, 0]', explanation: 'Hidden Test 2: Zero between ones' },
-        { input: 'nums = [4, 2, 4, 0, 0, 3, 0, 5, 1, 0]', output: '[4, 2, 4, 3, 5, 1, 0, 0, 0, 0]', explanation: 'Hidden Test 3: Multiple interleaved zeroes' },
-        { input: 'nums = [1, 2, 3]', output: '[1, 2, 3]', explanation: 'Hidden Test 4: Array with no zeroes' },
-        { input: 'nums = [0, 0, 1]', output: '[1, 0, 0]', explanation: 'Hidden Test 5: Leading zeroes' },
-        { input: 'nums = [2, 1]', output: '[2, 1]', explanation: 'Hidden Test 6: Two non-zero elements' },
-        { input: 'nums = [0, 0, 0, 0]', output: '[0, 0, 0, 0]', explanation: 'Hidden Test 7: All zeroes' },
-        { input: 'nums = [1, 0, 0, 2, 0, 3]', output: '[1, 2, 3, 0, 0, 0]', explanation: 'Hidden Test 8: Dispersed zeroes' }
     ],
     'trapping rain water': [
         { input: 'height = [2, 0, 2]', output: '2', explanation: 'Hidden Test 1: Simple valley between two walls' },
@@ -240,24 +155,6 @@ const CANONICAL_HIDDEN_TEST_CASES = {
         { input: 's = "anagram", t = "nagaram"', output: 'true', explanation: 'Hidden Test 5: Multi-occurrence anagram' },
         { input: 's = "aacc", t = "ccac"', output: 'false', explanation: 'Hidden Test 6: Frequency mismatch' },
         { input: 's = "bb", t = "b"', output: 'false', explanation: 'Hidden Test 7: Unequal length repetition' }
-    ],
-    'next permutation': [
-        { input: 'nums = [3, 2, 1]', output: '[1, 2, 3]', explanation: 'Hidden Test 1: Reverse sorted wraps to smallest' },
-        { input: 'nums = [1, 1, 5]', output: '[1, 5, 1]', explanation: 'Hidden Test 2: Duplicates' },
-        { input: 'nums = [1]', output: '[1]', explanation: 'Hidden Test 3 (Edge): Single element' },
-        { input: 'nums = [1, 3, 2]', output: '[2, 1, 3]', explanation: 'Hidden Test 4: Peak in middle' },
-        { input: 'nums = [2, 3, 1]', output: '[3, 1, 2]', explanation: 'Hidden Test 5: Stepped permutation' },
-        { input: 'nums = [1, 5, 1]', output: '[5, 1, 1]', explanation: 'Hidden Test 6: Pivot at index 0' },
-        { input: 'nums = [4, 2, 0, 2, 3, 2, 0]', output: '[4, 2, 0, 3, 0, 2, 2]', explanation: 'Hidden Test 7: Multi-digit complex permutation' }
-    ],
-    'sort colors': [
-        { input: 'nums = [2, 0, 2, 1, 1, 0]', output: '[0, 0, 1, 1, 2, 2]', explanation: 'Hidden Test 1: Dutch national flag mixed' },
-        { input: 'nums = [2, 0, 1]', output: '[0, 1, 2]', explanation: 'Hidden Test 2: 3 colors' },
-        { input: 'nums = [0]', output: '[0]', explanation: 'Hidden Test 3 (Edge): Single color' },
-        { input: 'nums = [1]', output: '[1]', explanation: 'Hidden Test 4 (Edge): Single 1' },
-        { input: 'nums = [2, 2, 0, 0]', output: '[0, 0, 2, 2]', explanation: 'Hidden Test 5: Missing color 1' },
-        { input: 'nums = [1, 2, 0]', output: '[0, 1, 2]', explanation: 'Hidden Test 6: Inverted colors' },
-        { input: 'nums = [0, 0, 0]', output: '[0, 0, 0]', explanation: 'Hidden Test 7: Monochromatic' }
     ],
     'remove duplicates': [
         { input: 'nums = [1, 1, 2]', output: '2', explanation: 'Hidden Test 1: Length 3 returns 2 unique elements' },
@@ -406,7 +303,7 @@ function getHiddenTestCases(question) {
         if (!new RegExp(`\\b${escapeKeyword(kw)}\\b`, 'i').test(title)) continue;
         const compatible = testCases.filter(tc => inputSignature(tc.input) === sampleSignature);
         if (compatible.length > 0) {
-            return compatible.map(tc => ({ ...tc, isHidden: true }));
+            return compatible.map(tc => ({ ...tc, isHidden: true, anyOrder: ANY_ORDER_GROUPS.has(kw) }));
         }
     }
 
