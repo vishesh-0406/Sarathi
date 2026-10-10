@@ -306,12 +306,14 @@ const submitMockTest = async (req, res) => {
                             input: tc.input || '',
                             output: tc.output || '',
                             explanation: tc.explanation || '',
+                            anyOrder: Boolean(tc.anyOrder),
                             isHidden: false
                         }));
                         const hiddenCases = (getHiddenTestCases(q) || []).map(tc => ({
                             input: tc.input || '',
                             output: tc.output || '',
                             explanation: tc.explanation || '',
+                            anyOrder: Boolean(tc.anyOrder),
                             isHidden: true
                         }));
                         const allTestCases = [...sampleCases, ...hiddenCases];

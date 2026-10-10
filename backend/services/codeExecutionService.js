@@ -136,7 +136,7 @@ class CodeExecutionService {
         if (!sandboxStatus.ok) return this.environmentError(sandboxStatus.reason, cases);
 
         if (cases.length === 1) {
-            const single = await this.execute(language, code, cases[0].input, cases[0].output);
+            const single = await this.executeCase(language, code, cases[0]);
             return {
                 status: single.status,
                 passedCount: single.passed ? 1 : 0,
@@ -1257,6 +1257,19 @@ ${code}
         });
     }
 
+    /**
+     * Runs one test case. execute() compares outputs in order, so cases marked "answer in any
+     * order" are re-checked with the order-insensitive comparison (errors and limits are kept).
+     */
+    async executeCase(language, code, tc) {
+        const result = await this.execute(language, code, tc.input ?? '', tc.output ?? '');
+        if (tc.anyOrder && ['Accepted', 'Wrong Answer'].includes(result.status)) {
+            const passed = this.outputsMatch(result.output, tc.output, true);
+            return { ...result, passed, status: passed ? 'Accepted' : 'Wrong Answer' };
+        }
+        return result;
+    }
+
     async fallbackSequentialBatch(language, code, cases) {
         let overallStatus = 'Accepted';
         let totalDuration = 0;
@@ -1268,7 +1281,7 @@ ${code}
             const caseInput = tc.input !== undefined ? tc.input : '';
             const caseExpected = tc.output !== undefined ? tc.output : '';
 
-            const resCase = await this.execute(language, code, caseInput, caseExpected);
+            const resCase = await this.executeCase(language, code, { input: caseInput, output: caseExpected, anyOrder: tc.anyOrder });
             totalDuration += (resCase.duration || 0);
 
             if (resCase.passed) {

@@ -363,7 +363,7 @@ function MockAssessmentModal({
                 body: JSON.stringify({
                     language: selectedLanguage,
                     code: userCode,
-                    testCases: sampleCases.map(tc => ({ input: tc.input || '', output: tc.output || '' }))
+                    testCases: sampleCases.map(tc => ({ input: tc.input || '', output: tc.output || '', anyOrder: Boolean(tc.anyOrder) }))
                 })
             });
             const data = await readJson(res);

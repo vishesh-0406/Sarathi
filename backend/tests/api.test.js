@@ -425,3 +425,37 @@ test('mock tests grade only what can be checked; interview answers are self-revi
         await Question.deleteMany({ _id: { $in: fixtures.map(q => q._id) } });
     }
 });
+
+test('mock tests honour "answer in any order" when grading code', async (t) => {
+    if (skipIfNoDb(t)) return;
+    // LeetCode's own Group Anagrams example; groups and the words inside them may come in any order
+    const fixture = await Question.create({
+        company: 'Uber', title: 'Cluster words by letters', category: 'DSA', difficulty: 'Medium', topic: 'Hashing',
+        problemStatement: 'Group the anagrams together. You can return the answer in any order.',
+        testCases: [{ input: 'strs = ["eat","tea","tan","ate","nat","bat"]', output: '[["bat"],["nat","tan"],["ate","eat","tea"]]', anyOrder: true }]
+    });
+    try {
+        const start = await api('POST', '/user/mock-test/start', { token, body: { company: 'uber', isComprehensive: true } });
+        assert.equal(start.status, 200, JSON.stringify(start.data));
+        const served = start.data.testSession.questions.find(q => q.title === 'Cluster words by letters');
+        assert.ok(served.testCases[0].anyOrder, 'the client receives the any-order flag for Run');
+
+        const code = [
+            'class Solution:',
+            '    def groupAnagrams(self, strs):',
+            '        groups = {}',
+            '        for s in strs:',
+            '            groups.setdefault("".join(sorted(s)), []).append(s)',
+            '        return list(groups.values())'
+        ].join('\n');
+        const submit = await api('POST', '/user/mock-test/submit', {
+            token,
+            body: { answers: { [served._id]: { codeAnswer: code, language: 'python', hasUserWrittenCode: true } } }
+        });
+        assert.equal(submit.status, 200, JSON.stringify(submit.data));
+        const diag = submit.data.report.questionDiagnostics.find(d => d.title === 'Cluster words by letters');
+        assert.equal(diag.isCorrect, true, diag.userAnswer);
+    } finally {
+        await Question.deleteOne({ _id: fixture._id });
+    }
+});

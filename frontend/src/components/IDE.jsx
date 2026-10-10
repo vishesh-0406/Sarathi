@@ -376,13 +376,15 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
         }
         setAuthPrompt(null);
 
+        // "Return the answer in any order" is a property of the problem, so edited and custom cases keep it
+        const problemAnyOrder = sampleCases.some(tc => tc.anyOrder);
         const casesToRun = sampleCases.map((tc, idx) => (
             selectedCaseIdx === idx
-                ? { input: currentInput, output: currentExpected }
-                : { input: tc.input || '', output: tc.output || '' }
+                ? { input: currentInput, output: currentExpected, anyOrder: problemAnyOrder }
+                : { input: tc.input || '', output: tc.output || '', anyOrder: Boolean(tc.anyOrder) }
         ));
         if (selectedCaseIdx === 'custom' && (currentInput.trim() || casesToRun.length === 0)) {
-            casesToRun.push({ input: currentInput, output: currentExpected });
+            casesToRun.push({ input: currentInput, output: currentExpected, anyOrder: problemAnyOrder });
         }
 
         setRunning(true);
