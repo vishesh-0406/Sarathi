@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import SourceLink from './SourceLink';
-import { ChatIcon, ChevronDownIcon, ChevronUpIcon, ExternalLinkIcon } from './Icons';
+import { ChatIcon, ChevronDownIcon, ExternalLinkIcon } from './Icons';
 import { formatPostDate, getReportCount, getSources } from '../utils/questions';
 import './RealData.css';
 
@@ -35,7 +35,7 @@ function SourceList({ question, className = 'source-link', withPlatformClass = f
                 aria-controls={listId}
             >
                 <ChatIcon size={13} /> Reported in {reportCount} posts
-                {open ? <ChevronUpIcon size={12} /> : <ChevronDownIcon size={12} />}
+                <span className={`source-list-chevron ${open ? 'open' : ''}`} aria-hidden="true"><ChevronDownIcon size={12} /></span>
             </button>
             {open && (
                 <ul className="source-list-items" id={listId}>

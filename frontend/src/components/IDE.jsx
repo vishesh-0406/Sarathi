@@ -18,8 +18,17 @@ import {
     SpinnerIcon,
     UndoIcon,
     BookmarkIcon,
-    LockIcon
+    LockIcon,
+    DocumentIcon,
+    CalendarIcon,
+    ExternalLinkIcon,
+    ChevronDownIcon,
+    CheckIcon,
+    XIcon,
+    ClockIcon,
+    UserIcon
 } from './Icons';
+import { defineEditorThemes, editorThemeFor } from '../utils/editorThemes';
 import './IDE.css';
 
 const LANGUAGES = [
@@ -120,10 +129,10 @@ function BookmarkButton({ question }) {
                 type="button"
                 className={`ide-bookmark-btn ${isBookmarked ? 'bookmarked' : ''}`}
                 onClick={handleToggleBookmark}
-                title={isBookmarked ? 'Remove Bookmark' : 'Bookmark Question for Revision'}
+                title={isBookmarked ? 'Remove bookmark' : 'Bookmark this question for revision'}
                 aria-pressed={isBookmarked}
             >
-                <BookmarkIcon size={13} filled={isBookmarked} color={isBookmarked ? '#fbbf24' : 'currentColor'} />
+                <BookmarkIcon size={13} filled={isBookmarked} />
                 <span>{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
             </button>
             {bookmarkToast && <span className="ide-bookmark-toast" role="status">{bookmarkToast}</span>}
@@ -131,9 +140,9 @@ function BookmarkButton({ question }) {
     );
 }
 
-function SourceFooter({ question, fallback = 'Reddit', style }) {
+function SourceFooter({ question, fallback = 'Reddit', className = '' }) {
     return (
-        <div className="ide-source-footer" style={style}>
+        <div className={`ide-source-footer ${className}`}>
             <span className="ide-source-label">
                 Source: <strong>{question?.source || fallback}</strong>
             </span>
@@ -147,14 +156,15 @@ function NonCodingTopBar({ question, onBack, categoryLabel }) {
     return (
         <div className="ide-top-bar">
             <div className="ide-top-left">
-                <button className="back-btn ide-back-btn" onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <ArrowLeftIcon size={14} /> Back to Questions
+                <button type="button" className="ide-back-btn" onClick={onBack}>
+                    <ArrowLeftIcon size={14} /> Back to questions
                 </button>
+                <span className="ide-top-divider" aria-hidden="true" />
                 <div className="ide-title-group">
-                    <span className="ide-problem-title">{question?.title || 'Reported Question'}</span>
+                    <span className="ide-problem-title">{question?.title || 'Reported question'}</span>
                     {question?.company && (
-                        <span className="company-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                            <CompanyLogo name={question.company} size={15} />
+                        <span className="company-tag">
+                            <CompanyLogo name={question.company} size={14} />
                             <span>{question.company}</span>
                         </span>
                     )}
@@ -168,15 +178,17 @@ function NonCodingTopBar({ question, onBack, categoryLabel }) {
 
 /** A question reported without answer options (or a non-coding question): shown as reported, never scored. */
 function ReportedWorkspace({ question, onBack }) {
-    const categoryLabel = question?.category === 'Interview' ? '💬 Interview' : '🎯 Aptitude';
+    const categoryLabel = question?.category === 'Interview' ? 'Interview' : 'Aptitude';
     return (
         <div className="ide-container non-coding-container">
             <NonCodingTopBar question={question} onBack={onBack} categoryLabel={categoryLabel} />
             <div className="non-coding-workspace">
                 <ReportedQuestionCard question={question} />
                 <div className="non-coding-footer-hint">
-                    <span>💡 <em>This question doesn't need code. It's shown exactly as a candidate reported it, with a link to the original post.</em></span>
-                    <button className="solve-ide-btn" onClick={onBack}>← Back to Questions List</button>
+                    <span>This question doesn't need code. It's shown exactly as a candidate reported it, with a link to the original post.</span>
+                    <button type="button" className="ide-secondary-btn" onClick={onBack}>
+                        <ArrowLeftIcon size={14} /> Back to questions list
+                    </button>
                 </div>
             </div>
         </div>
@@ -199,14 +211,14 @@ function McqWorkspace({ question, onBack }) {
 
     return (
         <div className="ide-container non-coding-container">
-            <NonCodingTopBar question={question} onBack={onBack} categoryLabel="🎯 Aptitude & Verbal" />
+            <NonCodingTopBar question={question} onBack={onBack} categoryLabel="Aptitude and verbal" />
 
             <div className="non-coding-workspace">
                 <div className="non-coding-card">
                     <div className="problem-header-meta">
                         {question?.round && <span className="round-tag">{question.round}</span>}
                         {question?.topic && <span className="round-tag">{question.topic}</span>}
-                        {question?.year && <span className="recency-pill">📅 {question.year}</span>}
+                        {question?.year && <span className="recency-pill"><CalendarIcon size={12} /> {question.year}</span>}
                     </div>
 
                     <h2 className="panel-heading">{question?.title}</h2>
@@ -214,15 +226,15 @@ function McqWorkspace({ question, onBack }) {
                         <p>{question?.problemStatement}</p>
                     </div>
 
-                    <div className="options-grid">
+                    <div className="ide-options">
                         {getOptions(question).map(({ letter, text }, idx) => {
                             const isSelected = selectedOption === letter;
                             const isCorrect = isCorrectOption(letter, question.correctOption);
-                            let btnClass = 'option-btn';
+                            let btnClass = 'ide-option';
                             if (selectedOption) {
-                                if (isCorrect) btnClass += ' correct option-correct';
-                                else if (isSelected) btnClass += ' incorrect wrong option-wrong';
-                                else btnClass += ' option-disabled';
+                                if (isCorrect) btnClass += ' is-correct';
+                                else if (isSelected) btnClass += ' is-wrong';
+                                else btnClass += ' is-dimmed';
                             }
                             return (
                                 <button
@@ -232,30 +244,36 @@ function McqWorkspace({ question, onBack }) {
                                     onClick={() => handleSelect(letter)}
                                     disabled={Boolean(selectedOption)}
                                 >
-                                    <span className="option-indicator">{letter}</span>
-                                    <span className="option-text">{text}</span>
+                                    <span className="ide-option-letter">{letter}</span>
+                                    <span className="ide-option-text">{text}</span>
                                 </button>
                             );
                         })}
 
                         {selectedOption && question.explanation && (
-                            <div className="explanation-card">
-                                <div className="explanation-status">
-                                    {isCorrectOption(selectedOption, question.correctOption)
-                                        ? '🎉 Correct Answer!'
-                                        : `❌ Incorrect Selection (Correct: Option ${correctLetter || question.correctOption})`}
-                                </div>
-                                <p className="explanation-detail">{question.explanation}</p>
+                            <div className="ide-explanation">
+                                {isCorrectOption(selectedOption, question.correctOption) ? (
+                                    <div className="ide-explanation-status correct">
+                                        <CheckIcon size={14} /> Correct answer
+                                    </div>
+                                ) : (
+                                    <div className="ide-explanation-status wrong">
+                                        <XIcon size={14} /> Incorrect selection (correct: option {correctLetter || question.correctOption})
+                                    </div>
+                                )}
+                                <p className="ide-explanation-detail">{question.explanation}</p>
                             </div>
                         )}
                     </div>
 
-                    <SourceFooter question={question} style={{ marginTop: '16px' }} />
+                    <SourceFooter question={question} />
                 </div>
 
                 <div className="non-coding-footer-hint">
-                    <span>💡 <em>Aptitude, Verbal, and Logical Reasoning questions are multiple-choice assessments and do not require code compilation.</em></span>
-                    <button className="solve-ide-btn" onClick={onBack}>← Back to Questions List</button>
+                    <span>Aptitude, verbal and logical reasoning questions are multiple-choice assessments and do not require code compilation.</span>
+                    <button type="button" className="ide-secondary-btn" onClick={onBack}>
+                        <ArrowLeftIcon size={14} /> Back to questions list
+                    </button>
                 </div>
             </div>
         </div>
@@ -286,7 +304,8 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
     const [authPrompt, setAuthPrompt] = useState(null);
 
     const editorRef = useRef(null);
-    const codeRef = useRef('');
+    // Starts as the starter template, so Run/Submit work even before the editor has finished loading
+    const codeRef = useRef(generateLeetCodeTemplate('python', question));
     const langDropdownRef = useRef(null);
     const questionStartTimeRef = useRef(0);
 
@@ -319,6 +338,7 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
         if (newLang === language) return;
         // The editor remounts with the new language's starter template
         codeRef.current = generateLeetCodeTemplate(newLang, question);
+        editorRef.current = null; // the old editor is disposed; use codeRef until the new one mounts
         setLanguage(newLang);
         setRunResult(null);
         setSubmissionResult(null);
@@ -486,14 +506,15 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
             {/* Top Navigation & Action Bar */}
             <div className="ide-top-bar">
                 <div className="ide-top-left">
-                    <button className="back-btn ide-back-btn" onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                        <ArrowLeftIcon size={14} /> Back to Questions
+                    <button type="button" className="ide-back-btn" onClick={onBack}>
+                        <ArrowLeftIcon size={14} /> Back to questions
                     </button>
+                    <span className="ide-top-divider" aria-hidden="true" />
                     <div className="ide-title-group">
-                        <span className="ide-problem-title">{question?.title || 'Coding Workspace'}</span>
+                        <span className="ide-problem-title" title={question?.title}>{question?.title || 'Coding workspace'}</span>
                         {question?.company && (
-                            <span className="company-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                                <CompanyLogo name={question.company} size={15} />
+                            <span className="company-tag">
+                                <CompanyLogo name={question.company} size={14} />
                                 <span>{question.company}</span>
                             </span>
                         )}
@@ -514,16 +535,16 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                             type="button"
                             className="lc-lang-btn"
                             onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                            title="Select Programming Language"
+                            title="Select programming language"
                             aria-haspopup="listbox"
                             aria-expanded={langDropdownOpen}
                         >
-                            <span className="lc-lang-btn-icon"><LanguageIcon lang={language} size={16} /></span>
+                            <span className="lc-lang-btn-icon"><LanguageIcon lang={language} size={14} /></span>
                             <span className="lc-lang-btn-label">{currentLanguage.label}</span>
-                            <span className="lc-lang-btn-caret">▾</span>
+                            <span className="lc-lang-btn-caret" aria-hidden="true"><ChevronDownIcon size={13} /></span>
                         </button>
                         {langDropdownOpen && (
-                            <div className="lc-lang-menu" role="listbox">
+                            <div className="lc-lang-menu sar-drop-in" role="listbox">
                                 {LANGUAGES.map((item) => (
                                     <button
                                         key={item.id}
@@ -533,9 +554,9 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                         className={`lc-lang-menu-item ${language === item.id ? 'active' : ''}`}
                                         onClick={() => handleLanguageChange(item.id)}
                                     >
-                                        <span className="lc-menu-icon"><LanguageIcon lang={item.id} size={18} /></span>
+                                        <span className="lc-menu-icon"><LanguageIcon lang={item.id} size={15} /></span>
                                         <span className="lc-menu-label">{item.label}</span>
-                                        {language === item.id && <span className="lc-menu-check">✓</span>}
+                                        {language === item.id && <span className="lc-menu-check"><CheckIcon size={13} color="currentColor" /></span>}
                                     </button>
                                 ))}
                             </div>
@@ -573,9 +594,9 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                             : token ? 'Submit for grading against sample and hidden test cases' : 'Sign in to submit'}
                     >
                         {submitting ? (
-                            <span className="btn-content-flex"><SpinnerIcon size={13} color="#ffffff" /> Submitting...</span>
+                            <span className="btn-content-flex"><SpinnerIcon size={13} /> Submitting...</span>
                         ) : (
-                            <span className="btn-content-flex">{token ? <UploadIcon size={13} color="#ffffff" /> : <LockIcon size={13} color="#ffffff" />} Submit</span>
+                            <span className="btn-content-flex">{token ? <UploadIcon size={13} /> : <LockIcon size={13} />} Submit</span>
                         )}
                     </button>
                 </div>
@@ -592,7 +613,7 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                         </button>
                     )}
                     <button type="button" className="ide-auth-banner-close" onClick={() => setAuthPrompt(null)} aria-label="Dismiss">
-                        ✕
+                        <XIcon size={14} color="currentColor" />
                     </button>
                 </div>
             )}
@@ -607,15 +628,19 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                             className={`left-panel-tab-btn ${leftPanelTab === 'description' ? 'active' : ''}`}
                             onClick={() => setLeftPanelTab('description')}
                         >
-                            <span className="left-panel-tab-icon">📄</span> Description
+                            <span className="left-panel-tab-icon"><DocumentIcon size={14} /></span> Description
                         </button>
                         {(submissionResult || submitting) && (
                             <button
                                 type="button"
-                                className={`left-panel-tab-btn accepted-tab ${leftPanelTab === 'submission' ? 'active' : ''}`}
+                                className={`left-panel-tab-btn accepted-tab ${leftPanelTab === 'submission' ? 'active' : ''} ${!submitting && submissionResult?.passed ? 'is-passed' : ''}`}
                                 onClick={() => setLeftPanelTab('submission')}
                             >
-                                <span className="left-panel-tab-icon accepted-icon">⚡</span>
+                                <span className="left-panel-tab-icon accepted-icon">
+                                    {submitting
+                                        ? <SpinnerIcon size={13} />
+                                        : submissionResult.passed ? <CheckIcon size={14} /> : <XIcon size={14} />}
+                                </span>
                                 <span>
                                     {submitting
                                         ? 'Grading...'
@@ -630,17 +655,19 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                             <div className="problem-header-meta">
                                 {question?.round && <span className="round-tag">{question.round}</span>}
                                 {question?.topic && <span className="round-tag">{question.topic}</span>}
-                                {question?.year && <span className="recency-pill">📅 {question.year}</span>}
+                                {question?.year && <span className="recency-pill"><CalendarIcon size={12} /> {question.year}</span>}
                                 {matchedLeetcode && matchedLeetcode.problemUrl ? (
                                     <a
                                         href={matchedLeetcode.problemUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className={`leetcode-header-pill ${matchedLeetcode.isPremium ? 'premium-header-pill' : ''}`}
-                                        title={`View the closest LeetCode problem: ${matchedLeetcode.problemName}${matchedLeetcode.isPremium ? ' (Requires LeetCode Premium)' : ''}`}
+                                        title={`View the closest LeetCode problem: ${matchedLeetcode.problemName}${matchedLeetcode.isPremium ? ' (requires LeetCode Premium)' : ''}`}
                                     >
-                                        {matchedLeetcode.isPremium ? '🔒 LeetCode Premium: ' : 'LeetCode: '}
-                                        {matchedLeetcode.problemName}{matchPercent ? ` (${matchPercent})` : ''} ↗
+                                        {matchedLeetcode.isPremium && <LockIcon size={11} />}
+                                        {matchedLeetcode.isPremium ? 'LeetCode Premium: ' : 'LeetCode: '}
+                                        {matchedLeetcode.problemName}{matchPercent ? ` (${matchPercent})` : ''}
+                                        <ExternalLinkIcon size={11} />
                                     </a>
                                 ) : (
                                     <span
@@ -670,7 +697,7 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
 
                             {/* Examples Section */}
                             <div className="panel-examples-section">
-                                <h4 className="section-subtitle">Examples & Test Cases:</h4>
+                                <h4 className="section-subtitle">Examples and test cases</h4>
                                 {hasSamples ? (
                                     <div className="examples-list">
                                         {sampleCases.map((tc, idx) => (
@@ -683,6 +710,7 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                                         </span>
                                                     )}
                                                     <button
+                                                        type="button"
                                                         className="load-case-btn"
                                                         onClick={() => {
                                                             handleSelectCase(idx);
@@ -690,20 +718,20 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                                         }}
                                                         title="Load this test case into the bottom console"
                                                     >
-                                                        Test this case ↳
+                                                        Test this case
                                                     </button>
                                                 </div>
                                                 <div className="example-field">
-                                                    <span className="example-field-name">Input:</span>
+                                                    <span className="example-field-name">Input</span>
                                                     <code className="example-code-val">{tc.input}</code>
                                                 </div>
                                                 <div className="example-field">
-                                                    <span className="example-field-name">Output:</span>
+                                                    <span className="example-field-name">Output</span>
                                                     <code className="example-code-val">{tc.output}</code>
                                                 </div>
                                                 {tc.explanation && (
                                                     <div className="example-field">
-                                                        <span className="example-field-name">Explanation:</span>
+                                                        <span className="example-field-name">Explanation</span>
                                                         <span className="example-explanation-val">{tc.explanation}</span>
                                                     </div>
                                                 )}
@@ -720,7 +748,7 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                             {/* Constraints */}
                             {question?.constraints && question.constraints.length > 0 && (
                                 <div className="panel-constraints">
-                                    <h4 className="section-subtitle">Constraints & Complexity:</h4>
+                                    <h4 className="section-subtitle">Constraints and complexity</h4>
                                     <ul>
                                         {question.constraints.map((c, i) => (
                                             <li key={i}>{c}</li>
@@ -736,7 +764,7 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                         <span className="platform-tag">LeetCode</span>
                                         <span className="match-name">{matchedLeetcode.problemName}</span>
                                         {matchPercent && (
-                                            <span className="similarity-badge">{matchPercent} Match</span>
+                                            <span className="similarity-badge">{matchPercent} match</span>
                                         )}
                                     </div>
                                     <a
@@ -745,7 +773,7 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                         rel="noopener noreferrer"
                                         className="solve-leetcode-btn"
                                     >
-                                        View on LeetCode ↗
+                                        View on LeetCode <ExternalLinkIcon size={12} />
                                     </a>
                                 </div>
                             ) : (
@@ -753,7 +781,7 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                     <div className="match-info">
                                         <span className="match-name">No LeetCode equivalent</span>
                                     </div>
-                                    <p className="novel-problem-text" style={{ margin: '8px 0 0 0' }}>
+                                    <p className="novel-problem-text">
                                         {hasSamples
                                             ? 'Reported by a candidate; submissions are graded against its stored test cases.'
                                             : 'Reported by a candidate; there are no official test cases, so you can run your code but not submit it for grading.'}
@@ -767,8 +795,8 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                     ) : (
                         <div className="lc-submission-wrapper">
                             {submitting && (
-                                <div className="lc-evaluating-state">
-                                    <div className="mini-spinner"></div>
+                                <div className="lc-evaluating-state" role="status">
+                                    <div className="mini-spinner" aria-hidden="true"></div>
                                     <div className="lc-evaluating-text">Grading against sample and hidden test cases...</div>
                                 </div>
                             )}
@@ -803,12 +831,13 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                             onChange={(val) => {
                                 codeRef.current = val || '';
                             }}
+                            beforeMount={defineEditorThemes}
                             onMount={(editor) => {
                                 editorRef.current = editor;
                                 codeRef.current = editor.getValue();
                                 focusStarterLine(editor);
                             }}
-                            theme={theme === 'dark' ? 'vs-dark' : 'light'}
+                            theme={editorThemeFor(theme)}
                             options={{
                                 fontSize: 14,
                                 fontFamily: "'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, Consolas, monospace",
@@ -838,15 +867,15 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                 className={`console-tab-btn ${activeTab === 'testcase' ? 'active' : ''}`}
                                 onClick={() => setActiveTab('testcase')}
                             >
-                                ✓ Testcase
+                                Testcase
                             </button>
                             <button
                                 type="button"
                                 className={`console-tab-btn ${activeTab === 'result' ? 'active' : ''}`}
                                 onClick={() => setActiveTab('result')}
                             >
-                                {`>_`} Test Result {runResult && (
-                                    <span className={`tab-dot ${runSummaryClass(runResult)}`}>•</span>
+                                Test result {runResult && (
+                                    <span className={`tab-dot ${runSummaryClass(runResult)}`} aria-hidden="true" />
                                 )}
                             </button>
 
@@ -865,6 +894,7 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                         {sampleCases.map((_, idx) => (
                                             <button
                                                 key={idx}
+                                                type="button"
                                                 className={`case-pill-btn ${selectedCaseIdx === idx ? 'active' : ''}`}
                                                 onClick={() => handleSelectCase(idx)}
                                             >
@@ -872,10 +902,11 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                             </button>
                                         ))}
                                         <button
+                                            type="button"
                                             className={`case-pill-btn custom ${selectedCaseIdx === 'custom' ? 'active' : ''}`}
                                             onClick={() => handleSelectCase('custom')}
                                         >
-                                            + Custom Case
+                                            + Custom case
                                         </button>
 
                                         {selectedCaseIdx !== 'custom' && (
@@ -890,14 +921,13 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                                 }}
                                                 title="Restore this test case to its original values"
                                             >
-                                                ↺ Restore Default
+                                                <UndoIcon size={11} /> Restore default
                                             </button>
                                         )}
                                     </div>
 
                                     {!hasSamples && (
                                         <div className="testcase-hint-banner">
-                                            <span className="hint-icon">ℹ️</span>
                                             <span className="hint-text">
                                                 No official test cases are available for this problem, so submissions can't be graded. You can still run your code with a custom input. Add an expected output if you want your run checked.
                                             </span>
@@ -907,7 +937,7 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                     <div className="testcase-inputs-grid">
                                         <div className="testcase-input-col">
                                             <div className="field-header">
-                                                <label className="field-title" htmlFor="ide-case-input">Input (Standard Input / Arguments):</label>
+                                                <label className="field-title" htmlFor="ide-case-input">Input (standard input / arguments)</label>
                                             </div>
                                             <textarea
                                                 id="ide-case-input"
@@ -920,7 +950,7 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                         </div>
                                         <div className="testcase-input-col">
                                             <div className="field-header">
-                                                <label className="field-title" htmlFor="ide-case-expected">Expected Output (optional, used for checking):</label>
+                                                <label className="field-title" htmlFor="ide-case-expected">Expected output (optional, used for checking)</label>
                                             </div>
                                             <textarea
                                                 id="ide-case-expected"
@@ -935,7 +965,6 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
 
                                     {selectedCaseIdx !== 'custom' && sampleCases[selectedCaseIdx]?.explanation && (
                                         <div className="testcase-hint-banner">
-                                            <span className="hint-icon">💡</span>
                                             <span className="hint-text">{sampleCases[selectedCaseIdx].explanation}</span>
                                         </div>
                                     )}
@@ -952,8 +981,8 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                     )}
 
                                     {running && (
-                                        <div className="console-running-prompt">
-                                            <div className="mini-spinner"></div>
+                                        <div className="console-running-prompt" role="status">
+                                            <div className="mini-spinner" aria-hidden="true"></div>
                                             Compiling and executing your code on the Sarathi server...
                                         </div>
                                     )}
@@ -984,10 +1013,12 @@ function runSummaryClass(runResult) {
 }
 
 const STATUS_LABELS = {
-    'Accepted': '✅ Accepted',
-    'Wrong Answer': '❌ Wrong Answer',
-    'Runtime Error': '⚠️ Runtime Error',
-    'Compilation Error': '🚫 Compilation Error',
+    'Accepted': 'Accepted',
+    'Wrong Answer': 'Wrong answer',
+    'Runtime Error': 'Runtime error',
+    'Compilation Error': 'Compilation error',
+    'Memory Limit Exceeded': 'Memory limit exceeded',
+    'Execution Error': 'Execution error',
     'Executed': 'Executed (no expected output to compare)'
 };
 
@@ -999,7 +1030,7 @@ function RunResultView({ runResult, selectedIdx, onSelect }) {
     const allUngraded = cases.length > 0 && gradedCases.length === 0 && !cases.some(c => c.error);
     const status = allUngraded ? 'Executed' : runResult.status;
     const statusLabel = STATUS_LABELS[status]
-        || (status?.includes('Time Limit') ? '⏱ Time Limit Exceeded (TLE)' : status);
+        || (status?.includes('Time Limit') ? 'Time limit exceeded (TLE)' : status);
     const currCase = cases[selectedIdx] || cases[0];
 
     return (
@@ -1018,14 +1049,14 @@ function RunResultView({ runResult, selectedIdx, onSelect }) {
                 )}
                 {typeof runResult.duration === 'number' && (
                     <span className="tested-duration-tag">
-                        ⚡ Total Runtime: {runResult.duration} ms
+                        <ClockIcon size={12} /> Total runtime: {runResult.duration} ms
                     </span>
                 )}
             </div>
 
             {runResult.error && (
                 <div className="error-section">
-                    <span className="output-label error-label">Error Details:</span>
+                    <span className="output-label error-label">Error details</span>
                     <pre className="error-terminal">{runResult.error}</pre>
                 </div>
             )}
@@ -1037,11 +1068,16 @@ function RunResultView({ runResult, selectedIdx, onSelect }) {
                         return (
                             <button
                                 key={idx}
+                                type="button"
                                 className={`result-case-pill ${selectedIdx === idx ? 'active' : ''} ${outcome}`}
                                 onClick={() => onSelect(idx)}
                                 title={outcome === 'ungraded' ? 'No expected output: executed but not checked' : c.status}
                             >
-                                <span className="case-indicator-icon">{outcome === 'passed' ? '✓' : outcome === 'failed' ? '✗' : '○'}</span>
+                                <span className="case-indicator-icon" aria-hidden="true">
+                                    {outcome === 'passed'
+                                        ? <CheckIcon size={12} />
+                                        : outcome === 'failed' ? <XIcon size={12} /> : <span className="case-ungraded-ring" />}
+                                </span>
                                 <span>Case {idx + 1}</span>
                             </button>
                         );
@@ -1053,26 +1089,26 @@ function RunResultView({ runResult, selectedIdx, onSelect }) {
                 <div className="active-case-detail-wrap">
                     {currCase.error && (
                         <div className="error-section">
-                            <span className="output-label error-label">Error Details:</span>
+                            <span className="output-label error-label">Error details</span>
                             <pre className="error-terminal">{currCase.error}</pre>
                         </div>
                     )}
 
                     <div className="result-comparison-grid">
                         <div className="comparison-col">
-                            <span className="output-label">Input:</span>
+                            <span className="output-label">Input</span>
                             <pre className="comparison-terminal neutral">
                                 {currCase.input || '(empty input)'}
                             </pre>
                         </div>
                         <div className="comparison-col">
-                            <span className="output-label">Your Output:</span>
+                            <span className="output-label">Your output</span>
                             <pre className={`comparison-terminal ${caseOutcome(currCase) === 'passed' ? 'pass' : caseOutcome(currCase) === 'failed' ? 'fail' : 'neutral'}`}>
                                 {currCase.output || '(empty output)'}
                             </pre>
                         </div>
                         <div className="comparison-col">
-                            <span className="output-label">Expected Output:</span>
+                            <span className="output-label">Expected output</span>
                             <pre className="comparison-terminal expected">
                                 {String(currCase.expected ?? '').trim() ? currCase.expected : '(not provided — output not checked)'}
                             </pre>
@@ -1101,7 +1137,7 @@ function SubmissionReport({ result, authorName, onBackToDescription }) {
                     className="lc-back-link"
                     onClick={onBackToDescription}
                 >
-                    ← Problem Description
+                    <ArrowLeftIcon size={13} /> Problem description
                 </button>
             </div>
 
@@ -1128,7 +1164,7 @@ function SubmissionReport({ result, authorName, onBackToDescription }) {
 
             {submittedAt && (
                 <div className="lc-author-row">
-                    <div className="lc-author-avatar">👤</div>
+                    <div className="lc-author-avatar" aria-hidden="true"><UserIcon size={12} /></div>
                     {authorName && <span className="lc-author-name">{authorName}</span>}
                     <span className="lc-author-date">submitted at {submittedAt}</span>
                 </div>
@@ -1137,7 +1173,7 @@ function SubmissionReport({ result, authorName, onBackToDescription }) {
             {result.error && (
                 <div className="lc-failing-case-box">
                     <div className="lc-failing-title">{result.status || 'Submission Error'}</div>
-                    <p className="lc-complexity-desc" style={{ margin: 0 }}>{result.error}</p>
+                    <p className="lc-complexity-desc">{result.error}</p>
                 </div>
             )}
 
@@ -1145,7 +1181,7 @@ function SubmissionReport({ result, authorName, onBackToDescription }) {
                 <div className="lc-metric-cards-row single">
                     <div className="lc-metric-card static">
                         <div className="lc-card-header">
-                            <span className="lc-card-icon">⏱</span> Runtime (measured on Sarathi server)
+                            <span className="lc-card-icon"><ClockIcon size={13} /></span> Runtime (measured on Sarathi server)
                         </div>
                         <div className="lc-card-body">
                             <span className="lc-card-val">
@@ -1159,7 +1195,7 @@ function SubmissionReport({ result, authorName, onBackToDescription }) {
             {complexity && (
                 <div className="lc-complexity-box">
                     <div className="lc-complexity-header">
-                        <span className="lc-complexity-title">Estimated complexity (static analysis):</span>
+                        <span className="lc-complexity-title">Estimated complexity (static analysis)</span>
                         {complexity.statusTag && (
                             <span className={`lc-complexity-tag ${complexity.overallOptimal ? 'opt' : 'warn'}`}>
                                 {complexity.statusTag}
@@ -1172,7 +1208,7 @@ function SubmissionReport({ result, authorName, onBackToDescription }) {
                             <span className="lc-complexity-pill">Yours: {complexity.userTimeComplexity || '—'}</span>
                             <span className="lc-complexity-pill">Optimal: {complexity.optimalTimeComplexity || '—'}</span>
                             <span className={`lc-complexity-tag ${complexity.isTimeOptimal ? 'opt' : 'warn'}`}>
-                                {complexity.isTimeOptimal ? '✓ Optimal' : '⚠️ Can improve'}
+                                {complexity.isTimeOptimal ? 'Optimal' : 'Can improve'}
                             </span>
                         </div>
                         <div className="lc-complexity-row">
@@ -1180,7 +1216,7 @@ function SubmissionReport({ result, authorName, onBackToDescription }) {
                             <span className="lc-complexity-pill">Yours: {complexity.userSpaceComplexity || '—'}</span>
                             <span className="lc-complexity-pill">Optimal: {complexity.optimalSpaceComplexity || '—'}</span>
                             <span className={`lc-complexity-tag ${complexity.isSpaceOptimal ? 'opt' : 'warn'}`}>
-                                {complexity.isSpaceOptimal ? '✓ Optimal' : '⚠️ Can improve'}
+                                {complexity.isSpaceOptimal ? 'Optimal' : 'Can improve'}
                             </span>
                         </div>
                     </div>
@@ -1200,7 +1236,7 @@ function SubmissionReport({ result, authorName, onBackToDescription }) {
                             Hidden test case #{failing.caseIdx - sampleCount + 1} failed
                             {failing.status ? ` (${failing.status})` : ''}
                         </div>
-                        <p className="lc-complexity-desc" style={{ margin: 0 }}>
+                        <p className="lc-complexity-desc">
                             Hidden test cases are not revealed. Re-check edge cases such as empty inputs, duplicates, large values and boundaries.
                         </p>
                     </div>
@@ -1211,15 +1247,15 @@ function SubmissionReport({ result, authorName, onBackToDescription }) {
                         </div>
                         <div className="lc-failing-grid">
                             <div>
-                                <span className="lc-failing-label">Input:</span>
+                                <span className="lc-failing-label">Input</span>
                                 <pre className="lc-failing-pre">{failing.input || '(empty)'}</pre>
                             </div>
                             <div>
-                                <span className="lc-failing-label">Your Output:</span>
+                                <span className="lc-failing-label">Your output</span>
                                 <pre className="lc-failing-pre fail">{failing.output || failing.error || '(empty)'}</pre>
                             </div>
                             <div>
-                                <span className="lc-failing-label">Expected Output:</span>
+                                <span className="lc-failing-label">Expected output</span>
                                 <pre className="lc-failing-pre expected">{failing.expected || '(none)'}</pre>
                             </div>
                         </div>

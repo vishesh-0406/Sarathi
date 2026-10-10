@@ -9,19 +9,13 @@ export function SarathiLogo({ size = 28, className = "" }) {
             fill="none"
             className={className}
             style={{ display: 'inline-block', verticalAlign: 'middle', flexShrink: 0 }}
+            aria-hidden="true"
         >
-            <defs>
-                <linearGradient id="sarathiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#ffffff" />
-                    <stop offset="50%" stopColor="#a1a1aa" />
-                    <stop offset="100%" stopColor="#71717a" />
-                </linearGradient>
-            </defs>
-            <circle cx="16" cy="16" r="14" stroke="url(#sarathiGrad)" strokeWidth="1.75" strokeDasharray="3 2" opacity="0.8" />
-            <circle cx="16" cy="16" r="10" fill="#ffffff" fillOpacity="0.04" stroke="url(#sarathiGrad)" strokeWidth="1.2" />
-            <polygon points="16,6 20,16 16,14 12,16" fill="#f4f4f5" />
-            <polygon points="16,26 20,16 16,18 12,16" fill="#52525b" />
-            <circle cx="16" cy="16" r="2.5" fill="#09090b" stroke="#f4f4f5" strokeWidth="1.5" />
+            {/* Ink tile with a compass needle; colours follow the theme */}
+            <rect x="1" y="1" width="30" height="30" rx="8" style={{ fill: 'var(--accent-primary)' }} />
+            <circle cx="16" cy="16" r="9.5" style={{ stroke: 'var(--on-accent-primary)' }} strokeOpacity="0.35" strokeWidth="1.25" />
+            <polygon points="16,7.5 19.2,16 16,14.6 12.8,16" style={{ fill: 'var(--on-accent-primary)' }} />
+            <polygon points="16,24.5 19.2,16 16,17.4 12.8,16" style={{ fill: 'var(--on-accent-primary)' }} fillOpacity="0.45" />
         </svg>
     );
 }
@@ -87,8 +81,8 @@ export function InterviewIcon({ size = 18, className = "" }) {
 
 export function SunIcon({ size = 18, className = "" }) {
     return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'inline-block', verticalAlign: 'middle' }}>
-            <circle cx="12" cy="12" r="5" fill="#f59e0b" fillOpacity="0.2" />
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'inline-block', verticalAlign: 'middle' }}>
+            <circle cx="12" cy="12" r="5" />
             <line x1="12" y1="1" x2="12" y2="3" />
             <line x1="12" y1="21" x2="12" y2="23" />
             <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
@@ -118,7 +112,7 @@ export function SearchIcon({ size = 18, className = "" }) {
     );
 }
 
-export function ZapIcon({ size = 16, className = "", color = "#f59e0b" }) {
+export function ZapIcon({ size = 16, className = "", color = "currentColor" }) {
     return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill={color} stroke={color} strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'inline-block', verticalAlign: 'middle' }}>
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
@@ -154,7 +148,7 @@ export function LockIcon({ size = 14, className = "", color = "currentColor" }) 
     );
 }
 
-export function SparklesIcon({ size = 16, className = "", color = "#f59e0b" }) {
+export function SparklesIcon({ size = 16, className = "", color = "currentColor" }) {
     return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill={color} stroke={color} strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'inline-block', verticalAlign: 'middle' }}>
             <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
@@ -185,17 +179,17 @@ export function CalendarIcon({ size = 14, className = "", color = "currentColor"
     );
 }
 
-export function CheckIcon({ size = 16, className = "", color = "#22c55e" }) {
+export function CheckIcon({ size = 16, className = "", color = "var(--success)" }) {
     return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'inline-block', verticalAlign: 'middle' }}>
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'inline-block', verticalAlign: 'middle', stroke: color }}>
             <polyline points="20 6 9 17 4 12" />
         </svg>
     );
 }
 
-export function XIcon({ size = 16, className = "", color = "#ef4444" }) {
+export function XIcon({ size = 16, className = "", color = "var(--danger)" }) {
     return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'inline-block', verticalAlign: 'middle' }}>
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'inline-block', verticalAlign: 'middle', stroke: color }}>
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
@@ -394,7 +388,7 @@ export function BrainIcon({ size = 16, className = "", color = "currentColor" })
 }
 
 
-export function FlameIcon({ size = 16, className = "", color = "#f97316" }) {
+export function FlameIcon({ size = 16, className = "", color = "currentColor" }) {
     return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill={color} stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'inline-block', verticalAlign: 'middle' }}>
             <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />

@@ -3,7 +3,7 @@ import './RealData.css';
 const TREND_TEXT = {
     rising: { symbol: '↑', label: 'Rising', title: 'Mentioned in a larger share of reports in the last 12 months than the 12 months before' },
     falling: { symbol: '↓', label: 'Falling', title: 'Mentioned in a smaller share of reports in the last 12 months than the 12 months before' },
-    new: { symbol: '★', label: 'New', title: 'Only reported in the last 12 months' },
+    new: { symbol: '+', label: 'New', title: 'Only reported in the last 12 months' },
     steady: { symbol: '→', label: 'Steady', title: 'Mentioned in a similar share of reports in both years' }
 };
 
@@ -34,14 +34,12 @@ export function TopicShareBars({ topics, totalReports, limit = 8, emptyText = 'N
                 return (
                     <li key={`${t.category}-${t.topic}`} className="topic-share-row">
                         <div className="topic-share-head">
-                            <span className="topic-share-name">{t.topic}</span>
+                            <span className="topic-share-name" title={t.topic}>{t.topic}</span>
                             <TrendBadge trend={t.trend} />
-                        </div>
-                        <div className="topic-share-bar-row">
-                            <div className="topic-share-track" aria-hidden="true">
-                                <div className="topic-share-fill" style={{ width: `${share}%` }} />
-                            </div>
                             <span className="topic-share-pct">{share}%</span>
+                        </div>
+                        <div className="topic-share-track" aria-hidden="true">
+                            <div className="topic-share-fill" style={{ width: `${share}%` }} />
                         </div>
                         <span className="topic-share-count">
                             in {t.reports} of {totalReports} report{totalReports === 1 ? '' : 's'}

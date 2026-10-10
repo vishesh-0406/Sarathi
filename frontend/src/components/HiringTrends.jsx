@@ -56,12 +56,10 @@ function RoundMix({ rounds, totalReports }) {
                     <li key={r.roundType} className="topic-share-row">
                         <div className="topic-share-head">
                             <span className="topic-share-name">{getRoundTypeLabel(r.roundType)}</span>
-                        </div>
-                        <div className="topic-share-bar-row">
-                            <div className="topic-share-track" aria-hidden="true">
-                                <div className="topic-share-fill round" style={{ width: `${share}%` }} />
-                            </div>
                             <span className="topic-share-pct">{share}%</span>
+                        </div>
+                        <div className="topic-share-track" aria-hidden="true">
+                            <div className="topic-share-fill" style={{ width: `${share}%` }} />
                         </div>
                         <span className="topic-share-count">
                             in {r.reports} of {totalReports} report{totalReports === 1 ? '' : 's'}
@@ -133,9 +131,10 @@ function HiringTrends({ company, onOpenIDE }) {
     return (
         <section className="hiring-trends-card" aria-labelledby="hiring-trends-heading">
             <header className="hiring-trends-header">
-                <h3 id="hiring-trends-heading">
-                    Hiring trends — last {trends.windowMonths || 24} months, based on {totalReports} real report{totalReports === 1 ? '' : 's'}
-                </h3>
+                <h3 id="hiring-trends-heading">Hiring trends</h3>
+                <p className="hiring-trends-meta">
+                    Last {trends.windowMonths || 24} months · based on {totalReports} real report{totalReports === 1 ? '' : 's'}
+                </p>
                 <p>
                     Counted from interview experiences that {company} candidates posted on Reddit and that were reviewed by a person.
                     Each share is the percentage of reports that mention a topic.

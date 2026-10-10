@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useAuth } from '../context/AuthContext';
 import { CompanyLogo } from './CompanyLogos';
-import { TargetIcon, CalendarIcon, SparklesIcon, CheckIcon, SpinnerIcon } from './Icons';
+import { TargetIcon, CalendarIcon, CheckIcon, SpinnerIcon, ArrowRightIcon } from './Icons';
 import { COMPANIES, PRODUCT_COMPANIES, SERVICE_COMPANIES, getCompanyTypeLabel } from '../constants/companies';
 import './CompanyOnboardingModal.css';
 
@@ -77,7 +78,9 @@ function CompanyOnboardingModal({ isOpen, onClose, onComplete }) {
 
     const selectedCompObj = ALL_COMPANIES.find(c => c.name === selectedCompany) || ALL_COMPANIES[0];
 
-    return (
+    // Rendered into <body> so a transformed/animated page wrapper (e.g. the Sankalp view) can't
+    // become the containing block of this fixed overlay and squeeze it into the page area.
+    return createPortal(
         <div className="onboard-overlay">
             <div
                 className="onboard-modal-card"
@@ -86,111 +89,109 @@ function CompanyOnboardingModal({ isOpen, onClose, onComplete }) {
                 aria-modal="true"
                 aria-labelledby="onboard-modal-title"
             >
-                {/* Header Bar */}
-                <div className="onboard-header">
-                    <div className="onboard-badge">
-                        <SparklesIcon size={14} />
-                        <span>Day 1 Roadmap Calibration</span>
-                    </div>
-                    <h2 className="onboard-title" id="onboard-modal-title">What company are you preparing for?</h2>
-                    <p className="onboard-subtitle">
-                        Sarathi structures your daily practice, round milestones, and unlockable mock tests 
-                        tailored to your exact target company campus drive.
-                    </p>
-                </div>
-
-                {error && <div className="onboard-error-banner" role="alert">{error}</div>}
-
-                {/* Company Selection Grid */}
-                <div className="onboard-section">
-                    <label className="onboard-section-label">
-                        <TargetIcon size={15} />
-                        <span>1. Choose Your Target Recruiter ({ALL_COMPANIES.length} Available)</span>
-                    </label>
-
-                    <div className="onboard-company-grid">
-                        {ALL_COMPANIES.map(comp => {
-                            const isSelected = selectedCompany === comp.name;
-                            return (
-                                <button
-                                    type="button"
-                                    key={comp.name}
-                                    className={`onboard-comp-tile ${isSelected ? 'selected' : ''}`}
-                                    onClick={() => setSelectedCompany(comp.name)}
-                                    aria-pressed={isSelected}
-                                >
-                                    <div className="tile-top-bar">
-                                        <CompanyLogo name={comp.name} size={28} />
-                                        {isSelected && (
-                                            <span className="tile-check-icon">
-                                                <CheckIcon size={14} />
-                                            </span>
-                                        )}
-                                    </div>
-                                    <span className="tile-comp-name">{comp.name}</span>
-                                    <span className="tile-comp-type">{comp.type} • {comp.rounds} Rounds</span>
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                {/* Placement Drive Countdown / Target Timeline */}
-                <div className="onboard-section">
-                    <label className="onboard-section-label">
-                        <CalendarIcon size={15} />
-                        <span>2. Select Your Placement Target Horizon</span>
-                    </label>
-
-                    <div className="timeline-preset-row">
-                        {[
-                            { days: 30, label: '30 Days', desc: 'Fast Track Blitz' },
-                            { days: 45, label: '45 Days', desc: 'Standard (Recommended)' },
-                            { days: 60, label: '60 Days', desc: '2 Months Solid' },
-                            { days: 90, label: '90 Days', desc: 'Comprehensive Prep' },
-                        ].map(item => (
-                            <button
-                                key={item.days}
-                                type="button"
-                                className={`timeline-preset-btn ${!isCustomDate && selectedDays === item.days ? 'selected' : ''}`}
-                                onClick={() => handleSelectPresetDays(item.days)}
-                                aria-pressed={!isCustomDate && selectedDays === item.days}
-                            >
-                                <span className="preset-label">{item.label}</span>
-                                <span className="preset-desc">{item.desc}</span>
-                            </button>
-                        ))}
+                <div className="onboard-body">
+                    {/* Header */}
+                    <div className="onboard-header">
+                        <p className="onboard-eyebrow">Roadmap setup</p>
+                        <h2 className="onboard-title" id="onboard-modal-title">What company are you preparing for?</h2>
+                        <p className="onboard-subtitle">
+                            Sarathi plans your daily practice, round milestones and mock tests around the
+                            company and campus drive date you choose here.
+                        </p>
                     </div>
 
-                    <div className="custom-date-strip">
-                        <label className="custom-date-text" htmlFor="onboard-custom-date">Or specify exact campus drive date:</label>
-                        <input
-                            id="onboard-custom-date"
-                            type="date"
-                            className="onboard-date-input"
-                            value={customDate}
-                            min={new Date().toISOString().split('T')[0]}
-                            onChange={e => handleSelectCustomDate(e.target.value)}
-                        />
-                    </div>
-                </div>
+                    {error && <div className="onboard-error-banner" role="alert">{error}</div>}
 
-                {/* Calibration Highlights Summary */}
-                <div className="onboard-summary-box">
-                    <div className="summary-left">
-                        <CompanyLogo name={selectedCompany} size={36} />
-                        <div>
-                            <h4 className="summary-comp-name">{selectedCompany} Placement Roadmap</h4>
-                            <p className="summary-rounds-info">
-                                {selectedCompObj.rounds} rounds (usual process) •{selectedCompObj.role} • 
-                                {isCustomDate ? ` Target Date: ${customDate || 'Selected'}` : ` ${selectedDays} Days Timeline`}
-                            </p>
+                    {/* Company Selection Grid */}
+                    <div className="onboard-section">
+                        <label className="onboard-section-label">
+                            <TargetIcon size={15} />
+                            <span>1. Choose your target company</span>
+                            <span className="onboard-section-count">{ALL_COMPANIES.length} available</span>
+                        </label>
+
+                        <div className="onboard-company-grid">
+                            {ALL_COMPANIES.map(comp => {
+                                const isSelected = selectedCompany === comp.name;
+                                return (
+                                    <button
+                                        type="button"
+                                        key={comp.name}
+                                        className={`onboard-comp-tile ${isSelected ? 'selected' : ''}`}
+                                        onClick={() => setSelectedCompany(comp.name)}
+                                        aria-pressed={isSelected}
+                                    >
+                                        <div className="tile-top-bar">
+                                            <CompanyLogo name={comp.name} size={28} />
+                                            {isSelected && (
+                                                <span className="tile-check-icon">
+                                                    <CheckIcon size={14} color="currentColor" />
+                                                </span>
+                                            )}
+                                        </div>
+                                        <span className="tile-comp-name">{comp.name}</span>
+                                        <span className="tile-comp-type">{comp.type} · {comp.rounds} rounds</span>
+                                    </button>
+                                );
+                            })}
                         </div>
                     </div>
-                    <div className="summary-perks">
-                        <span className="perk-tag">✓ Day 1 Initialized</span>
-                        <span className="perk-tag">✓ Per-Round Mock Tests</span>
-                        <span className="perk-tag">✓ Live Heatmap Sync</span>
+
+                    {/* Placement Drive Countdown / Target Timeline */}
+                    <div className="onboard-section">
+                        <label className="onboard-section-label">
+                            <CalendarIcon size={15} />
+                            <span>2. When is your placement drive?</span>
+                        </label>
+
+                        <div className="timeline-preset-row">
+                            {[
+                                { days: 30, label: '30 days', desc: 'Fast track' },
+                                { days: 45, label: '45 days', desc: 'Standard (recommended)' },
+                                { days: 60, label: '60 days', desc: 'About 2 months' },
+                                { days: 90, label: '90 days', desc: 'Thorough prep' },
+                            ].map(item => (
+                                <button
+                                    key={item.days}
+                                    type="button"
+                                    className={`timeline-preset-btn ${!isCustomDate && selectedDays === item.days ? 'selected' : ''}`}
+                                    onClick={() => handleSelectPresetDays(item.days)}
+                                    aria-pressed={!isCustomDate && selectedDays === item.days}
+                                >
+                                    <span className="preset-label">{item.label}</span>
+                                    <span className="preset-desc">{item.desc}</span>
+                                </button>
+                            ))}
+                        </div>
+
+                        <div className="custom-date-strip">
+                            <label className="custom-date-text" htmlFor="onboard-custom-date">Or pick the exact drive date</label>
+                            <input
+                                id="onboard-custom-date"
+                                type="date"
+                                className="onboard-date-input"
+                                value={customDate}
+                                min={new Date().toISOString().split('T')[0]}
+                                onChange={e => handleSelectCustomDate(e.target.value)}
+                            />
+                        </div>
+                    </div>
+
+                    {/* Summary of the choices above */}
+                    <div className="onboard-summary-box">
+                        <div className="summary-left">
+                            <CompanyLogo name={selectedCompany} size={32} />
+                            <div className="summary-text">
+                                <h4 className="summary-comp-name">{selectedCompany} placement roadmap</h4>
+                                <p className="summary-rounds-info">
+                                    <span>{selectedCompObj.rounds} rounds (usual process)</span>
+                                    <span className="summary-sep" aria-hidden="true">·</span>
+                                    <span>{selectedCompObj.role}</span>
+                                    <span className="summary-sep" aria-hidden="true">·</span>
+                                    <span>{isCustomDate ? `Target date: ${customDate || 'selected'}` : `${selectedDays}-day timeline`}</span>
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -203,7 +204,7 @@ function CompanyOnboardingModal({ isOpen, onClose, onComplete }) {
                             onClick={onClose}
                             disabled={submitting}
                         >
-                            Keep Current ({user.targetCompany})
+                            Keep current ({user.targetCompany})
                         </button>
                     )}
                     <button
@@ -215,18 +216,19 @@ function CompanyOnboardingModal({ isOpen, onClose, onComplete }) {
                         {submitting ? (
                             <>
                                 <SpinnerIcon size={16} />
-                                <span>Calibrating Day 1 Roadmap...</span>
+                                <span>Setting up your roadmap…</span>
                             </>
                         ) : (
                             <>
-                                <span>Initialize Day 1 Roadmap for {selectedCompany}</span>
-                                <span className="btn-arrow">→</span>
+                                <span>Start roadmap for {selectedCompany}</span>
+                                <ArrowRightIcon size={16} className="btn-arrow" />
                             </>
                         )}
                     </button>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 }
 

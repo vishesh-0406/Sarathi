@@ -1,24 +1,31 @@
-﻿import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 
 const ThemeContext = createContext();
 
-export function ThemeProvider({ children }) {
-    const [theme, setTheme] = useState(() => {
-        const saved = localStorage.getItem('sarathi_theme');
+const STORAGE_KEY = 'sarathi_theme';
+
+// Saved choice first, then the operating system's preference (index.html applies the same rule before first paint)
+function initialTheme() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
         if (saved === 'light' || saved === 'dark') return saved;
-        return 'light'; // Default to light mode (GovOS style)
-    });
+    } catch { /* storage blocked */ }
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+export function ThemeProvider({ children }) {
+    const [theme, setTheme] = useState(initialTheme);
 
     useEffect(() => {
-        document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'dark') {
-            document.body.classList.add('dark-theme');
-            document.body.classList.remove('light-theme');
-        } else {
-            document.body.classList.add('light-theme');
-            document.body.classList.remove('dark-theme');
-        }
-        localStorage.setItem('sarathi_theme', theme);
+        const root = document.documentElement;
+        // Switch instantly: without this, every element cross-fades its colours for a moment
+        root.classList.add('theme-switching');
+        root.setAttribute('data-theme', theme);
+        document.body.classList.toggle('dark-theme', theme === 'dark');
+        document.body.classList.toggle('light-theme', theme !== 'dark');
+        try { localStorage.setItem(STORAGE_KEY, theme); } catch { /* storage blocked */ }
+        const frame = requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
+        return () => cancelAnimationFrame(frame);
     }, [theme]);
 
     const toggleTheme = () => {

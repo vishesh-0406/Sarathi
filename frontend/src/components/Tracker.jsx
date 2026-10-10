@@ -3,23 +3,39 @@ import { useAuth } from '../context/AuthContext';
 import CompanyLogo from './CompanyLogos';
 import CompanyOnboardingModal from './CompanyOnboardingModal';
 import MockAssessmentModal from './MockAssessmentModal';
-import { 
-    TargetIcon, 
-    TrophyIcon, 
-    BookmarkIcon, 
-    BrainIcon, 
-    SparklesIcon, 
-    PlayIcon, 
-    ArrowRightIcon, 
+import {
+    TargetIcon,
+    TrophyIcon,
+    BookmarkIcon,
+    BrainIcon,
+    PlayIcon,
+    ArrowRightIcon,
     CheckIcon,
+    XIcon,
     SpinnerIcon,
     CalendarIcon,
-    FlameIcon
+    FlameIcon,
+    ChevronDownIcon,
+    DocumentIcon
 } from './Icons';
 import { API_BASE_URL } from '../config';
 import { COMPANY_NAMES_PRODUCT_FIRST } from '../constants/companies';
 import EmptyState from './EmptyState';
 import './Tracker.css';
+
+// The backend sends a tier/status name plus a hex colour; the UI picks a theme token from the name instead
+const TIER_TONE = {
+    'Strong Coverage': 'success',
+    'Good Progress': 'accent',
+    'Active Progression': 'warning'
+};
+const ROUND_STATUS_TONE = {
+    'Fully practised': 'success',
+    'In progress': 'warning'
+};
+const toneOf = (map, key) => map[key] || 'neutral';
+
+const formatShortDate = (value) => new Date(value).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 
 const ALL_COMPANIES = COMPANY_NAMES_PRODUCT_FIRST;
 
@@ -55,7 +71,7 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
             isOpen: true,
             company: trackerData?.targetCompany || user?.targetCompany || 'Amazon',
             roundNumber: roundNum,
-            roundTitle: rTitle || (isComp ? `Full Comprehensive Simulation` : `Round ${roundNum} Assessment`),
+            roundTitle: rTitle || (isComp ? `Full simulation` : `Round ${roundNum} mock test`),
             isComprehensive: isComp
         });
     };
@@ -177,50 +193,48 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
     // GUEST PREVIEW MODE
     if (!isAuthenticated) {
         return (
-            <div className="tracker-container">
-                <div className="tracker-guest-banner">
-                    <div className="guest-banner-icon">
-                        <SparklesIcon size={32} />
-                    </div>
-                    <div className="guest-banner-content">
-                        <h2>Sankalp — Personalized Placement Readiness & Milestone Tracker</h2>
-                        <p>
+            <div className="trk-page">
+                <header className="trk-page-header">
+                    <div className="trk-page-heading">
+                        <p className="trk-eyebrow">Sankalp</p>
+                        <h1 className="trk-page-title">Placement readiness tracker</h1>
+                        <p className="trk-page-sub">
                             Sign in to get a formula-based 0–100% placement readiness score tailored to your dream company,
                             see how many real questions you have practised in each round, track your daily solving heatmap, and maintain a consistent prep streak.
                         </p>
                     </div>
-                    <button className="guest-auth-btn" onClick={() => onOpenAuth('login')}>
-                        Sign In to Unlock Score
-                    </button>
-                </div>
+                    <div className="trk-page-actions">
+                        <button type="button" className="trk-btn trk-btn-primary" onClick={() => onOpenAuth('login')}>
+                            Sign in to see your score
+                        </button>
+                    </div>
+                </header>
 
-                {/* Simulated Preview Grid */}
-                <div className="tracker-preview-grid">
-                    <div className="preview-card preview-score-card">
-                        <div className="preview-gauge-placeholder">
-                            <div className="gauge-circle-outer">
-                                <span className="gauge-number-preview">--%</span>
-                                <span className="gauge-label-preview">Placement Ready</span>
-                            </div>
+                {/* Preview of the dashboard sections (not interactive) */}
+                <div className="trk-preview-grid" aria-hidden="true">
+                    <div className="trk-card trk-preview-card trk-preview-score">
+                        <div className="trk-preview-ring">
+                            <span className="trk-preview-ring-value">--%</span>
+                            <span className="trk-preview-ring-label">Readiness</span>
                         </div>
-                        <h3>Dream Target: Amazon</h3>
-                        <p className="preview-sub">Track how much of your target company's real interview questions you have practised.</p>
+                        <h3 className="trk-preview-title">Target company: Amazon</h3>
+                        <p className="trk-muted-text">Track how much of your target company's real interview questions you have practised.</p>
                     </div>
 
-                    <div className="preview-card">
-                        <h3><TargetIcon size={18} /> Round Practice Coverage</h3>
-                        <ul className="preview-milestone-list">
-                            <li><span className="dot dot-med"></span> See how many real questions you have practised in each hiring round</li>
-                            <li><span className="dot dot-low"></span> Rounds are built from candidates' own interview reports</li>
+                    <div className="trk-card trk-preview-card">
+                        <h3 className="trk-preview-title">Round practice coverage</h3>
+                        <ul className="trk-preview-list">
+                            <li><span className="trk-dot"></span> See how many real questions you have practised in each hiring round</li>
+                            <li><span className="trk-dot"></span> Rounds are built from candidates' own interview reports</li>
                         </ul>
                     </div>
 
-                    <div className="preview-card">
-                        <h3><FlameIcon size={18} /> Daily Activity Heatmap & Countdown</h3>
-                        <p className="preview-sub" style={{ marginBottom: '10px' }}>Example: set your drive date to get a daily practice pace</p>
-                        <div className="preview-heatmap-grid">
+                    <div className="trk-card trk-preview-card">
+                        <h3 className="trk-preview-title">Activity heatmap and countdown</h3>
+                        <p className="trk-muted-text trk-preview-note">Example: set your drive date to get a daily practice pace</p>
+                        <div className="trk-preview-heatmap">
                             {Array.from({ length: 28 * 7 }).map((_, i) => (
-                                <div key={i} className={`mini-cell lvl-${(i % 5 === 0) ? 2 : (i % 7 === 0) ? 4 : (i % 3 === 0) ? 1 : 0}`}></div>
+                                <div key={i} className={`trk-mini-cell trk-level-${(i % 5 === 0) ? 2 : (i % 7 === 0) ? 4 : (i % 3 === 0) ? 1 : 0}`}></div>
                             ))}
                         </div>
                     </div>
@@ -231,29 +245,29 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
 
     if (loading && !trackerData) {
         return (
-            <div className="tracker-container tracker-loading-state">
-                <SpinnerIcon size={36} className="tracker-spin" />
-                <p>Computing Sankalp Placement Readiness Metrics & Heatmap...</p>
+            <div className="trk-page trk-loading-state" role="status">
+                <SpinnerIcon size={22} className="trk-spin" />
+                <p>Loading your readiness data…</p>
             </div>
         );
     }
 
     if ((error || !trackerData) && !loading) {
         return (
-            <div className="tracker-container">
-                <div className="tracker-error-banner">
-                    <p>⚠️ {error || 'Unable to load readiness data'}</p>
-                    <button className="retry-btn" onClick={refreshTracker}>Retry</button>
+            <div className="trk-page">
+                <div className="trk-error-banner" role="alert">
+                    <p>{error || 'Unable to load readiness data'}</p>
+                    <button type="button" className="trk-btn trk-btn-secondary trk-btn-sm" onClick={refreshTracker}>Retry</button>
                 </div>
             </div>
         );
     }
 
+
     const {
         targetCompany,
         readinessScore,
         readinessTier,
-        readinessColor,
         stats = {},
         topicMastery = {},
         roundClearance = [],
@@ -306,236 +320,221 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
         }
     });
 
+    const readinessTone = toneOf(TIER_TONE, readinessTier);
+    const mockReports = trackerData?.mockTestReports || [];
+    const fullyReady = readinessScore >= 100;
+
     return (
-        <div className="tracker-container">
-            {/* 0. DAY-BY-DAY ROADMAP CALIBRATION BANNER */}
-            <div className="day-tracker-banner">
-                <div className="day-tracker-left">
-                    <div className="day-number-badge">
-                        <span className="day-prefix">DAY</span>
-                        <span className="day-val">{dayNumber}</span>
-                    </div>
-                    <div className="day-tracker-info">
-                        <div className="day-title-row">
-                            <h3 className="day-banner-title">
-                                {targetCompany} SDE Placement Roadmap
-                            </h3>
-                            <span className="day-status-pill">
-                                Active Calibration
-                            </span>
-                        </div>
-                        <p className="day-banner-sub">
-                            {daysRemaining !== null ? (
-                                <>
-                                    Day {dayNumber} of {daysRemaining + dayNumber} •
-                                    <strong> {daysRemaining} Day{daysRemaining === 1 ? '' : 's'} Remaining</strong> until campus drive •
-                                </>
-                            ) : (
-                                <>Day {dayNumber} • <strong>No campus drive date set</strong> • </>
-                            )}
-                            Recommended pace: <strong>{paceLabel}</strong>
-                        </p>
-                    </div>
+        <div className="trk-page">
+            {/* PAGE HEADER: target company, day count, countdown and pace */}
+            <header className="trk-page-header">
+                <div className="trk-page-heading">
+                    <p className="trk-eyebrow">
+                        Sankalp <span className="trk-eyebrow-sep" aria-hidden="true">·</span> Day <span className="tabular-nums">{dayNumber}</span>
+                    </p>
+                    <h1 className="trk-page-title">{targetCompany} SDE placement roadmap</h1>
+                    <p className="trk-page-sub">
+                        {daysRemaining !== null ? (
+                            <>
+                                Day {dayNumber} of {daysRemaining + dayNumber}
+                                <span className="trk-sep" aria-hidden="true">·</span>
+                                <strong>{daysRemaining} day{daysRemaining === 1 ? '' : 's'} remaining</strong> until campus drive
+                            </>
+                        ) : (
+                            <>Day {dayNumber}<span className="trk-sep" aria-hidden="true">·</span><strong>No campus drive date set</strong></>
+                        )}
+                        <span className="trk-sep" aria-hidden="true">·</span>
+                        Recommended pace: <strong>{paceLabel}</strong>
+                    </p>
                 </div>
-                <div className="day-tracker-actions">
-                    <button 
-                        type="button" 
-                        className="recalibrate-btn"
+                <div className="trk-page-actions">
+                    <button
+                        type="button"
+                        className="trk-btn trk-btn-secondary"
                         onClick={() => setOnboardingModalOpen(true)}
                         title="Change target company or reconfigure campus drive timeline"
                     >
-                        <SparklesIcon size={14} />
-                        <span>Recalibrate Roadmap</span>
+                        Change plan
                     </button>
                 </div>
-            </div>
+            </header>
 
-            {/* 1. HERO READINESS GAUGE & TARGET ENTERPRISE BANNER */}
-            <div className="tracker-hero-card">
-                <div className="tracker-gauge-section">
-                    <div className="svg-gauge-wrapper">
-                        <svg className="svg-gauge" width="136" height="136" viewBox="0 0 136 136">
-                            <circle
-                                className="gauge-bg"
-                                cx="68"
-                                cy="68"
-                                r={radius}
-                                strokeWidth="10"
-                            />
-                            <circle
-                                className="gauge-fill"
-                                cx="68"
-                                cy="68"
-                                r={radius}
-                                strokeWidth="10"
-                                strokeDasharray={circumference}
-                                strokeDashoffset={strokeDashoffset}
-                                stroke={readinessColor}
-                            />
-                        </svg>
-                        <div className="gauge-inner-content">
-                            <span className="gauge-score" style={{ color: readinessColor }}>{readinessScore}%</span>
-                            <span className="gauge-score-label">Readiness</span>
-                        </div>
+            {/* READINESS SCORE */}
+            <section className="trk-card trk-readiness-card" aria-labelledby="trk-readiness-title">
+                <div className={`trk-gauge trk-tone-${readinessTone}`}>
+                    <svg className="trk-gauge-svg" viewBox="0 0 136 136" aria-hidden="true">
+                        <circle
+                            className="trk-gauge-track"
+                            cx="68"
+                            cy="68"
+                            r={radius}
+                            strokeWidth="10"
+                        />
+                        <circle
+                            className="trk-gauge-fill"
+                            cx="68"
+                            cy="68"
+                            r={radius}
+                            strokeWidth="10"
+                            strokeDasharray={circumference}
+                            strokeDashoffset={strokeDashoffset}
+                        />
+                    </svg>
+                    <div className="trk-gauge-inner">
+                        <span className="trk-gauge-score">{readinessScore}%</span>
+                        <span className="trk-gauge-label">Readiness</span>
                     </div>
+                </div>
 
-                    <div className="hero-text-details">
-                        <div className="hero-title-row">
-                            <h2>Placement Readiness Index</h2>
-                            <span className="readiness-tier-badge" style={{ borderColor: readinessColor, color: readinessColor }}>
-                                {readinessTier}
-                            </span>
-                        </div>
-                        <p className="hero-description">
-                            A simple formula: target-company questions solved, difficulty mix, aptitude accuracy and
-                            topic spread. Every goal is capped by the real questions available, so practising all of
-                            them counts as full marks.
-                        </p>
+                <div className="trk-readiness-body">
+                    <div className="trk-readiness-title-row">
+                        <h2 id="trk-readiness-title" className="trk-card-title">Placement readiness</h2>
+                        <span className={`trk-badge trk-tone-${readinessTone}`}>{readinessTier}</span>
+                    </div>
+                    <p className="trk-readiness-desc">
+                        A simple formula: target-company questions solved, difficulty mix, aptitude accuracy and
+                        topic spread. Every goal is capped by the real questions available, so practising all of
+                        them counts as full marks.
+                    </p>
 
-                        <div className="hero-action-pills-row">
-                            {/* Target Company Switcher */}
-                            <div className="target-company-switcher">
-                                <span className="switcher-label">Target Enterprise:</span>
-                                <div className="company-dropdown-relative">
-                                    <button
-                                        type="button"
-                                        className="company-select-pill"
-                                        onClick={() => setCompanyDropdownOpen(!companyDropdownOpen)}
-                                        disabled={updatingCompany}
-                                    >
-                                        <CompanyLogo name={targetCompany} size={18} />
-                                        <span className="selected-company-name">{targetCompany}</span>
-                                        <span className="caret">▾</span>
-                                    </button>
+                    <div className="trk-controls-row">
+                        {/* Target company switcher */}
+                        <div className="trk-control">
+                            <span className="trk-control-label">Target company</span>
+                            <div className="trk-dropdown">
+                                <button
+                                    type="button"
+                                    className="trk-select-btn"
+                                    onClick={() => setCompanyDropdownOpen(!companyDropdownOpen)}
+                                    disabled={updatingCompany}
+                                    aria-haspopup="true"
+                                    aria-expanded={companyDropdownOpen}
+                                >
+                                    <CompanyLogo name={targetCompany} size={16} />
+                                    <span className="trk-select-value">{targetCompany}</span>
+                                    <ChevronDownIcon size={14} className={`trk-caret ${companyDropdownOpen ? 'open' : ''}`} />
+                                </button>
 
-                                    {companyDropdownOpen && (
-                                        <div className="company-dropdown-menu">
-                                            {ALL_COMPANIES.map(comp => (
-                                                <button
-                                                    key={comp}
-                                                    type="button"
-                                                    className={`company-menu-item ${comp === targetCompany ? 'active' : ''}`}
-                                                    onClick={() => handleSelectCompany(comp)}
-                                                >
-                                                    <CompanyLogo name={comp} size={16} />
-                                                    <span>{comp}</span>
-                                                    {comp === targetCompany && <CheckIcon size={13} />}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    )}
-                                </div>
+                                {companyDropdownOpen && (
+                                    <div className="trk-dropdown-menu">
+                                        {ALL_COMPANIES.map(comp => (
+                                            <button
+                                                key={comp}
+                                                type="button"
+                                                className={`trk-dropdown-item ${comp === targetCompany ? 'active' : ''}`}
+                                                onClick={() => handleSelectCompany(comp)}
+                                            >
+                                                <CompanyLogo name={comp} size={16} />
+                                                <span>{comp}</span>
+                                                {comp === targetCompany && <CheckIcon size={13} className="trk-dropdown-check" />}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
+                        </div>
 
-                            {/* Placement Drive Countdown Pill */}
+                        {/* Campus drive countdown */}
+                        <div className="trk-control">
+                            <span className="trk-control-label">Campus drive</span>
                             <button
                                 type="button"
-                                className="countdown-display-pill"
+                                className="trk-select-btn trk-date-btn"
                                 onClick={() => setDateModalOpen(true)}
                                 title="Adjust your campus placement target date"
                             >
-                                <CalendarIcon size={16} />
-                                <span className="countdown-pill-text">
-                                    <span className="countdown-days-bold">{daysRemaining !== null ? `${daysRemaining} Day${daysRemaining === 1 ? '' : 's'}` : '—'}</span>
-                                    <span className="countdown-date-sub">Drive Target: {targetDateLabel}</span>
+                                <CalendarIcon size={14} />
+                                <span className="trk-select-value tabular-nums">
+                                    {daysRemaining !== null ? `${daysRemaining} day${daysRemaining === 1 ? '' : 's'}` : '—'}
                                 </span>
-                                <span className="edit-date-badge">Edit</span>
+                                <span className="trk-date-sub">{targetDateLabel}</span>
+                                <span className="trk-edit-hint">Edit</span>
                             </button>
+                        </div>
 
-                            {/* Daily Pace Recommended */}
-                            <div className="pace-display-pill">
-                                <FlameIcon size={16} color="#f97316" />
-                                <span>Pace: <strong>{paceLabel}</strong></span>
-                            </div>
+                        {/* Recommended daily pace */}
+                        <div className="trk-control">
+                            <span className="trk-control-label">Pace</span>
+                            <span className="trk-pace-value">
+                                <FlameIcon size={14} />
+                                <strong>{paceLabel}</strong>
+                            </span>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                {/* 4 Quick Stat Pills */}
-                <div className="hero-stats-row">
-                    <div className="stat-pill-card">
-                        <div className="stat-pill-icon"><TrophyIcon size={18} /></div>
-                        <div className="stat-pill-data">
-                            <span className="stat-val">{stats.totalSolved}</span>
-                            <span className="stat-lbl">Problems Solved</span>
-                        </div>
-                    </div>
-
-                    <div className="stat-pill-card">
-                        <div className="stat-pill-icon"><TargetIcon size={18} /></div>
-                        <div className="stat-pill-data">
-                            <span className="stat-val">{stats.targetCompanySolved}</span>
-                            <span className="stat-lbl">{targetCompany} Specific</span>
-                        </div>
-                    </div>
-
-                    <div className="stat-pill-card">
-                        <div className="stat-pill-icon"><BookmarkIcon size={18} filled color="#fbbf24" /></div>
-                        <div className="stat-pill-data">
-                            <span className="stat-val">{stats.totalBookmarks}</span>
-                            <span className="stat-lbl">Bookmarked</span>
-                        </div>
-                    </div>
-
-                    <div className="stat-pill-card">
-                        <div className="stat-pill-icon"><BrainIcon size={18} /></div>
-                        <div className="stat-pill-data">
-                            <span className="stat-val" title={stats.totalQuizzesAttempted > 0 ? `${stats.correctQuizzes ?? 0} of ${stats.totalQuizzesAttempted} correct` : 'No aptitude questions attempted yet'}>
-                                {quizAccuracy}
-                            </span>
-                            <span className="stat-lbl">Aptitude Accuracy</span>
-                        </div>
-                    </div>
+            {/* STAT TILES */}
+            <div className="trk-stat-grid">
+                <div className="trk-stat-tile">
+                    <span className="trk-stat-label"><TrophyIcon size={14} /> Problems solved</span>
+                    <span className="trk-stat-value">{stats.totalSolved}</span>
+                </div>
+                <div className="trk-stat-tile">
+                    <span className="trk-stat-label"><TargetIcon size={14} /> {targetCompany} questions</span>
+                    <span className="trk-stat-value">{stats.targetCompanySolved}</span>
+                </div>
+                <div className="trk-stat-tile">
+                    <span className="trk-stat-label"><BookmarkIcon size={14} /> Bookmarked</span>
+                    <span className="trk-stat-value">{stats.totalBookmarks}</span>
+                </div>
+                <div className="trk-stat-tile">
+                    <span className="trk-stat-label"><BrainIcon size={14} /> Aptitude accuracy</span>
+                    <span className="trk-stat-value" title={stats.totalQuizzesAttempted > 0 ? `${stats.correctQuizzes ?? 0} of ${stats.totalQuizzesAttempted} correct` : 'No aptitude questions attempted yet'}>
+                        {quizAccuracy}
+                    </span>
                 </div>
             </div>
 
-            {/* DATE PICKER MODAL (OPTION A) */}
+            {/* DATE PICKER MODAL */}
             {dateModalOpen && (
-                <div className="tracker-modal-overlay" onClick={() => setDateModalOpen(false)}>
+                <div className="trk-modal-overlay" onClick={() => setDateModalOpen(false)}>
                     <div
-                        className="tracker-modal-card"
+                        className="trk-modal"
                         onClick={e => e.stopPropagation()}
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="tracker-date-modal-title"
                     >
-                        <div className="modal-header">
-                            <h3 id="tracker-date-modal-title"><CalendarIcon size={18} /> Set Campus Placement Drive Target</h3>
-                            <button className="close-modal-btn" onClick={() => setDateModalOpen(false)} aria-label="Close">✕</button>
+                        <div className="trk-modal-header">
+                            <h3 id="tracker-date-modal-title">Set campus drive date</h3>
+                            <button type="button" className="trk-icon-btn" onClick={() => setDateModalOpen(false)} aria-label="Close">
+                                <XIcon size={16} color="currentColor" />
+                            </button>
                         </div>
-                        <p className="modal-subtitle">
-                            Configure when your target company campus drives begin to calibrate your daily study pace.
+                        <p className="trk-modal-sub">
+                            Choose when your target company's campus drive begins. Your daily practice pace is worked out from this date.
                         </p>
 
-                        <div className="preset-buttons-row">
-                            <button type="button" className="preset-btn" onClick={() => handleSetPlacementDays(30)} disabled={updatingDate}>
-                                30 Days (1 Month)
+                        <div className="trk-preset-grid">
+                            <button type="button" className="trk-btn trk-btn-secondary" onClick={() => handleSetPlacementDays(30)} disabled={updatingDate}>
+                                30 days (1 month)
                             </button>
-                            <button type="button" className="preset-btn" onClick={() => handleSetPlacementDays(45)} disabled={updatingDate}>
-                                45 Days (Standard)
+                            <button type="button" className="trk-btn trk-btn-secondary" onClick={() => handleSetPlacementDays(45)} disabled={updatingDate}>
+                                45 days (standard)
                             </button>
-                            <button type="button" className="preset-btn" onClick={() => handleSetPlacementDays(60)} disabled={updatingDate}>
-                                60 Days (2 Months)
+                            <button type="button" className="trk-btn trk-btn-secondary" onClick={() => handleSetPlacementDays(60)} disabled={updatingDate}>
+                                60 days (2 months)
                             </button>
-                            <button type="button" className="preset-btn" onClick={() => handleSetPlacementDays(90)} disabled={updatingDate}>
-                                90 Days (Quarter)
+                            <button type="button" className="trk-btn trk-btn-secondary" onClick={() => handleSetPlacementDays(90)} disabled={updatingDate}>
+                                90 days (quarter)
                             </button>
                         </div>
 
-                        <form onSubmit={handleSaveCustomDate} className="custom-date-form">
-                            <label className="form-label" htmlFor="tracker-custom-date">Or Pick Exact Date:</label>
-                            <div className="date-input-row">
+                        <form onSubmit={handleSaveCustomDate} className="trk-date-form">
+                            <label className="trk-form-label" htmlFor="tracker-custom-date">Or pick an exact date</label>
+                            <div className="trk-date-row">
                                 <input
                                     id="tracker-custom-date"
                                     type="date"
-                                    className="custom-date-input"
+                                    className="trk-input"
                                     value={customDate}
                                     min={new Date().toISOString().split('T')[0]}
                                     onChange={e => setCustomDate(e.target.value)}
                                     required
                                 />
-                                <button type="submit" className="save-date-btn" disabled={updatingDate || !customDate}>
-                                    {updatingDate ? 'Saving...' : 'Set Date'}
+                                <button type="submit" className="trk-btn trk-btn-primary" disabled={updatingDate || !customDate}>
+                                    {updatingDate ? 'Saving…' : 'Set date'}
                                 </button>
                             </div>
                         </form>
@@ -543,46 +542,43 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                 </div>
             )}
 
-            {/* 2. LIVE ACTIVITY HEATMAP CARD (LEETCODE / GITHUB STYLE) */}
-            <div className="tracker-card heatmap-card">
-                <div className="card-header-clean">
-                    <div className="heatmap-header-title">
-                        <h3><FlameIcon size={20} color="#f97316" /> Activity Heatmap & Consistency</h3>
-                        <span className="live-pulse-badge">Auto-updated</span>
-                    </div>
-                    <div className="heatmap-stats-strip">
-                        <div className="h-stat-chip">
-                            <span className="h-stat-icon">🔥</span>
-                            <span className="h-stat-label">Current Streak:</span>
-                            <strong>{heatmap.currentStreak} Days</strong>
+            {/* ACTIVITY HEATMAP */}
+            <section className="trk-card" aria-labelledby="trk-activity-title">
+                <div className="trk-section-head">
+                    <div>
+                        <div className="trk-title-row">
+                            <h2 id="trk-activity-title" className="trk-card-title">Activity</h2>
+                            <span className="trk-badge">Auto-updated</span>
                         </div>
-                        <div className="h-stat-chip">
-                            <span className="h-stat-icon">⚡</span>
-                            <span className="h-stat-label">Longest Streak:</span>
-                            <strong>{heatmap.longestStreak} Days</strong>
-                        </div>
-                        <div className="h-stat-chip">
-                            <span className="h-stat-icon">📅</span>
-                            <span className="h-stat-label">Active Days:</span>
-                            <strong>{heatmap.totalActiveDays}</strong>
-                        </div>
-                        <div className="h-stat-chip">
-                            <span className="h-stat-icon">🏆</span>
-                            <span className="h-stat-label">Total Submissions:</span>
-                            <strong>{heatmap.totalActivities}</strong>
-                        </div>
+                        <p className="trk-section-sub">
+                            Every solved coding problem in any round, aptitude test, and mock assessment updates this activity map automatically.
+                        </p>
                     </div>
                 </div>
 
-                <p className="heatmap-desc">
-                    Every solved coding problem in any round, Aptitude test, and mock assessment updates this activity map automatically.
-                </p>
+                <dl className="trk-streak-row">
+                    <div className="trk-streak">
+                        <dt>Current streak</dt>
+                        <dd>{heatmap.currentStreak} <span>day{heatmap.currentStreak === 1 ? '' : 's'}</span></dd>
+                    </div>
+                    <div className="trk-streak">
+                        <dt>Longest streak</dt>
+                        <dd>{heatmap.longestStreak} <span>day{heatmap.longestStreak === 1 ? '' : 's'}</span></dd>
+                    </div>
+                    <div className="trk-streak">
+                        <dt>Active days</dt>
+                        <dd>{heatmap.totalActiveDays}</dd>
+                    </div>
+                    <div className="trk-streak">
+                        <dt>Total submissions</dt>
+                        <dd>{heatmap.totalActivities}</dd>
+                    </div>
+                </dl>
 
-                {/* Heatmap Grid Wrapper */}
-                <div className="heatmap-scroll-container">
-                    <div className="heatmap-grid-outer">
-                        {/* Day of Week Labels (Mon, Wed, Fri) */}
-                        <div className="heatmap-day-labels">
+                <div className="trk-heatmap-scroll">
+                    <div className="trk-heatmap">
+                        {/* Day of week labels (Mon, Wed, Fri) */}
+                        <div className="trk-heatmap-days" aria-hidden="true">
                             <span></span>
                             <span>Mon</span>
                             <span></span>
@@ -592,14 +588,14 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             <span></span>
                         </div>
 
-                        {/* 28-Week Heatmap Columns */}
-                        <div className="heatmap-weeks-container">
+                        {/* 28-week heatmap columns */}
+                        <div className="trk-heatmap-weeks">
                             {weeks.map((week, wIdx) => (
-                                <div key={wIdx} className="heatmap-week-column">
+                                <div key={wIdx} className="trk-heatmap-week">
                                     {week.map((day) => (
                                         <div
                                             key={day.date}
-                                            className={`heatmap-cell level-${day.level}`}
+                                            className={`trk-cell trk-level-${day.level}`}
                                             onMouseEnter={() => setHoveredCell(day)}
                                             onMouseLeave={() => setHoveredCell(null)}
                                         />
@@ -608,224 +604,225 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             ))}
                         </div>
                     </div>
+                </div>
 
-                    {/* Tooltip Overlay */}
-                    {hoveredCell && (
-                        <div className="heatmap-tooltip">
-                            <strong>{hoveredCell.count} question{hoveredCell.count === 1 ? '' : 's'} solved / attempted</strong>
-                            <span>on {new Date(hoveredCell.date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</span>
-                        </div>
-                    )}
-
-                    {/* Legend Bar */}
-                    <div className="heatmap-footer-legend">
-                        <span className="legend-label">Less</span>
-                        <div className="legend-cells">
-                            <div className="heatmap-cell level-0"></div>
-                            <div className="heatmap-cell level-1"></div>
-                            <div className="heatmap-cell level-2"></div>
-                            <div className="heatmap-cell level-3"></div>
-                            <div className="heatmap-cell level-4"></div>
-                        </div>
-                        <span className="legend-label">More</span>
+                <div className="trk-heatmap-foot">
+                    <div className="trk-heatmap-readout" aria-live="polite">
+                        {hoveredCell && (
+                            <>
+                                <strong className="tabular-nums">{hoveredCell.count} question{hoveredCell.count === 1 ? '' : 's'} solved / attempted</strong>
+                                <span> on {new Date(hoveredCell.date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                            </>
+                        )}
+                    </div>
+                    <div className="trk-legend" aria-hidden="true">
+                        <span>Less</span>
+                        <span className="trk-cell trk-level-0"></span>
+                        <span className="trk-cell trk-level-1"></span>
+                        <span className="trk-cell trk-level-2"></span>
+                        <span className="trk-cell trk-level-3"></span>
+                        <span className="trk-cell trk-level-4"></span>
+                        <span>More</span>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            {/* 3. ROUND-BY-ROUND PRACTICE COVERAGE */}
-            <div className="tracker-card round-clearance-card">
-                <div className="card-header-clean">
+            {/* ROUND-BY-ROUND PRACTICE COVERAGE */}
+            <section className="trk-card" aria-labelledby="trk-rounds-title">
+                <div className="trk-section-head">
                     <div>
-                        <h3><TargetIcon size={20} color="#34d399" /> Round Practice Coverage</h3>
-                        <p className="card-sub-explain">
+                        <h2 id="trk-rounds-title" className="trk-card-title">Round practice coverage</h2>
+                        <p className="trk-section-sub">
                             How many of the gradable questions reported for each <strong>{targetCompany}</strong> round you have practised.
                             This measures your coverage of real questions, not a probability of clearing the round.
                         </p>
                     </div>
-                    <span className="header-meta-tag">{roundClearance.length} Hiring Stages</span>
+                    <span className="trk-meta">{roundClearance.length} hiring stage{roundClearance.length === 1 ? '' : 's'}</span>
                 </div>
 
-                <div className="round-clearance-grid">
-                    {roundClearance.map((rc) => (
-                        <div key={rc.roundNumber} className="round-prob-card">
-                            <div className="round-prob-card-header">
-                                <div className="round-prob-badge">Round {rc.roundNumber}</div>
-                                <span className={`prob-status-chip status-${rc.status.toLowerCase().replace(/[\s—]+/g, '-')}`} style={{ borderColor: rc.statusColor, color: rc.statusColor }}>
-                                    {rc.status}
-                                </span>
-                            </div>
-
-                            <h4 className="round-prob-name">{rc.name}</h4>
-                            <p className="round-prob-sub">{rc.description}</p>
-
-                            {/* Coverage meter: practised / gradable real questions in this round */}
-                            <div className="clearance-meter-wrap">
-                                <div className="clearance-meter-header">
-                                    <span className="prob-value" style={{ color: rc.statusColor }}>
-                                        {rc.gradableQuestions > 0 ? `${rc.coveragePercent}%` : '—'}
-                                    </span>
-                                    <span className="quota-tag">
-                                        {rc.gradableQuestions > 0
-                                            ? `${rc.practisedCount} of ${rc.gradableQuestions} gradable practised`
-                                            : `${rc.totalQuestions} question${rc.totalQuestions === 1 ? '' : 's'} to rehearse`}
-                                    </span>
+                <div className="trk-round-grid">
+                    {roundClearance.map((rc) => {
+                        const tone = toneOf(ROUND_STATUS_TONE, rc.status);
+                        const allPractised = rc.gradableQuestions > 0 && rc.coveragePercent >= 100;
+                        return (
+                            <article key={rc.roundNumber} className="trk-round-card">
+                                <div className="trk-round-head">
+                                    <span className="trk-badge">Round {rc.roundNumber}</span>
+                                    <span className={`trk-badge trk-tone-${tone}`}>{rc.status}</span>
                                 </div>
-                                <div className="meter-bar-track">
-                                    <div
-                                        className="meter-bar-fill"
-                                        style={{
-                                            width: `${Math.min(100, rc.coveragePercent)}%`,
-                                            backgroundColor: rc.statusColor
-                                        }}
-                                    ></div>
+
+                                <div>
+                                    <h3 className="trk-round-name">{rc.name}</h3>
+                                    <p className="trk-round-desc">{rc.description}</p>
                                 </div>
-                            </div>
 
-                            {/* Topics reported in this round's real questions */}
-                            <div className="round-focus-strip">
-                                {rc.reportedTopics?.map(({ topic, count }) => (
-                                    <span key={topic} className="focus-pill">{topic} ({count})</span>
-                                ))}
-                            </div>
+                                {/* Coverage meter: practised / gradable real questions in this round */}
+                                <div className="trk-meter">
+                                    <div className="trk-meter-head">
+                                        <span className={`trk-meter-value trk-tone-${tone}`}>
+                                            {rc.gradableQuestions > 0 ? `${rc.coveragePercent}%` : '—'}
+                                        </span>
+                                        <span className="trk-meter-caption">
+                                            {rc.gradableQuestions > 0
+                                                ? `${rc.practisedCount} of ${rc.gradableQuestions} gradable practised`
+                                                : `${rc.totalQuestions} question${rc.totalQuestions === 1 ? '' : 's'} to rehearse`}
+                                        </span>
+                                    </div>
+                                    <div className="trk-progress">
+                                        <div
+                                            className={`trk-progress-fill trk-tone-${tone}`}
+                                            style={{ width: `${Math.min(100, rc.coveragePercent)}%` }}
+                                        ></div>
+                                    </div>
+                                </div>
 
-                            {/* Strategic Stage Tip */}
-                            <div className="round-prob-tip">
-                                <span>💡 {rc.roundTip}</span>
-                            </div>
+                                {/* Topics reported in this round's real questions */}
+                                {rc.reportedTopics?.length > 0 && (
+                                    <div className="trk-chip-row">
+                                        {rc.reportedTopics.map(({ topic, count }) => (
+                                            <span key={topic} className="trk-chip" title={`Reported ${count} time${count === 1 ? '' : 's'} in this round`}>{topic} <span className="trk-chip-count">{count}</span></span>
+                                        ))}
+                                    </div>
+                                )}
 
-                            {/* Action Buttons: Practice in Roadmap & Take Round Mock Test */}
-                            <div className="round-actions-stack">
-                                <button
-                                    type="button"
-                                    className={`round-mock-trigger-btn ${rc.gradableQuestions > 0 && rc.coveragePercent >= 100 ? 'unlocked-ready' : ''}`}
-                                    onClick={() => handleOpenMockTest(rc.roundNumber, `${rc.name} Mock Assessment`, false)}
-                                >
-                                    <TargetIcon size={14} />
-                                    <span>
-                                        {rc.gradableQuestions > 0 && rc.coveragePercent >= 100
-                                            ? `🎯 Take Round ${rc.roundNumber} Mock Test (all practised)`
-                                            : `Take Round ${rc.roundNumber} Mock Test`}
-                                    </span>
-                                </button>
+                                {/* General tip for this kind of round */}
+                                <p className="trk-round-tip">{rc.roundTip}</p>
 
-                                {onSelectRoadmap && (
+                                {/* Actions: take the round mock test, practise in the roadmap */}
+                                <div className="trk-round-actions">
                                     <button
                                         type="button"
-                                        className="round-practice-cta"
-                                        onClick={() => onSelectRoadmap(targetCompany)}
+                                        className={`trk-btn ${allPractised ? 'trk-btn-primary' : 'trk-btn-secondary'} trk-btn-block`}
+                                        onClick={() => handleOpenMockTest(rc.roundNumber, `${rc.name} mock test`, false)}
                                     >
-                                        <span>Practice Round {rc.roundNumber} in Roadmap</span>
-                                        <ArrowRightIcon size={13} />
+                                        <TargetIcon size={14} />
+                                        <span>
+                                            {allPractised
+                                                ? `Take round ${rc.roundNumber} mock test (all practised)`
+                                                : `Take round ${rc.roundNumber} mock test`}
+                                        </span>
                                     </button>
-                                )}
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
 
-            {/* 3.5 100% COMPREHENSIVE COMPANY MOCK SIMULATION BANNER */}
-            <div className={`comp-sim-banner ${readinessScore >= 100 ? 'unlocked' : 'standard'}`}>
-                <div className="comp-sim-left">
-                    <div className="comp-sim-badge-wrap">
-                        <TrophyIcon size={26} color={readinessScore >= 100 ? '#fbbf24' : '#a1a1aa'} />
-                    </div>
-                    <div className="comp-sim-info">
-                        <div className="comp-sim-status-row">
-                            <span className={`comp-status-chip ${readinessScore >= 100 ? 'is-ready' : 'is-progress'}`}>
-                                {readinessScore >= 100 ? '🎉 100% READINESS ACHIEVED — MOCK SIMULATION UNLOCKED' : `Readiness Progress: ${readinessScore}% / 100%`}
-                            </span>
-                        </div>
-                        <h4 className="comp-sim-title">Full {targetCompany} Comprehensive Campus Drive Simulation</h4>
-                        <p className="comp-sim-sub">
-                            End-to-end placement drive simulation covering all recruitment rounds under timed conditions. 
-                            Generates a complete multi-round diagnostic report card with actionable Weak Zone remediation.
-                        </p>
-                    </div>
+                                    {onSelectRoadmap && (
+                                        <button
+                                            type="button"
+                                            className="trk-btn trk-btn-ghost trk-btn-block"
+                                            onClick={() => onSelectRoadmap(targetCompany)}
+                                        >
+                                            <span>Practise round {rc.roundNumber} in roadmap</span>
+                                            <ArrowRightIcon size={13} />
+                                        </button>
+                                    )}
+                                </div>
+                            </article>
+                        );
+                    })}
                 </div>
-                <div className="comp-sim-right">
+            </section>
+
+            {/* FULL COMPANY MOCK SIMULATION */}
+            <section className={`trk-card trk-sim-card ${fullyReady ? 'is-ready' : ''}`} aria-labelledby="trk-sim-title">
+                <div className="trk-sim-icon" aria-hidden="true">
+                    <TrophyIcon size={20} />
+                </div>
+                <div className="trk-sim-body">
+                    <span className={`trk-badge ${fullyReady ? 'trk-tone-success' : ''}`}>
+                        {fullyReady ? '100% readiness reached — full mock test available' : <>Readiness <span className="tabular-nums">{readinessScore}% / 100%</span></>}
+                    </span>
+                    <h2 id="trk-sim-title" className="trk-card-title">Full {targetCompany} campus drive simulation</h2>
+                    <p className="trk-section-sub">
+                        A timed, end-to-end mock covering every recruitment round, followed by a report of your strong and weak topics.
+                    </p>
+                </div>
+                <div className="trk-sim-action">
                     <button
                         type="button"
-                        className={`comp-sim-action-btn ${readinessScore >= 100 ? 'highlight' : ''}`}
-                        onClick={() => handleOpenMockTest(0, `Full ${targetCompany} Comprehensive Campus Drive Simulation`, true)}
+                        className={`trk-btn ${fullyReady ? 'trk-btn-primary' : 'trk-btn-secondary'}`}
+                        onClick={() => handleOpenMockTest(0, `Full ${targetCompany} campus drive simulation`, true)}
                     >
-                        <span>{readinessScore >= 100 ? 'Take 100% Full Mock Test' : 'Take Diagnostic Simulation'}</span>
+                        <span>{fullyReady ? 'Take full mock test' : 'Take full simulation'}</span>
                         <ArrowRightIcon size={14} />
                     </button>
                 </div>
-            </div>
+            </section>
 
-            {/* 4. CORE TOPIC MASTERY (6 PILLARS) */}
-            <div className="tracker-card mastery-card">
-                <div className="card-header-clean">
-                    <h3><BrainIcon size={18} /> Algorithmic Topic Mastery Radar</h3>
-                    <span className="header-meta-tag">6 Core Placement Pillars</span>
+            {/* TOPIC MASTERY */}
+            <section className="trk-card" aria-labelledby="trk-mastery-title">
+                <div className="trk-section-head">
+                    <div>
+                        <h2 id="trk-mastery-title" className="trk-card-title">Topic mastery</h2>
+                        <p className="trk-section-sub">Goals are capped by the real gradable questions available for each topic.</p>
+                    </div>
+                    <span className="trk-meta">6 core topics</span>
                 </div>
-                <div className="mastery-grid">
+                <div className="trk-mastery-grid">
                     {Object.entries(topicMastery).map(([topicName, info]) => {
                         // Goals are capped by the real gradable questions available for each pillar
                         const target = info.target ?? 0;
                         const pct = target > 0 ? Math.min(100, Math.round((info.solved / target) * 100)) : 0;
+                        const tone = pct >= 80 ? 'success' : pct >= 40 ? 'accent' : 'warning';
                         return (
-                            <div key={topicName} className="mastery-item">
-                                <div className="mastery-item-head">
-                                    <span className="topic-name">{topicName}</span>
-                                    <span className="topic-counts" title={`${info.available ?? 0} gradable real question(s) available`}>
+                            <div key={topicName} className="trk-mastery-item">
+                                <div className="trk-mastery-head">
+                                    <span className="trk-mastery-name">{topicName}</span>
+                                    <span className="trk-mastery-counts" title={`${info.available ?? 0} gradable real question(s) available`}>
+                                        {info.isMastered && (
+                                            <span className="trk-goal-reached" title="Goal reached">
+                                                <CheckIcon size={12} /> Goal reached
+                                            </span>
+                                        )}
                                         {target > 0 ? `${info.solved} practised · goal ${target}` : 'No gradable questions yet'}
-                                        {info.isMastered && <span className="mastery-tier-badge" title="Goal reached">★ Goal reached</span>}
                                     </span>
                                 </div>
-                                <div className="mastery-bar-wrap">
-                                    <div
-                                        className="mastery-bar-fill"
-                                        style={{
-                                            width: `${pct}%`,
-                                            backgroundColor: pct >= 80 ? '#34d399' : pct >= 40 ? '#e4e4e7' : '#fbbf24'
-                                        }}
-                                    ></div>
+                                <div className="trk-progress">
+                                    <div className={`trk-progress-fill trk-tone-${tone}`} style={{ width: `${pct}%` }}></div>
                                 </div>
                             </div>
                         );
                     })}
                 </div>
-            </div>
+            </section>
 
-            {/* 5. STRATEGIC INSIGHTS & NEXT 3 RECOMMENDED PROBLEMS */}
-            <div className="tracker-card ai-insights-card">
-                <div className="card-header-clean">
-                    <h3><SparklesIcon size={18} /> Placement Insights & Recommended Focus</h3>
-                    <span className="header-meta-tag">Customized for {targetCompany}</span>
+            {/* INSIGHTS & RECOMMENDED QUESTIONS */}
+            <section className="trk-card" aria-labelledby="trk-insights-title">
+                <div className="trk-section-head">
+                    <div>
+                        <h2 id="trk-insights-title" className="trk-card-title">Insights and next questions</h2>
+                        <p className="trk-section-sub">For {targetCompany}</p>
+                    </div>
                 </div>
 
-                <div className="ai-advice-banner">
-                    {insights.strategicAdvice && <p className="ai-advice-text">💡 {insights.strategicAdvice}</p>}
-                </div>
+                {insights.strategicAdvice && (
+                    <p className="trk-advice">{insights.strategicAdvice}</p>
+                )}
 
-                <div className="insights-pills-row">
-                    <div className="insight-col">
-                        <span className="insight-lbl">Strengths:</span>
-                        <div className="insight-chips">
+                <div className="trk-insight-grid">
+                    <div className="trk-insight-col">
+                        <span className="trk-insight-label">Strengths</span>
+                        <div className="trk-chip-row">
                             {(insights.strengths || []).map((str, idx) => (
-                                <span key={idx} className="chip chip-strength">✓ {str}</span>
+                                <span key={idx} className="trk-badge trk-tone-success">{str}</span>
                             ))}
+                            {(insights.strengths || []).length === 0 && <span className="trk-muted-text">None yet</span>}
                         </div>
                     </div>
-                    <div className="insight-col">
-                        <span className="insight-lbl">Critical Blindspots:</span>
-                        <div className="insight-chips">
+                    <div className="trk-insight-col">
+                        <span className="trk-insight-label">Weak topics</span>
+                        <div className="trk-chip-row">
                             {(insights.blindspots || []).map((b, idx) => (
-                                <span key={idx} className="chip chip-blindspot">⚠ {b}</span>
+                                <span key={idx} className="trk-badge trk-tone-warning">{b}</span>
                             ))}
+                            {(insights.blindspots || []).length === 0 && <span className="trk-muted-text">None</span>}
                         </div>
                     </div>
                 </div>
 
-                {/* Recommended Questions Cards */}
-                <div className="recommended-questions-section">
-                    <h4 className="rec-section-title">Highest-Yield Problems to Solve Next</h4>
+                {/* Recommended questions */}
+                <div className="trk-rec-section">
+                    <h3 className="trk-subsection-title">Questions to practise next</h3>
                     {openQuestionError && (
-                        <div className="tracker-error-banner" role="alert">
-                            <p>⚠️ {openQuestionError}</p>
+                        <div className="trk-error-banner" role="alert">
+                            <p>{openQuestionError}</p>
                         </div>
                     )}
                     {recommendedQuestions.length === 0 && (
@@ -834,26 +831,24 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                             message={`No questions to recommend for ${targetCompany} right now. Sarathi only recommends questions from real candidates' posts — check back after the next data update, or switch your target company.`}
                         />
                     )}
-                    <div className="rec-cards-grid">
+                    <div className="trk-rec-grid">
                         {recommendedQuestions.map((q) => (
-                            <div key={q._id} className="rec-problem-card">
-                                <div className="rec-card-top">
-                                    <div className="rec-tags">
-                                        <span className="company-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                                            <CompanyLogo name={q.company || targetCompany} size={14} />
-                                            <span>{q.company || targetCompany}</span>
+                            <article key={q._id} className="trk-rec-card">
+                                <div className="trk-rec-tags">
+                                    <span className="trk-company-chip">
+                                        <CompanyLogo name={q.company || targetCompany} size={14} />
+                                        <span>{q.company || targetCompany}</span>
+                                    </span>
+                                    {q.difficulty && (
+                                        <span className={`trk-badge trk-diff-${q.difficulty.toLowerCase()}`}>
+                                            {q.difficulty}
                                         </span>
-                                        {q.difficulty && (
-                                            <span className={`diff-badge ${q.difficulty.toLowerCase()}`}>
-                                                {q.difficulty}
-                                            </span>
-                                        )}
-                                    </div>
-                                    {(q.round || q.topic) && <span className="rec-round-tag">{q.round || q.topic}</span>}
+                                    )}
                                 </div>
+                                {(q.round || q.topic) && <span className="trk-rec-round">{q.round || q.topic}</span>}
 
-                                <h5 className="rec-title">{q.title}</h5>
-                                <p className="rec-snippet">
+                                <h4 className="trk-rec-title">{q.title}</h4>
+                                <p className="trk-rec-snippet">
                                     {String(q.problemStatement || '').length > 110
                                         ? `${q.problemStatement.slice(0, 110)}...`
                                         : q.problemStatement}
@@ -861,102 +856,101 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
 
                                 <button
                                     type="button"
-                                    className="rec-solve-btn"
+                                    className="trk-btn trk-btn-secondary trk-btn-sm trk-rec-btn"
                                     onClick={() => handleOpenQuestion(q)}
                                     disabled={Boolean(openingQuestionId)}
                                 >
-                                    {openingQuestionId === q._id ? <SpinnerIcon size={12} /> : <PlayIcon size={12} />}
-                                    <span>{openingQuestionId === q._id ? 'Opening...' : (q.category && q.category !== 'DSA' ? 'Open Question' : 'Solve in IDE')}</span>
-                                    <ArrowRightIcon size={12} />
+                                    {openingQuestionId === q._id ? <SpinnerIcon size={12} className="trk-spin" /> : <PlayIcon size={12} />}
+                                    <span>{openingQuestionId === q._id ? 'Opening…' : (q.category && q.category !== 'DSA' ? 'Open question' : 'Solve in IDE')}</span>
                                 </button>
-                            </div>
+                            </article>
                         ))}
                     </div>
                 </div>
-            </div>
+            </section>
 
-            {/* 6. ACTIVITY & REVISION HUB (SOLVED HISTORY / BOOKMARKS) */}
-            <div className="tracker-card activity-hub-card">
-                <div className="activity-tabs-header">
-                    <div className="activity-tabs">
-                        <button
-                            type="button"
-                            className={`activity-tab ${activeTab === 'solved' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('solved')}
-                        >
-                            <TrophyIcon size={15} />
-                            <span>Solved Questions ({solvedHistory.length})</span>
-                        </button>
-                        <button
-                            type="button"
-                            className={`activity-tab ${activeTab === 'bookmarks' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('bookmarks')}
-                        >
-                            <BookmarkIcon size={15} filled={activeTab === 'bookmarks'} color="#fbbf24" />
-                            <span>Bookmarked Revision ({bookmarks.length})</span>
-                        </button>
-                        <button
-                            type="button"
-                            className={`activity-tab ${activeTab === 'reports' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('reports')}
-                        >
-                            <BrainIcon size={15} />
-                            <span>Diagnostic Reports ({(trackerData?.mockTestReports || []).length})</span>
-                        </button>
-                    </div>
+            {/* HISTORY: SOLVED / BOOKMARKS / MOCK TEST REPORTS */}
+            <section className="trk-card trk-history-card" aria-label="History">
+                <div className="trk-tabs" role="tablist">
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={activeTab === 'solved'}
+                        className={`trk-tab ${activeTab === 'solved' ? 'active' : ''}`}
+                        onClick={() => setActiveTab('solved')}
+                    >
+                        Solved <span className="trk-tab-count">{solvedHistory.length}</span>
+                    </button>
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={activeTab === 'bookmarks'}
+                        className={`trk-tab ${activeTab === 'bookmarks' ? 'active' : ''}`}
+                        onClick={() => setActiveTab('bookmarks')}
+                    >
+                        Bookmarks <span className="trk-tab-count">{bookmarks.length}</span>
+                    </button>
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={activeTab === 'reports'}
+                        className={`trk-tab ${activeTab === 'reports' ? 'active' : ''}`}
+                        onClick={() => setActiveTab('reports')}
+                    >
+                        Mock test reports <span className="trk-tab-count">{mockReports.length}</span>
+                    </button>
                 </div>
 
-                <div className="activity-tab-content">
+                <div className="trk-tab-panel" key={activeTab}>
                     {openQuestionError && (
-                        <div className="tracker-error-banner" role="alert">
-                            <p>⚠️ {openQuestionError}</p>
+                        <div className="trk-error-banner" role="alert">
+                            <p>{openQuestionError}</p>
                         </div>
                     )}
                     {activeTab === 'solved' && (
                         solvedHistory.length === 0 ? (
-                            <div className="empty-activity-state">
-                                <p>No questions solved yet. Start coding in the IDE to track your history and light up your activity heatmap!</p>
+                            <div className="trk-empty">
+                                <TrophyIcon size={20} />
+                                <p>No questions solved yet. Solve one in the IDE and it will show up here and on your activity heatmap.</p>
                             </div>
                         ) : (
-                            <div className="activity-table-wrapper">
-                                <table className="activity-table">
+                            <div className="trk-table-wrap">
+                                <table className="trk-table">
                                     <thead>
                                         <tr>
-                                            <th>Problem Title</th>
+                                            <th>Problem</th>
                                             <th>Company</th>
                                             <th>Difficulty</th>
                                             <th>Language</th>
-                                            <th>Solved At</th>
-                                            <th>Action</th>
+                                            <th>Solved on</th>
+                                            <th><span className="trk-sr-only">Action</span></th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {solvedHistory.map((item, idx) => (
                                             <tr key={idx}>
-                                                <td className="problem-title-cell">{item.title}</td>
+                                                <td className="trk-table-title">{item.title}</td>
                                                 <td>
-                                                    <span className="table-company-chip">
+                                                    <span className="trk-company-inline">
                                                         <CompanyLogo name={item.company} size={14} />
                                                         <span>{item.company}</span>
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <span className={`diff-badge ${(item.difficulty || 'medium').toLowerCase()}`}>
+                                                    <span className={`trk-badge trk-diff-${(item.difficulty || 'medium').toLowerCase()}`}>
                                                         {item.difficulty}
                                                     </span>
                                                 </td>
-                                                <td><span className="lang-code-tag">{item.language}</span></td>
-                                                <td className="date-cell">
-                                                    {new Date(item.solvedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
-                                                </td>
-                                                <td>
+                                                <td><code className="trk-code-tag">{item.language}</code></td>
+                                                <td className="trk-table-date">{formatShortDate(item.solvedAt)}</td>
+                                                <td className="trk-table-actions">
                                                     <button
                                                         type="button"
-                                                        className="table-action-btn"
+                                                        className="trk-btn trk-btn-secondary trk-btn-sm"
                                                         onClick={() => handleOpenQuestion({ _id: item.questionId, title: item.title })}
                                                         disabled={Boolean(openingQuestionId)}
                                                     >
-                                                        {openingQuestionId === item.questionId ? 'Opening...' : 'Review'}
+                                                        {openingQuestionId === item.questionId ? 'Opening…' : 'Review'}
                                                     </button>
                                                 </td>
                                             </tr>
@@ -969,49 +963,50 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
 
                     {activeTab === 'bookmarks' && (
                         bookmarks.length === 0 ? (
-                            <div className="empty-activity-state">
-                                <p>No bookmarked questions yet. Click the ☆ Bookmark button in the IDE to save questions for revision.</p>
+                            <div className="trk-empty">
+                                <BookmarkIcon size={20} />
+                                <p>No bookmarked questions yet. Use the Bookmark button in the IDE to save questions for revision.</p>
                             </div>
                         ) : (
-                            <div className="activity-table-wrapper">
-                                <table className="activity-table">
+                            <div className="trk-table-wrap">
+                                <table className="trk-table">
                                     <thead>
                                         <tr>
-                                            <th>Problem Title</th>
+                                            <th>Problem</th>
                                             <th>Company</th>
                                             <th>Difficulty</th>
                                             <th>Category</th>
-                                            <th>Actions</th>
+                                            <th><span className="trk-sr-only">Actions</span></th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {bookmarks.map((bm) => (
                                             <tr key={bm._id}>
-                                                <td className="problem-title-cell">{bm.title}</td>
+                                                <td className="trk-table-title">{bm.title}</td>
                                                 <td>
-                                                    <span className="table-company-chip">
+                                                    <span className="trk-company-inline">
                                                         <CompanyLogo name={bm.company} size={14} />
                                                         <span>{bm.company}</span>
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <span className={`diff-badge ${(bm.difficulty || 'medium').toLowerCase()}`}>
+                                                    <span className={`trk-badge trk-diff-${(bm.difficulty || 'medium').toLowerCase()}`}>
                                                         {bm.difficulty}
                                                     </span>
                                                 </td>
-                                                <td><span className="cat-badge">{bm.category}</span></td>
-                                                <td className="actions-cell">
+                                                <td><span className="trk-badge">{bm.category}</span></td>
+                                                <td className="trk-table-actions">
                                                     <button
                                                         type="button"
-                                                        className="table-action-btn solve-act-btn"
+                                                        className="trk-btn trk-btn-secondary trk-btn-sm"
                                                         onClick={() => handleOpenQuestion(bm)}
                                                         disabled={Boolean(openingQuestionId)}
                                                     >
-                                                        {openingQuestionId === bm._id ? 'Opening...' : 'Solve'}
+                                                        {openingQuestionId === bm._id ? 'Opening…' : 'Solve'}
                                                     </button>
                                                     <button
                                                         type="button"
-                                                        className="table-action-btn remove-act-btn"
+                                                        className="trk-btn trk-btn-danger trk-btn-sm"
                                                         onClick={() => handleRemoveBookmark(bm._id)}
                                                         title="Remove from bookmarks"
                                                     >
@@ -1027,70 +1022,69 @@ function Tracker({ onSolveQuestion, onOpenAuth, onSelectRoadmap }) {
                     )}
 
                     {activeTab === 'reports' && (
-                        (trackerData?.mockTestReports || []).length === 0 ? (
-                            <div className="empty-activity-state">
-                                <p>No mock test reports yet. Take a Round Mock Test above or launch the Full Simulation to generate your diagnostic assessment!</p>
+                        mockReports.length === 0 ? (
+                            <div className="trk-empty">
+                                <DocumentIcon size={20} />
+                                <p>No mock test reports yet. Take a round mock test above or the full simulation to get a report.</p>
                             </div>
                         ) : (
-                            <div className="reports-cards-grid">
-                                {(trackerData?.mockTestReports || []).map((rep, idx) => (
-                                    <div key={idx} className={`past-report-card ${rep.passed ? 'passed' : 'needs-work'}`}>
-                                        <div className="past-report-head">
-                                            <div>
-                                                <span className={`report-round-tag ${rep.isComprehensive ? 'comp' : 'round'}`}>
-                                                    {rep.isComprehensive ? 'Full Campus Drive Simulation' : `Round ${rep.roundNumber}`}
+                            <div className="trk-report-grid">
+                                {mockReports.map((rep, idx) => (
+                                    <article key={idx} className="trk-report-card">
+                                        <div className="trk-report-head">
+                                            <div className="trk-report-heading">
+                                                <span className="trk-badge">
+                                                    {rep.isComprehensive ? 'Full campus drive simulation' : `Round ${rep.roundNumber}`}
                                                 </span>
-                                                <h4 className="past-report-title">{rep.roundTitle}</h4>
+                                                <h4 className="trk-report-title">{rep.roundTitle}</h4>
                                             </div>
-                                            <div className="past-report-score">
-                                                <span className="score-val">{rep.score == null ? '—' : `${rep.score}%`}</span>
-                                                <span className={`score-sub ${rep.passed ? 'pass' : 'fail'}`}>
-                                                    {rep.passed ? 'Passed' : rep.score == null ? 'Self-review only' : 'Needs Practice'}
+                                            <div className="trk-report-score">
+                                                <span className="trk-report-score-value">{rep.score == null ? '—' : `${rep.score}%`}</span>
+                                                <span className={`trk-report-result ${rep.passed ? 'trk-tone-success' : rep.score == null ? 'trk-tone-neutral' : 'trk-tone-warning'}`}>
+                                                    {rep.passed ? 'Passed' : rep.score == null ? 'Self-review only' : 'Needs practice'}
                                                 </span>
                                             </div>
                                         </div>
 
-                                        <div className="past-report-zones">
-                                            <div className="zone-mini-col">
-                                                <span className="zone-mini-lbl">🟢 Strong:</span>
-                                                <div className="zone-mini-tags">
+                                        <dl className="trk-report-zones">
+                                            <div className="trk-zone-row">
+                                                <dt>Strong</dt>
+                                                <dd>
                                                     {(rep.strongZones || []).slice(0, 3).map((z, zIdx) => (
-                                                        <span key={zIdx} className="mini-tag strong">{z}</span>
+                                                        <span key={zIdx} className="trk-badge trk-tone-success">{z}</span>
                                                     ))}
-                                                </div>
+                                                </dd>
                                             </div>
-                                            <div className="zone-mini-col">
-                                                <span className="zone-mini-lbl">🔴 Weak:</span>
-                                                <div className="zone-mini-tags">
+                                            <div className="trk-zone-row">
+                                                <dt>Weak</dt>
+                                                <dd>
                                                     {(rep.weakZones || []).slice(0, 3).map((z, zIdx) => (
-                                                        <span key={zIdx} className="mini-tag weak">{z}</span>
+                                                        <span key={zIdx} className="trk-badge trk-tone-danger">{z}</span>
                                                     ))}
-                                                </div>
+                                                </dd>
                                             </div>
-                                        </div>
+                                        </dl>
 
-                                        <div className="past-report-foot">
-                                            <span className="rep-date">
-                                                {new Date(rep.completedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
-                                            </span>
+                                        <div className="trk-report-foot">
+                                            <span className="trk-table-date">{formatShortDate(rep.completedAt)}</span>
                                             <button
                                                 type="button"
-                                                className="retake-test-btn"
+                                                className="trk-btn trk-btn-secondary trk-btn-sm"
                                                 onClick={() => handleOpenMockTest(rep.roundNumber, rep.roundTitle, rep.isComprehensive)}
                                             >
-                                                <span>Retake Assessment</span>
+                                                <span>Retake</span>
                                                 <ArrowRightIcon size={12} />
                                             </button>
                                         </div>
-                                    </div>
+                                    </article>
                                 ))}
                             </div>
                         )
                     )}
                 </div>
-            </div>
+            </section>
 
-            {/* COMPANY ONBOARDING / RECALIBRATION MODAL */}
+            {/* COMPANY ONBOARDING / PLAN CHANGE MODAL */}
             <CompanyOnboardingModal
                 isOpen={onboardingModalOpen}
                 onClose={() => setOnboardingModalOpen(false)}

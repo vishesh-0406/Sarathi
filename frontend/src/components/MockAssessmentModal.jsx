@@ -1,4 +1,5 @@
 import { useState, useEffect, useEffectEvent, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import Editor from '@monaco-editor/react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -9,17 +10,20 @@ import { onActivateKey } from '../utils/a11y';
 import { API_BASE_URL } from '../config';
 import { PythonIcon, JavaIcon, JavaScriptIcon, CppIcon } from './LanguageIcons';
 import {
-    TargetIcon,
-    BrainIcon,
     CheckIcon,
+    XIcon,
+    ClockIcon,
     SpinnerIcon,
     PlayIcon,
     ArrowRightIcon,
     ArrowLeftIcon,
-    SparklesIcon,
     UndoIcon,
-    LeetCodeIcon
+    LeetCodeIcon,
+    DSAIcon,
+    AptitudeIcon,
+    ChatIcon
 } from './Icons';
+import { defineEditorThemes, editorThemeFor } from '../utils/editorThemes';
 import './MockAssessmentModal.css';
 
 const SUPPORTED_LANGUAGES = [
@@ -426,79 +430,84 @@ function MockAssessmentModal({
     const matched = currentQ?.matchedProblems?.[0];
     const interviewWords = countWords(currentAnswer?.responseText);
 
-    return (
-        <div className="assessment-arena-fullscreen" role="dialog" aria-modal="true" aria-label={`${company} mock assessment`}>
-            {/* 1. TOP CONSOLE COMMAND BAR */}
-            <header className="arena-top-bar">
-                <div className="arena-top-left">
-                    <div className="arena-brand">
-                        <CompanyLogo name={company} size={26} />
-                        <div className="arena-title-stack">
-                            <div className="arena-title-line">
-                                <h2 className="arena-test-name">
-                                    {diagnosticReport ? 'Diagnostic Report Card' : testSession?.roundTitle || roundTitle}
-                                </h2>
-                                <span className={`arena-round-badge ${isComprehensive ? 'comp' : 'round'}`}>
-                                    {isComprehensive ? 'Comprehensive Drive' : `Round ${roundNumber}`}
-                                </span>
-                            </div>
-                            <span className="arena-subtitle">
-                                {company} Recruitment Assessment Arena • {diagnosticReport ? 'Performance Analysis' : `${totalQuestions} Questions`}
+
+    const reportState = diagnosticReport
+        ? (diagnosticReport.passed ? 'passed' : diagnosticReport.score === null ? 'self-review' : 'needs-work')
+        : null;
+
+    // Portalled to <body> so no transformed ancestor (page enter animations) can trap the fixed layout
+    return createPortal(
+        <div className="mt-root" role="dialog" aria-modal="true" aria-label={`${company} mock assessment`}>
+            <header className="mt-header">
+                <div className="mt-header-left">
+                    <CompanyLogo name={company} size={24} />
+                    <div className="mt-title-stack">
+                        <div className="mt-title-line">
+                            <h2 className="mt-title">
+                                {diagnosticReport ? 'Report' : testSession?.roundTitle || roundTitle}
+                            </h2>
+                            <span className="mt-round-badge">
+                                {isComprehensive ? 'Comprehensive drive' : `Round ${roundNumber}`}
                             </span>
                         </div>
+                        <span className="mt-subtitle">
+                            {company} mock test · {diagnosticReport ? 'Results' : `${totalQuestions} questions`}
+                        </span>
                     </div>
                 </div>
 
-                {/* Question Navigator Ribbon (Horizontal Palette) */}
+                {/* Question navigator */}
                 {!diagnosticReport && testSession && (
-                    <div className="arena-palette-ribbon">
-                        {questions.map((q, idx) => {
-                            const isDone = isQuestionAnswered(q);
-                            const isCurrent = idx === currentIndex;
-                            const typeIcon = q.category === 'DSA' ? '💻' : q.category === 'Aptitude' ? '🧠' : '💬';
+                    <nav className="mt-qnav" aria-label="Questions">
+                        <div className="mt-qnav-track">
+                            {questions.map((q, idx) => {
+                                const isDone = isQuestionAnswered(q);
+                                const isCurrent = idx === currentIndex;
+                                const TypeIcon = q.category === 'DSA' ? DSAIcon : q.category === 'Aptitude' ? AptitudeIcon : ChatIcon;
 
-                            return (
-                                <button
-                                    key={q._id}
-                                    type="button"
-                                    className={`palette-chip ${isCurrent ? 'active' : ''} ${isDone ? 'answered' : ''}`}
-                                    onClick={() => handleNavigateToQuestion(idx)}
-                                    title={`Q${idx + 1}: ${q.title} (${q.category})${isDone ? ' — answered' : ''}`}
-                                    aria-current={isCurrent ? 'step' : undefined}
-                                >
-                                    <span className="palette-chip-icon">{typeIcon}</span>
-                                    <span className="palette-chip-num">{idx + 1}</span>
-                                    {isDone && <span className="palette-done-dot">✓</span>}
-                                </button>
-                            );
-                        })}
-                    </div>
+                                return (
+                                    <button
+                                        key={q._id}
+                                        type="button"
+                                        className={`mt-qnav-chip ${isCurrent ? 'is-current' : ''} ${isDone ? 'is-answered' : ''}`}
+                                        onClick={() => handleNavigateToQuestion(idx)}
+                                        title={`Q${idx + 1}: ${q.title} (${q.category})${isDone ? ' — answered' : ''}`}
+                                        aria-current={isCurrent ? 'step' : undefined}
+                                    >
+                                        <span className="mt-qnav-type" aria-hidden="true"><TypeIcon size={12} /></span>
+                                        <span className="mt-qnav-num">{idx + 1}</span>
+                                        {isDone && <span className="mt-qnav-done" aria-hidden="true" />}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </nav>
                 )}
 
-                <div className="arena-top-right">
+                <div className="mt-header-right">
                     {!diagnosticReport && testSession && (
                         <>
-                            <div className={`arena-timer-pill ${timeLeft < 300 ? 'urgent' : ''}`} role="timer" aria-label="Time remaining">
-                                <span className="timer-symbol">⏱</span>
-                                <span className="timer-countdown">{formatTimer(timeLeft)}</span>
+                            <div className={`mt-timer ${timeLeft < 300 ? 'is-urgent' : ''}`} role="timer" aria-label="Time remaining">
+                                <ClockIcon size={14} />
+                                <span className="mt-timer-value">{formatTimer(timeLeft)}</span>
                             </div>
 
                             <button
                                 type="button"
-                                className="arena-submit-btn"
+                                className="mt-btn mt-btn-primary mt-submit-btn"
                                 onClick={handleSubmitTest}
                                 disabled={submitting}
                             >
                                 {submitting ? (
                                     <>
-                                        <SpinnerIcon size={15} />
-                                        <span>Grading...</span>
+                                        <SpinnerIcon size={14} />
+                                        <span>Grading…</span>
                                     </>
                                 ) : (
-                                    <>
-                                        <CheckIcon size={15} />
-                                        <span>Submit Test ({countAnswered}/{totalQuestions})</span>
-                                    </>
+                                    <span>
+                                        Submit<span className="mt-hide-sm"> test</span>{' '}
+                                        <span className="mt-submit-count">({countAnswered}/{totalQuestions})</span>
+                                    </span>
                                 )}
                             </button>
                         </>
@@ -506,40 +515,40 @@ function MockAssessmentModal({
 
                     <button
                         type="button"
-                        className="arena-exit-btn"
+                        className="mt-icon-btn"
                         onClick={handleExit}
-                        title="Exit Assessment"
+                        title="Exit assessment"
                         aria-label="Exit assessment"
                     >
-                        ✕
+                        <XIcon size={16} color="currentColor" />
                     </button>
                 </div>
             </header>
 
             {submitError && (
-                <div className="arena-inline-error" role="alert">
+                <div className="mt-inline-error" role="alert">
                     <span>{submitError}</span>
                     {!diagnosticReport && (
-                        <button type="button" onClick={handleSubmitTest} disabled={submitting}>
-                            Retry Submit
+                        <button type="button" className="mt-btn mt-btn-danger mt-btn-sm" onClick={handleSubmitTest} disabled={submitting}>
+                            Retry submit
                         </button>
                     )}
                 </div>
             )}
 
-            {/* 2. LOADING STATE */}
+            {/* Loading */}
             {loading && (
-                <div className="arena-loading-screen">
-                    <SpinnerIcon size={40} />
-                    <h3>Preparing your {company} assessment...</h3>
+                <div className="mt-state-screen">
+                    <span className="mt-state-icon"><SpinnerIcon size={20} /></span>
+                    <h3>Preparing your {company} mock test…</h3>
                     <p>Loading questions and sample test cases for {roundTitle}.</p>
                 </div>
             )}
 
-            {/* 3. ERROR STATE */}
+            {/* Error or no questions */}
             {error && !loading && (
-                <div className="arena-error-screen" role={errorKind === 'empty' ? 'status' : 'alert'}>
-                    <h3>{errorKind === 'empty' ? `No mock test for ${company} yet` : 'Unable to Initialize Assessment Console'}</h3>
+                <div className="mt-state-screen" role={errorKind === 'empty' ? 'status' : 'alert'}>
+                    <h3>{errorKind === 'empty' ? `No mock test for ${company} yet` : 'Could not start the mock test'}</h3>
                     <p>{error}</p>
                     {errorKind === 'empty' && (
                         <p>
@@ -547,564 +556,561 @@ function MockAssessmentModal({
                             or pick a target company that has reports.
                         </p>
                     )}
-                    <button type="button" className="arena-primary-btn" onClick={onClose}>
+                    <button type="button" className="mt-btn mt-btn-primary" onClick={onClose}>
                         Return to Sankalp
                     </button>
                 </div>
             )}
 
-            {/* 4. ACTIVE ASSESSMENT WORKSPACE (TWO-PANE SPLIT) */}
+            {/* Test in progress: question on the left, answer on the right */}
             {!loading && !error && testSession && !diagnosticReport && currentQ && (
                 <>
-                    {/* Mobile Pane Switcher (Responsive for phones & tablets <= 768px) */}
-                    <div className="arena-mobile-pane-switcher">
+                    {/* Phone and tablet: one pane at a time */}
+                    <div className="mt-pane-switch" role="group" aria-label="Show">
                         <button
                             type="button"
-                            className={`mobile-switch-btn ${mobileTab === 'problem' ? 'active' : ''}`}
+                            className={`mt-pane-switch-btn ${mobileTab === 'problem' ? 'is-active' : ''}`}
                             onClick={() => setMobileTab('problem')}
+                            aria-pressed={mobileTab === 'problem'}
                         >
-                            <span>📄 Problem Specs</span>
+                            Question
                         </button>
                         <button
                             type="button"
-                            className={`mobile-switch-btn ${mobileTab === 'ide' ? 'active' : ''}`}
+                            className={`mt-pane-switch-btn ${mobileTab === 'ide' ? 'is-active' : ''}`}
                             onClick={() => setMobileTab('ide')}
+                            aria-pressed={mobileTab === 'ide'}
                         >
-                            <span>{currentQ.category === 'DSA' ? '💻 Code Editor' : '✏️ Answer Console'}</span>
+                            {currentQ.category === 'DSA' ? 'Code editor' : 'Your answer'}
                         </button>
                     </div>
 
-                    <main className={`arena-workspace mobile-view-${mobileTab}`}>
-                    {/* A. LEFT PANEL: PROBLEM SPECIFICATIONS & CONSTRAINTS */}
-                    <section className="arena-left-pane">
-                        <div className="pane-header-meta">
-                            <div className="pane-meta-tags">
-                                <span className={`pane-tag diff-${currentQ.difficulty?.toLowerCase() || 'medium'}`}>
-                                    {currentQ.difficulty || 'Medium'}
-                                </span>
-                                <span className="pane-tag category-tag">{currentQ.category}</span>
-                                <span className="pane-tag topic-tag">{currentQ.topic || 'General'}</span>
-                            </div>
-                            <span className="pane-counter-label">
-                                Question {currentIndex + 1} of {totalQuestions}
-                            </span>
-                        </div>
-
-                        {/* Question Provenance & Origin Bar */}
-                        <div className="pane-provenance-bar">
-                            {currentQ.recollectionType && (
-                                <span className={`arena-badge recollection-badge recollection-${currentQ.recollectionType}`}>
-                                    {currentQ.recollectionType === 'original' && '🎯 Full question as reported'}
-                                    {currentQ.recollectionType === 'constraint' && '⚡ Modified Constraints'}
-                                    {currentQ.recollectionType === 'randomised' && '🧠 Summarised from the post'}
-                                </span>
-                            )}
-
-                            {(!matched || currentQ.isNovel) ? (
-                                <span className="arena-badge exclusive-badge" title="No close LeetCode equivalent was found for this question">
-                                    <SparklesIcon size={12} /> No LeetCode equivalent
-                                </span>
-                            ) : (
-                                <span className="arena-badge leetcode-badge" title={matched.problemName}>
-                                    <LeetCodeIcon size={13} /> LeetCode: {matched.problemName}
-                                    {typeof matched.similarityScore === 'number' && ` (${Math.round(matched.similarityScore * 100)}%)`}
-                                </span>
-                            )}
-
-                            {currentQ.source && (
-                                <span className="arena-badge source-badge" title="Question recollection source">
-                                    Source: {currentQ.source}
-                                </span>
-                            )}
-                        </div>
-
-                        <div className="pane-scroll-body">
-                            <h1 className="problem-primary-title">{currentQ.title}</h1>
-
-                            <div className="problem-description-text">
-                                {currentQ.problemStatement}
-                            </div>
-
-                            {currentQ.category === 'DSA' && currentQ.autoGraded === false && (
-                                <p className="self-review-note">
-                                    No verified test cases for this question, so it is not auto-graded and does not
-                                    affect your score. Write your solution, then review it with the checklist in your report.
-                                </p>
-                            )}
-
-                            {currentQ.constraints && currentQ.constraints.length > 0 && (
-                                <div className="problem-section-block">
-                                    <h4 className="section-block-title">Constraints</h4>
-                                    <ul className="constraints-list">
-                                        {currentQ.constraints.map((c, cIdx) => (
-                                            <li key={cIdx}><code>{c}</code></li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            )}
-
-                            {currentQ.category === 'DSA' && (
-                                <div className="problem-section-block">
-                                    <h4 className="section-block-title">Sample Testcases & Format</h4>
-                                    {sampleCases.length === 0 ? (
-                                        <p className="no-sample-cases-note">No sample test cases for this question. Try your code with inputs of your own.</p>
-                                    ) : sampleCases.map((tc, tcIdx) => (
-                                        <div key={tcIdx} className="sample-case-box">
-                                            <span className="case-box-label">Example {tcIdx + 1}:</span>
-                                            <div className="case-io-row">
-                                                <span className="io-name">Input:</span>
-                                                <code className="io-code">{tc.input || '(empty)'}</code>
-                                            </div>
-                                            <div className="case-io-row">
-                                                <span className="io-name">Output:</span>
-                                                <code className="io-code">{tc.output || '(not provided)'}</code>
-                                            </div>
-                                            {tc.explanation && (
-                                                <div className="case-io-row">
-                                                    <span className="io-name">Explanation:</span>
-                                                    <span className="io-exp">{tc.explanation}</span>
-                                                </div>
-                                            )}
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-
-                        {/* Bottom Navigation on Left Pane */}
-                        <div className="pane-nav-footer">
-                            <button
-                                type="button"
-                                className="arena-nav-btn prev-btn"
-                                disabled={currentIndex === 0}
-                                onClick={() => handleNavigateToQuestion(Math.max(0, currentIndex - 1))}
-                            >
-                                <ArrowLeftIcon size={14} />
-                                <span>Previous</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                className="arena-nav-btn mobile-jump-btn"
-                                onClick={() => setMobileTab('ide')}
-                            >
-                                <span>{currentQ.category === 'DSA' ? 'Open Editor 💻' : 'Open Answer ✏️'}</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                className="arena-nav-btn next-btn"
-                                disabled={currentIndex === totalQuestions - 1}
-                                onClick={() => handleNavigateToQuestion(Math.min(totalQuestions - 1, currentIndex + 1))}
-                            >
-                                <span>Next</span>
-                                <ArrowRightIcon size={14} />
-                            </button>
-                        </div>
-                    </section>
-
-                    {/* B. RIGHT PANEL: CODE IDE OR QUIZ CONSOLE */}
-                    <section className="arena-right-pane">
-                        {/* MODE 1: DSA CODE IDE WITH MONACO EDITOR */}
-                        {currentQ.category === 'DSA' && (
-                            <div className="arena-ide-wrapper">
-                                <div className="ide-toolbar">
-                                    <div className="lang-picker-group">
-                                        <span className="lang-picker-label">Language:</span>
-                                        <div className="lang-buttons-row">
-                                            {SUPPORTED_LANGUAGES.map(lang => {
-                                                const IconComp = lang.icon;
-                                                const isActive = selectedLanguage === lang.id;
-                                                return (
-                                                    <button
-                                                        key={lang.id}
-                                                        type="button"
-                                                        className={`lang-select-pill ${isActive ? 'active' : ''}`}
-                                                        onClick={() => handleLanguageChange(lang.id)}
-                                                        aria-pressed={isActive}
-                                                    >
-                                                        <IconComp size={15} />
-                                                        <span>{lang.name}</span>
-                                                    </button>
-                                                );
-                                            })}
-                                        </div>
-                                    </div>
-
-                                    <button
-                                        type="button"
-                                        className="reset-code-btn"
-                                        onClick={handleResetStarterCode}
-                                        title="Reset to fresh boilerplate template"
-                                    >
-                                        <UndoIcon size={13} />
-                                        <span>Reset Boilerplate</span>
-                                    </button>
-                                </div>
-
-                                <div className="monaco-host-container">
-                                    <Editor
-                                        key={`mock_dsa_${currentQ._id}_${selectedLanguage}`}
-                                        height="100%"
-                                        language={selectedLanguage}
-                                        theme={theme === 'dark' ? 'vs-dark' : 'vs'}
-                                        defaultValue={currentAnswer?.codeAnswer || generateLeetCodeTemplate(selectedLanguage, currentQ)}
-                                        onChange={handleCodeChange}
-                                        onMount={(editor) => {
-                                            editorRef.current = editor;
-                                            try {
-                                                const model = editor.getModel();
-                                                if (model) {
-                                                    const lines = model.getLinesContent();
-                                                    let targetLine = lines.findIndex(l => l.includes('pass') || l.includes('TODO') || l.includes('// Write') || l.includes('# Write') || l.includes('return')) + 1;
-                                                    if (targetLine === 0) targetLine = Math.min(3, lines.length);
-                                                    editor.setPosition({ lineNumber: targetLine, column: 999 });
-                                                    editor.focus();
-                                                }
-                                            } catch {
-                                                // Cursor placement is best-effort only
-                                            }
-                                        }}
-                                        options={{
-                                            fontSize: 13.5,
-                                            fontFamily: "'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, Consolas, monospace",
-                                            minimap: { enabled: false },
-                                            scrollBeyondLastLine: false,
-                                            lineNumbers: 'on',
-                                            roundedSelection: true,
-                                            cursorBlinking: 'smooth',
-                                            cursorSmoothCaretAnimation: 'on',
-                                            cursorSurroundingLines: 3,
-                                            autoClosingBrackets: 'always',
-                                            autoClosingQuotes: 'always',
-                                            fixedOverflowWidgets: true,
-                                            automaticLayout: true,
-                                            tabSize: 4,
-                                            renderWhitespace: 'none',
-                                            padding: { top: 12, bottom: 20 }
-                                        }}
-                                    />
-                                </div>
-
-                                {/* Bottom Testcase & Execution Console */}
-                                <div className="ide-console-dock">
-                                    <div className="console-tabs-strip">
-                                        <div className="console-testcases-tabs">
-                                            <span className="console-label">Testcase:</span>
-                                            {sampleCases.map((_, idx) => {
-                                                const outcome = caseOutcome(runCases[idx]);
-                                                return (
-                                                    <button
-                                                        key={idx}
-                                                        type="button"
-                                                        className={`tc-tab-btn ${selectedCaseIdx === idx ? 'active' : ''} ${outcome || ''}`}
-                                                        onClick={() => setSelectedCaseIdx(idx)}
-                                                    >
-                                                        {outcome === 'passed' && '✓ '}
-                                                        {outcome === 'failed' && '✗ '}
-                                                        {outcome === 'ungraded' && '○ '}
-                                                        Case {idx + 1}
-                                                    </button>
-                                                );
-                                            })}
-                                            {sampleCases.length === 0 && <span className="console-label">none</span>}
-                                        </div>
-
-                                        <button
-                                            type="button"
-                                            className="run-testcase-btn"
-                                            onClick={handleRunCodeAgainstTestcases}
-                                            disabled={runningCode || sampleCases.length === 0}
-                                            title={sampleCases.length === 0 ? 'This question has no sample test cases to run' : 'Run your code against the sample test cases'}
-                                        >
-                                            {runningCode ? (
-                                                <>
-                                                    <SpinnerIcon size={14} />
-                                                    <span>Running...</span>
-                                                </>
-                                            ) : (
-                                                <>
-                                                    <PlayIcon size={13} />
-                                                    <span>Run Code</span>
-                                                </>
-                                            )}
-                                        </button>
-                                    </div>
-
-                                    <div className="console-output-pane">
-                                        {runForCurrent?.error ? (
-                                            <div className="run-results-viewer">
-                                                <div className="result-status-header">
-                                                    <span className="run-status-chip failed">Error</span>
-                                                    <span className="run-time-meta">{runForCurrent.error}</span>
-                                                </div>
-                                            </div>
-                                        ) : runForCurrent?.data ? (
-                                            <div className="run-results-viewer">
-                                                <div className="result-status-header">
-                                                    <span className={`run-status-chip ${caseOutcome(selectedRunCase) || 'failed'}`}>
-                                                        Case {selectedCaseIdx + 1}: {caseOutcome(selectedRunCase) === 'passed'
-                                                            ? 'Passed'
-                                                            : caseOutcome(selectedRunCase) === 'ungraded'
-                                                                ? 'Executed (not checked)'
-                                                                : (selectedRunCase?.status || 'Failed')}
-                                                    </span>
-                                                    <span className="run-time-meta">
-                                                        {runForCurrent.data.passedCount ?? runCases.filter(c => c.passed).length} / {runCases.length} sample cases passed
-                                                        {typeof selectedRunCase?.duration === 'number' && ` • Runtime: ${selectedRunCase.duration} ms`}
-                                                    </span>
-                                                </div>
-
-                                                {selectedRunCase?.error && (
-                                                    <pre className="io-col-body fail" style={{ marginBottom: '0.6rem', maxHeight: '90px' }}>{selectedRunCase.error}</pre>
-                                                )}
-
-                                                <div className="result-io-grid">
-                                                    <div className="io-col">
-                                                        <span className="io-col-title">Sample Input:</span>
-                                                        <pre className="io-col-body">{sampleCases[selectedCaseIdx]?.input || '(empty)'}</pre>
-                                                    </div>
-                                                    <div className="io-col">
-                                                        <span className="io-col-title">Expected:</span>
-                                                        <pre className="io-col-body">{selectedRunCase?.expected || sampleCases[selectedCaseIdx]?.output || '(not provided)'}</pre>
-                                                    </div>
-                                                    <div className="io-col">
-                                                        <span className="io-col-title">Your Output:</span>
-                                                        <pre className={`io-col-body ${caseOutcome(selectedRunCase) === 'passed' ? 'actual' : caseOutcome(selectedRunCase) === 'failed' ? 'fail' : 'neutral'}`}>
-                                                            {selectedRunCase ? (selectedRunCase.output || '(empty output)') : '(not run)'}
-                                                        </pre>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        ) : sampleCases.length > 0 ? (
-                                            <div className="case-preview-viewer">
-                                                <div className="case-row">
-                                                    <span className="case-key">Input:</span>
-                                                    <code className="case-val">{sampleCases[selectedCaseIdx]?.input || '(empty)'}</code>
-                                                </div>
-                                                <div className="case-row">
-                                                    <span className="case-key">Expected Output:</span>
-                                                    <code className="case-val">{sampleCases[selectedCaseIdx]?.output || '(not provided)'}</code>
-                                                </div>
-                                            </div>
-                                        ) : (
-                                            <p className="no-sample-cases-note">No sample test cases for this question.</p>
-                                        )}
-                                    </div>
-                                </div>
-                            </div>
-                        )}
-
-                        {/* MODE 2: APTITUDE / MCQ INTERFACE */}
-                        {currentQ.category === 'Aptitude' && (
-                            <div className="arena-mcq-wrapper">
-                                <div className="mcq-console-header">
-                                    <h3 id="mcq-prompt-heading">Select Correct Option</h3>
-                                    <p>Select one of the options below. Your choice is automatically recorded into your assessment.</p>
-                                </div>
-
-                                <div className="mcq-options-grid" role="radiogroup" aria-labelledby="mcq-prompt-heading">
-                                    {getOptions(currentQ).map(({ letter, text }, optIdx) => {
-                                        const isSelected = currentAnswer?.selectedOption === letter;
-
-                                        return (
-                                            <div
-                                                key={optIdx}
-                                                className={`mcq-card-option ${isSelected ? 'selected' : ''}`}
-                                                onClick={() => handleAnswerMCQ(currentQ._id, letter)}
-                                                onKeyDown={onActivateKey(() => handleAnswerMCQ(currentQ._id, letter))}
-                                                role="radio"
-                                                aria-checked={isSelected}
-                                                tabIndex={0}
-                                            >
-                                                <div className="mcq-radio-circle">
-                                                    <span className="mcq-letter-label">{letter}</span>
-                                                    {isSelected && <div className="radio-dot" />}
-                                                </div>
-                                                <div className="mcq-text-content">
-                                                    <span className="mcq-opt-text">{text}</span>
-                                                </div>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-
-                                {currentAnswer?.selectedOption && (
-                                    <div className="mcq-selection-confirmed">
-                                        <CheckIcon size={14} />
-                                        <span>Option <strong>{currentAnswer.selectedOption}</strong> registered for Question {currentIndex + 1}.</span>
-                                        <button
-                                            type="button"
-                                            className="clear-choice-btn"
-                                            onClick={() => handleAnswerMCQ(currentQ._id, '')}
-                                        >
-                                            Clear Selection
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
-                        )}
-
-                        {/* MODE 3: INTERVIEW ANSWER (self-reviewed against a checklist for the topic) */}
-                        {currentQ.category === 'Interview' && (
-                            <div className="arena-star-wrapper">
-                                <div className="star-console-header">
-                                    <div className="star-header-left">
-                                        <span className="star-framework-tag">{currentQ.answerGuide?.label || 'Answer checklist'}</span>
-                                        <h4>Your Answer</h4>
-                                    </div>
-                                    <span className="star-word-counter">
-                                        {interviewWords} word{interviewWords === 1 ? '' : 's'}
+                    <main className={`mt-workspace mobile-view-${mobileTab}`}>
+                        {/* Left: the question */}
+                        <section className="mt-left-pane" aria-label="Question">
+                            <div className="mt-pane-meta">
+                                <div className="mt-tag-row">
+                                    <span className={`mt-tag mt-diff-${currentQ.difficulty?.toLowerCase() || 'medium'}`}>
+                                        {currentQ.difficulty || 'Medium'}
                                     </span>
+                                    <span className="mt-tag">{currentQ.category}</span>
+                                    <span className="mt-tag">{currentQ.topic || 'General'}</span>
+                                </div>
+                                <span className="mt-pane-counter">
+                                    Question {currentIndex + 1} of {totalQuestions}
+                                </span>
+                            </div>
+
+                            <div className="mt-pane-scroll" key={currentQ._id}>
+                                {/* Where the question comes from */}
+                                <div className="mt-provenance">
+                                    {currentQ.recollectionType && (
+                                        <span className={`mt-tag mt-recollection-${currentQ.recollectionType}`}>
+                                            {currentQ.recollectionType === 'original' && 'Full question as reported'}
+                                            {currentQ.recollectionType === 'constraint' && 'Modified constraints'}
+                                            {currentQ.recollectionType === 'randomised' && 'Summarised from the post'}
+                                        </span>
+                                    )}
+
+                                    {(!matched || currentQ.isNovel) ? (
+                                        <span className="mt-tag mt-tag-quiet" title="No close LeetCode equivalent was found for this question">
+                                            No LeetCode equivalent
+                                        </span>
+                                    ) : (
+                                        <span className="mt-tag mt-tag-leetcode" title={matched.problemName}>
+                                            <LeetCodeIcon size={12} />
+                                            <span className="mt-tag-text">
+                                                LeetCode: {matched.problemName}
+                                                {typeof matched.similarityScore === 'number' && ` (${Math.round(matched.similarityScore * 100)}%)`}
+                                            </span>
+                                        </span>
+                                    )}
+
+                                    {currentQ.source && (
+                                        <span className="mt-tag mt-tag-quiet" title="Question recollection source">
+                                            Source: {currentQ.source}
+                                        </span>
+                                    )}
                                 </div>
 
-                                {currentQ.answerGuide?.points?.length > 0 && (
-                                    <ul className="star-guidance-strip">
-                                        {currentQ.answerGuide.points.map(point => (
-                                            <li key={point} className="star-pillar">{point}</li>
-                                        ))}
-                                    </ul>
+                                <h1 className="mt-problem-title">{currentQ.title}</h1>
+
+                                <div className="mt-problem-text">
+                                    {currentQ.problemStatement}
+                                </div>
+
+                                {currentQ.category === 'DSA' && currentQ.autoGraded === false && (
+                                    <p className="mt-note mt-note-info">
+                                        No verified test cases for this question, so it is not auto-graded and does not
+                                        affect your score. Write your solution, then review it with the checklist in your report.
+                                    </p>
                                 )}
 
-                                <textarea
-                                    className="star-response-editor"
-                                    rows={14}
-                                    aria-label="Your interview answer"
-                                    placeholder="Write your answer as you would say it in the interview."
-                                    value={currentAnswer?.responseText || ''}
-                                    onChange={e => handleResponseChange(currentQ._id, e.target.value)}
-                                />
-                                <p className="star-min-words-hint">
-                                    Not auto-graded: Sarathi has no model answer for interview questions. After submitting,
-                                    compare your answer with the checklist above.
-                                </p>
+                                {currentQ.constraints && currentQ.constraints.length > 0 && (
+                                    <div className="mt-block">
+                                        <h4 className="mt-block-title">Constraints</h4>
+                                        <ul className="mt-constraints">
+                                            {currentQ.constraints.map((c, cIdx) => (
+                                                <li key={cIdx}><code>{c}</code></li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+
+                                {currentQ.category === 'DSA' && (
+                                    <div className="mt-block">
+                                        <h4 className="mt-block-title">Sample test cases</h4>
+                                        {sampleCases.length === 0 ? (
+                                            <p className="mt-empty-note">No sample test cases for this question. Try your code with inputs of your own.</p>
+                                        ) : sampleCases.map((tc, tcIdx) => (
+                                            <div key={tcIdx} className="mt-sample">
+                                                <span className="mt-sample-label">Example {tcIdx + 1}</span>
+                                                <div className="mt-sample-row">
+                                                    <span className="mt-sample-key">Input</span>
+                                                    <code className="mt-sample-code">{tc.input || '(empty)'}</code>
+                                                </div>
+                                                <div className="mt-sample-row">
+                                                    <span className="mt-sample-key">Output</span>
+                                                    <code className="mt-sample-code">{tc.output || '(not provided)'}</code>
+                                                </div>
+                                                {tc.explanation && (
+                                                    <div className="mt-sample-row">
+                                                        <span className="mt-sample-key">Explanation</span>
+                                                        <span className="mt-sample-exp">{tc.explanation}</span>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
-                        )}
-                    </section>
-                </main>
+
+                            <div className="mt-pane-footer">
+                                <button
+                                    type="button"
+                                    className="mt-btn mt-btn-secondary"
+                                    disabled={currentIndex === 0}
+                                    onClick={() => handleNavigateToQuestion(Math.max(0, currentIndex - 1))}
+                                >
+                                    <ArrowLeftIcon size={14} />
+                                    <span>Previous</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="mt-btn mt-btn-secondary mt-jump-btn"
+                                    onClick={() => setMobileTab('ide')}
+                                >
+                                    {currentQ.category === 'DSA' ? 'Open editor' : 'Write answer'}
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="mt-btn mt-btn-secondary"
+                                    disabled={currentIndex === totalQuestions - 1}
+                                    onClick={() => handleNavigateToQuestion(Math.min(totalQuestions - 1, currentIndex + 1))}
+                                >
+                                    <span>Next</span>
+                                    <ArrowRightIcon size={14} />
+                                </button>
+                            </div>
+                        </section>
+
+                        {/* Right: code editor, options or written answer */}
+                        <section className="mt-right-pane" aria-label="Your answer">
+                            {currentQ.category === 'DSA' && (
+                                <div className="mt-ide">
+                                    <div className="mt-ide-toolbar">
+                                        <div className="mt-lang-group">
+                                            <span className="mt-lang-label" id="mt-lang-label">Language</span>
+                                            <div className="mt-segmented" role="group" aria-labelledby="mt-lang-label">
+                                                {SUPPORTED_LANGUAGES.map(lang => {
+                                                    const IconComp = lang.icon;
+                                                    const isActive = selectedLanguage === lang.id;
+                                                    return (
+                                                        <button
+                                                            key={lang.id}
+                                                            type="button"
+                                                            className={`mt-segment ${isActive ? 'is-active' : ''}`}
+                                                            onClick={() => handleLanguageChange(lang.id)}
+                                                            aria-pressed={isActive}
+                                                        >
+                                                            <IconComp size={14} />
+                                                            <span>{lang.name}</span>
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            className="mt-btn mt-btn-ghost mt-btn-sm"
+                                            onClick={handleResetStarterCode}
+                                            title="Reset to fresh boilerplate template"
+                                        >
+                                            <UndoIcon size={13} />
+                                            <span>Reset code</span>
+                                        </button>
+                                    </div>
+
+                                    <div className="mt-editor-host">
+                                        <Editor
+                                            key={`mock_dsa_${currentQ._id}_${selectedLanguage}`}
+                                            height="100%"
+                                            language={selectedLanguage}
+                                            beforeMount={defineEditorThemes}
+                                            theme={editorThemeFor(theme)}
+                                            defaultValue={currentAnswer?.codeAnswer || generateLeetCodeTemplate(selectedLanguage, currentQ)}
+                                            onChange={handleCodeChange}
+                                            onMount={(editor) => {
+                                                editorRef.current = editor;
+                                                try {
+                                                    const model = editor.getModel();
+                                                    if (model) {
+                                                        const lines = model.getLinesContent();
+                                                        let targetLine = lines.findIndex(l => l.includes('pass') || l.includes('TODO') || l.includes('// Write') || l.includes('# Write') || l.includes('return')) + 1;
+                                                        if (targetLine === 0) targetLine = Math.min(3, lines.length);
+                                                        editor.setPosition({ lineNumber: targetLine, column: 999 });
+                                                        editor.focus();
+                                                    }
+                                                } catch {
+                                                    // Cursor placement is best-effort only
+                                                }
+                                            }}
+                                            options={{
+                                                fontSize: 13.5,
+                                                fontFamily: "'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, Consolas, monospace",
+                                                minimap: { enabled: false },
+                                                scrollBeyondLastLine: false,
+                                                lineNumbers: 'on',
+                                                roundedSelection: true,
+                                                cursorBlinking: 'smooth',
+                                                cursorSmoothCaretAnimation: 'on',
+                                                cursorSurroundingLines: 3,
+                                                autoClosingBrackets: 'always',
+                                                autoClosingQuotes: 'always',
+                                                fixedOverflowWidgets: true,
+                                                automaticLayout: true,
+                                                tabSize: 4,
+                                                renderWhitespace: 'none',
+                                                padding: { top: 12, bottom: 20 }
+                                            }}
+                                        />
+                                    </div>
+
+                                    {/* Sample test cases and run output */}
+                                    <div className="mt-console">
+                                        <div className="mt-console-bar">
+                                            <div className="mt-case-tabs" role="group" aria-label="Test cases">
+                                                {sampleCases.map((_, idx) => {
+                                                    const outcome = caseOutcome(runCases[idx]);
+                                                    return (
+                                                        <button
+                                                            key={idx}
+                                                            type="button"
+                                                            className={`mt-case-tab ${selectedCaseIdx === idx ? 'is-active' : ''} ${outcome ? `is-${outcome}` : ''}`}
+                                                            onClick={() => setSelectedCaseIdx(idx)}
+                                                            aria-pressed={selectedCaseIdx === idx}
+                                                        >
+                                                            {outcome === 'passed' && <CheckIcon size={12} color="currentColor" />}
+                                                            {outcome === 'failed' && <XIcon size={12} color="currentColor" />}
+                                                            {outcome === 'ungraded' && <span className="mt-case-dot" aria-hidden="true" />}
+                                                            <span>Case {idx + 1}</span>
+                                                            {outcome && <span className="mt-visually-hidden">{` (${outcome})`}</span>}
+                                                        </button>
+                                                    );
+                                                })}
+                                                {sampleCases.length === 0 && <span className="mt-console-label">No test cases</span>}
+                                            </div>
+
+                                            <button
+                                                type="button"
+                                                className="mt-btn mt-btn-primary mt-btn-sm"
+                                                onClick={handleRunCodeAgainstTestcases}
+                                                disabled={runningCode || sampleCases.length === 0}
+                                                title={sampleCases.length === 0 ? 'This question has no sample test cases to run' : 'Run your code against the sample test cases'}
+                                            >
+                                                {runningCode ? (
+                                                    <>
+                                                        <SpinnerIcon size={13} />
+                                                        <span>Running…</span>
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <PlayIcon size={12} />
+                                                        <span>Run</span>
+                                                    </>
+                                                )}
+                                            </button>
+                                        </div>
+
+                                        <div className="mt-console-body">
+                                            {runForCurrent?.error ? (
+                                                <div className="mt-run-result">
+                                                    <div className="mt-run-head">
+                                                        <span className="mt-status mt-status-failed">Error</span>
+                                                        <span className="mt-run-meta">{runForCurrent.error}</span>
+                                                    </div>
+                                                </div>
+                                            ) : runForCurrent?.data ? (
+                                                <div className="mt-run-result">
+                                                    <div className="mt-run-head">
+                                                        <span className={`mt-status mt-status-${caseOutcome(selectedRunCase) || 'failed'}`}>
+                                                            Case {selectedCaseIdx + 1}: {caseOutcome(selectedRunCase) === 'passed'
+                                                                ? 'Passed'
+                                                                : caseOutcome(selectedRunCase) === 'ungraded'
+                                                                    ? 'Executed (not checked)'
+                                                                    : (selectedRunCase?.status || 'Failed')}
+                                                        </span>
+                                                        <span className="mt-run-meta">
+                                                            {runForCurrent.data.passedCount ?? runCases.filter(c => c.passed).length} / {runCases.length} sample cases passed
+                                                            {typeof selectedRunCase?.duration === 'number' && ` · Runtime: ${selectedRunCase.duration} ms`}
+                                                        </span>
+                                                    </div>
+
+                                                    {selectedRunCase?.error && (
+                                                        <pre className="mt-io-body is-fail mt-run-error">{selectedRunCase.error}</pre>
+                                                    )}
+
+                                                    <div className="mt-io-grid">
+                                                        <div className="mt-io-col">
+                                                            <span className="mt-io-title">Input</span>
+                                                            <pre className="mt-io-body">{sampleCases[selectedCaseIdx]?.input || '(empty)'}</pre>
+                                                        </div>
+                                                        <div className="mt-io-col">
+                                                            <span className="mt-io-title">Expected</span>
+                                                            <pre className="mt-io-body">{selectedRunCase?.expected || sampleCases[selectedCaseIdx]?.output || '(not provided)'}</pre>
+                                                        </div>
+                                                        <div className="mt-io-col">
+                                                            <span className="mt-io-title">Your output</span>
+                                                            <pre className={`mt-io-body ${caseOutcome(selectedRunCase) === 'passed' ? 'is-pass' : caseOutcome(selectedRunCase) === 'failed' ? 'is-fail' : ''}`}>
+                                                                {selectedRunCase ? (selectedRunCase.output || '(empty output)') : '(not run)'}
+                                                            </pre>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ) : sampleCases.length > 0 ? (
+                                                <div className="mt-case-preview">
+                                                    <div className="mt-case-row">
+                                                        <span className="mt-case-key">Input</span>
+                                                        <code className="mt-case-val">{sampleCases[selectedCaseIdx]?.input || '(empty)'}</code>
+                                                    </div>
+                                                    <div className="mt-case-row">
+                                                        <span className="mt-case-key">Expected output</span>
+                                                        <code className="mt-case-val">{sampleCases[selectedCaseIdx]?.output || '(not provided)'}</code>
+                                                    </div>
+                                                </div>
+                                            ) : (
+                                                <p className="mt-empty-note">No sample test cases for this question.</p>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Aptitude: multiple choice */}
+                            {currentQ.category === 'Aptitude' && (
+                                <div className="mt-answer-pane" key={currentQ._id}>
+                                    <div className="mt-answer-head">
+                                        <h3 id="mcq-prompt-heading">Choose one answer</h3>
+                                        <p>Your choice is saved automatically.</p>
+                                    </div>
+
+                                    <div className="mt-options" role="radiogroup" aria-labelledby="mcq-prompt-heading">
+                                        {getOptions(currentQ).map(({ letter, text }, optIdx) => {
+                                            const isSelected = currentAnswer?.selectedOption === letter;
+
+                                            return (
+                                                <div
+                                                    key={optIdx}
+                                                    className={`mt-option ${isSelected ? 'is-selected' : ''}`}
+                                                    onClick={() => handleAnswerMCQ(currentQ._id, letter)}
+                                                    onKeyDown={onActivateKey(() => handleAnswerMCQ(currentQ._id, letter))}
+                                                    role="radio"
+                                                    aria-checked={isSelected}
+                                                    tabIndex={0}
+                                                >
+                                                    <span className="mt-option-letter">{letter}</span>
+                                                    <span className="mt-option-text">{text}</span>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+
+                                    {currentAnswer?.selectedOption && (
+                                        <div className="mt-selection">
+                                            <CheckIcon size={14} />
+                                            <span>Option <strong>{currentAnswer.selectedOption}</strong> selected for question {currentIndex + 1}.</span>
+                                            <button
+                                                type="button"
+                                                className="mt-btn mt-btn-ghost mt-btn-sm"
+                                                onClick={() => handleAnswerMCQ(currentQ._id, '')}
+                                            >
+                                                Clear selection
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+
+                            {/* Interview: written answer, self-reviewed against a checklist for the topic */}
+                            {currentQ.category === 'Interview' && (
+                                <div className="mt-answer-pane" key={currentQ._id}>
+                                    <div className="mt-answer-head mt-answer-head-row">
+                                        <h3>Your answer</h3>
+                                        <span className="mt-word-count">
+                                            {interviewWords} word{interviewWords === 1 ? '' : 's'}
+                                        </span>
+                                    </div>
+
+                                    {currentQ.answerGuide?.points?.length > 0 && (
+                                        <div className="mt-checklist">
+                                            <span className="mt-checklist-label">{currentQ.answerGuide?.label || 'Answer checklist'}</span>
+                                            <ul className="mt-checklist-list">
+                                                {currentQ.answerGuide.points.map(point => (
+                                                    <li key={point}>{point}</li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+
+                                    <textarea
+                                        className="mt-textarea"
+                                        rows={14}
+                                        aria-label="Your interview answer"
+                                        placeholder="Write your answer as you would say it in the interview."
+                                        value={currentAnswer?.responseText || ''}
+                                        onChange={e => handleResponseChange(currentQ._id, e.target.value)}
+                                    />
+                                    <p className="mt-note">
+                                        Not auto-graded: Sarathi has no model answer for interview questions. After submitting,
+                                        compare your answer with the checklist above.
+                                    </p>
+                                </div>
+                            )}
+                        </section>
+                    </main>
                 </>
             )}
 
-            {/* 5. POST-SUBMISSION DIAGNOSTIC REPORT CARD */}
+            {/* Report after submitting */}
             {diagnosticReport && (
-                <div className="arena-report-container">
-                    <div className="report-content-max">
-                        {/* Score Hero Banner */}
-                        <div className={`report-score-hero ${diagnosticReport.passed ? 'passed' : 'needs-work'}`}>
-                            <div className="score-meter-wrap">
-                                <div className="score-circle">
-                                    <span className="score-number">
-                                        {diagnosticReport.score === null ? '—' : `${diagnosticReport.score}%`}
-                                    </span>
-                                    <span className="score-label">Graded</span>
-                                </div>
+                <div className="mt-report">
+                    <div className="mt-report-inner">
+                        <section className={`mt-summary is-${reportState}`}>
+                            <div className="mt-score" aria-label={diagnosticReport.score === null ? 'No graded score' : `Graded score ${diagnosticReport.score}%`}>
+                                <span className="mt-score-number">
+                                    {diagnosticReport.score === null ? '—' : `${diagnosticReport.score}%`}
+                                </span>
+                                <span className="mt-score-label">Graded</span>
                             </div>
 
-                            <div className="score-details">
-                                <div className="verdict-tag">
+                            <div className="mt-summary-text">
+                                <span className={`mt-status mt-status-${reportState === 'passed' ? 'passed' : reportState === 'self-review' ? 'review' : 'warning'}`}>
+                                    {reportState === 'passed' && <CheckIcon size={12} color="currentColor" />}
                                     {diagnosticReport.passed
-                                        ? '✅ PASSED THIS PRACTICE TEST'
-                                        : diagnosticReport.score === null ? '📝 SELF-REVIEW' : '⚠️ MORE PRACTICE NEEDED'}
-                                </div>
-                                <h3 className="verdict-headline">{diagnosticReport.verdict}</h3>
-                                <p className="verdict-sub">
-                                    {company} • {diagnosticReport.roundTitle} • {diagnosticReport.correctCount} of {diagnosticReport.gradedCount} auto-graded correct
-                                    {diagnosticReport.selfReviewCount > 0 && ` • ${diagnosticReport.selfReviewCount} to self-review`}
+                                        ? 'Passed this practice test'
+                                        : diagnosticReport.score === null ? 'Self-review' : 'More practice needed'}
+                                </span>
+                                <h3 className="mt-verdict">{diagnosticReport.verdict}</h3>
+                                <p className="mt-summary-meta">
+                                    {company} · {diagnosticReport.roundTitle} · {diagnosticReport.correctCount} of {diagnosticReport.gradedCount} auto-graded correct
+                                    {diagnosticReport.selfReviewCount > 0 && ` · ${diagnosticReport.selfReviewCount} to self-review`}
                                 </p>
-                                <p className="verdict-sub">
+                                <p className="mt-summary-note">
                                     A practice result on reported questions, not a prediction of the real round.
                                 </p>
                             </div>
-                        </div>
+                        </section>
 
-                        {/* Tab Switcher */}
-                        <div className="report-tabs-bar">
+                        <div className="mt-tabs" role="tablist" aria-label="Report sections">
                             <button
                                 type="button"
-                                className={`report-tab ${activeReviewTab === 'summary' ? 'active' : ''}`}
+                                role="tab"
+                                aria-selected={activeReviewTab === 'summary'}
+                                className={`mt-tab ${activeReviewTab === 'summary' ? 'is-active' : ''}`}
                                 onClick={() => setActiveReviewTab('summary')}
                             >
-                                <BrainIcon size={15} />
-                                <span>Strong & Weak Zones Radar</span>
+                                Strong & weak topics
                             </button>
                             <button
                                 type="button"
-                                className={`report-tab ${activeReviewTab === 'diagnostics' ? 'active' : ''}`}
+                                role="tab"
+                                aria-selected={activeReviewTab === 'diagnostics'}
+                                className={`mt-tab ${activeReviewTab === 'diagnostics' ? 'is-active' : ''}`}
                                 onClick={() => setActiveReviewTab('diagnostics')}
                             >
-                                <TargetIcon size={15} />
-                                <span>Detailed Question Solutions ({diagnosticReport.questionDiagnostics?.length || 0})</span>
+                                Detailed question solutions
+                                <span className="mt-tab-count">{diagnosticReport.questionDiagnostics?.length || 0}</span>
                             </button>
                         </div>
 
-                        {/* TAB 1: SUMMARY (STRONG & WEAK ZONES) */}
+                        {/* Strong and weak topics */}
                         {activeReviewTab === 'summary' && (
-                            <div className="report-tab-pane">
-                                <div className="zones-grid">
-                                    <div className="zone-card strong-zone-card">
-                                        <div className="zone-card-header">
-                                            <span className="zone-icon">🟢</span>
-                                            <h4>Demonstrated Strong Zones</h4>
+                            <div className="mt-tab-panel" role="tabpanel">
+                                <div className="mt-topics-grid">
+                                    <div className="mt-card">
+                                        <div className="mt-card-head">
+                                            <span className="mt-dot mt-dot-success" aria-hidden="true" />
+                                            <h4>Strong topics</h4>
                                         </div>
-                                        <p className="zone-sub">Topics where you got at least 70% of the auto-graded questions right.</p>
-                                        <div className="zone-chips-wrap">
+                                        <p className="mt-card-sub">Topics where you got at least 70% of the auto-graded questions right.</p>
+                                        <div className="mt-chip-row">
                                             {diagnosticReport.strongZones && diagnosticReport.strongZones.length > 0 ? (
                                                 diagnosticReport.strongZones.map((sz, idx) => (
-                                                    <span key={idx} className="zone-chip strong-chip">
-                                                        ✓ {sz}
-                                                    </span>
+                                                    <span key={idx} className="mt-chip mt-chip-success">{sz}</span>
                                                 ))
                                             ) : (
-                                                <span className="zone-empty-text">Continue practicing to solidify strong zones.</span>
+                                                <span className="mt-empty-note">Keep practising to build strong topics.</span>
                                             )}
                                         </div>
                                     </div>
 
-                                    <div className="zone-card weak-zone-card">
-                                        <div className="zone-card-header">
-                                            <span className="zone-icon">🔴</span>
-                                            <h4>Vulnerable / Weak Zones</h4>
+                                    <div className="mt-card">
+                                        <div className="mt-card-head">
+                                            <span className="mt-dot mt-dot-danger" aria-hidden="true" />
+                                            <h4>Weak topics</h4>
                                         </div>
-                                        <p className="zone-sub">High-priority areas requiring immediate remediation.</p>
-                                        <div className="zone-chips-wrap">
+                                        <p className="mt-card-sub">Topics where you got less than 70% of the auto-graded questions right.</p>
+                                        <div className="mt-chip-row">
                                             {diagnosticReport.weakZones && diagnosticReport.weakZones.length > 0 ? (
                                                 diagnosticReport.weakZones.map((wz, idx) => (
-                                                    <span key={idx} className="zone-chip weak-chip">
-                                                        ⚠ {wz}
-                                                    </span>
+                                                    <span key={idx} className="mt-chip mt-chip-danger">{wz}</span>
                                                 ))
                                             ) : (
-                                                <span className="zone-empty-text">No critical weak zones identified in this test.</span>
+                                                <span className="mt-empty-note">No weak topics in this test.</span>
                                             )}
                                         </div>
                                     </div>
                                 </div>
 
                                 {diagnosticReport.remediationQuestions && diagnosticReport.remediationQuestions.length > 0 && (
-                                    <div className="remediation-section">
-                                        <div className="remediation-header">
-                                            <SparklesIcon size={16} />
-                                            <h4>Targeted Practice Recommendations to Plug Weak Zones</h4>
+                                    <div className="mt-card">
+                                        <div className="mt-card-head">
+                                            <h4>Recommended practice</h4>
                                         </div>
-                                        <div className="remediation-list">
+                                        <div className="mt-rec-list">
                                             {diagnosticReport.remediationQuestions.map(rq => (
-                                                <div key={rq._id} className="remediation-item">
-                                                    <div className="rem-left">
-                                                        <span className={`diff-pill ${rq.difficulty?.toLowerCase() || 'medium'}`}>
-                                                            {rq.difficulty || 'Medium'}
+                                                <div key={rq._id} className="mt-rec-item">
+                                                    <div className="mt-rec-info">
+                                                        <span className="mt-rec-title">{rq.title}</span>
+                                                        <span className="mt-rec-meta">
+                                                            <span className={`mt-tag mt-diff-${rq.difficulty?.toLowerCase() || 'medium'}`}>
+                                                                {rq.difficulty || 'Medium'}
+                                                            </span>
+                                                            <span>{rq.topic}</span>
                                                         </span>
-                                                        <span className="rem-title">{rq.title}</span>
-                                                        <span className="rem-topic">{rq.topic}</span>
                                                     </div>
                                                     <button
                                                         type="button"
-                                                        className="rem-solve-btn"
+                                                        className="mt-btn mt-btn-secondary mt-btn-sm"
                                                         onClick={() => {
                                                             onClose();
                                                             if (onSolveQuestion) onSolveQuestion(rq);
                                                         }}
                                                     >
-                                                        <PlayIcon size={12} />
+                                                        <PlayIcon size={11} />
                                                         <span>Practice in IDE</span>
                                                     </button>
                                                 </div>
@@ -1115,104 +1121,107 @@ function MockAssessmentModal({
                             </div>
                         )}
 
-                        {/* TAB 2: DETAILED QUESTION DIAGNOSTICS */}
+                        {/* Per-question review */}
                         {activeReviewTab === 'diagnostics' && (
-                            <div className="report-tab-pane">
-                                <div className="diagnostics-list">
-                                    {(diagnosticReport.questionDiagnostics || []).map((qd, qIdx) => (
-                                        <div key={qd.questionId || qIdx} className={`diag-item ${qd.graded === false ? 'self-review' : qd.isCorrect ? 'correct' : 'incorrect'}`}>
-                                            <div className="diag-item-head">
-                                                <div className="diag-title-row">
-                                                    <span className={`diag-status-badge ${qd.graded === false ? 'is-self-review' : qd.isCorrect ? 'is-correct' : 'is-wrong'}`}>
-                                                        {qd.graded === false ? '📝 Self-review' : qd.isCorrect ? '✓ Correct' : '✗ Incorrect'}
+                            <div className="mt-tab-panel" role="tabpanel">
+                                <div className="mt-review-list">
+                                    {(diagnosticReport.questionDiagnostics || []).map((qd, qIdx) => {
+                                        const reviewState = qd.graded === false ? 'review' : qd.isCorrect ? 'passed' : 'failed';
+                                        return (
+                                            <article key={qd.questionId || qIdx} className={`mt-card mt-review-item is-${reviewState}`}>
+                                                <div className="mt-review-head">
+                                                    <span className={`mt-status mt-status-${reviewState}`}>
+                                                        {reviewState === 'passed' && <CheckIcon size={12} color="currentColor" />}
+                                                        {reviewState === 'failed' && <XIcon size={12} color="currentColor" />}
+                                                        {qd.graded === false ? 'Self-review' : qd.isCorrect ? 'Correct' : 'Incorrect'}
                                                     </span>
-                                                    <h5 className="diag-q-title">Q{qIdx + 1}: {qd.title}</h5>
+                                                    <h5 className="mt-review-title">Q{qIdx + 1}: {qd.title}</h5>
                                                 </div>
-                                                <div className="diag-meta-tags">
-                                                    <span className="diag-meta-tag">{qd.category}</span>
-                                                    <span className="diag-meta-tag">{qd.topic}</span>
+
+                                                <div className="mt-tag-row">
+                                                    <span className="mt-tag">{qd.category}</span>
+                                                    <span className="mt-tag">{qd.topic}</span>
                                                     {qd.recollectionType && (
-                                                        <span className={`arena-badge recollection-badge recollection-${qd.recollectionType}`}>
-                                                            {qd.recollectionType === 'original' && '🎯 Full question as reported'}
-                                                            {qd.recollectionType === 'constraint' && '⚡ Modified Constraints'}
-                                                            {qd.recollectionType === 'randomised' && '🧠 Summarised from the post'}
+                                                        <span className={`mt-tag mt-recollection-${qd.recollectionType}`}>
+                                                            {qd.recollectionType === 'original' && 'Full question as reported'}
+                                                            {qd.recollectionType === 'constraint' && 'Modified constraints'}
+                                                            {qd.recollectionType === 'randomised' && 'Summarised from the post'}
                                                         </span>
                                                     )}
                                                     {(!qd.matchedProblems || qd.matchedProblems.length === 0 || qd.isNovel) ? (
-                                                        <span className="arena-badge exclusive-badge">
-                                                            <SparklesIcon size={11} /> No LeetCode equivalent
-                                                        </span>
+                                                        <span className="mt-tag mt-tag-quiet">No LeetCode equivalent</span>
                                                     ) : (
-                                                        <span className="arena-badge leetcode-badge">
-                                                            <LeetCodeIcon size={12} /> LeetCode: {qd.matchedProblems[0]?.problemName}
+                                                        <span className="mt-tag mt-tag-leetcode">
+                                                            <LeetCodeIcon size={12} />
+                                                            <span className="mt-tag-text">LeetCode: {qd.matchedProblems[0]?.problemName}</span>
                                                         </span>
                                                     )}
                                                     {qd.source && (
-                                                        <span className="arena-badge source-badge">
+                                                        <span className="mt-tag mt-tag-quiet">
                                                             Source: {qd.source}
                                                         </span>
                                                     )}
                                                 </div>
-                                            </div>
 
-                                            <div className="diag-answers-box">
-                                                <div className="diag-ans-row">
-                                                    <span className="ans-label">Your Submission:</span>
-                                                    <span className="ans-val user-val">{qd.userAnswer || 'Not answered'}</span>
-                                                </div>
-                                                {qd.correctOption && (
-                                                    <div className="diag-ans-row">
-                                                        <span className="ans-label">{qd.category === 'DSA' ? 'To pass:' : 'Correct Option:'}</span>
-                                                        <span className="ans-val correct-val">{qd.correctOption}</span>
+                                                <dl className="mt-answers">
+                                                    <div className="mt-answer-row">
+                                                        <dt>Your answer</dt>
+                                                        <dd className="mt-user-answer">{qd.userAnswer || 'Not answered'}</dd>
+                                                    </div>
+                                                    {qd.correctOption && (
+                                                        <div className="mt-answer-row">
+                                                            <dt>{qd.category === 'DSA' ? 'To pass' : 'Correct option'}</dt>
+                                                            <dd className="mt-correct-answer">{qd.correctOption}</dd>
+                                                        </div>
+                                                    )}
+                                                </dl>
+
+                                                {qd.answerGuide && (
+                                                    <div className="mt-explain">
+                                                        <span className="mt-explain-label">{qd.answerGuide.label}: does your answer cover these?</span>
+                                                        <ul className="mt-checklist-list">
+                                                            {qd.answerGuide.points.map(point => <li key={point}>{point}</li>)}
+                                                        </ul>
+                                                        <p className="mt-note">A general checklist, not the company's model answer.</p>
                                                     </div>
                                                 )}
-                                            </div>
 
-                                            {qd.answerGuide && (
-                                                <div className="diag-explanation">
-                                                    <span className="exp-label">{qd.answerGuide.label}: does your answer cover these?</span>
-                                                    <ul className="diag-guide-list">
-                                                        {qd.answerGuide.points.map(point => <li key={point}>{point}</li>)}
-                                                    </ul>
-                                                    <p className="exp-text">A general checklist, not the company's model answer.</p>
-                                                </div>
-                                            )}
-
-                                            {qd.explanation && (
-                                                <div className="diag-explanation">
-                                                    <span className="exp-label">Explanation:</span>
-                                                    <p className="exp-text">{qd.explanation}</p>
-                                                </div>
-                                            )}
-                                        </div>
-                                    ))}
+                                                {qd.explanation && (
+                                                    <div className="mt-explain">
+                                                        <span className="mt-explain-label">Explanation</span>
+                                                        <p className="mt-explain-text">{qd.explanation}</p>
+                                                    </div>
+                                                )}
+                                            </article>
+                                        );
+                                    })}
                                 </div>
                             </div>
                         )}
 
-                        {/* Report Footer Actions */}
-                        <div className="mock-report-footer">
+                        <div className="mt-report-footer">
                             <button
                                 type="button"
-                                className="report-retake-btn"
+                                className="mt-btn mt-btn-secondary mt-btn-lg"
                                 onClick={handleRetakeTest}
                             >
-                                <SparklesIcon size={14} />
-                                <span>Retake Test (Generate New Questions)</span>
+                                <UndoIcon size={14} />
+                                <span>Retake with new questions</span>
                             </button>
                             <button
                                 type="button"
-                                className="report-done-btn"
+                                className="mt-btn mt-btn-primary mt-btn-lg"
                                 onClick={onClose}
                             >
-                                <span>Save Report & Return to Sankalp</span>
+                                <span>Back to Sankalp</span>
                                 <ArrowRightIcon size={14} />
                             </button>
                         </div>
                     </div>
                 </div>
             )}
-        </div>
+        </div>,
+        document.body
     );
 }
 

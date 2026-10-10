@@ -3,7 +3,6 @@ import { CompanyLogo } from './CompanyLogos';
 import SourceList from './SourceList';
 import HiringTrends from './HiringTrends';
 import {
-    RoadmapIcon,
     ArrowLeftIcon,
     ZapIcon,
     LinkIcon,
@@ -12,9 +11,11 @@ import {
     AptitudeIcon,
     DocumentIcon,
     ChevronDownIcon,
-    ChevronUpIcon,
     DSAIcon,
-    InterviewIcon
+    InterviewIcon,
+    CheckIcon,
+    XIcon,
+    UndoIcon
 } from './Icons';
 import { API_BASE_URL } from '../config';
 import { COMPANIES, PRODUCT_COMPANIES, SERVICE_COMPANIES } from '../constants/companies';
@@ -136,62 +137,75 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
 
     const rounds = roadmapData?.rounds || roadmapData?.milestones || [];
 
+    const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
     return (
         <div className="roadmap-page">
-            {/* Header Navigation Bar */}
+            {/* Page header */}
             <div className="roadmap-topbar">
-                <button className="back-btn" onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                    <ArrowLeftIcon size={14} /> Back to Preparation
-                </button>
+                {onBack && (
+                    <button type="button" className="back-btn" onClick={onBack}>
+                        <ArrowLeftIcon size={14} /> Back to preparation
+                    </button>
+                )}
                 <div className="roadmap-title-box">
-                    <h1 style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <RoadmapIcon size={28} /> Company-Specific Preparation Roadmap
-                    </h1>
+                    <h1>Company preparation roadmap</h1>
                     <p>Each company's usual rounds, with hiring trends and questions from real interview experiences shared on Reddit.</p>
                 </div>
             </div>
 
-            {/* Target Company Selector */}
-            <div className="company-selection-card">
+            {/* Company selector */}
+            <section className="company-selection-card" aria-label="Choose a company">
                 <div className="company-type-tabs">
-                    <span className="filter-label">Filter:</span>
-                    <button 
-                        className={`type-tab ${companyTypeFilter === 'all' ? 'active' : ''}`}
-                        onClick={() => setCompanyTypeFilter('all')}
-                    >
-                        All ({ALL_COMPANIES.length})
-                    </button>
-                    <button 
-                        className={`type-tab ${companyTypeFilter === 'product' ? 'active' : ''}`}
-                        onClick={() => setCompanyTypeFilter('product')}
-                    >
-                        Product-Based ({PRODUCT_COMPANIES.length})
-                    </button>
-                    <button 
-                        className={`type-tab ${companyTypeFilter === 'service' ? 'active' : ''}`}
-                        onClick={() => setCompanyTypeFilter('service')}
-                    >
-                        Service-Based ({SERVICE_COMPANIES.length})
-                    </button>
+                    <span className="filter-label" id="roadmap-type-filter-label">Company type</span>
+                    <div className="roadmap-segmented" role="group" aria-labelledby="roadmap-type-filter-label">
+                        <button
+                            type="button"
+                            className={`type-tab ${companyTypeFilter === 'all' ? 'active' : ''}`}
+                            aria-pressed={companyTypeFilter === 'all'}
+                            onClick={() => setCompanyTypeFilter('all')}
+                        >
+                            All <span className="seg-count">{ALL_COMPANIES.length}</span>
+                        </button>
+                        <button
+                            type="button"
+                            className={`type-tab ${companyTypeFilter === 'product' ? 'active' : ''}`}
+                            aria-pressed={companyTypeFilter === 'product'}
+                            onClick={() => setCompanyTypeFilter('product')}
+                        >
+                            Product-based <span className="seg-count">{PRODUCT_COMPANIES.length}</span>
+                        </button>
+                        <button
+                            type="button"
+                            className={`type-tab ${companyTypeFilter === 'service' ? 'active' : ''}`}
+                            aria-pressed={companyTypeFilter === 'service'}
+                            onClick={() => setCompanyTypeFilter('service')}
+                        >
+                            Service-based <span className="seg-count">{SERVICE_COMPANIES.length}</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div className="company-chips-grid">
                     {filteredCompanyList.map(comp => (
                         <button
+                            type="button"
                             key={comp.name}
                             className={`company-chip ${selectedCompany === comp.name ? 'selected' : ''}`}
+                            aria-pressed={selectedCompany === comp.name}
                             onClick={() => selectCompany(comp.name)}
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                         >
                             <CompanyLogo name={comp.name} size={20} />
-                            <span className="chip-name">{comp.name}</span>
-                            <span className={`chip-badge ${comp.type}`}>
-                                {comp.type === 'product' ? 'Product' : 'Service'}
+                            <span className="chip-text">
+                                <span className="chip-name">{comp.name}</span>
+                                <span className={`chip-badge ${comp.type}`}>
+                                    {comp.type === 'product' ? 'Product' : 'Service'}
+                                </span>
                             </span>
                         </button>
                     ))}
                 </div>
-            </div>
+            </section>
 
             {loading && (
                 <div className="roadmap-loading">
@@ -201,128 +215,149 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
             )}
 
             {error && (
-                <div className="roadmap-error">
-                    <p>⚠️ {error}</p>
-                    <button onClick={reloadRoadmap}>Retry</button>
+                <div className="roadmap-error" role="alert">
+                    <p>{error}</p>
+                    <button type="button" onClick={reloadRoadmap}>Retry</button>
                 </div>
             )}
 
             {!loading && !error && roadmapData && (
                 <>
-                    {/* Company Intelligence & Blueprint Card */}
-                    <div className="company-blueprint-card">
-                        <div className="blueprint-header" style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-                            <CompanyLogo name={roadmapData.company.name} size={54} className="blueprint-company-logo" />
-                            <div>
-                                <span className={`company-tier-tag ${roadmapData.company.type}`}>
-                                    {roadmapData.company.type === 'product' ? 'Product company' : 'Service company'}
-                                </span>
-                                <h2 style={{ margin: '4px 0 0 0' }}>{roadmapData.company.name} Placement Blueprint</h2>
+                    {/* Company overview */}
+                    <section className="company-blueprint-card">
+                        <div className="blueprint-header">
+                            <div className="blueprint-identity">
+                                <CompanyLogo name={roadmapData.company.name} size={44} className="blueprint-company-logo" />
+                                <div className="blueprint-identity-text">
+                                    <span className={`company-tier-tag ${roadmapData.company.type}`}>
+                                        {roadmapData.company.type === 'product' ? 'Product company' : 'Service company'}
+                                    </span>
+                                    <h2>{roadmapData.company.name} placement roadmap</h2>
+                                </div>
                             </div>
 
-                            <div className="blueprint-meta-stats">
+                            <dl className="blueprint-meta-stats">
                                 <div className="meta-stat-pill">
-                                    <strong>{roadmapData.stats.totalQuestions}</strong> Questions
+                                    <dt>Questions</dt>
+                                    <dd>{roadmapData.stats.totalQuestions}</dd>
                                 </div>
                                 <div className="meta-stat-pill">
-                                    <strong>{roadmapData.stats.dsaCount}</strong> DSA
+                                    <dt>DSA</dt>
+                                    <dd>{roadmapData.stats.dsaCount}</dd>
                                 </div>
                                 <div className="meta-stat-pill">
-                                    <strong>{roadmapData.stats.aptitudeCount}</strong> Aptitude
+                                    <dt>Aptitude</dt>
+                                    <dd>{roadmapData.stats.aptitudeCount}</dd>
                                 </div>
                                 <div className="meta-stat-pill">
-                                    <strong>{roadmapData.stats.interviewCount}</strong> HR / CS
+                                    <dt>HR / CS</dt>
+                                    <dd>{roadmapData.stats.interviewCount}</dd>
                                 </div>
                                 {roadmapData.stats.dsaCount > 0 && (
                                     <div className="meta-stat-pill" title="DSA questions without a close LeetCode equivalent">
-                                        <strong>{roadmapData.stats.novelCount}</strong> without LeetCode equivalent
+                                        <dt>Without LeetCode equivalent</dt>
+                                        <dd>{roadmapData.stats.novelCount}</dd>
                                     </div>
                                 )}
-                            </div>
+                            </dl>
                         </div>
 
-                        {/* Visual Hiring Stages Pipeline */}
+                        {/* Round layout (practice template) */}
                         <div className="hiring-pipeline-section">
-                            <h3>Round Layout ({rounds.length} Rounds)</h3>
+                            <div className="roadmap-section-head">
+                                <h3>Round layout</h3>
+                                <span className="section-meta">{plural(rounds.length, 'round')}</span>
+                            </div>
                             <p className="pipeline-note">
                                 A general template for organising practice, not an official process: companies change
                                 their rounds by year, role and campus. Each question is placed by the round its post reported.
                             </p>
-                            <div className="pipeline-steps">
+                            <ol className="pipeline-steps">
                                 {roadmapData.company.hiringProcess?.map((step, idx) => (
-                                    <div key={idx} className="pipeline-step-card">
-                                        <div className="step-indicator">{step.step}</div>
+                                    <li key={idx} className="pipeline-step-card">
+                                        <span className="step-indicator">{step.step}</span>
                                         <h4>{step.name}</h4>
                                         <p>{step.desc}</p>
-                                    </div>
+                                    </li>
                                 ))}
-                            </div>
+                            </ol>
                         </div>
 
-                        {/* Key Focus Pillars & Difficulty Mix */}
+                        {/* Most reported topics and difficulty mix */}
                         <div className="blueprint-footer">
                             <div className="focus-pillars-box">
-                                <span className="box-title">Most Reported Topics:</span>
+                                <span className="box-title">Most reported topics</span>
                                 <div className="pill-tags">
                                     {roadmapData.company.topReportedTopics?.length ? (
                                         roadmapData.company.topReportedTopics.map(({ topic, count }) => (
-                                            <span key={topic} className="focus-tag">{topic} ({count})</span>
+                                            <span key={topic} className="focus-tag">
+                                                {topic} <span className="tag-count">{count}</span>
+                                            </span>
                                         ))
                                     ) : (
-                                        <span className="focus-tag">No real reports yet</span>
+                                        <span className="focus-tag empty">No real reports yet</span>
                                     )}
                                 </div>
                             </div>
 
                             <div className="difficulty-distribution-box">
-                                <span className="box-title">Difficulty Mix:</span>
+                                <span className="box-title">Difficulty mix</span>
                                 <div className="diff-bar-container">
-                                    <span className="diff-count easy">Easy: {roadmapData.stats.difficulty.easy}</span>
-                                    <span className="diff-count medium">Medium: {roadmapData.stats.difficulty.medium}</span>
-                                    <span className="diff-count hard">Hard: {roadmapData.stats.difficulty.hard}</span>
+                                    <span className="diff-count easy">Easy <strong>{roadmapData.stats.difficulty.easy}</strong></span>
+                                    <span className="diff-count medium">Medium <strong>{roadmapData.stats.difficulty.medium}</strong></span>
+                                    <span className="diff-count hard">Hard <strong>{roadmapData.stats.difficulty.hard}</strong></span>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </section>
 
                     {/* Hiring trends from real reports (last 24 months) */}
                     <HiringTrends key={roadmapData.company.name} company={roadmapData.company.name} onOpenIDE={onOpenIDE} />
 
-                    {/* Category Filter for Rounds */}
+                    {/* Rounds: category filter and expand / collapse */}
+                    <div className="roadmap-section-head rounds-head">
+                        <h3>Rounds</h3>
+                    </div>
                     <div className="milestone-controls-bar">
                         <div className="category-filter-group">
-                            <span className="filter-title">Filter Questions:</span>
-                            {['All', 'DSA', 'Aptitude', 'Interview'].map(cat => (
-                                <button
-                                    key={cat}
-                                    className={`cat-btn ${activeCategoryFilter === cat ? 'active' : ''}`}
-                                    onClick={() => setActiveCategoryFilter(cat)}
-                                >
-                                    {cat}
-                                </button>
-                            ))}
+                            <span className="filter-title" id="roadmap-cat-filter-label">Filter questions</span>
+                            <div className="roadmap-segmented" role="group" aria-labelledby="roadmap-cat-filter-label">
+                                {['All', 'DSA', 'Aptitude', 'Interview'].map(cat => (
+                                    <button
+                                        type="button"
+                                        key={cat}
+                                        className={`cat-btn ${activeCategoryFilter === cat ? 'active' : ''}`}
+                                        aria-pressed={activeCategoryFilter === cat}
+                                        onClick={() => setActiveCategoryFilter(cat)}
+                                    >
+                                        {cat}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
 
                         <div className="expand-controls">
                             <button
+                                type="button"
                                 onClick={() => setCollapsedRounds({})}
                             >
-                                Expand All
+                                Expand all
                             </button>
                             <button
+                                type="button"
                                 onClick={() => {
                                     const allCollapsed = {};
                                     rounds.forEach(r => { allCollapsed[r.roundNumber || r.level] = true; });
                                     setCollapsedRounds(allCollapsed);
                                 }}
                             >
-                                Collapse All
+                                Collapse all
                             </button>
                         </div>
                     </div>
 
-                    {/* Company Rounds Timeline */}
-                    <div className="milestones-timeline">
+                    {/* Rounds timeline */}
+                    <ol className="milestones-timeline">
                         {rounds.map((roundItem) => {
                             const rNum = roundItem.roundNumber || roundItem.level;
                             const isExpanded = !collapsedRounds[rNum];
@@ -332,352 +367,369 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                             });
 
                             return (
-                                <div key={roundItem.id} className={`milestone-container level-${rNum}`}>
-                                    {/* Round Header */}
-                                    <div
-                                        className="milestone-header-row"
-                                        onClick={() => toggleRound(rNum)}
-                                        onKeyDown={onActivateKey(() => toggleRound(rNum))}
-                                        role="button"
-                                        tabIndex={0}
-                                        aria-expanded={isExpanded}
-                                    >
-                                        <div className="milestone-badge-box">
-                                            <span className="level-number">Round {rNum}</span>
-                                        </div>
+                                <li key={roundItem.id} className={`milestone-container level-${rNum} ${isExpanded ? 'is-open' : ''}`}>
+                                    <div className="milestone-rail">
+                                        <span className="milestone-marker" title={`Round ${rNum}`}>{rNum}</span>
+                                    </div>
 
-                                        <div className="milestone-headings">
-                                            <h3>{roundItem.name || roundItem.title}</h3>
-                                            <p>{roundItem.description}</p>
-                                            <p className="milestone-placement-rule">{roundItem.placementRule}</p>
-                                            <div className="milestone-focus-strip">
-                                                {roundItem.reportedTopics?.map(({ topic, count }) => (
-                                                    <span key={topic} className="focus-pill" title={`Reported ${count} time${count === 1 ? '' : 's'} in this round`}>
-                                                        {topic} ({count})
-                                                    </span>
-                                                ))}
+                                    <div className="milestone-card">
+                                        {/* Round header */}
+                                        <div
+                                            className="milestone-header-row"
+                                            onClick={() => toggleRound(rNum)}
+                                            onKeyDown={onActivateKey(() => toggleRound(rNum))}
+                                            role="button"
+                                            tabIndex={0}
+                                            aria-expanded={isExpanded}
+                                        >
+                                            <div className="milestone-headings">
+                                                <h3>{roundItem.name || roundItem.title}</h3>
+                                                <p>{roundItem.description}</p>
+                                                <p className="milestone-placement-rule">{roundItem.placementRule}</p>
+                                                {roundItem.reportedTopics?.length > 0 && (
+                                                    <div className="milestone-focus-strip">
+                                                        {roundItem.reportedTopics.map(({ topic, count }) => (
+                                                            <span key={topic} className="focus-pill" title={`Reported ${count} time${count === 1 ? '' : 's'} in this round`}>
+                                                                {topic} <span className="tag-count">{count}</span>
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            <div className="milestone-actions-meta">
+                                                <span className="q-count-badge">
+                                                    {plural(filteredQuestions.length, 'question')}
+                                                </span>
+                                                <span className={`accordion-arrow ${isExpanded ? 'open' : ''}`} aria-hidden="true">
+                                                    <ChevronDownIcon size={16} />
+                                                </span>
                                             </div>
                                         </div>
 
-                                        <div className="milestone-actions-meta">
-                                            <span className="q-count-badge">
-                                                {filteredQuestions.length} Questions
-                                            </span>
-                                            <span className="accordion-arrow">
-                                                {isExpanded ? <ChevronUpIcon size={14} /> : <ChevronDownIcon size={14} />}
-                                            </span>
-                                        </div>
-                                    </div>
+                                        {/* Round questions */}
+                                        {isExpanded && (
+                                            <div className="milestone-body">
+                                                {(roundItem.questions || []).length === 0 ? (
+                                                    <p className="no-q-msg">No reported questions for this round yet.</p>
+                                                ) : filteredQuestions.length === 0 ? (
+                                                    <p className="no-q-msg">No reported questions in this round match the selected filter.</p>
+                                                ) : (
+                                                    <div className="roadmap-curriculum-track">
+                                                        {filteredQuestions.map((q, idx) => {
+                                                            const isDetailOpen = expandedQuestionDetails[q._id];
+                                                            const matched = hasLeetCodeMatch(q) ? q.matchedProblems[0] : null;
+                                                            const reported = isReportedQuestion(q);
+                                                            const interviewGuidance = hasInterviewGuidance(q);
+                                                            const userChoice = quizAnswers[q._id];
+                                                            const seqNumber = String(idx + 1).padStart(2, '0');
 
-                                    {/* Round Questions List */}
-                                    {isExpanded && (
-                                        <div className="milestone-body">
-                                            {(roundItem.questions || []).length === 0 ? (
-                                                <p className="no-q-msg">No reported questions for this round yet.</p>
-                                            ) : filteredQuestions.length === 0 ? (
-                                                <p className="no-q-msg">No reported questions in this round match the selected filter.</p>
-                                            ) : (
-                                                <div className="roadmap-curriculum-track">
-                                                    {filteredQuestions.map((q, idx) => {
-                                                        const isDetailOpen = expandedQuestionDetails[q._id];
-                                                        const matched = hasLeetCodeMatch(q) ? q.matchedProblems[0] : null;
-                                                        const reported = isReportedQuestion(q);
-                                                        const interviewGuidance = hasInterviewGuidance(q);
-                                                        const userChoice = quizAnswers[q._id];
-                                                        const seqNumber = `#${String(idx + 1).padStart(2, '0')}`;
-
-                                                        return (
-                                                            <div key={q._id} className={`roadmap-track-item ${isDetailOpen ? 'is-expanded' : ''}`}>
-                                                                {/* Problem Item Header Bar */}
-                                                                <div className="track-item-top">
-                                                                    <div className="track-badges-left">
-                                                                        <span className="track-seq-idx">{seqNumber}</span>
-                                                                        {renderCategoryBadge(q.category)}
-                                                                        {q.difficulty && (
-                                                                            <span className={`track-diff-pill ${getDifficultyClass(q.difficulty)}`}>
-                                                                                {q.difficulty}
-                                                                            </span>
-                                                                        )}
-                                                                        {q.topic && <span className="reported-chip topic">{q.topic}</span>}
-                                                                        {q.category === 'DSA' && !matched ? (
-                                                                            <span className="no-leetcode-tag" title="No close LeetCode equivalent was found for this question">
-                                                                                No LeetCode equivalent
-                                                                            </span>
-                                                                        ) : matched ? (
-                                                                            <a
-                                                                                href={matched.problemUrl || `https://leetcode.com/problems/${matched.problemName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`}
-                                                                                target="_blank"
-                                                                                rel="noopener noreferrer"
-                                                                                className="canonical-lc-link"
-                                                                                title="View canonical problem on LeetCode"
-                                                                            >
-                                                                                <LinkIcon size={13} /> {matched.problemName}
-                                                                                {matched.isPremium && <span className="premium-lock"> <LockIcon size={12} /></span>}
-                                                                            </a>
-                                                                        ) : null}
-                                                                    </div>
-
-                                                                    <div className="track-badges-right">
-                                                                        {q.round && <span className="round-tag">{q.round}</span>}
-                                                                        {q.year && <span className="round-tag">{q.year}</span>}
-                                                                    </div>
-                                                                </div>
-
-                                                                {/* Question Title & Problem Premise */}
-                                                                <div className="track-title-row">
-                                                                    <h4 className="track-problem-title">{q.title}</h4>
-                                                                </div>
-
-                                                                <p className="track-problem-snippet">
-                                                                    {snippet(q.problemStatement || q.question)}
-                                                                </p>
-
-                                                                {/* Direct Interactive Action Bar */}
-                                                                <div className="track-action-bar">
-                                                                    {q.category === 'DSA' && (
-                                                                        <>
-                                                                            <button 
-                                                                                type="button"
-                                                                                className="ide-btn"
-                                                                                onClick={() => onOpenIDE(q)}
-                                                                            >
-                                                                                <ZapIcon size={14} /> Solve in IDE
-                                                                            </button>
-                                                                            <button
-                                                                                type="button"
-                                                                                className={`details-btn ${isDetailOpen ? 'active' : ''}`}
-                                                                                onClick={() => toggleQuestionDetail(q._id)}
-                                                                            >
-                                                                                {isDetailOpen ? 'Hide Problem ▴' : 'View Problem Details ▾'}
-                                                                            </button>
-                                                                        </>
-                                                                    )}
-
-                                                                    {q.category === 'Aptitude' && (
-                                                                        <button
-                                                                            type="button"
-                                                                            className={`quiz-btn ${isDetailOpen ? 'active' : ''}`}
-                                                                            onClick={() => toggleQuestionDetail(q._id)}
-                                                                            aria-expanded={Boolean(isDetailOpen)}
-                                                                        >
-                                                                            {reported
-                                                                                ? (isDetailOpen ? 'Hide Question ▴' : <><AptitudeIcon size={14} /> View Reported Question ▾</>)
-                                                                                : (isDetailOpen ? 'Hide Quiz ▴' : <><AptitudeIcon size={14} /> Practice Quiz ▾</>)}
-                                                                        </button>
-                                                                    )}
-
-                                                                    {q.category === 'Interview' && (
-                                                                        <button 
-                                                                            type="button"
-                                                                            className={`star-btn ${isDetailOpen ? 'active' : ''}`}
-                                                                            onClick={() => toggleQuestionDetail(q._id)}
-                                                                        >
-                                                                            {interviewGuidance
-                                                                                ? (isDetailOpen ? 'Hide Strategy ▴' : <><DocumentIcon size={14} /> View STAR Strategy ▾</>)
-                                                                                : (isDetailOpen ? 'Hide Question ▴' : <><DocumentIcon size={14} /> View Full Question ▾</>)}
-                                                                        </button>
-                                                                    )}
-                                                                </div>
-
-                                                                {/* In-Place Full-Width Stage Workspace Drawer */}
-                                                                {isDetailOpen && (
-                                                                    <div className="track-stage-workspace">
-                                                                        {/* Full Problem Statement */}
-                                                                        <div className="workspace-statement">
-                                                                            <span className="workspace-section-label">
-                                                                                {getDetailLevelLabel(q) || 'Full Problem Statement'}
-                                                                            </span>
-                                                                            <p>{q.problemStatement || q.question}</p>
+                                                            return (
+                                                                <article key={q._id} className={`roadmap-track-item ${isDetailOpen ? 'is-expanded' : ''}`}>
+                                                                    {/* Tags */}
+                                                                    <div className="track-item-top">
+                                                                        <div className="track-badges-left">
+                                                                            <span className="track-seq-idx">{seqNumber}</span>
+                                                                            {renderCategoryBadge(q.category)}
+                                                                            {q.difficulty && (
+                                                                                <span className={`track-diff-pill ${getDifficultyClass(q.difficulty)}`}>
+                                                                                    {q.difficulty}
+                                                                                </span>
+                                                                            )}
+                                                                            {q.topic && <span className="reported-chip topic">{q.topic}</span>}
+                                                                            {q.category === 'DSA' && !matched ? (
+                                                                                <span className="no-leetcode-tag" title="No close LeetCode equivalent was found for this question">
+                                                                                    No LeetCode equivalent
+                                                                                </span>
+                                                                            ) : matched ? (
+                                                                                <a
+                                                                                    href={matched.problemUrl || `https://leetcode.com/problems/${matched.problemName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`}
+                                                                                    target="_blank"
+                                                                                    rel="noopener noreferrer"
+                                                                                    className="canonical-lc-link"
+                                                                                    title="View canonical problem on LeetCode"
+                                                                                >
+                                                                                    <LinkIcon size={12} /> {matched.problemName}
+                                                                                    {matched.isPremium && <span className="premium-lock"> <LockIcon size={12} /></span>}
+                                                                                </a>
+                                                                            ) : null}
                                                                         </div>
 
-                                                                        {reported && (
-                                                                            <p className="reported-note">
-                                                                                <strong>Reported question. </strong>
-                                                                                The candidate shared this question without answer options, so there is nothing to score —
-                                                                                solve it on paper and compare with the discussion in the post.
-                                                                            </p>
-                                                                        )}
+                                                                        <div className="track-badges-right">
+                                                                            {q.round && <span className="round-tag">{q.round}</span>}
+                                                                            {q.year && <span className="round-tag">{q.year}</span>}
+                                                                        </div>
+                                                                    </div>
 
-                                                                        {/* Aptitude Multiple Choice Interactive Section */}
-                                                                        {q.category === 'Aptitude' && isMcq(q) && (
-                                                                            <div className="aptitude-quiz-console">
-                                                                                <div className="quiz-console-header">
-                                                                                    <span className="quiz-header-label">
-                                                                                        <AptitudeIcon size={14} /> Multiple Choice Challenge
-                                                                                    </span>
-                                                                                    <span className="quiz-header-hint">
-                                                                                        Select an option to evaluate your answer immediately
-                                                                                    </span>
-                                                                                </div>
+                                                                    {/* Title and statement */}
+                                                                    <div className="track-title-row">
+                                                                        <h4 className="track-problem-title">{q.title}</h4>
+                                                                    </div>
 
-                                                                                <div className="quiz-options-grid">
-                                                                                    {(() => {
-                                                                                        const correctLetter = normalizeOptionLetter(q.correctOption);
-                                                                                        const userChoiceLetter = normalizeOptionLetter(userChoice);
-                                                                                        const isUserAnswerCorrect = isCorrectOption(userChoiceLetter, q.correctOption);
+                                                                    <p className="track-problem-snippet">
+                                                                        {snippet(q.problemStatement || q.question)}
+                                                                    </p>
 
-                                                                                        return (
-                                                                                            <>
-                                                                                                <div className="quiz-opts-wrapper">
-                                                                                                    {getOptions(q).map(({ letter: optLetter, text: cleanOptText }, i) => {
-                                                                                                        const isSelected = userChoiceLetter === optLetter;
-                                                                                                        const isOptCorrect = isCorrectOption(optLetter, q.correctOption);
-                                                                                                        let optClass = 'quiz-opt-btn';
-                                                                                                        if (userChoice) {
-                                                                                                            if (isOptCorrect) optClass += ' correct';
-                                                                                                            else if (isSelected) optClass += ' wrong';
-                                                                                                            else optClass += ' disabled';
-                                                                                                        }
-
-                                                                                                        return (
-                                                                                                            <button
-                                                                                                                key={i}
-                                                                                                                type="button"
-                                                                                                                className={optClass}
-                                                                                                                onClick={() => handleSelectOption(q, optLetter)}
-                                                                                                                disabled={Boolean(userChoice)}
-                                                                                                            >
-                                                                                                                <span className="opt-letter-badge">{optLetter}</span>
-                                                                                                                <span className="opt-text-val">{cleanOptText}</span>
-                                                                                                                {userChoice && isOptCorrect && (
-                                                                                                                    <span className="opt-status-check">✓ Correct</span>
-                                                                                                                )}
-                                                                                                                {userChoice && isSelected && !isOptCorrect && (
-                                                                                                                    <span className="opt-status-cross">✗ Your choice</span>
-                                                                                                                )}
-                                                                                                            </button>
-                                                                                                        );
-                                                                                                    })}
-                                                                                                </div>
-
-                                                                                                {userChoice && (
-                                                                                                    <div className={`quiz-feedback-banner ${isUserAnswerCorrect ? 'correct' : 'wrong'}`}>
-                                                                                                        <div className="feedback-result-row">
-                                                                                                            <span className="feedback-verdict">
-                                                                                                                {isUserAnswerCorrect ? '✓ Correct Answer!' : `✗ Incorrect Choice`}
-                                                                                                            </span>
-                                                                                                            {!isUserAnswerCorrect && (
-                                                                                                                <span className="feedback-correct-answer">
-                                                                                                                    Correct Answer: Option {correctLetter || q.correctOption}
-                                                                                                                </span>
-                                                                                                            )}
-                                                                                                            <button
-                                                                                                                type="button"
-                                                                                                                className="quiz-retry-btn"
-                                                                                                                onClick={() => handleSelectOption(q, null)}
-                                                                                                            >
-                                                                                                                ↺ Retry Question
-                                                                                                            </button>
-                                                                                                        </div>
-                                                                                                        {q.explanation && (
-                                                                                                            <div className="quiz-math-explanation">
-                                                                                                                <span className="solution-heading">Step-by-step Solution:</span>
-                                                                                                                <p>{q.explanation}</p>
-                                                                                                            </div>
-                                                                                                        )}
-                                                                                                    </div>
-                                                                                                )}
-                                                                                            </>
-                                                                                        );
-                                                                                    })()}
-                                                                                </div>
-                                                                            </div>
-                                                                        )}
-
-                                                                        {/* Interview STAR Answer Section */}
-                                                                        {q.category === 'Interview' && interviewGuidance && (
-                                                                            <div className="interview-star-console">
-                                                                                <div className="star-console-header">
-                                                                                    <span className="star-console-label">
-                                                                                        <SparklesIcon size={14} color="#fbbf24" /> Recommended STAR Framework Strategy
-                                                                                    </span>
-                                                                                    {q.topic && (
-                                                                                        <span className="interview-topic-tag">
-                                                                                            Focus: {q.topic}
-                                                                                        </span>
-                                                                                    )}
-                                                                                </div>
-                                                                                <div className="star-console-body">
-                                                                                    {q.answer ? (
-                                                                                        <div className="star-answer-content">{q.answer}</div>
-                                                                                    ) : (
-                                                                                        <div className="star-answer-tips">
-                                                                                            {q.answerTips}
-                                                                                        </div>
-                                                                                    )}
-                                                                                </div>
-                                                                            </div>
-                                                                        )}
-
-                                                                        {/* DSA Constraints & Test Cases */}
+                                                                    {/* Actions */}
+                                                                    <div className="track-action-bar">
                                                                         {q.category === 'DSA' && (
-                                                                            <div className="dsa-workspace-console">
-                                                                                {q.constraints && q.constraints.length > 0 && (
-                                                                                    <div className="dsa-constraints-box">
-                                                                                        <span className="workspace-section-label">Constraints:</span>
-                                                                                        <ul>
-                                                                                            {q.constraints.map((c, i) => (
-                                                                                                <li key={i}><code>{c}</code></li>
-                                                                                            ))}
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                )}
+                                                                            <>
+                                                                                <button
+                                                                                    type="button"
+                                                                                    className="ide-btn"
+                                                                                    onClick={() => onOpenIDE(q)}
+                                                                                >
+                                                                                    <ZapIcon size={14} /> Solve in IDE
+                                                                                </button>
+                                                                                <button
+                                                                                    type="button"
+                                                                                    className={`details-btn ${isDetailOpen ? 'active' : ''}`}
+                                                                                    onClick={() => toggleQuestionDetail(q._id)}
+                                                                                    aria-expanded={Boolean(isDetailOpen)}
+                                                                                >
+                                                                                    {isDetailOpen ? 'Hide problem' : 'View problem details'}
+                                                                                    <ChevronDownIcon size={14} className="btn-chevron" />
+                                                                                </button>
+                                                                            </>
+                                                                        )}
 
-                                                                                {!hasTestCases(q) && (
-                                                                                    <p className="real-data-note">
-                                                                                        No official test cases are available for this problem, so submissions can't be graded.
-                                                                                        You can still run your code with a custom input.
-                                                                                    </p>
-                                                                                )}
+                                                                        {q.category === 'Aptitude' && (
+                                                                            <button
+                                                                                type="button"
+                                                                                className={`quiz-btn ${isDetailOpen ? 'active' : ''}`}
+                                                                                onClick={() => toggleQuestionDetail(q._id)}
+                                                                                aria-expanded={Boolean(isDetailOpen)}
+                                                                            >
+                                                                                <AptitudeIcon size={14} />
+                                                                                {reported
+                                                                                    ? (isDetailOpen ? 'Hide question' : 'View reported question')
+                                                                                    : (isDetailOpen ? 'Hide quiz' : 'Practice quiz')}
+                                                                                <ChevronDownIcon size={14} className="btn-chevron" />
+                                                                            </button>
+                                                                        )}
 
-                                                                                {hasTestCases(q) && (
-                                                                                    <div className="dsa-sample-tc-box">
-                                                                                        <span className="workspace-section-label">Sample Test Case:</span>
-                                                                                        <div className="sample-tc-block">
-                                                                                            <div className="tc-row">
-                                                                                                <span className="tc-tag">Input:</span>
-                                                                                                <code>{q.testCases[0].input}</code>
-                                                                                            </div>
-                                                                                            <div className="tc-row">
-                                                                                                <span className="tc-tag">Output:</span>
-                                                                                                <code>{q.testCases[0].output}</code>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                )}
-
-                                                                                <div className="dsa-action-footer">
-                                                                                    <button 
-                                                                                        type="button"
-                                                                                        className="ide-btn launch-ide-lg"
-                                                                                        onClick={() => onOpenIDE(q)}
-                                                                                    >
-                                                                                        <ZapIcon size={14} /> Open in Sarathi Cloud IDE
-                                                                                    </button>
-                                                                                </div>
-                                                                            </div>
+                                                                        {q.category === 'Interview' && (
+                                                                            <button
+                                                                                type="button"
+                                                                                className={`star-btn ${isDetailOpen ? 'active' : ''}`}
+                                                                                onClick={() => toggleQuestionDetail(q._id)}
+                                                                                aria-expanded={Boolean(isDetailOpen)}
+                                                                            >
+                                                                                <DocumentIcon size={14} />
+                                                                                {interviewGuidance
+                                                                                    ? (isDetailOpen ? 'Hide strategy' : 'View STAR strategy')
+                                                                                    : (isDetailOpen ? 'Hide question' : 'View full question')}
+                                                                                <ChevronDownIcon size={14} className="btn-chevron" />
+                                                                            </button>
                                                                         )}
                                                                     </div>
-                                                                )}
 
-                                                                {/* Card Footer with Provenance & Discussions Link */}
-                                                                <div className="track-item-footer">
-                                                                    <span className="source-info">
-                                                                        Source: <strong>{q.source || 'Reddit'}</strong>
-                                                                    </span>
-                                                                    <SourceList question={q} className="track-source-link" withPlatformClass />
-                                                                </div>
-                                                            </div>
-                                                        );
-                                                    })}
-                                                </div>
-                                            )}
-                                        </div>
-                                    )}
-                                </div>
+                                                                    {/* Expanded detail */}
+                                                                    {isDetailOpen && (
+                                                                        <div className="track-stage-workspace">
+                                                                            {/* Full statement */}
+                                                                            <div className="workspace-statement">
+                                                                                <span className="workspace-section-label">
+                                                                                    {getDetailLevelLabel(q) || 'Full problem statement'}
+                                                                                </span>
+                                                                                <p>{q.problemStatement || q.question}</p>
+                                                                            </div>
+
+                                                                            {reported && (
+                                                                                <p className="reported-note">
+                                                                                    <strong>Reported question. </strong>
+                                                                                    The candidate shared this question without answer options, so there is nothing to score —
+                                                                                    solve it on paper and compare with the discussion in the post.
+                                                                                </p>
+                                                                            )}
+
+                                                                            {/* Aptitude multiple choice */}
+                                                                            {q.category === 'Aptitude' && isMcq(q) && (
+                                                                                <div className="aptitude-quiz-console">
+                                                                                    <div className="quiz-console-header">
+                                                                                        <span className="quiz-header-label">
+                                                                                            <AptitudeIcon size={14} /> Multiple choice
+                                                                                        </span>
+                                                                                        <span className="quiz-header-hint">
+                                                                                            Select an option to check your answer straight away
+                                                                                        </span>
+                                                                                    </div>
+
+                                                                                    <div className="quiz-options-grid">
+                                                                                        {(() => {
+                                                                                            const correctLetter = normalizeOptionLetter(q.correctOption);
+                                                                                            const userChoiceLetter = normalizeOptionLetter(userChoice);
+                                                                                            const isUserAnswerCorrect = isCorrectOption(userChoiceLetter, q.correctOption);
+
+                                                                                            return (
+                                                                                                <>
+                                                                                                    <div className="quiz-opts-wrapper">
+                                                                                                        {getOptions(q).map(({ letter: optLetter, text: cleanOptText }, i) => {
+                                                                                                            const isSelected = userChoiceLetter === optLetter;
+                                                                                                            const isOptCorrect = isCorrectOption(optLetter, q.correctOption);
+                                                                                                            let optClass = 'quiz-opt-btn';
+                                                                                                            if (userChoice) {
+                                                                                                                if (isOptCorrect) optClass += ' correct';
+                                                                                                                else if (isSelected) optClass += ' wrong';
+                                                                                                                else optClass += ' disabled';
+                                                                                                            }
+
+                                                                                                            return (
+                                                                                                                <button
+                                                                                                                    key={i}
+                                                                                                                    type="button"
+                                                                                                                    className={optClass}
+                                                                                                                    onClick={() => handleSelectOption(q, optLetter)}
+                                                                                                                    disabled={Boolean(userChoice)}
+                                                                                                                >
+                                                                                                                    <span className="opt-letter-badge">{optLetter}</span>
+                                                                                                                    <span className="opt-text-val">{cleanOptText}</span>
+                                                                                                                    {userChoice && isOptCorrect && (
+                                                                                                                        <span className="opt-status-check">
+                                                                                                                            <CheckIcon size={13} color="currentColor" /> Correct
+                                                                                                                        </span>
+                                                                                                                    )}
+                                                                                                                    {userChoice && isSelected && !isOptCorrect && (
+                                                                                                                        <span className="opt-status-cross">
+                                                                                                                            <XIcon size={13} color="currentColor" /> Your choice
+                                                                                                                        </span>
+                                                                                                                    )}
+                                                                                                                </button>
+                                                                                                            );
+                                                                                                        })}
+                                                                                                    </div>
+
+                                                                                                    {userChoice && (
+                                                                                                        <div className={`quiz-feedback-banner ${isUserAnswerCorrect ? 'correct' : 'wrong'}`}>
+                                                                                                            <div className="feedback-result-row">
+                                                                                                                <span className="feedback-verdict">
+                                                                                                                    {isUserAnswerCorrect
+                                                                                                                        ? <><CheckIcon size={15} color="currentColor" /> Correct answer</>
+                                                                                                                        : <><XIcon size={15} color="currentColor" /> Incorrect choice</>}
+                                                                                                                </span>
+                                                                                                                {!isUserAnswerCorrect && (
+                                                                                                                    <span className="feedback-correct-answer">
+                                                                                                                        Correct answer: option {correctLetter || q.correctOption}
+                                                                                                                    </span>
+                                                                                                                )}
+                                                                                                                <button
+                                                                                                                    type="button"
+                                                                                                                    className="quiz-retry-btn"
+                                                                                                                    onClick={() => handleSelectOption(q, null)}
+                                                                                                                >
+                                                                                                                    <UndoIcon size={13} /> Retry question
+                                                                                                                </button>
+                                                                                                            </div>
+                                                                                                            {q.explanation && (
+                                                                                                                <div className="quiz-math-explanation">
+                                                                                                                    <span className="solution-heading">Step-by-step solution</span>
+                                                                                                                    <p>{q.explanation}</p>
+                                                                                                                </div>
+                                                                                                            )}
+                                                                                                        </div>
+                                                                                                    )}
+                                                                                                </>
+                                                                                            );
+                                                                                        })()}
+                                                                                    </div>
+                                                                                </div>
+                                                                            )}
+
+                                                                            {/* Interview STAR guidance */}
+                                                                            {q.category === 'Interview' && interviewGuidance && (
+                                                                                <div className="interview-star-console">
+                                                                                    <div className="star-console-header">
+                                                                                        <span className="star-console-label">
+                                                                                            <SparklesIcon size={14} /> Suggested STAR strategy
+                                                                                        </span>
+                                                                                        {q.topic && (
+                                                                                            <span className="interview-topic-tag">
+                                                                                                Focus: {q.topic}
+                                                                                            </span>
+                                                                                        )}
+                                                                                    </div>
+                                                                                    <div className="star-console-body">
+                                                                                        {q.answer ? (
+                                                                                            <div className="star-answer-content">{q.answer}</div>
+                                                                                        ) : (
+                                                                                            <div className="star-answer-tips">
+                                                                                                {q.answerTips}
+                                                                                            </div>
+                                                                                        )}
+                                                                                    </div>
+                                                                                </div>
+                                                                            )}
+
+                                                                            {/* DSA constraints and test cases */}
+                                                                            {q.category === 'DSA' && (
+                                                                                <div className="dsa-workspace-console">
+                                                                                    {q.constraints && q.constraints.length > 0 && (
+                                                                                        <div className="dsa-constraints-box">
+                                                                                            <span className="workspace-section-label">Constraints</span>
+                                                                                            <ul>
+                                                                                                {q.constraints.map((c, i) => (
+                                                                                                    <li key={i}><code>{c}</code></li>
+                                                                                                ))}
+                                                                                            </ul>
+                                                                                        </div>
+                                                                                    )}
+
+                                                                                    {!hasTestCases(q) && (
+                                                                                        <p className="real-data-note">
+                                                                                            No official test cases are available for this problem, so submissions can't be graded.
+                                                                                            You can still run your code with a custom input.
+                                                                                        </p>
+                                                                                    )}
+
+                                                                                    {hasTestCases(q) && (
+                                                                                        <div className="dsa-sample-tc-box">
+                                                                                            <span className="workspace-section-label">Sample test case</span>
+                                                                                            <div className="sample-tc-block">
+                                                                                                <div className="tc-row">
+                                                                                                    <span className="tc-tag">Input</span>
+                                                                                                    <code>{q.testCases[0].input}</code>
+                                                                                                </div>
+                                                                                                <div className="tc-row">
+                                                                                                    <span className="tc-tag">Output</span>
+                                                                                                    <code>{q.testCases[0].output}</code>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    )}
+
+                                                                                    <div className="dsa-action-footer">
+                                                                                        <button
+                                                                                            type="button"
+                                                                                            className="ide-btn launch-ide-lg"
+                                                                                            onClick={() => onOpenIDE(q)}
+                                                                                        >
+                                                                                            <ZapIcon size={14} /> Open in Sarathi IDE
+                                                                                        </button>
+                                                                                    </div>
+                                                                                </div>
+                                                                            )}
+                                                                        </div>
+                                                                    )}
+
+                                                                    {/* Source */}
+                                                                    <div className="track-item-footer">
+                                                                        <span className="source-info">
+                                                                            Source: <strong>{q.source || 'Reddit'}</strong>
+                                                                        </span>
+                                                                        <SourceList question={q} className="track-source-link" withPlatformClass />
+                                                                    </div>
+                                                                </article>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        )}
+                                    </div>
+                                </li>
                             );
                         })}
-                    </div>
+                    </ol>
                 </>
             )}
         </div>

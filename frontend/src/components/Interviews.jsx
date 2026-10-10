@@ -5,11 +5,10 @@ import EmptyState from './EmptyState';
 import {
     ArrowLeftIcon,
     ArrowRightIcon,
-    InterviewIcon,
     ChevronDownIcon,
-    ChevronUpIcon,
     CalendarIcon,
-    SparklesIcon
+    SearchIcon,
+    SpinnerIcon
 } from './Icons';
 import { API_BASE_URL } from '../config';
 import { COMPANY_NAMES } from '../constants/companies';
@@ -17,6 +16,7 @@ import { INTERVIEW_TOPICS } from '../constants/topics';
 import { interleaveByCompany } from '../utils/interleave';
 import { getHiringTypeLabel } from '../utils/questions';
 import { useFetchJson } from '../hooks/useFetchJson';
+import './DSA.css'; // shared list-page header, toolbar and states
 import './Interviews.css';
 import './RealData.css';
 
@@ -107,14 +107,12 @@ function Interviews({ onBack }) {
         <section id="interviews-section" className="interviews-section">
             <div className="section-header-row">
                 {onBack && (
-                    <button className="back-btn" onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', alignSelf: 'flex-start' }}>
-                        <ArrowLeftIcon size={14} /> Back to Preparation
+                    <button type="button" className="list-back-btn" onClick={onBack}>
+                        <ArrowLeftIcon size={14} /> Back to home
                     </button>
                 )}
                 <div>
-                    <h2 style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                        <span style={{ color: 'var(--accent-purple)', display: 'inline-flex' }}><InterviewIcon size={26} /></span> HR & Technical Interview Prep
-                    </h2>
+                    <h2>Interview questions</h2>
                     <p className="section-intro">
                         HR, core CS and project questions that candidates reported in <strong>real interview experiences on Reddit</strong>.
                         Each one was reviewed and links back to the post it came from.
@@ -122,11 +120,30 @@ function Interviews({ onBack }) {
                 </div>
             </div>
 
-            {/* Filter Bar */}
-            <div className="filters-container">
+            {/* Toolbar: search, company, topic */}
+            <div className="filters-container interview-filters">
+                <div className="filter-group search-group">
+                    <label htmlFor="interview-search" className="list-sr-only">Search questions</label>
+                    <div className="list-search-field">
+                        <SearchIcon size={15} />
+                        <input
+                            id="interview-search"
+                            type="text"
+                            placeholder="Search by keyword, company or round"
+                            value={searchQuery}
+                            onChange={(e) => {
+                                setSearchQuery(e.target.value);
+                                setCurrentPage(1);
+                            }}
+                            className="search-input"
+                        />
+                    </div>
+                </div>
+
                 <div className="filter-group">
-                    <label>Filter by Company:</label>
+                    <label htmlFor="interview-company" className="list-sr-only">Company</label>
                     <select
+                        id="interview-company"
                         value={selectedCompany}
                         onChange={(e) => {
                             setSelectedCompany(e.target.value);
@@ -135,14 +152,15 @@ function Interviews({ onBack }) {
                         className="filter-select"
                     >
                         {COMPANIES_LIST.map(c => (
-                            <option key={c} value={c}>{c === 'All' ? '🏢 All Companies' : c}</option>
+                            <option key={c} value={c}>{c === 'All' ? 'All companies' : c}</option>
                         ))}
                     </select>
                 </div>
 
                 <div className="filter-group">
-                    <label>Filter by Focus Area:</label>
+                    <label htmlFor="interview-topic" className="list-sr-only">Topic</label>
                     <select
+                        id="interview-topic"
                         value={selectedTopic}
                         onChange={(e) => {
                             setSelectedTopic(e.target.value);
@@ -151,70 +169,58 @@ function Interviews({ onBack }) {
                         className="filter-select"
                     >
                         {TOPICS_LIST.map(t => (
-                            <option key={t} value={t}>{t === 'All' ? '🎯 All Focus Areas' : t}</option>
+                            <option key={t} value={t}>{t === 'All' ? 'All topics' : t}</option>
                         ))}
                     </select>
                 </div>
-
-                <div className="filter-group search-group">
-                    <label>Search Questions:</label>
-                    <input
-                        type="text"
-                        placeholder="Search by keyword, scenario, or competency..."
-                        value={searchQuery}
-                        onChange={(e) => {
-                            setSearchQuery(e.target.value);
-                            setCurrentPage(1);
-                        }}
-                        className="search-input"
-                    />
-                </div>
             </div>
 
-            {/* Toolbar: Count Badge & View Controls */}
+            {/* Count and view controls */}
             <div className="interview-toolbar">
                 <div className="meta-results-row">
                     <span>
                         Showing <strong>{filteredQuestions.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filteredQuestions.length)}</strong> of <strong>{filteredQuestions.length}</strong> questions
                     </span>
-                    <span className="recency-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <span className="recency-pill">
                         <CalendarIcon size={13} /> From reviewed Reddit reports
                     </span>
                 </div>
 
                 <div className="toolbar-actions">
-                    <div className="view-mode-toggle">
+                    {anyTipsOnPage && (
+                        <>
+                            <button type="button" className="bulk-toggle-btn" onClick={handleExpandAll}>
+                                Expand all
+                            </button>
+                            <button type="button" className="bulk-toggle-btn" onClick={handleCollapseAll}>
+                                Collapse all
+                            </button>
+                        </>
+                    )}
+
+                    <div className="view-mode-toggle" role="group" aria-label="View">
                         <button
                             type="button"
                             className={`toggle-mode-btn ${viewMode === 'stream' ? 'active' : ''}`}
+                            aria-pressed={viewMode === 'stream'}
                             onClick={() => setViewMode('stream')}
                         >
-                            📋 Curriculum Stream
+                            Detailed
                         </button>
                         <button
                             type="button"
                             className={`toggle-mode-btn ${viewMode === 'compact' ? 'active' : ''}`}
+                            aria-pressed={viewMode === 'compact'}
                             onClick={() => setViewMode('compact')}
                         >
-                            📊 Compact Sheet
+                            Compact
                         </button>
                     </div>
-
-                    {anyTipsOnPage && (
-                        <>
-                            <button type="button" className="bulk-toggle-btn" onClick={handleExpandAll}>
-                                Expand All
-                            </button>
-                            <button type="button" className="bulk-toggle-btn" onClick={handleCollapseAll}>
-                                Collapse All
-                            </button>
-                        </>
-                    )}
                 </div>
             </div>
 
             {/* Loading & Error States */}
-            {loading && <div className="loading-spinner">Loading interview experiences...</div>}
+            {loading && <div className="loading-spinner"><SpinnerIcon size={16} /> Loading interview experiences...</div>}
             {error && <div className="error-box">{error}</div>}
 
             {/* Empty State */}
@@ -229,7 +235,7 @@ function Interviews({ onBack }) {
                 <div className="no-results-box">No reported interview questions match your search.</div>
             )}
 
-            {/* MAIN CONTENT: STREAM VIEW (NOT FLASHCARDS) */}
+            {/* Detailed view: one card per question */}
             {!loading && !error && viewMode === 'stream' && (
                 <div className="interview-stream-container">
                     {paginatedQuestions.map((q, idx) => {
@@ -238,7 +244,7 @@ function Interviews({ onBack }) {
                         const indexStr = `#${globalIndex.toString().padStart(2, '0')}`;
 
                         return (
-                            <div key={q._id} className={`interview-stream-item ${isExpanded ? 'is-expanded' : ''}`}>
+                            <article key={q._id} className={`interview-stream-item ${isExpanded ? 'is-expanded' : ''}`}>
                                 <div className="stream-item-top">
                                     <div className="stream-badges-left">
                                         <span className="item-index-tag">{indexStr}</span>
@@ -256,68 +262,56 @@ function Interviews({ onBack }) {
                                 </div>
 
                                 <div className="stream-item-main">
-                                    <h3 className="interview-title">{q.title}</h3>
-                                    <div className="interview-scenario-box">
-                                        <p className="interview-scenario-text">
-                                            "{q.problemStatement}"
-                                        </p>
-                                    </div>
+                                    <h3 className="interview-stream-title">{q.title}</h3>
+                                    <p className="interview-scenario-text">
+                                        "{q.problemStatement}"
+                                    </p>
                                 </div>
 
-                                {/* Action Strip with STAR Model Toggle (only when answer tips exist) */}
-                                <div className="stream-item-action-strip">
-                                    {hasTips(q) && (
-                                        <button
-                                            type="button"
-                                            className={`star-strategy-btn ${isExpanded ? 'active' : ''}`}
-                                            onClick={() => toggleExpand(q._id)}
-                                            aria-expanded={isExpanded}
-                                        >
-                                            <span>💡 Recommended STAR Strategy & Key Points</span>
-                                            {isExpanded ? <ChevronUpIcon size={13} /> : <ChevronDownIcon size={13} />}
-                                        </button>
-                                    )}
+                                {/* Answer tips toggle (only when tips exist) */}
+                                {hasTips(q) && (
+                                    <button
+                                        type="button"
+                                        className={`star-strategy-btn ${isExpanded ? 'active' : ''}`}
+                                        onClick={() => toggleExpand(q._id)}
+                                        aria-expanded={isExpanded}
+                                    >
+                                        <span>{isExpanded ? 'Hide answer tips' : 'Show answer tips'}</span>
+                                        <ChevronDownIcon size={13} className="tips-chevron" />
+                                    </button>
+                                )}
 
-                                    <div className="source-info">
-                                        <span>Source: <strong>{q.source || 'Reddit'}</strong>{q.year ? ` (${q.year})` : ''}</span>
-                                    </div>
-                                </div>
-
-                                {/* Full-Width STAR Strategy Preparation Center */}
                                 {isExpanded && hasTips(q) && (
                                     <div className="star-workspace-drawer">
                                         <div className="star-workspace-header">
-                                            <h4>
-                                                <SparklesIcon size={15} color="#fbbf24" /> STAR Framework Response Blueprint
-                                            </h4>
+                                            <h4>Answer tips</h4>
                                             {q.topic && (
                                                 <span className="competency-tag">
-                                                    Evaluated Competency: {q.topic}
+                                                    Topic: {q.topic}
                                                 </span>
                                             )}
                                         </div>
-
-                                        <div className="star-advice-content">
-                                            <div className="star-point-box">
-                                                <p>{q.answerTips}</p>
-                                            </div>
+                                        <div className="star-point-box">
+                                            <p>{q.answerTips}</p>
                                         </div>
                                     </div>
                                 )}
 
-                                {/* Footer Provenance */}
+                                {/* Provenance */}
                                 <div className="stream-item-footer">
-                                    <span>Candidate-reported interview question</span>
+                                    <span>
+                                        Candidate-reported interview question · Source: <strong>{q.source || 'Reddit'}</strong>{q.year ? ` (${q.year})` : ''}
+                                    </span>
                                     <SourceList question={q} className="source-link" withPlatformClass />
                                 </div>
-                            </div>
+                            </article>
                         );
                     })}
                 </div>
             )}
 
-            {/* COMPACT TABLE / SHEET VIEW */}
-            {!loading && !error && viewMode === 'compact' && (
+            {/* Compact view: table-like rows */}
+            {!loading && !error && viewMode === 'compact' && paginatedQuestions.length > 0 && (
                 <div className="compact-table-wrapper">
                     {paginatedQuestions.map((q, idx) => {
                         const isExpanded = !!expandedIds[q._id];
@@ -351,26 +345,27 @@ function Interviews({ onBack }) {
                                                 toggleExpand(q._id);
                                             }}
                                         >
-                                            {isExpanded ? 'Hide' : hasTips(q) ? 'STAR Guide' : 'Details'}
+                                            {isExpanded ? 'Hide' : hasTips(q) ? 'Answer tips' : 'Details'}
+                                            <ChevronDownIcon size={12} className="tips-chevron" />
                                         </button>
                                     </span>
                                 </div>
 
                                 {isExpanded && (
-                                    <div style={{ padding: '0 20px 16px 20px', background: 'var(--bg-surface)' }}>
+                                    <div className="compact-expanded">
                                         <div className="star-workspace-drawer">
-                                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '10px' }}>
+                                            <div className="compact-expanded-chips">
                                                 <InterviewChips question={q} />
                                             </div>
-                                            <p style={{ margin: '0 0 10px 0', fontStyle: 'italic', color: 'var(--text-secondary)' }}>
+                                            <p className="compact-expanded-statement">
                                                 "{q.problemStatement}"
                                             </p>
                                             {hasTips(q) && (
                                                 <div className="star-point-box">
-                                                    <p><strong>💡 Recommended STAR Strategy:</strong> {q.answerTips}</p>
+                                                    <p><strong>Answer tips:</strong> {q.answerTips}</p>
                                                 </div>
                                             )}
-                                            <div style={{ marginTop: '10px', display: 'flex', justifyContent: 'flex-end' }}>
+                                            <div className="compact-expanded-source">
                                                 <SourceList question={q} className="source-link" withPlatformClass />
                                             </div>
                                         </div>
@@ -382,7 +377,7 @@ function Interviews({ onBack }) {
                 </div>
             )}
 
-            {/* Pagination Controls */}
+            {/* Pagination */}
             {!loading && !error && totalPages > 1 && (
                 <div className="pagination-bar">
                     <button

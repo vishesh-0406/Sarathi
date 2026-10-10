@@ -5,12 +5,10 @@ import EmptyState from './EmptyState';
 import ReportedQuestionCard from './ReportedQuestionCard';
 import { TopicShareBars } from './TopicTrends';
 import {
-    AptitudeIcon,
     ArrowLeftIcon,
     ArrowRightIcon,
     CalendarIcon,
     ShuffleIcon,
-    ChevronUpIcon,
     ChevronDownIcon,
     CheckIcon,
     SpinnerIcon,
@@ -27,7 +25,7 @@ import { useAuth } from '../context/AuthContext';
 import './RealData.css';
 
 const TOPICS = [
-    { key: 'All', label: 'All Aptitude', topics: null },
+    { key: 'All', label: 'All aptitude', topics: null },
     ...APTITUDE_TOPIC_GROUPS
 ];
 
@@ -165,7 +163,6 @@ function Aptitude({ onBack }) {
                 className="nav-btn prev-btn"
                 onClick={handlePrev}
                 disabled={currentIndex === 0}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
             >
                 <ArrowLeftIcon size={13} /> Previous
             </button>
@@ -174,18 +171,16 @@ function Aptitude({ onBack }) {
                 className="nav-btn random-btn"
                 onClick={handleRandom}
                 disabled={questions.length <= 1}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
             >
-                <ShuffleIcon size={14} /> Random Question
+                <ShuffleIcon size={14} /> Random question
             </button>
 
             <button
                 className="nav-btn next-btn"
                 onClick={handleNext}
                 disabled={currentIndex >= questions.length - 1}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
             >
-                Next Question <ArrowRightIcon size={13} />
+                Next question <ArrowRightIcon size={13} />
             </button>
         </div>
     );
@@ -194,14 +189,12 @@ function Aptitude({ onBack }) {
         <section id="aptitude-section" className="aptitude-section">
             <div className="section-header-row">
                 {onBack && (
-                    <button className="back-btn" onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <ArrowLeftIcon size={14} /> Back to Preparation
+                    <button type="button" className="list-back-btn" onClick={onBack}>
+                        <ArrowLeftIcon size={14} /> Back to home
                     </button>
                 )}
                 <div>
-                    <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <AptitudeIcon size={24} /> Aptitude Questions from Real Tests
-                    </h2>
+                    <h2>Aptitude questions from real tests</h2>
                     <p className="section-intro">
                         Aptitude questions that candidates reported in <strong>real interview experiences on Reddit</strong>, each linked to its post.
                         Most are reported without answer options, so they are shown as <strong>reported questions</strong> rather than scored quizzes.
@@ -209,46 +202,24 @@ function Aptitude({ onBack }) {
                 </div>
             </div>
 
-            {/* Score & Progress Tracker (multiple-choice questions only) */}
-            <div className="aptitude-score-bar">
-                {mcqCount > 0 && (
-                    <>
-                        <div className="score-stat">
-                            <span>🏆 Score:</span>
-                            <strong>{score}</strong>
-                        </div>
-                        <div className="score-stat">
-                            <span>📝 Multiple-choice answered:</span>
-                            <strong>{answeredCount} / {mcqCount}</strong>
-                        </div>
-                    </>
-                )}
-                <div className="score-stat">
-                    <span>📄 Reported questions (not scored):</span>
-                    <strong>{loading ? '—' : reportedCount}</strong>
+            {/* Toolbar: topic segments and company filter */}
+            <div className="aptitude-toolbar">
+                <div className="topic-tabs-row" role="group" aria-label="Aptitude topic">
+                    {TOPICS.map(t => (
+                        <button
+                            key={t.key}
+                            type="button"
+                            className={`topic-tab-btn ${selectedTopic === t.key ? 'active' : ''}`}
+                            aria-pressed={selectedTopic === t.key}
+                            onClick={() => handleTopicChange(t.key)}
+                        >
+                            {t.label}
+                        </button>
+                    ))}
                 </div>
-                <div className="recency-pill">
-                    <CalendarIcon size={13} /> From reviewed Reddit reports
-                </div>
-            </div>
 
-            {/* Topic Navigation Tabs */}
-            <div className="topic-tabs-row">
-                {TOPICS.map(t => (
-                    <button
-                        key={t.key}
-                        className={`topic-tab-btn ${selectedTopic === t.key ? 'active' : ''}`}
-                        onClick={() => handleTopicChange(t.key)}
-                    >
-                        {t.label}
-                    </button>
-                ))}
-            </div>
-
-            {/* Company Filter Dropdown */}
-            <div className="filters-container aptitude-filters">
                 <div className="filter-group">
-                    <label htmlFor="aptitude-company-filter">Filter by company:</label>
+                    <label htmlFor="aptitude-company-filter" className="list-sr-only">Filter by company</label>
                     <select
                         id="aptitude-company-filter"
                         value={selectedCompany}
@@ -256,7 +227,7 @@ function Aptitude({ onBack }) {
                         className="filter-select"
                     >
                         {COMPANIES_LIST.map(c => (
-                            <option key={c} value={c}>{c === 'All' ? '🏢 All Companies' : c}</option>
+                            <option key={c} value={c}>{c === 'All' ? 'All companies' : c}</option>
                         ))}
                     </select>
                 </div>
@@ -264,8 +235,31 @@ function Aptitude({ onBack }) {
 
             {selectedCompany !== 'All' && <AptitudeTopicsPanel key={selectedCompany} company={selectedCompany} />}
 
+            {/* Score (multiple-choice questions only) and reported-question count */}
+            <div className="aptitude-score-bar">
+                {mcqCount > 0 && (
+                    <>
+                        <div className="score-stat">
+                            <span>Score</span>
+                            <strong>{score}</strong>
+                        </div>
+                        <div className="score-stat">
+                            <span>Multiple-choice answered</span>
+                            <strong>{answeredCount} / {mcqCount}</strong>
+                        </div>
+                    </>
+                )}
+                <div className="score-stat">
+                    <span>Reported questions (not scored)</span>
+                    <strong>{loading ? '—' : reportedCount}</strong>
+                </div>
+                <div className="recency-pill">
+                    <CalendarIcon size={13} /> From reviewed Reddit reports
+                </div>
+            </div>
+
             {/* Loading & Error */}
-            {loading && <div className="loading-spinner">Loading aptitude questions...</div>}
+            {loading && <div className="loading-spinner"><SpinnerIcon size={16} /> Loading aptitude questions...</div>}
             {error && <div className="error-box">{error}</div>}
 
             {!loading && !error && allQuestions.length === 0 && (
@@ -297,7 +291,7 @@ function Aptitude({ onBack }) {
                 <div className="aptitude-card">
                     <div className="aptitude-card-header">
                         <div className="header-badges">
-                            <span className="company-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                            <span className="company-tag">
                                 <CompanyLogo name={currentQ.company} size={16} /> {currentQ.company}
                             </span>
                             {currentQ.topic && <span className="topic-tag">{currentQ.topic}</span>}
@@ -316,7 +310,7 @@ function Aptitude({ onBack }) {
                     </div>
 
                     {getDetailLevelLabel(currentQ) && (
-                        <p className="reported-count" style={{ margin: '0 0 12px' }}>{getDetailLevelLabel(currentQ)}</p>
+                        <p className="aptitude-detail-level">{getDetailLevelLabel(currentQ)}</p>
                     )}
 
                     {/* Multiple Choice Options Grid */}
@@ -373,13 +367,13 @@ function Aptitude({ onBack }) {
                                 onClick={() => setShowExplanation(prev => !prev)}
                                 aria-expanded={showExplanation}
                             >
-                                <span>{showExplanation ? 'Hide Solution' : 'View Solution'}</span>
-                                <span>{showExplanation ? <ChevronUpIcon size={14} /> : <ChevronDownIcon size={14} />}</span>
+                                <span>{showExplanation ? 'Hide solution' : 'View solution'}</span>
+                                <span className={`explanation-chevron ${showExplanation ? 'open' : ''}`} aria-hidden="true"><ChevronDownIcon size={14} /></span>
                             </button>
 
                             {showExplanation && (
                                 <div className="explanation-box">
-                                    <h4>Solution:</h4>
+                                    <h4>Solution</h4>
                                     <pre className="explanation-text">{currentQ.explanation}</pre>
                                 </div>
                             )}
@@ -395,7 +389,6 @@ function Aptitude({ onBack }) {
                             question={currentQ}
                             className="source-link"
                             withPlatformClass
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                         />
                     </div>
                 </div>

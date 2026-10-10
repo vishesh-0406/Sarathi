@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import CompanyLogo from './CompanyLogos';
-import { UserIcon, MailIcon, LockIcon, SpinnerIcon, CheckIcon } from './Icons';
+import { UserIcon, MailIcon, LockIcon, SpinnerIcon, CheckIcon, XIcon, ArrowRightIcon } from './Icons';
 import { COMPANY_NAMES_PRODUCT_FIRST } from '../constants/companies';
 import './AuthModal.css';
 
@@ -229,24 +229,25 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                 className={`auth-tab-btn ${mode === 'login' ? 'active' : ''}`}
                                 onClick={() => { setMode('login'); setError(null); }}
                             >
-                                Sign In
+                                Sign in
                             </button>
                             <button
                                 type="button"
                                 className={`auth-tab-btn ${mode === 'register' ? 'active' : ''}`}
                                 onClick={() => { setMode('register'); setError(null); }}
                             >
-                                Create Account
+                                Create account
                             </button>
                         </div>
                     ) : mode === 'forgot' || mode === 'reset' ? (
                         <div className="auth-verify-head-badge reset-badge">
-                            <span>🔑 Password Recovery</span>
+                            <LockIcon size={14} />
+                            <span>Password recovery</span>
                         </div>
                     ) : (
                         <div className="auth-verify-head-badge">
-                            <MailIcon size={16} />
-                            <span>Email Verification Required</span>
+                            <MailIcon size={14} />
+                            <span>Email verification required</span>
                         </div>
                     )}
 
@@ -256,7 +257,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                         title="Close modal"
                         aria-label="Close modal"
                     >
-                        ✕
+                        <XIcon size={16} color="currentColor" />
                     </button>
                 </div>
 
@@ -264,20 +265,20 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                     <div className="auth-welcome-meta">
                         <h3 className="auth-title" id="auth-modal-title">
                             {mode === 'verify' 
-                                ? 'Verify Your Email Address' 
+                                ? 'Verify your email address' 
                                 : mode === 'forgot'
-                                ? 'Reset Your Password'
+                                ? 'Reset your password'
                                 : mode === 'reset'
-                                ? 'Set New Password'
+                                ? 'Set a new password'
                                 : mode === 'login' 
-                                ? 'Welcome Back to Sarathi' 
-                                : 'Begin Your Placement Preparation'}
+                                ? 'Welcome back to Sarathi' 
+                                : 'Begin your placement preparation'}
                         </h3>
                         <p className="auth-subtitle">
                             {mode === 'verify'
                                 ? `Check your email inbox to find the 6-digit verification code sent to ${email}.`
                                 : mode === 'forgot'
-                                ? 'Enter your registered email address and we will dispatch a 6-digit verification code.'
+                                ? 'Enter your registered email address and we will send you a 6-digit verification code.'
                                 : mode === 'reset'
                                 ? `Enter the 6-digit code sent to ${email} along with your new password.`
                                 : mode === 'login' 
@@ -288,7 +289,13 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
 
                     {error && (
                         <div className="auth-error-banner" role="alert">
-                            <span className="auth-error-icon">⚠️</span>
+                            <span className="auth-error-icon" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="12" y1="8" x2="12" y2="12" />
+                                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                                </svg>
+                            </span>
                             <div className="auth-error-content">
                                 <span className="auth-error-text">{error}</span>
                                 {mode === 'register' && (error.toLowerCase().includes('already registered') || error.toLowerCase().includes('already exists')) && (
@@ -302,7 +309,8 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                                 setInfoMessage(`Please enter your password to sign in to ${email}`);
                                             }}
                                         >
-                                            Switch to Sign In →
+                                            Switch to sign in
+                                            <ArrowRightIcon size={14} />
                                         </button>
                                         <button
                                             type="button"
@@ -330,11 +338,11 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
 
                     {mode === 'verify' && (
                         <div className="auth-inbox-prompt-card">
-                            <span className="inbox-prompt-icon">📬</span>
+                            <span className="inbox-prompt-icon" aria-hidden="true"><MailIcon size={16} /></span>
                             <div className="inbox-prompt-text">
-                                <span className="inbox-prompt-title">Verification Code Dispatched</span>
+                                <span className="inbox-prompt-title">Verification code sent</span>
                                 <span className="inbox-prompt-desc">
-                                    We sent an email with your 6-digit OTP code to <strong>{email}</strong>. Please check your inbox and promotions/spam folder.
+                                    We sent an email with your 6-digit OTP code to <strong>{email}</strong>. Please check your inbox and your promotions or spam folder.
                                 </span>
                             </div>
                         </div>
@@ -342,9 +350,9 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
 
                     {mode === 'reset' && (
                         <div className="auth-inbox-prompt-card">
-                            <span className="inbox-prompt-icon">📬</span>
+                            <span className="inbox-prompt-icon" aria-hidden="true"><MailIcon size={16} /></span>
                             <div className="inbox-prompt-text">
-                                <span className="inbox-prompt-title">Check Your Inbox</span>
+                                <span className="inbox-prompt-title">Check your inbox</span>
                                 <span className="inbox-prompt-desc">
                                     If an account exists for <strong>{email}</strong>, we have emailed it a 6-digit password reset code.
                                 </span>
@@ -356,7 +364,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                         {/* MODE 1: OTP REGISTRATION VERIFICATION */}
                         {mode === 'verify' && (
                             <div className="auth-field-group">
-                                <label className="auth-label" htmlFor="auth-verify-otp">6-Digit Verification Code</label>
+                                <label className="auth-label" htmlFor="auth-verify-otp">6-digit verification code</label>
                                 <div className="auth-input-wrapper">
                                     <span className="auth-input-icon"><LockIcon size={14} /></span>
                                     <input
@@ -374,7 +382,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                     />
                                 </div>
                                 <span className="auth-field-hint">
-                                    Only authenticated inboxes are permitted to access Sarathi Placement Intelligence.
+                                    Only verified email addresses can use Sarathi.
                                 </span>
                             </div>
                         )}
@@ -382,7 +390,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                         {/* MODE 2: FORGOT PASSWORD REQUEST (EMAIL INPUT) */}
                         {mode === 'forgot' && (
                             <div className="auth-field-group">
-                                <label className="auth-label" htmlFor="auth-forgot-email">Registered Email Address</label>
+                                <label className="auth-label" htmlFor="auth-forgot-email">Registered email address</label>
                                 <div className="auth-input-wrapper">
                                     <span className="auth-input-icon"><MailIcon size={14} /></span>
                                     <input
@@ -398,7 +406,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                     />
                                 </div>
                                 <span className="auth-field-hint">
-                                    We will dispatch a secure 6-digit code to this inbox to verify account ownership.
+                                    We will send a 6-digit code to this address to confirm the account is yours.
                                 </span>
                             </div>
                         )}
@@ -407,7 +415,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                         {mode === 'reset' && (
                             <>
                                 <div className="auth-field-group">
-                                    <label className="auth-label" htmlFor="auth-reset-otp">6-Digit Password Reset Code</label>
+                                    <label className="auth-label" htmlFor="auth-reset-otp">6-digit password reset code</label>
                                     <div className="auth-input-wrapper">
                                         <span className="auth-input-icon"><LockIcon size={14} /></span>
                                         <input
@@ -427,7 +435,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                 </div>
 
                                 <div className="auth-field-group">
-                                    <label className="auth-label" htmlFor="auth-new-password">New Password</label>
+                                    <label className="auth-label" htmlFor="auth-new-password">New password</label>
                                     <div className="auth-input-wrapper">
                                         <span className="auth-input-icon"><LockIcon size={14} /></span>
                                         <input
@@ -445,7 +453,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                 </div>
 
                                 <div className="auth-field-group">
-                                    <label className="auth-label" htmlFor="auth-confirm-password">Confirm New Password</label>
+                                    <label className="auth-label" htmlFor="auth-confirm-password">Confirm new password</label>
                                     <div className="auth-input-wrapper">
                                         <span className="auth-input-icon"><LockIcon size={14} /></span>
                                         <input
@@ -466,7 +474,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                         {/* MODE 4: REGISTER FULL NAME */}
                         {mode === 'register' && (
                             <div className="auth-field-group">
-                                <label className="auth-label" htmlFor="auth-name">Full Name</label>
+                                <label className="auth-label" htmlFor="auth-name">Full name</label>
                                 <div className="auth-input-wrapper">
                                     <span className="auth-input-icon"><UserIcon size={14} /></span>
                                     <input
@@ -488,7 +496,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                         {(mode === 'login' || mode === 'register') && (
                             <>
                                 <div className="auth-field-group">
-                                    <label className="auth-label" htmlFor="auth-email">Email Address</label>
+                                    <label className="auth-label" htmlFor="auth-email">Email address</label>
                                     <div className="auth-input-wrapper">
                                         <span className="auth-input-icon"><MailIcon size={14} /></span>
                                         <input
@@ -504,7 +512,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                         />
                                     </div>
                                     <span className="auth-field-hint">
-                                        Must be an active email domain with verified mail exchange servers.
+                                        Must be a real email domain that can receive mail.
                                     </span>
                                 </div>
 
@@ -545,7 +553,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
 
                         {mode === 'register' && (
                             <div className="auth-field-group">
-                                <label className="auth-label" htmlFor="auth-target-company">Target Dream Company</label>
+                                <label className="auth-label" htmlFor="auth-target-company">Target company</label>
                                 <div className="auth-select-wrapper">
                                     <select
                                         id="auth-target-company"
@@ -577,27 +585,27 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                     <SpinnerIcon size={14} /> 
                                     <span>
                                         {mode === 'verify' 
-                                            ? 'Verifying Code...' 
+                                            ? 'Verifying code…' 
                                             : mode === 'forgot'
-                                            ? 'Sending Reset Code...'
+                                            ? 'Sending reset code…'
                                             : mode === 'reset'
-                                            ? 'Resetting Password...'
+                                            ? 'Resetting password…'
                                             : mode === 'login' 
-                                            ? 'Authenticating...' 
-                                            : 'Validating Email & Creating Profile...'}
+                                            ? 'Signing in…' 
+                                            : 'Checking email and creating account…'}
                                     </span>
                                 </span>
                             ) : (
                                 <span>
                                     {mode === 'verify' 
-                                        ? 'Verify Email & Launch Sarathi' 
+                                        ? 'Verify email and continue' 
                                         : mode === 'forgot'
-                                        ? 'Send 6-Digit Reset Code'
+                                        ? 'Send 6-digit reset code'
                                         : mode === 'reset'
-                                        ? 'Reset Password & Sign In'
+                                        ? 'Reset password and sign in'
                                         : mode === 'login' 
-                                        ? 'Sign In' 
-                                        : 'Create Account & Send Verification'}
+                                        ? 'Sign in' 
+                                        : 'Create account and send code'}
                                 </span>
                             )}
                         </button>
@@ -613,15 +621,15 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                     disabled={resendCooldown > 0 || loading}
                                     onClick={handleResendOtp}
                                 >
-                                    {resendCooldown > 0 ? `Resend Code in ${resendCooldown}s` : 'Resend Verification Code'}
+                                    {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend verification code'}
                                 </button>
-                                <span className="footer-dot">•</span>
+                                <span className="footer-dot" aria-hidden="true">·</span>
                                 <button
                                     type="button"
                                     className="auth-switch-link"
                                     onClick={() => { setMode('login'); setError(null); }}
                                 >
-                                    Back to Sign In
+                                    Back to sign in
                                 </button>
                             </div>
                         ) : mode === 'reset' ? (
@@ -632,15 +640,15 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                     disabled={resendCooldown > 0 || loading}
                                     onClick={handleResendOtp}
                                 >
-                                    {resendCooldown > 0 ? `Resend Code in ${resendCooldown}s` : 'Resend Reset Code'}
+                                    {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend reset code'}
                                 </button>
-                                <span className="footer-dot">•</span>
+                                <span className="footer-dot" aria-hidden="true">·</span>
                                 <button
                                     type="button"
                                     className="auth-switch-link"
                                     onClick={() => { setMode('login'); setError(null); }}
                                 >
-                                    Back to Sign In
+                                    Back to sign in
                                 </button>
                             </div>
                         ) : mode === 'forgot' ? (
@@ -651,7 +659,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                                     className="auth-switch-link"
                                     onClick={() => { setMode('login'); setError(null); }}
                                 >
-                                    Back to Sign In
+                                    Back to sign in
                                 </button>
                             </span>
                         ) : mode === 'login' ? (

@@ -3,11 +3,11 @@ import { CompanyLogo } from './CompanyLogos';
 import SourceList from './SourceList';
 import EmptyState from './EmptyState';
 import {
-    DSAIcon,
     ArrowLeftIcon,
     ArrowRightIcon,
     CalendarIcon,
-    ZapIcon,
+    SearchIcon,
+    SpinnerIcon,
     LockIcon,
     LeetCodeIcon,
     ExternalLinkIcon
@@ -82,14 +82,12 @@ function DSA({ onBack, onOpenIDE }) {
         <section id="dsa-section" className="dsa-section">
             <div className="section-header-row">
                 {onBack && (
-                    <button className="back-btn" onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <ArrowLeftIcon size={14} /> Back to Preparation
+                    <button type="button" className="list-back-btn" onClick={onBack}>
+                        <ArrowLeftIcon size={14} /> Back to home
                     </button>
                 )}
                 <div>
-                    <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <DSAIcon size={24} /> Data Structures & Algorithms Practice
-                    </h2>
+                    <h2>DSA questions</h2>
                     <p className="section-intro">
                         Coding questions that candidates reported in <strong>real interview experiences on Reddit</strong>,
                         reviewed and linked to the original post. Where a close <strong>LeetCode</strong> problem exists, it is linked too.
@@ -97,30 +95,31 @@ function DSA({ onBack, onOpenIDE }) {
                 </div>
             </div>
 
-            {/* Filter Panel Card */}
+            {/* Toolbar: search, company, difficulty, then topics */}
             <div className="dsa-filter-panel">
-                {/* Topic Pills */}
-                <div className="topic-pills-bar">
-                    {TOPIC_PILLS.map(topic => (
-                        <button
-                            key={topic}
-                            className={`topic-pill-btn ${selectedTopic === topic ? 'active' : ''}`}
-                            onClick={() => {
-                                setSelectedTopic(topic);
-                                setPage(1);
-                            }}
-                        >
-                            {topic}
-                            {topic !== 'All' && topicCounts[topic] ? ` (${topicCounts[topic]})` : ''}
-                        </button>
-                    ))}
-                </div>
-
-                {/* Filter Row */}
                 <div className="filters-container dsa-filters">
+                    <div className="filter-group search-group">
+                        <label htmlFor="dsa-search" className="list-sr-only">Search problems</label>
+                        <div className="list-search-field">
+                            <SearchIcon size={15} />
+                            <input
+                                id="dsa-search"
+                                type="text"
+                                placeholder="Search by title, keyword or company"
+                                value={searchQuery}
+                                onChange={(e) => {
+                                    setSearchQuery(e.target.value);
+                                    setPage(1);
+                                }}
+                                className="search-input"
+                            />
+                        </div>
+                    </div>
+
                     <div className="filter-group">
-                        <label>Company:</label>
+                        <label htmlFor="dsa-company" className="list-sr-only">Company</label>
                         <select
+                            id="dsa-company"
                             value={selectedCompany}
                             onChange={(e) => {
                                 setSelectedCompany(e.target.value);
@@ -129,14 +128,15 @@ function DSA({ onBack, onOpenIDE }) {
                             className="filter-select"
                         >
                             {COMPANIES_LIST.map(c => (
-                                <option key={c} value={c}>{c === 'All' ? '🏢 All Companies' : c}</option>
+                                <option key={c} value={c}>{c === 'All' ? 'All companies' : c}</option>
                             ))}
                         </select>
                     </div>
 
                     <div className="filter-group">
-                        <label>Difficulty:</label>
+                        <label htmlFor="dsa-difficulty" className="list-sr-only">Difficulty</label>
                         <select
+                            id="dsa-difficulty"
                             value={selectedDifficulty}
                             onChange={(e) => {
                                 setSelectedDifficulty(e.target.value);
@@ -144,37 +144,41 @@ function DSA({ onBack, onOpenIDE }) {
                             }}
                             className="filter-select"
                         >
-                            <option value="All">⚡ All Difficulties</option>
-                            <option value="Easy">🟢 Easy</option>
-                            <option value="Medium">🟡 Medium</option>
-                            <option value="Hard">🔴 Hard</option>
+                            <option value="All">All difficulties</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
                         </select>
                     </div>
+                </div>
 
-                    <div className="filter-group search-group">
-                        <label>Search Problem:</label>
-                        <input
-                            type="text"
-                            placeholder="Search by topic, algorithm, keyword..."
-                            value={searchQuery}
-                            onChange={(e) => {
-                                setSearchQuery(e.target.value);
+                <div className="topic-pills-bar" role="group" aria-label="Topic">
+                    {TOPIC_PILLS.map(topic => (
+                        <button
+                            key={topic}
+                            type="button"
+                            className={`topic-pill-btn ${selectedTopic === topic ? 'active' : ''}`}
+                            aria-pressed={selectedTopic === topic}
+                            onClick={() => {
+                                setSelectedTopic(topic);
                                 setPage(1);
                             }}
-                            className="search-input"
-                        />
-                    </div>
+                        >
+                            {topic}
+                            {topic !== 'All' && topicCounts[topic] ? <span className="topic-pill-count">{topicCounts[topic]}</span> : null}
+                        </button>
+                    ))}
                 </div>
             </div>
 
-            {/* Meta Row */}
+            {/* Result count */}
             <div className="meta-results-row">
                 <span>Showing <strong>{filteredQuestions.length}</strong> matching DSA questions</span>
                 <span className="recency-pill"><CalendarIcon size={13} /> From reviewed Reddit reports</span>
             </div>
 
             {/* Loading & Error */}
-            {loading && <div className="loading-spinner">Loading DSA problems...</div>}
+            {loading && <div className="loading-spinner"><SpinnerIcon size={16} /> Loading DSA problems...</div>}
             {error && <div className="error-box">{error}</div>}
 
             {!loading && !error && questions.length === 0 && (
@@ -185,22 +189,22 @@ function DSA({ onBack, onOpenIDE }) {
                 <div className="no-results-box">No reported DSA questions match the selected filters.</div>
             )}
 
-            {/* Question Cards Grid */}
+            {/* Question cards */}
             <div className="dsa-cards-grid">
                 {paginatedQuestions.map((q) => {
                     const matched = hasLeetCodeMatch(q) ? q.matchedProblems[0] : null;
                     return (
-                        <div key={q._id} className="dsa-card">
+                        <article key={q._id} className="dsa-card">
                             <div className="card-top-row">
-                                <span className="company-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                <span className="company-tag">
                                     <CompanyLogo name={q.company} size={16} /> {q.company}
+                                </span>
+                                <span className={`difficulty-badge ${q.difficulty?.toLowerCase()}`}>
+                                    {q.difficulty}
                                 </span>
                                 {q.round && <span className="round-tag">{q.round}</span>}
                                 {q.topic && <span className="round-tag">{q.topic}</span>}
                                 {q.year && <span className="round-tag">{q.year}</span>}
-                                <span className={`difficulty-badge ${q.difficulty?.toLowerCase()}`}>
-                                    {q.difficulty}
-                                </span>
                                 {matched?.isPremium && (
                                     <span className="premium-top-badge" title="This problem requires a LeetCode Premium subscription">
                                         <LockIcon size={12} /> Premium
@@ -221,7 +225,7 @@ function DSA({ onBack, onOpenIDE }) {
 
                             {q.constraints && q.constraints.length > 0 && (
                                 <div className="dsa-constraints">
-                                    <strong>Constraints:</strong>
+                                    <strong>Constraints</strong>
                                     <ul>
                                         {q.constraints.slice(0, 3).map((c, i) => (
                                             <li key={i}>{c}</li>
@@ -230,15 +234,15 @@ function DSA({ onBack, onOpenIDE }) {
                                 </div>
                             )}
 
-                            {/* Action Row with IDE Solver & LeetCode */}
+                            {/* Code runner and LeetCode link */}
                             <div className="card-action-row">
                                 {onOpenIDE && (
                                     <button
                                         type="button"
-                                        className="solve-ide-btn"
+                                        className="solve-ide-btn dsa-solve-btn"
                                         onClick={() => onOpenIDE(q)}
                                     >
-                                        <ZapIcon size={14} /> Solve in IDE
+                                        Solve in IDE
                                     </button>
                                 )}
 
@@ -253,8 +257,8 @@ function DSA({ onBack, onOpenIDE }) {
                                         {matched.isPremium ? <><LockIcon size={13} /> LeetCode Premium</> : <><LeetCodeIcon size={14} /> LeetCode</>} ({Math.round(matched.similarityScore * 100)}%) <ExternalLinkIcon size={11} />
                                     </a>
                                 ) : (
-                                    <span 
-                                        className="no-leetcode-tag" 
+                                    <span
+                                        className="no-leetcode-tag"
                                         title="No close LeetCode equivalent was found for this question"
                                     >
                                         No LeetCode equivalent
@@ -262,35 +266,37 @@ function DSA({ onBack, onOpenIDE }) {
                                 )}
                             </div>
 
-                            {/* Card Footer with Reddit Link */}
-                            <div className="card-footer">
-                                <span className="source-info">Source: <strong>{q.source || 'Reddit'}</strong></span>
+                            {/* Source post */}
+                            <div className="dsa-card-footer">
+                                <span>Source: <strong>{q.source || 'Reddit'}</strong></span>
                                 <SourceList question={q} className="source-link" withPlatformClass />
                             </div>
-                        </div>
+                        </article>
                     );
                 })}
             </div>
 
-            {/* Pagination Controls */}
+            {/* Pagination */}
             {totalPages > 1 && (
                 <div className="pagination-bar">
                     <button
+                        type="button"
                         className="page-btn"
                         onClick={() => setPage(prev => Math.max(1, prev - 1))}
                         disabled={page === 1}
                     >
-                        <ArrowLeftIcon size={13} /> Previous Page
+                        <ArrowLeftIcon size={13} /> Previous
                     </button>
                     <span className="page-indicator">
                         Page {page} of {totalPages}
                     </span>
                     <button
+                        type="button"
                         className="page-btn"
                         onClick={() => setPage(prev => Math.min(totalPages, prev + 1))}
                         disabled={page === totalPages}
                     >
-                        Next Page <ArrowRightIcon size={13} />
+                        Next <ArrowRightIcon size={13} />
                     </button>
                 </div>
             )}

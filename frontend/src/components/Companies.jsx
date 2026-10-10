@@ -11,12 +11,13 @@ import {
     DSAIcon, 
     AptitudeIcon, 
     InterviewIcon, 
-    SparklesIcon, 
-    CalendarIcon, 
-    ZapIcon, 
-    LockIcon, 
+    CalendarIcon,
+    LockIcon,
     ExternalLinkIcon,
-    SpinnerIcon
+    SpinnerIcon,
+    CheckIcon,
+    XIcon,
+    ChevronDownIcon
 } from './Icons';
 import { API_BASE_URL } from '../config';
 import { COMPANIES, SERVICE_COMPANIES, PRODUCT_COMPANIES } from '../constants/companies';
@@ -138,21 +139,24 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
         return (
             <section id="companies" className="companies-section">
                 <button
+                    type="button"
                     className="back-button"
                     onClick={handleBackToCompanies}
                 >
-                    <ArrowLeftIcon size={14} /> Back to All Companies
+                    <ArrowLeftIcon size={14} /> All companies
                 </button>
 
                 <div className="company-details">
                     <div className="company-details-header">
-                        <CompanyLogo name={selectedCompany.name} size={56} className="company-detail-logo" />
+                        <CompanyLogo name={selectedCompany.name} size={48} className="company-detail-logo" />
                         <div>
-                            <span className={`company-category-badge ${selectedCompany.type || 'service'}`}>
-                                {selectedCompany.type === 'service' ? 'Service-Based' : 'Product-Based'}
-                            </span>
-                            <h2 style={{ margin: '6px 0 4px 0' }}>{selectedCompany.name}</h2>
-                            <p style={{ margin: 0 }}>{selectedCompany.description}</p>
+                            <div className="company-details-title-row">
+                                <h2>{selectedCompany.name}</h2>
+                                <span className={`company-category-badge ${selectedCompany.type || 'service'}`}>
+                                    {selectedCompany.type === 'service' ? 'Service-based' : 'Product-based'}
+                                </span>
+                            </div>
+                            <p>{selectedCompany.description}</p>
                         </div>
                     </div>
 
@@ -163,10 +167,10 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                         <div className="question-box-header">
                             <div>
                                 <div className="question-header-title-row">
-                                    <h3>Interview Questions</h3>
+                                    <h3>Reported questions</h3>
                                     {filteredQuestions.length > 0 && (
                                         <span className="question-count-badge">
-                                            {filteredQuestions.length} Questions
+                                            {filteredQuestions.length} {filteredQuestions.length === 1 ? 'question' : 'questions'}
                                         </span>
                                     )}
                                 </div>
@@ -181,7 +185,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                     onClick={handleRandomQuestion}
                                     title="Jump to a random question"
                                 >
-                                    <ShuffleIcon size={14} /> Random Question
+                                    <ShuffleIcon size={14} /> Random question
                                 </button>
                             )}
                         </div>
@@ -232,16 +236,17 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                         {/* QUESTION DISPLAY CARD */}
                         {loadingQuestion && (
                             <div className="question-loading">
-                                <div className="spinner"></div>
+                                <SpinnerIcon size={16} />
                                 <p>Loading interview questions for {selectedCompany.name}...</p>
                             </div>
                         )}
 
                         {questionError && !loadingQuestion && (
-                            <div className="question-error-card">
-                                <p>⚠️ {questionError}</p>
+                            <div className="question-error-card" role="alert">
+                                <p>{questionError}</p>
                                 <small>Make sure the Sarathi backend server is running.</small>
                                 <button
+                                    type="button"
                                     className="retry-btn"
                                     onClick={reloadQuestions}
                                 >
@@ -317,7 +322,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                 {/* CASE 1: APTITUDE & VERBAL MCQ CARD */}
                                 {currentQuestion.category === 'Aptitude' && isMcq(currentQuestion) && (
                                     <div className="company-mcq-section">
-                                        <h5 className="mcq-prompt">Choose the correct answer:</h5>
+                                        <h5 className="mcq-prompt">Choose the correct answer</h5>
                                         <div className="options-grid">
                                             {(() => {
                                                 const correctLetter = normalizeOptionLetter(currentQuestion.correctOption);
@@ -348,8 +353,10 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
 
                                                         {selectedOption && currentQuestion.explanation && (
                                                             <div className="explanation-card">
-                                                                <div className="explanation-status">
-                                                                    {selectedOption === correctLetter ? '🎉 Correct Answer!' : `❌ Incorrect Selection (Correct: Option ${correctLetter || currentQuestion.correctOption})`}
+                                                                <div className={`explanation-status ${selectedOption === correctLetter ? 'is-correct' : 'is-wrong'}`}>
+                                                                    {selectedOption === correctLetter
+                                                                        ? <><CheckIcon size={14} color="currentColor" /> Correct</>
+                                                                        : <><XIcon size={14} color="currentColor" /> Incorrect. The correct answer is option {correctLetter || currentQuestion.correctOption}.</>}
                                                                 </div>
                                                                 <p className="explanation-detail">{currentQuestion.explanation}</p>
                                                             </div>
@@ -368,9 +375,13 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                             type="button"
                                             className="accordion-toggle-btn"
                                             onClick={() => setShowAnswerTips(!showAnswerTips)}
+                                            aria-expanded={showAnswerTips}
                                         >
-                                            <span>💡 Recommended STAR Strategy & Key Talking Points</span>
-                                            <span>{showAnswerTips ? '▲ Hide' : '▼ View Strategy'}</span>
+                                            <span>Answer tips and key talking points</span>
+                                            <span className="companies-accordion-state">
+                                                {showAnswerTips ? 'Hide' : 'Show'}
+                                                <ChevronDownIcon size={14} className={`companies-accordion-chevron ${showAnswerTips ? 'is-open' : ''}`} />
+                                            </span>
                                         </button>
                                         {showAnswerTips && (
                                             <div className="accordion-content">
@@ -385,7 +396,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                     <>
                                         {currentQuestion.constraints && currentQuestion.constraints.length > 0 && (
                                             <div className="constraints-section">
-                                                <h5 style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><ZapIcon size={14} color="#f59e0b" /> Memory Constraints & Bounds</h5>
+                                                <h5>Constraints</h5>
                                                 <ul>
                                                     {currentQuestion.constraints.map((c, i) => (
                                                         <li key={i}><code>{c}</code></li>
@@ -398,15 +409,15 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                         {hasLeetCodeMatch(currentQuestion) ? (
                                             <div className="matched-problems-box">
                                                 <div className="matched-header">
-                                                    <span><SparklesIcon size={14} /> Closest Canonical Match</span>
-                                                    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                                                    <span>Closest match</span>
+                                                    <div className="matched-header-badges">
                                                         {currentQuestion.matchedProblems[0].isPremium && (
                                                             <span className="premium-lock-badge" title="LeetCode Premium subscription required">
                                                                 <LockIcon size={13} /> LeetCode Premium
                                                             </span>
                                                         )}
                                                         <span className="similarity-badge">
-                                                            {Math.round((currentQuestion.matchedProblems[0].similarityScore || 0.85) * 100)}% Match
+                                                            {Math.round((currentQuestion.matchedProblems[0].similarityScore || 0.85) * 100)}% match
                                                         </span>
                                                     </div>
                                                 </div>
@@ -427,7 +438,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                                 </p>
                                                 {currentQuestion.matchedProblems[0].isPremium && (
                                                     <p className="premium-notice-text">
-                                                        <LockIcon size={12} /> <em>Note: This problem is locked behind a LeetCode Premium subscription. You can practice and verify your solution directly here in SARATHI for free!</em>
+                                                        <LockIcon size={12} /> <span>This problem needs a LeetCode Premium subscription. You can practise it here in Sarathi for free.</span>
                                                     </p>
                                                 )}
                                             </div>
@@ -457,7 +468,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                                     className="solve-ide-btn company-solve-ide-btn"
                                                     onClick={() => onOpenIDE(currentQuestion)}
                                                 >
-                                                    <ZapIcon size={14} /> Open & Solve in IDE
+                                                    Open and solve in IDE
                                                 </button>
                                             </div>
                                         )}
@@ -474,6 +485,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                     {/* PREVIOUS & NEXT QUESTION CONTROLS */}
                                     <div className="question-nav-group">
                                         <button
+                                            type="button"
                                             className="nav-btn prev-btn"
                                             onClick={handlePrevQuestion}
                                             disabled={currentIndex === 0}
@@ -487,12 +499,13 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                         </span>
 
                                         <button
+                                            type="button"
                                             className="nav-btn next-btn"
                                             onClick={handleNextQuestion}
                                             disabled={currentIndex === filteredQuestions.length - 1}
                                             title="Go to next question"
                                         >
-                                            Next Question <ArrowRightIcon size={13} />
+                                            Next <ArrowRightIcon size={13} />
                                         </button>
                                     </div>
                                 </div>
@@ -506,14 +519,14 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
 
                     {/* COMPANY OVERVIEW INFORMATION */}
                     <div className="details-placeholder">
-                        <h3>Usual Hiring Process</h3>
+                        <h3>Usual hiring process</h3>
                         <p>
                             {selectedCompany.name} usually hires freshers for <strong>{selectedCompany.role}</strong> roles
                             through a process of about <strong>{selectedCompany.rounds}</strong>. Exact rounds and eligibility
                             vary by drive, so always check the official job post.
                         </p>
 
-                        <h3>What Candidates Report</h3>
+                        <h3>What candidates report</h3>
                         <p>
                             The roadmap shows each stage together with hiring trends computed from real interview
                             experiences on Reddit: which topics come up, which rounds candidates describe, and when they posted.
@@ -551,58 +564,62 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
     return (
         <section id="companies" className="companies-section">
             <div className="companies-header">
-                <h2>Explore Companies</h2>
+                <h2>Companies</h2>
                 <p className="companies-intro">
                     Questions candidates reported for each company in real interview experiences on Reddit, reviewed and linked to the original posts.
                     Companies without reports yet show an honest empty state instead of filler questions.
                 </p>
             </div>
 
-            {/* Toolbar: Category Filters & Search */}
+            {/* Toolbar: type filter and search */}
             <div className="companies-toolbar">
-                <div className="companies-filter-group">
+                <div className="companies-filter-group" role="group" aria-label="Company type">
                     <button
                         type="button"
                         className={`company-type-filter-btn ${typeFilter === 'all' ? 'active' : ''}`}
+                        aria-pressed={typeFilter === 'all'}
                         onClick={() => setTypeFilter('all')}
                     >
-                        All Companies ({ALL_COMPANIES.length})
+                        All <span className="company-type-count">{ALL_COMPANIES.length}</span>
                     </button>
                     <button
                         type="button"
                         className={`company-type-filter-btn ${typeFilter === 'service' ? 'active' : ''}`}
+                        aria-pressed={typeFilter === 'service'}
                         onClick={() => setTypeFilter('service')}
                     >
-                        Service-Based ({SERVICE_COMPANIES.length})
+                        Service-based <span className="company-type-count">{SERVICE_COMPANIES.length}</span>
                     </button>
                     <button
                         type="button"
                         className={`company-type-filter-btn ${typeFilter === 'product' ? 'active' : ''}`}
+                        aria-pressed={typeFilter === 'product'}
                         onClick={() => setTypeFilter('product')}
                     >
-                        Product-Based ({PRODUCT_COMPANIES.length})
+                        Product-based <span className="company-type-count">{PRODUCT_COMPANIES.length}</span>
                     </button>
                 </div>
 
                 <div className="companies-search-box">
-                    <SearchIcon size={16} className="search-input-icon" />
+                    <SearchIcon size={15} className="search-input-icon" />
                     <input
                         type="text"
                         className="companies-search-input"
-                        placeholder="Search company (e.g. Amazon, TCS, Google)..."
+                        placeholder="Search companies"
+                        aria-label="Search companies"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
                 </div>
             </div>
 
-            {/* Companies Grid */}
+            {/* Company cards */}
             <div className="companies-grid">
                 {displayedCompanies.map((company) => (
-                    <div className="company-grid-card" key={company.name}>
+                    <article className="company-grid-card" key={company.name}>
                         <div className="company-card-header">
                             <div className="company-card-identity">
-                                <CompanyLogo name={company.name} size={44} />
+                                <CompanyLogo name={company.name} size={40} />
                                 <div>
                                     <h3 className="company-card-name">{company.name}</h3>
                                     <span className="company-track-sub">{company.track}</span>
@@ -628,7 +645,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                 className="company-explore-btn"
                                 onClick={() => handleSelectCompany(company)}
                             >
-                                Explore Questions
+                                Explore questions
                             </button>
                             {onSelectRoadmap && (
                                 <button
@@ -641,7 +658,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                 </button>
                             )}
                         </div>
-                    </div>
+                    </article>
                 ))}
 
                 {displayedCompanies.length === 0 && (
@@ -649,11 +666,10 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                         <p>No companies found matching "<strong>{searchTerm}</strong>".</p>
                         <button
                             type="button"
-                            className="company-type-filter-btn active"
-                            style={{ marginTop: '10px' }}
+                            className="companies-clear-btn"
                             onClick={() => { setSearchTerm(''); setTypeFilter('all'); }}
                         >
-                            Clear Filters
+                            Clear filters
                         </button>
                     </div>
                 )}
