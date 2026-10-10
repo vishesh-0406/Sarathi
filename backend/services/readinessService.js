@@ -296,9 +296,10 @@ async function computeReadinessMetrics(user) {
     const attemptedIds = new Set(quizAttemptsList.map(qa => qa.questionId && qa.questionId.toString()).filter(Boolean));
     const practisedIds = new Set([...solvedIds, ...attemptedIds]);
 
-    // The whole pool is small; one query gives every goal its real cap
+    // The whole pool is small; one query gives every goal its real cap.
+    // dataOrigin and the source links are needed by the round summaries ("N real questions from M posts").
     const allQuestions = await Question.find()
-        .select('_id title company category topic difficulty round roundType testCases options correctOption')
+        .select('_id title company category topic difficulty round roundType testCases options correctOption dataOrigin sourceUrl provenance.sources.url')
         .lean();
     const gradablePool = allQuestions.filter(isGradable);
     const companyQuestions = allQuestions.filter(q => companyRegex.test(q.company));

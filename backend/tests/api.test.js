@@ -318,6 +318,27 @@ test('tracker numbers are honest: no free points, goals capped by real questions
     assert.equal(after.topicMastery['Aptitude & Logical'].isMastered, true, 'all available aptitude practised = goal reached');
     const r1 = after.roundClearance.find(r => r.roundNumber === 1);
     assert.equal(r1.practisedCount, 2);
+
+    // The tracker and the roadmap describe each round identically (the tracker once loaded too few
+    // fields and called real pipeline questions "not taken from real posts")
+    const real = await Question.create({
+        company: 'Amazon', title: 'Describe a project you are proud of', category: 'Interview',
+        problemStatement: 'Walk me through a project you are proud of.',
+        topic: 'Resume & Projects', roundType: 'hr', round: 'Bar Raiser', dataOrigin: 'pipeline',
+        provenance: { sources: [{ platform: 'reddit', url: 'https://www.reddit.com/r/test/comments/tracker1/' }] }
+    });
+    try {
+        const tracker = (await api('GET', '/user/tracker', { token: fresh })).data.tracker;
+        const roadmap = (await api('GET', '/companies/amazon/roadmap')).data;
+        for (const round of roadmap.rounds) {
+            const fromTracker = tracker.roundClearance.find(r => r.roundNumber === round.roundNumber);
+            assert.equal(fromTracker.description, round.description, `round ${round.roundNumber} description`);
+        }
+        const finalRound = tracker.roundClearance[tracker.roundClearance.length - 1];
+        assert.match(finalRound.description, /^1 real question from 1 post\./);
+    } finally {
+        await Question.deleteOne({ _id: real._id });
+    }
 });
 
 test('quiz attempts are graded by the server, not by the client', async (t) => {
