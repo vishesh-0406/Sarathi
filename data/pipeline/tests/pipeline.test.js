@@ -190,3 +190,40 @@ test('collector pages through results and never stores author names', async () =
         config.arcticShift.delayMs = originalDelay;
     }
 });
+
+test('autoReviewCandidates approves unique high-confidence items and drops duplicates/noise', () => {
+    const { autoReviewCandidates } = require('../review');
+    const makeQ = (id, overrides = {}) => ({
+        candidateId: id,
+        kind: 'question',
+        status: 'pending',
+        question: {
+            company: 'Amazon',
+            title: 'Two Sum',
+            problemStatement: 'Given an array of integers and a target, return indices of two numbers that add up to target.',
+            category: 'DSA',
+            topic: 'Arrays',
+            sourceUrl: 'https://www.reddit.com/r/developersIndia/comments/p1/',
+            matchedProblems: [{ slug: 'two-sum', problemName: '1. Two Sum' }],
+            provenance: { confidence: 0.9, detailLevel: 'summary' },
+            ...overrides
+        }
+    });
+    const list = [
+        makeQ('q1'),
+        makeQ('q2', { title: '2Sum Variant', problemStatement: 'Find two elements summing to target in an array of integers.' }), // same slug -> duplicate
+        makeQ('q3', { title: 'Low conf', matchedProblems: [], provenance: { confidence: 0.4, detailLevel: 'summary' } }),
+        makeQ('q4', { title: 'Project deep dive 1', category: 'Interview', topic: 'Resume & Projects', matchedProblems: [], problemStatement: 'Walk me through your main backend project architecture and scaling decisions.' }),
+        makeQ('q5', { title: 'Project deep dive 2', category: 'Interview', topic: 'Resume & Projects', matchedProblems: [], problemStatement: 'Describe another project you built end to end and its challenges.' }),
+        { candidateId: 't1', kind: 'topics', status: 'pending', report: { company: 'Amazon', sourceUrl: 'https://www.reddit.com/r/developersIndia/comments/p1/', signals: [{ category: 'DSA', topic: 'Arrays' }] } }
+    ];
+    const { stats } = autoReviewCandidates(list);
+    assert.equal(list.find(c => c.candidateId === 'q1').status, 'approved');
+    assert.equal(list.find(c => c.candidateId === 'q2').status, 'rejected');
+    assert.equal(list.find(c => c.candidateId === 'q3').status, 'rejected');
+    assert.equal(list.find(c => c.candidateId === 'q4').status, 'approved');
+    assert.equal(list.find(c => c.candidateId === 'q5').status, 'rejected');
+    assert.equal(list.find(c => c.candidateId === 't1').status, 'approved');
+    assert.equal(stats.approved, 3);
+    assert.equal(stats.rejected, 3);
+});

@@ -1,0 +1,2729 @@
+[
+  {
+    "company": "Amazon",
+    "title": "Recent project deep dive",
+    "problemStatement": "Tell me about a recent project you worked on. Expect a technical deep dive into what was built and why, how failure cases were handled, how robust it is, and the architectural decisions behind it.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Resume & Projects",
+    "difficulty": "Medium",
+    "round": "Technical DSA Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Something did not work as expected",
+    "problemStatement": "Tell me about a time something did not work as expected. (Answer in STAR format.)",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Medium",
+    "round": "Technical DSA Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Pushing back on a senior's decision",
+    "problemStatement": "Tell me about a time you had to push back against a senior's decision. What did you do and how was it resolved?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Medium",
+    "round": "Technical DSA Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Sum of Root To Leaf Binary Numbers",
+    "problemStatement": "You are given the `root` of a binary tree where each node has a value `0` or `1`. Each root-to-leaf path represents a binary number starting with the most significant bit.\n\n\t• For example, if the path is `0 -> 1 -> 1 -> 0 -> 1`, then this could represent `01101` in binary, which is `13`.\n\nFor all leaves in the tree, consider the numbers represented by the path from the root to that leaf. Return the sum of these numbers.\n\nThe test cases are generated so that the answer fits in a 32-bits integer.",
+    "constraints": [],
+    "testCases": [
+      {
+        "input": "root = [1,0,1,0,1,0,1]",
+        "output": "22",
+        "explanation": "(100) + (101) + (110) + (111) = 4 + 5 + 6 + 7 = 22"
+      },
+      {
+        "input": "root = [0]",
+        "output": "0",
+        "explanation": ""
+      }
+    ],
+    "options": [],
+    "category": "DSA",
+    "topic": "Trees",
+    "difficulty": "Easy",
+    "round": "Technical DSA Round",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [
+      {
+        "platform": "LeetCode",
+        "problemName": "1022. Sum of Root To Leaf Binary Numbers",
+        "problemUrl": "https://leetcode.com/problems/sum-of-root-to-leaf-binary-numbers/",
+        "similarityScore": 0.98,
+        "slug": "sum-of-root-to-leaf-binary-numbers",
+        "isPremium": false
+      }
+    ],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "summary",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Using GenAI tools at work",
+    "problemStatement": "Do you use GenAI tools at work? Which ones and how much? What are their advantages, is AI a good or bad thing, and how do you manage context when using them?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Easy",
+    "round": "Hiring Manager Round (GenAI discussion)",
+    "roundType": "managerial",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Reach a Number",
+    "problemStatement": "You are standing at position `0` on an infinite number line. There is a destination at position `target`.\n\nYou can make some number of moves `numMoves` so that:\n\n\t• On each move, you can either go left or right.\n\n\t• During the `ith` move (starting from `i == 1` to `i == numMoves`), you take `i` steps in the chosen direction.\n\nGiven the integer `target`, return the minimum number of moves required (i.e., the minimum `numMoves`) to reach the destination.",
+    "constraints": [],
+    "testCases": [
+      {
+        "input": "target = 2",
+        "output": "3",
+        "explanation": "On the 1 st move, we step from 0 to 1 (1 step). On the 2 nd move, we step from 1 to -1 (2 steps). On the 3 rd move, we step from -1 to 2 (3 steps)."
+      },
+      {
+        "input": "target = 3",
+        "output": "2",
+        "explanation": "On the 1 st move, we step from 0 to 1 (1 step). On the 2 nd move, we step from 1 to 3 (2 steps)."
+      }
+    ],
+    "options": [],
+    "category": "DSA",
+    "topic": "Math & Bit Manipulation",
+    "difficulty": "Medium",
+    "round": "Hiring Manager Round (GenAI discussion)",
+    "roundType": "managerial",
+    "recollectionType": "randomised",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [
+      {
+        "platform": "LeetCode",
+        "problemName": "754. Reach a Number",
+        "problemUrl": "https://leetcode.com/problems/reach-a-number/",
+        "similarityScore": 0.98,
+        "slug": "reach-a-number",
+        "isPremium": false
+      }
+    ],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "summary",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Longest Substring with At Most K Distinct Characters",
+    "problemStatement": "Find the length of the longest substring that contains at most K distinct characters.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Two Pointers & Sliding Window",
+    "difficulty": "Medium",
+    "round": "Logical and Maintainability Round",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [
+      {
+        "platform": "LeetCode",
+        "problemName": "340. Longest Substring with At Most K Distinct Characters",
+        "problemUrl": "https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/",
+        "similarityScore": 0.98,
+        "slug": "longest-substring-with-at-most-k-distinct-characters",
+        "isPremium": true
+      }
+    ],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "summary",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "In-memory file system with distinct files",
+    "problemStatement": "Design an in-memory file system (similar to LeetCode 588 'Design In-Memory File System') with an extra constraint on distinct files. A Trie-based design was expected; the focus was on class design and structure (getters, setters, helper methods) rather than finishing the traversal logic.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Design (LRU, etc.)",
+    "difficulty": "Hard",
+    "round": "Logical and Maintainability Round",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "summary",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Top K largest numbers stream",
+    "problemStatement": "Design a data structure that supports adding numbers and returning the K largest numbers seen so far (LintCode 'Top k Largest Numbers II'). A priority-queue approach was expected; getTopK did not need to be O(1).",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Heap & Priority Queue",
+    "difficulty": "Medium",
+    "round": "Hiring Manager Round (second org)",
+    "roundType": "managerial",
+    "recollectionType": "randomised",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "summary",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Keeping up with AI trends",
+    "problemStatement": "How do you keep up with new AI trends that change so fast? What are your sources?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Easy",
+    "round": "Bar Raiser",
+    "roundType": "other",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Something you recently learned in tech",
+    "problemStatement": "What is something you recently learned about AI or tech in general?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Easy",
+    "round": "Bar Raiser",
+    "roundType": "other",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Debug a repository with AI tools",
+    "problemStatement": "Online assessment section: debug an existing code repository (AI-assisted) so that its test cases pass. The candidate noted the runner did not show which cases failed.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Medium",
+    "round": "Online Assessment (new format: 1 DSA + AI repo debugging + LP)",
+    "roundType": "online_assessment",
+    "recollectionType": "randomised",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "summary",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Two Sum: return all pairs",
+    "problemStatement": "Given an array of integers and a target, return all pairs of elements that add up to the target. Follow-up: extend the approach to triplets and to k numbers.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Hashing",
+    "difficulty": "Medium",
+    "round": "Hiring Manager Round (FTC)",
+    "roundType": "managerial",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wln5n6/",
+          "postedAt": "2026-09-20T17:28:40.000Z",
+          "postTitle": "Amazon SDE 1 Interview Experience | AUTA + FTC | India | 2026"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "SDE 1",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Capgemini",
+    "title": "Prompt engineering task",
+    "problemStatement": "OA section: write a prompt that makes an AI model produce a specified output. Evaluated on how effective the prompt is.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Easy",
+    "round": "Online Assessment (4 sections: DSA, prompt engineering, AI bug fixing, feature build)",
+    "roundType": "online_assessment",
+    "recollectionType": "randomised",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wq5m8k/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wq5m8k/",
+          "postedAt": "2026-09-25T19:33:37.000Z",
+          "postTitle": "Sharing My experience of CapGemini OA 16 lpa root mind"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.85,
+      "detailLevel": "summary",
+      "role": "Root (16 LPA)",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Capgemini",
+    "title": "Fix bugs with an AI assistant",
+    "problemStatement": "OA section (25 minutes): choose a framework (React, Spring, Node.js and others), then fix the bugs in a given existing project using the built-in AI assistant.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Medium",
+    "round": "Online Assessment (4 sections: DSA, prompt engineering, AI bug fixing, feature build)",
+    "roundType": "online_assessment",
+    "recollectionType": "randomised",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wq5m8k/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wq5m8k/",
+          "postedAt": "2026-09-25T19:33:37.000Z",
+          "postTitle": "Sharing My experience of CapGemini OA 16 lpa root mind"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.85,
+      "detailLevel": "summary",
+      "role": "Root (16 LPA)",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Capgemini",
+    "title": "Implement a new feature in 40 minutes",
+    "problemStatement": "OA section (40 minutes): in the same project as the bug-fixing section, implement a new feature.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Medium",
+    "round": "Online Assessment (4 sections: DSA, prompt engineering, AI bug fixing, feature build)",
+    "roundType": "online_assessment",
+    "recollectionType": "randomised",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wq5m8k/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wq5m8k/",
+          "postedAt": "2026-09-25T19:33:37.000Z",
+          "postTitle": "Sharing My experience of CapGemini OA 16 lpa root mind"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.85,
+      "detailLevel": "summary",
+      "role": "Root (16 LPA)",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Salesforce",
+    "title": "Group Anagrams",
+    "problemStatement": "Given an array of strings `strs`, group the anagrams together. You can return the answer in any order.",
+    "constraints": [],
+    "testCases": [
+      {
+        "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+        "output": "[[\"bat\"],[\"nat\",\"tan\"],[\"ate\",\"eat\",\"tea\"]]",
+        "explanation": "There is no string in strs that can be rearranged to form \"bat\" . The strings \"nat\" and \"tan\" are anagrams as they can be rearranged to form each other. The strings \"ate\" , \"eat\" , and \"tea\" are anagrams as they can be rearranged to form each other.",
+        "anyOrder": true
+      },
+      {
+        "input": "strs = [\"\"]",
+        "output": "[[\"\"]]",
+        "explanation": "",
+        "anyOrder": true
+      },
+      {
+        "input": "strs = [\"a\"]",
+        "output": "[[\"a\"]]",
+        "explanation": "",
+        "anyOrder": true
+      }
+    ],
+    "options": [],
+    "category": "DSA",
+    "topic": "Hashing",
+    "difficulty": "Medium",
+    "round": "Technical Round 1",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wqtkom/",
+    "matchedProblems": [
+      {
+        "platform": "LeetCode",
+        "problemName": "49. Group Anagrams",
+        "problemUrl": "https://leetcode.com/problems/group-anagrams/",
+        "similarityScore": 0.95,
+        "slug": "group-anagrams",
+        "isPremium": false
+      }
+    ],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1wqtkom/",
+          "postedAt": "2026-09-26T15:37:31.000Z",
+          "postTitle": "My Interview Journey After 18+ Companies & ~40 Interview Rounds"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.75,
+      "detailLevel": "mention",
+      "role": null,
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Accenture",
+    "title": "Learning a new technology in a month",
+    "problemStatement": "If asked to learn a new technology within one month, how would you learn it and what would your learning approach be?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "HR Interview",
+    "roundType": "hr",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1g5oqwa/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1g5oqwa/",
+          "postedAt": "2024-10-17T11:33:15.000Z",
+          "postTitle": "Did My 15-Minute Accenture Interview Mean I Nailed It or Failed It?"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Associate Software Engineer (ASE)",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Accenture",
+    "title": "Project role and responsibilities",
+    "problemStatement": "Explain your projects along with your specific role and responsibilities in each project.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Resume & Projects",
+    "difficulty": "Easy",
+    "round": "HR Interview",
+    "roundType": "hr",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1g6ci8j/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1g6ci8j/",
+          "postedAt": "2024-10-18T07:29:05.000Z",
+          "postTitle": "Accenture PADA interview experience..just hr questions were asked no technical "
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Package App Development Associate (PADA)",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Accenture",
+    "title": "Favourite and least favourite subject",
+    "problemStatement": "Which is your favourite academic subject and which is your least favourite subject?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "HR Interview",
+    "roundType": "hr",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1g6ci8j/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1g6ci8j/",
+          "postedAt": "2024-10-18T07:29:05.000Z",
+          "postTitle": "Accenture PADA interview experience..just hr questions were asked no technical "
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Package App Development Associate (PADA)",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Read string input and write to file",
+    "problemStatement": "Write a program to read a string from standard input and write it to a file.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Language Fundamentals",
+    "difficulty": "Easy",
+    "round": "Technical / Managerial / HR Panel",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gphfmy/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gphfmy/",
+          "postedAt": "2024-11-12T10:05:07.000Z",
+          "postTitle": "TCS Prime Interview Experience - 2025 CSE Graduate"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Abstract classes code example",
+    "problemStatement": "Provide a code example demonstrating how abstract classes work.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "OOP",
+    "difficulty": "Easy",
+    "round": "Technical / Managerial / HR Panel",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gphfmy/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gphfmy/",
+          "postedAt": "2024-11-12T10:05:07.000Z",
+          "postTitle": "TCS Prime Interview Experience - 2025 CSE Graduate"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Public vs private access modifiers",
+    "problemStatement": "Explain the differences between public and private access modifiers in Java.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "OOP",
+    "difficulty": "Easy",
+    "round": "Technical / Managerial / HR Panel",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gphfmy/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gphfmy/",
+          "postedAt": "2024-11-12T10:05:07.000Z",
+          "postTitle": "TCS Prime Interview Experience - 2025 CSE Graduate"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Java thread example and lifecycle",
+    "problemStatement": "Write a Java thread code example and explain the complete thread lifecycle.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Language Fundamentals",
+    "difficulty": "Medium",
+    "round": "Technical / Managerial / HR Panel",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gphfmy/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gphfmy/",
+          "postedAt": "2024-11-12T10:05:07.000Z",
+          "postTitle": "TCS Prime Interview Experience - 2025 CSE Graduate"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "SQL inner join query",
+    "problemStatement": "Write an SQL query using an inner join to combine matching records from tables.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "SQL Queries",
+    "difficulty": "Easy",
+    "round": "Technical / Managerial / HR Panel",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gphfmy/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gphfmy/",
+          "postedAt": "2024-11-12T10:05:07.000Z",
+          "postTitle": "TCS Prime Interview Experience - 2025 CSE Graduate"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "summary",
+      "role": "Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Why IT from a core branch",
+    "problemStatement": "Why do you want to join the IT industry given your core engineering background?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gpljjy/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gpljjy/",
+          "postedAt": "2024-11-12T14:09:12.000Z",
+          "postTitle": "TCS Prime Interview: Disappointed with a Short and Dry Experience"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Explain method overloading",
+    "problemStatement": "What is method overloading in object-oriented programming? Explain with an example.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "OOP",
+    "difficulty": "Easy",
+    "round": "Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gpljjy/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gpljjy/",
+          "postedAt": "2024-11-12T14:09:12.000Z",
+          "postTitle": "TCS Prime Interview: Disappointed with a Short and Dry Experience"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "What is PEP 8 in Python",
+    "problemStatement": "What is PEP 8 in Python and why is it used?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Language Fundamentals",
+    "difficulty": "Easy",
+    "round": "Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gvo0an/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gvo0an/",
+          "postedAt": "2024-11-20T12:09:17.000Z",
+          "postTitle": "TCS Ninja interview experience (didn’t expected it to be that tough)"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Ninja",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Python zipping and tuples with code",
+    "problemStatement": "Explain what zipping and tuples are in Python and write code demonstrating them.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Language Fundamentals",
+    "difficulty": "Easy",
+    "round": "Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gvo0an/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gvo0an/",
+          "postedAt": "2024-11-20T12:09:17.000Z",
+          "postTitle": "TCS Ninja interview experience (didn’t expected it to be that tough)"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Ninja",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Variable scope in Python",
+    "problemStatement": "What is variable scope in Python and how does resolution work?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Language Fundamentals",
+    "difficulty": "Easy",
+    "round": "Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gvo0an/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gvo0an/",
+          "postedAt": "2024-11-20T12:09:17.000Z",
+          "postTitle": "TCS Ninja interview experience (didn’t expected it to be that tough)"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Ninja",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Explain Bubble Sort in detail",
+    "problemStatement": "Explain how the Bubble Sort algorithm works step by step.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Sorting",
+    "difficulty": "Easy",
+    "round": "Managerial Interview",
+    "roundType": "managerial",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1h2b5tx/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1h2b5tx/",
+          "postedAt": "2024-11-29T02:00:13.000Z",
+          "postTitle": "My TCS Prime Interview Experience (2025 graduation batch)"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Git branching and DevOps practices",
+    "problemStatement": "Explain DevOps practices and how Git branching and merging are used in a workflow.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Easy",
+    "round": "Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1h2b5tx/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1h2b5tx/",
+          "postedAt": "2024-11-29T02:00:13.000Z",
+          "postTitle": "My TCS Prime Interview Experience (2025 graduation batch)"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "String slicing code snippet",
+    "problemStatement": "Write a code snippet to perform string slicing.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "round": "Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1h2b5tx/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1h2b5tx/",
+          "postedAt": "2024-11-29T02:00:13.000Z",
+          "postTitle": "My TCS Prime Interview Experience (2025 graduation batch)"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Explain Merge Sort with array diagrams",
+    "problemStatement": "Explain how Merge Sort works step by step using array diagrams.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Sorting",
+    "difficulty": "Easy",
+    "round": "Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1h2b5tx/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1h2b5tx/",
+          "postedAt": "2024-11-29T02:00:13.000Z",
+          "postTitle": "My TCS Prime Interview Experience (2025 graduation batch)"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Accenture",
+    "title": "Describe your key strengths",
+    "problemStatement": "What are your key strengths as a candidate?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "HR Interview",
+    "roundType": "hr",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1h2j5in/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1h2j5in/",
+          "postedAt": "2024-11-29T10:43:33.000Z",
+          "postTitle": "My 5-Minute Interview Experience with Accenture ASE Role"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "ASE",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Oracle",
+    "title": "Build a Tic-Tac-Toe UI in HTML/JS",
+    "problemStatement": "Build an interactive Tic-Tac-Toe game UI using HTML and JavaScript.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Medium",
+    "round": "Bar Raiser Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gljyl8/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gljyl8/",
+          "postedAt": "2024-11-07T06:09:08.000Z",
+          "postTitle": "Got asked a frontend question for backend role in bar raiser round at Oracle"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "Backend Engineer",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Uber",
+    "title": "Build a livestream chat UI",
+    "problemStatement": "Create a livestream chat UI (like Twitch or YouTube Live) consuming mocked incoming message streams. Follow-ups involve Promises, async/await, React state/effects, timers, and debounce/throttle handling.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Medium",
+    "round": "Onsite 3: Frontend Specifics",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1fzighd/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1fzighd/",
+          "postedAt": "2024-10-09T03:33:36.000Z",
+          "postTitle": "Uber SWE II interview experience [accepted]"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer II (Frontend)",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Uber",
+    "title": "Design Uber Eats recommendation system",
+    "problemStatement": "Design the Uber Eats recommendation system end-to-end.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "System Design",
+    "difficulty": "Hard",
+    "round": "ML System Design",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1g0b3qc/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1g0b3qc/",
+          "postedAt": "2024-10-10T04:44:23.000Z",
+          "postTitle": "Uber MLE L4 interview experience [rejected]"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "summary",
+      "role": "MLE L4",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Uber",
+    "title": "Point minimizing average Euclidean distance",
+    "problemStatement": "Given a set of points, find the point that minimizes the average Euclidean distance to all points in the dataset (geometric median).",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Math & Bit Manipulation",
+    "difficulty": "Hard",
+    "round": "ML Coding",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1g0b3qc/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1g0b3qc/",
+          "postedAt": "2024-10-10T04:44:23.000Z",
+          "postTitle": "Uber MLE L4 interview experience [rejected]"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "MLE L4",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Uber",
+    "title": "Unique city triplets and visitor counts",
+    "problemStatement": "Given visitor data in matrix form, compute unique city triplets along with their unique visitor counts.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Matrix",
+    "difficulty": "Medium",
+    "round": "Onsite DSA",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1g0b3qc/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1g0b3qc/",
+          "postedAt": "2024-10-10T04:44:23.000Z",
+          "postTitle": "Uber MLE L4 interview experience [rejected]"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "summary",
+      "role": "MLE L4",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Google",
+    "title": "Build expression tree by operator precedence",
+    "problemStatement": "Given a valid infix equation token array (e.g., [\"1\", \"+\", \"2\", \"*\", \"3\"]) and an array of operators ordered such that operator precedence is in reverse order of the list (operators not in the equation may still appear in ops), construct and return the corresponding expression binary tree.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Trees",
+    "difficulty": "Medium",
+    "round": "Onsite Final Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1fzzeug/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1fzzeug/",
+          "postedAt": "2024-10-09T19:09:33.000Z",
+          "postTitle": "Google Interview Question"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": null,
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Google",
+    "title": "Minimum cost to make array strictly monotonic",
+    "problemStatement": "Given an array of n integers representing chocolate weights, you may increase or decrease any element from x to y at cost |x - y|. Find the minimum total cost to transform the array into either strictly ascending or strictly descending order.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "round": "Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1g11urg/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1g11urg/",
+          "postedAt": "2024-10-11T04:36:34.000Z",
+          "postTitle": "Google Interview Question"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": null,
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "LRU Cache",
+    "problemStatement": "Design a data structure that follows the constraints of a Least Recently Used (LRU) cache.\n\nImplement the `LRUCache` class:\n\n\t• `LRUCache(int capacity)` Initialize the LRU cache with positive size `capacity`.\n\n\t• `int get(int key)` Return the value of the `key` if the key exists, otherwise return `-1`.\n\n\t• `void put(int key, int value)` Update the value of the `key` if the `key` exists. Otherwise, add the `key-value` pair to the cache. If the number of keys exceeds the `capacity` from this operation, evict the least recently used key.\n\nThe functions `get` and `put` must each run in `O(1)` average time complexity.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Design (LRU, etc.)",
+    "difficulty": "Medium",
+    "round": "Technical Round 2",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1hg9587/",
+    "matchedProblems": [
+      {
+        "platform": "LeetCode",
+        "problemName": "146. LRU Cache",
+        "problemUrl": "https://leetcode.com/problems/lru-cache/",
+        "similarityScore": 0.95,
+        "slug": "lru-cache",
+        "isPremium": false
+      }
+    ],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1hg9587/",
+          "postedAt": "2024-12-17T12:02:43.000Z",
+          "postTitle": "Amazon India SDE 1 Full Time New Grad Interview Experience"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "summary",
+      "role": "SDE 1",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Count dominant substrings in a string",
+    "problemStatement": "A dominant string has even length and contains at least one character whose frequency equals half the length of the string. Given a string s of length n (1 <= n <= 10^5) consisting of lowercase letters 'a' to 'j', determine the number of distinct substrings of s that are dominant strings.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "round": "Online Assessment",
+    "roundType": "online_assessment",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1fw351w/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1fw351w/",
+          "postedAt": "2024-10-04T16:19:30.000Z",
+          "postTitle": "Amazon OA Question 2"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": null,
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Design a file management system (LLD)",
+    "problemStatement": "Design and code a file management system using object-oriented design patterns (e.g., Composite pattern).",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "System Design",
+    "difficulty": "Medium",
+    "round": "Round 1: LLD",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1fyfi1d/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1fyfi1d/",
+          "postedAt": "2024-10-07T18:56:46.000Z",
+          "postTitle": "Amazon SDE 2 interview loop."
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "summary",
+      "role": "SDE 2",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Design a notification system",
+    "problemStatement": "Design a scalable notification system.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "System Design",
+    "difficulty": "Medium",
+    "round": "Round 4: HLD",
+    "roundType": "managerial",
+    "recollectionType": "randomised",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1fyfi1d/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1fyfi1d/",
+          "postedAt": "2024-10-07T18:56:46.000Z",
+          "postTitle": "Amazon SDE 2 interview loop."
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "summary",
+      "role": "SDE 2",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Check palindrome string in Java",
+    "problemStatement": "Write a Java program to check whether a given string is a palindrome.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gykbxe/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gykbxe/",
+          "postedAt": "2024-11-24T06:08:37.000Z",
+          "postTitle": "TCS interview, Hr did not ask about relocation or shifts!!"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": null,
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "SQL CREATE TABLE with primary key",
+    "problemStatement": "Write an SQL query to create a database table including a primary key and constraints.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "SQL Queries",
+    "difficulty": "Easy",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/developersIndia",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gykbxe/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/developersIndia/comments/1gykbxe/",
+          "postedAt": "2024-11-24T06:08:37.000Z",
+          "postTitle": "TCS interview, Hr did not ask about relocation or shifts!!"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": null,
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Longest substring with first char smaller than last",
+    "problemStatement": "Given a string, find the longest substring whose first character is strictly smaller (lexicographically) than its last character.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "round": "Online Assessment",
+    "roundType": "online_assessment",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1fzdm86/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1fzdm86/",
+          "postedAt": "2024-10-08T23:21:33.000Z",
+          "postTitle": "Failed Amazon OA"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": null,
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Next lexicographical string without adjacent duplicates",
+    "problemStatement": "Given a string, find its next lexicographically greater string that has no two adjacent identical characters.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "round": "Online Assessment",
+    "roundType": "online_assessment",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1fzdm86/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1fzdm86/",
+          "postedAt": "2024-10-08T23:21:33.000Z",
+          "postTitle": "Failed Amazon OA"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": null,
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Google",
+    "title": "Count index pairs with arr[i] - arr[j] = i - j",
+    "problemStatement": "Given an integer array arr, count the number of index pairs (i, j) such that arr[i] - arr[j] = i - j, optimizing beyond O(n^2).",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Hashing",
+    "difficulty": "Medium",
+    "round": "Round 1",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1fzp7ll/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1fzp7ll/",
+          "postedAt": "2024-10-09T11:32:02.000Z",
+          "postTitle": "My Interview Experiences"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "SDE 1",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Google",
+    "title": "Count wins and draws between two arrays",
+    "problemStatement": "Given two arrays arr1 and arr2, count how many pairs (i, j) satisfy arr1[i] > arr2[j]. Follow-ups: optimize when both arrays are sorted, and compute wins for arr2 and draws in the same function.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Sorting",
+    "difficulty": "Medium",
+    "round": "Round 1",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1fzp7ll/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1fzp7ll/",
+          "postedAt": "2024-10-09T11:32:02.000Z",
+          "postTitle": "My Interview Experiences"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "SDE 1",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Google",
+    "title": "Longest increasing subsequence with bounded index gap",
+    "problemStatement": "Given an array, find the longest increasing subsequence where the absolute difference of indices between adjacent chosen elements is at most 2 (follow-up: at most D).",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "round": "Round 2",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1fzp7ll/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1fzp7ll/",
+          "postedAt": "2024-10-09T11:32:02.000Z",
+          "postTitle": "My Interview Experiences"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "SDE 1",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Google",
+    "title": "Logger Rate Limiter",
+    "problemStatement": "Given an infinite stream of (timestamp, message) requests, print every message that has not appeared in the previous 10 seconds while keeping space usage bounded.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Design (LRU, etc.)",
+    "difficulty": "Easy",
+    "round": "Round 3",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1fzp7ll/",
+    "matchedProblems": [
+      {
+        "platform": "LeetCode",
+        "problemName": "359. Logger Rate Limiter",
+        "problemUrl": "https://leetcode.com/problems/logger-rate-limiter/",
+        "similarityScore": 0.98,
+        "slug": "logger-rate-limiter",
+        "isPremium": true
+      }
+    ],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1fzp7ll/",
+          "postedAt": "2024-10-09T11:32:02.000Z",
+          "postTitle": "My Interview Experiences"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "SDE 1",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Microsoft",
+    "title": "Defanging an IP Address",
+    "problemStatement": "Given a valid IPv4 address string, return a defanged version where every '.' is replaced with '[.]'.",
+    "constraints": [],
+    "testCases": [
+      {
+        "input": "address = \"1.1.1.1\"",
+        "output": "\"1[.]1[.]1[.]1\"",
+        "explanation": ""
+      },
+      {
+        "input": "address = \"255.100.50.0\"",
+        "output": "\"255[.]100[.]50[.]0\"",
+        "explanation": ""
+      }
+    ],
+    "options": [],
+    "category": "DSA",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "round": "Technical & Security Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/csMajors",
+    "sourceUrl": "https://www.reddit.com/r/csMajors/comments/1fvjxpu/",
+    "matchedProblems": [
+      {
+        "platform": "LeetCode",
+        "problemName": "1108. Defanging an IP Address",
+        "problemUrl": "https://leetcode.com/problems/defanging-an-ip-address/",
+        "similarityScore": 0.98,
+        "slug": "defanging-an-ip-address",
+        "isPremium": false
+      }
+    ],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/csMajors/comments/1fvjxpu/",
+          "postedAt": "2024-10-03T22:20:01.000Z",
+          "postTitle": "Microsoft Penetration Testing Intern"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Penetration Testing Intern",
+      "hiringType": "internship"
+    }
+  },
+  {
+    "company": "Microsoft",
+    "title": "Explain XSS types and prevention",
+    "problemStatement": "What is Cross-Site Scripting (XSS), what are its different types, and how do you prevent it?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Computer Networks",
+    "difficulty": "Easy",
+    "round": "Technical & Security Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/csMajors",
+    "sourceUrl": "https://www.reddit.com/r/csMajors/comments/1fvjxpu/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/csMajors/comments/1fvjxpu/",
+          "postedAt": "2024-10-03T22:20:01.000Z",
+          "postTitle": "Microsoft Penetration Testing Intern"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Penetration Testing Intern",
+      "hiringType": "internship"
+    }
+  },
+  {
+    "company": "Microsoft",
+    "title": "Preventing SQL injection on legacy servers",
+    "problemStatement": "How do you prevent SQL injection vulnerabilities, including on legacy servers where parameterized queries are not supported?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "DBMS & SQL Theory",
+    "difficulty": "Medium",
+    "round": "Technical & Security Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/csMajors",
+    "sourceUrl": "https://www.reddit.com/r/csMajors/comments/1fvjxpu/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/csMajors/comments/1fvjxpu/",
+          "postedAt": "2024-10-03T22:20:01.000Z",
+          "postTitle": "Microsoft Penetration Testing Intern"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Penetration Testing Intern",
+      "hiringType": "internship"
+    }
+  },
+  {
+    "company": "Microsoft",
+    "title": "Incident response for compromised account or service",
+    "problemStatement": "How would you respond to a compromised user account or a vulnerable production service to contain and prevent further exploitation?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Medium",
+    "round": "Technical & Security Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/csMajors",
+    "sourceUrl": "https://www.reddit.com/r/csMajors/comments/1fvjxpu/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/csMajors/comments/1fvjxpu/",
+          "postedAt": "2024-10-03T22:20:01.000Z",
+          "postTitle": "Microsoft Penetration Testing Intern"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Penetration Testing Intern",
+      "hiringType": "internship"
+    }
+  },
+  {
+    "company": "Microsoft",
+    "title": "TCP, SSL handshake, and subnet isolation",
+    "problemStatement": "Explain how TCP, SSL/TLS handshakes with key exchange, and subnetting work, and how you would isolate 20 student machines on a network.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Computer Networks",
+    "difficulty": "Medium",
+    "round": "Technical & Security Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/csMajors",
+    "sourceUrl": "https://www.reddit.com/r/csMajors/comments/1fvjxpu/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/csMajors/comments/1fvjxpu/",
+          "postedAt": "2024-10-03T22:20:01.000Z",
+          "postTitle": "Microsoft Penetration Testing Intern"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Penetration Testing Intern",
+      "hiringType": "internship"
+    }
+  },
+  {
+    "company": "Google",
+    "title": "Count 1s in a sparse binary array",
+    "problemStatement": "Given a sparse array of 0s and 1s and a black-box function that checks whether a subarray contains at least one 1, find the total count of 1s in the array.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "round": "DSA Round 1",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/csMajors",
+    "sourceUrl": "https://www.reddit.com/r/csMajors/comments/1fyhrmp/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/csMajors/comments/1fyhrmp/",
+          "postedAt": "2024-10-07T20:29:51.000Z",
+          "postTitle": "Google L3 Interview Process | 1.5 YOE | First Time Google"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "L3 SWE",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Google",
+    "title": "Move Pieces to Obtain a String",
+    "problemStatement": "Given a start array and target array containing empty slots and objects that can only move left or right, determine whether it is possible to reach the target configuration from the start array.",
+    "constraints": [],
+    "testCases": [
+      {
+        "input": "start = \"_L__R__R_\", target = \"L______RR\"",
+        "output": "true",
+        "explanation": "We can obtain the string target from start by doing the following moves: - Move the first piece one step to the left, start becomes equal to \" L ___R__R_\". - Move the last piece one step to the right, start becomes equal to \"L___R___ R \". - Move the second piece three steps to the right, start becomes equal to \"L______ R R\". Since it is possible to get the string target from start, we return true."
+      },
+      {
+        "input": "start = \"R_L_\", target = \"__LR\"",
+        "output": "false",
+        "explanation": "The 'R' piece in the string start can move one step to the right to obtain \"_ R L_\". After that, no pieces can move anymore, so it is impossible to obtain the string target from start."
+      },
+      {
+        "input": "start = \"_R\", target = \"R_\"",
+        "output": "false",
+        "explanation": "The piece in the string start can move only to the right, so it is impossible to obtain the string target from start."
+      }
+    ],
+    "options": [],
+    "category": "DSA",
+    "topic": "Two Pointers & Sliding Window",
+    "difficulty": "Medium",
+    "round": "DSA Round 2",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/csMajors",
+    "sourceUrl": "https://www.reddit.com/r/csMajors/comments/1fyhrmp/",
+    "matchedProblems": [
+      {
+        "platform": "LeetCode",
+        "problemName": "2337. Move Pieces to Obtain a String",
+        "problemUrl": "https://leetcode.com/problems/move-pieces-to-obtain-a-string/",
+        "similarityScore": 0.98,
+        "slug": "move-pieces-to-obtain-a-string",
+        "isPremium": false
+      }
+    ],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/csMajors/comments/1fyhrmp/",
+          "postedAt": "2024-10-07T20:29:51.000Z",
+          "postTitle": "Google L3 Interview Process | 1.5 YOE | First Time Google"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "L3 SWE",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Google",
+    "title": "Substring search using a suffix array",
+    "problemStatement": "Perform substring search in a string using a pre-built suffix array.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "round": "DSA Round 3",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/csMajors",
+    "sourceUrl": "https://www.reddit.com/r/csMajors/comments/1fyhrmp/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/csMajors/comments/1fyhrmp/",
+          "postedAt": "2024-10-07T20:29:51.000Z",
+          "postTitle": "Google L3 Interview Process | 1.5 YOE | First Time Google"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "summary",
+      "role": "L3 SWE",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Microsoft",
+    "title": "Remove duplicates from an array",
+    "problemStatement": "Remove duplicate elements from an array, analyzing both O(n^2) in-place and O(n) approaches.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/csMajors",
+    "sourceUrl": "https://www.reddit.com/r/csMajors/comments/1goml4s/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/csMajors/comments/1goml4s/",
+          "postedAt": "2024-11-11T07:14:20.000Z",
+          "postTitle": "Totally Bombed My Shot at the Microsoft Grad Interview"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "summary",
+      "role": "New Grad",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Microsoft",
+    "title": "Return a random node from a binary tree",
+    "problemStatement": "Given a binary tree (not a BST), return a uniformly random node without using extra O(n) space.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Trees",
+    "difficulty": "Medium",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/csMajors",
+    "sourceUrl": "https://www.reddit.com/r/csMajors/comments/1goml4s/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/csMajors/comments/1goml4s/",
+          "postedAt": "2024-11-11T07:14:20.000Z",
+          "postTitle": "Totally Bombed My Shot at the Microsoft Grad Interview"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "New Grad",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Influencing a peer with differing opinion",
+    "problemStatement": "Describe a time when you needed to influence a peer who had a differing opinion about a shared goal.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Medium",
+    "round": "Behavioural / LP Interview",
+    "roundType": "hr",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/cscareerquestionsIN",
+    "sourceUrl": "https://www.reddit.com/r/cscareerquestionsIN/comments/1kte0lh/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/cscareerquestionsIN/comments/1kte0lh/",
+          "postedAt": "2025-05-23T07:58:23.000Z",
+          "postTitle": "How to answer this Amazon behavioural interview question: Influencing a peer with a different opinion?"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": null,
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Assign incoming partitions to least loaded server",
+    "problemStatement": "Given a list of servers with initial partition loads and a large stream of incoming partitions, assign each incoming partition to the server currently having the minimum load.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Heap & Priority Queue",
+    "difficulty": "Medium",
+    "round": "Round 1: Coding & LP",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1uqa1s7/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1uqa1s7/",
+          "postedAt": "2026-07-07T22:20:32.000Z",
+          "postTitle": "Amazon SDE1 New Grad Interview Experience"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "SDE 1 New Grad",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Identify loyal customers from two-day logs",
+    "problemStatement": "Given two consecutive days of web logs containing (timestamp, productId, customerId), identify loyal customers who visited on both days and interacted with at least two unique products across all visits.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Hashing",
+    "difficulty": "Medium",
+    "round": "Round 2: Coding & LP",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1uqa1s7/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1uqa1s7/",
+          "postedAt": "2026-07-07T22:20:32.000Z",
+          "postTitle": "Amazon SDE1 New Grad Interview Experience"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "SDE 1 New Grad",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Logger Rate Limiter",
+    "problemStatement": "Design an extensible log rate-limiter class supporting both per-message/user throttling (max 1 message per X seconds) and global throttling (max Y messages per second), ensuring rejected messages do not mutate throttle state.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Design (LRU, etc.)",
+    "difficulty": "Easy",
+    "round": "Round 4: OOD & LP",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1uqa1s7/",
+    "matchedProblems": [
+      {
+        "platform": "LeetCode",
+        "problemName": "359. Logger Rate Limiter",
+        "problemUrl": "https://leetcode.com/problems/logger-rate-limiter/",
+        "similarityScore": 0.98,
+        "slug": "logger-rate-limiter",
+        "isPremium": true
+      }
+    ],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1uqa1s7/",
+          "postedAt": "2026-07-07T22:20:32.000Z",
+          "postTitle": "Amazon SDE1 New Grad Interview Experience"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "SDE 1 New Grad",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Amazon",
+    "title": "Reducing hallucinations in GenAI architectures",
+    "problemStatement": "In a GenAI system architecture, what causes model hallucinations and how can you reduce them?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Medium",
+    "round": "Technical Deep Dive & Loop",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/leetcode",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1urcepm/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/leetcode/comments/1urcepm/",
+          "postedAt": "2026-07-09T01:44:51.000Z",
+          "postTitle": "Amazon AWS SDE 1 Boston Interview Experience"
+        }
+      ],
+      "extractedBy": "antigravity-extraction",
+      "confidence": 0.9,
+      "detailLevel": "full_statement",
+      "role": "AWS SDE 1",
+      "hiringType": "campus"
+    }
+  }
+]

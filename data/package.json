@@ -7,6 +7,7 @@
   "scripts": {
     "pipeline": "node pipeline/run.js",
     "pipeline:review": "node pipeline/review.js",
+    "pipeline:auto": "node pipeline/review.js --auto",
     "test": "node --test pipeline/tests/*.test.js",
     "pipeline:import": "node pipeline/importExtractions.js"
   },

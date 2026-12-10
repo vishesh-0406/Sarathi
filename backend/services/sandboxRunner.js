@@ -37,15 +37,22 @@ const STARTUP_ALLOWANCE_MS = 15000;
 
 // Exit codes can't tell "too slow" from "too much memory": a program stuck at the memory cap may
 // thrash until the time limit, and `timeout` force-kills (137) look like OOM kills (137). So after
-// the program ends, read the kernel's own counters for this container (cgroup v2 memory.events):
-// oom_kill = killed for memory, max = times usage hit the cap.
+// the program ends, read the kernel's own counters for this container (cgroup v2 memory.events and
+// memory.peak vs memory.max, since WSL2/reclaim can stall just below the cap without firing oom_kill).
 const MEMORY_MARKER = 'SARATHI_MEMORY_LIMIT_HIT';
 const RUN_WRAPPER = [
     'timeout -k 1 "$0" "$@"',
     'code=$?',
     "oom=$(sed -n 's/^oom_kill //p' /sys/fs/cgroup/memory.events 2>/dev/null)",
     "hits=$(sed -n 's/^max //p' /sys/fs/cgroup/memory.events 2>/dev/null)",
-    `if [ "\${oom:-0}" -gt 0 ] || { [ "$code" -ne 0 ] && [ "\${hits:-0}" -gt 0 ]; }; then echo ${MEMORY_MARKER} >&2; fi`,
+    'peak=$(cat /sys/fs/cgroup/memory.peak 2>/dev/null)',
+    'limit=$(cat /sys/fs/cgroup/memory.max 2>/dev/null)',
+    'near_cap=0',
+    'if [ "$code" -ne 0 ] && [ -n "$peak" ] && [ -n "$limit" ] && [ "$limit" != "max" ]; then',
+    '  peak_k=$((peak / 1024)); limit_k=$((limit / 1024))',
+    '  if [ "$limit_k" -gt 0 ] && [ $((peak_k * 20)) -ge $((limit_k * 19)) ]; then near_cap=1; fi',
+    'fi',
+    `if [ "\${oom:-0}" -gt 0 ] || [ "$near_cap" -eq 1 ] || { [ "$code" -ne 0 ] && [ "\${hits:-0}" -gt 0 ]; }; then echo ${MEMORY_MARKER} >&2; fi`,
     'exit $code'
 ].join('\n');
 
