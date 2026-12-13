@@ -18,7 +18,7 @@ import {
     UndoIcon
 } from './Icons';
 import { API_BASE_URL } from '../config';
-import { COMPANIES, PRODUCT_COMPANIES, SERVICE_COMPANIES } from '../constants/companies';
+import { COMPANIES, PRODUCT_COMPANIES, SERVICE_COMPANIES, countQuestionsByCompany, sortCompaniesByCount } from '../constants/companies';
 import { getOptions, isCorrectOption, normalizeOptionLetter } from '../utils/mcq';
 import { getDetailLevelLabel, hasLeetCodeMatch, hasTestCases, isMcq, isReportedQuestion } from '../utils/questions';
 import { onActivateKey } from '../utils/a11y';
@@ -63,6 +63,8 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
     const { data: roadmapResponse, loading, error: fetchError, reload: reloadRoadmap } = useFetchJson(
         `${API_BASE_URL}/companies/${encodeURIComponent(selectedCompany)}/roadmap`
     );
+    const { data: allQuestionsData } = useFetchJson(`${API_BASE_URL}/questions`);
+    const countsByCompany = countQuestionsByCompany(allQuestionsData);
     const roadmapData = roadmapResponse?.success ? roadmapResponse : null;
     const error = fetchError || (roadmapResponse && !roadmapResponse.success
         ? roadmapResponse.message || 'Error fetching roadmap'
@@ -93,10 +95,13 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
         }
     };
 
-    const filteredCompanyList = ALL_COMPANIES.filter(c => {
-        if (companyTypeFilter === 'all') return true;
-        return c.type === companyTypeFilter;
-    });
+    const filteredCompanyList = sortCompaniesByCount(
+        ALL_COMPANIES.filter(c => {
+            if (companyTypeFilter === 'all') return true;
+            return c.type === companyTypeFilter;
+        }),
+        countsByCompany
+    );
 
     const getDifficultyClass = (diff) => {
         switch ((diff || '').toLowerCase()) {
@@ -187,23 +192,27 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                 </div>
 
                 <div className="company-chips-grid">
-                    {filteredCompanyList.map(comp => (
-                        <button
-                            type="button"
-                            key={comp.name}
-                            className={`company-chip ${selectedCompany === comp.name ? 'selected' : ''}`}
-                            aria-pressed={selectedCompany === comp.name}
-                            onClick={() => selectCompany(comp.name)}
-                        >
-                            <CompanyLogo name={comp.name} size={20} />
-                            <span className="chip-text">
-                                <span className="chip-name">{comp.name}</span>
-                                <span className={`chip-badge ${comp.type}`}>
-                                    {comp.type === 'product' ? 'Product' : 'Service'}
+                    {filteredCompanyList.map(comp => {
+                        const qCount = countsByCompany[comp.name.toLowerCase()] || 0;
+                        const typeLabel = comp.type === 'product' ? 'Product' : 'Service';
+                        return (
+                            <button
+                                type="button"
+                                key={comp.name}
+                                className={`company-chip ${selectedCompany === comp.name ? 'selected' : ''}`}
+                                aria-pressed={selectedCompany === comp.name}
+                                onClick={() => selectCompany(comp.name)}
+                            >
+                                <CompanyLogo name={comp.name} size={20} />
+                                <span className="chip-text">
+                                    <span className="chip-name">{comp.name}</span>
+                                    <span className={`chip-badge ${comp.type}`}>
+                                        {qCount > 0 ? `${typeLabel} · ${qCount}` : typeLabel}
+                                    </span>
                                 </span>
-                            </span>
-                        </button>
-                    ))}
+                            </button>
+                        );
+                    })}
                 </div>
             </section>
 

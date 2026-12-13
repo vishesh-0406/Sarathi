@@ -41,8 +41,27 @@ export const COMPANY_NAMES = COMPANIES.map(c => c.name);
 /** All company names, product-based first (used by target-company pickers). */
 export const COMPANY_NAMES_PRODUCT_FIRST = [...PRODUCT_COMPANIES, ...SERVICE_COMPANIES].map(c => c.name);
 
-/** Companies featured on the home page, in display order. */
-export const POPULAR_COMPANY_NAMES = ['Amazon', 'Google', 'TCS', 'Zoho', 'Flipkart', 'Accenture', 'Goldman Sachs', 'Microsoft'];
+/** Companies featured on the home page, in display order (populated companies first). */
+export const POPULAR_COMPANY_NAMES = ['Amazon', 'TCS', 'Google', 'Microsoft', 'Accenture', 'Uber', 'Capgemini', 'Oracle'];
+
+/** Build a lowercase-keyed count map from the /api/questions list. */
+export function countQuestionsByCompany(questions) {
+    const counts = {};
+    if (!Array.isArray(questions)) return counts;
+    for (const q of questions) {
+        const key = String(q?.company || '').trim().toLowerCase();
+        if (key) counts[key] = (counts[key] || 0) + 1;
+    }
+    return counts;
+}
+
+/** Sort companies so populated ones come first (highest count first), preserving original order on ties. */
+export function sortCompaniesByCount(companies, counts) {
+    return [...companies].sort((a, b) => {
+        const diff = (counts[b.name.toLowerCase()] || 0) - (counts[a.name.toLowerCase()] || 0);
+        return diff;
+    });
+}
 
 /** Product and service companies alternated, so mixed lists don't cluster by one company type. */
 export const COMPANY_DISPLAY_ORDER = PRODUCT_COMPANIES.flatMap((product, idx) =>

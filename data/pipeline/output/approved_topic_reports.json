@@ -1642,5 +1642,53 @@
         "roundName": "Technical Rounds 1 & 2"
       }
     ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2026,
+    "postedAt": "2026-07-18T07:43:13.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1uzpj6a/",
+    "postTitle": "Microsoft Interview Experience",
+    "subreddit": "leetcode",
+    "role": "SDE 2",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Round 1: DSA"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 2 & 3: LLD & HLD"
+      }
+    ]
+  },
+  {
+    "company": "Flipkart",
+    "year": 2026,
+    "postedAt": "2026-07-18T08:21:09.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1uzq6p8/",
+    "postTitle": "My Experience with Flipkart GRiD 8.0 OA 💀",
+    "subreddit": "leetcode",
+    "role": "GRiD 8.0",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "online_assessment",
+        "roundName": "Flipkart GRiD 8.0 OA"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "online_assessment",
+        "roundName": "Flipkart GRiD 8.0 OA"
+      }
+    ]
   }
 ]

@@ -29,6 +29,8 @@ test('company detection avoids ambiguous abbreviations', () => {
 test('prefilter keeps experiences and drops noise', () => {
     assert.equal(assessPost(post()).keep, true);
     assert.equal(assessPost(post({ title: 'Amazon onboarding date?', selftext: 'When is joining? '.repeat(30) })).keep, false);
+    assert.equal(assessPost(post({ title: 'Upcoming Google interview in 2 weeks - any tips?', selftext: 'I have a Google tree and array round coming up. '.repeat(15) })).keep, false);
+    assert.equal(assessPost(post({ title: 'Amazon SDE 1 Prep Strategy', selftext: 'How should I study dynamic programming and trees? '.repeat(15) })).keep, false);
     assert.equal(assessPost(post({ selftext: '[removed]' })).keep, false);
     assert.equal(assessPost(post({ title: 'Interview at Initech', selftext: 'they asked a tree question '.repeat(20) })).keep, false);
 });

@@ -20,7 +20,7 @@ import {
     ChevronDownIcon
 } from './Icons';
 import { API_BASE_URL } from '../config';
-import { COMPANIES, SERVICE_COMPANIES, PRODUCT_COMPANIES } from '../constants/companies';
+import { COMPANIES, SERVICE_COMPANIES, PRODUCT_COMPANIES, countQuestionsByCompany, sortCompaniesByCount } from '../constants/companies';
 import { getOptions, isCorrectOption, normalizeOptionLetter } from '../utils/mcq';
 import { getDetailLevelLabel, hasLeetCodeMatch, hasTestCases, isMcq, isReportedQuestion } from '../utils/questions';
 import { useFetchJson } from '../hooks/useFetchJson';
@@ -61,13 +61,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
 
     // Per-company counts for the directory, computed from the real question list
     const { data: allData, loading: loadingCounts, error: countsError } = useFetchJson(selectedCompany ? null : `${API_BASE_URL}/questions`);
-    const countsByCompany = {};
-    if (Array.isArray(allData)) {
-        for (const q of allData) {
-            const key = String(q.company || '').toLowerCase();
-            countsByCompany[key] = (countsByCompany[key] || 0) + 1;
-        }
-    }
+    const countsByCompany = countQuestionsByCompany(allData);
     const countLabel = (name) => {
         if (loadingCounts || countsError || !Array.isArray(allData)) return '— questions';
         const n = countsByCompany[name.toLowerCase()] || 0;
@@ -551,15 +545,18 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
        COMPANY DIRECTORY SCREEN (SIMPLE, NEAT & MODERN)
        ============================================================ */
 
-    const displayedCompanies = ALL_COMPANIES.filter(c => {
-        const matchesType = typeFilter === 'all' || c.type === typeFilter;
-        const query = searchTerm.trim().toLowerCase();
-        const matchesSearch = !query || 
-            c.name.toLowerCase().includes(query) || 
-            c.description.toLowerCase().includes(query) ||
-            c.track.toLowerCase().includes(query);
-        return matchesType && matchesSearch;
-    });
+    const displayedCompanies = sortCompaniesByCount(
+        ALL_COMPANIES.filter(c => {
+            const matchesType = typeFilter === 'all' || c.type === typeFilter;
+            const query = searchTerm.trim().toLowerCase();
+            const matchesSearch = !query || 
+                c.name.toLowerCase().includes(query) || 
+                c.description.toLowerCase().includes(query) ||
+                c.track.toLowerCase().includes(query);
+            return matchesType && matchesSearch;
+        }),
+        countsByCompany
+    );
 
     return (
         <section id="companies" className="companies-section">

@@ -8,8 +8,8 @@ const { detectCompanies } = require('../lib/companies');
 const EXPERIENCE_SIGNALS = /interview experience|\binterview(ed|s)?\b|online assessment|\bOA\b|coding round|technical round|\bHR round|managerial round|\bNQT\b|hackwithinfy|\bgenc\b|were asked|was asked|they asked|asked (me|us)|questions? asked|selected|rejected|got (an |the )?offer/i;
 
 // Titles of posts that mention interviews but are not experiences: onboarding waits, salary
-// talk, resume/career advice requests, offer comparisons, scam checks, "what to expect" questions
-const NOISE = /onboarding|joining date|bgv|background verification|\bctc\b|salary|appraisal|layoff|resume|roast my|referral|suggestion|advice|\bscam\b|what to expect|what am i doing wrong|callbacks?\b|looking to switch|should i\b|how should i|can i expect|\bvs\.?\s|which (one|offer)/i;
+// talk, resume/career advice requests, offer comparisons, scam checks, "what to expect" / prep queries
+const NOISE = /onboarding|joining date|bgv|background verification|\bctc\b|salary|appraisal|layoff|resume|roast my|referral|suggestion|advice|\bscam\b|what to expect|what am i doing wrong|callbacks?\b|looking to switch|should i\b|how should i|can i expect|\bvs\.?\s|which (one|offer)|upcoming|next (?:week|month)|\bin \d+ (?:days?|weeks?|months?)\b|what are my chances|chances of|\bprep(?:aration)?\b|any (?:tips|advice|guidance)|mock interview|am i cooked|looking for (?:tips|insights|guidance|advice)/i;
 
 // Signals that the body actually describes questions
 const QUESTION_SIGNALS = /\bquestion|\bdsa\b|leetcode|array|string|tree|graph|linked list|\bdp\b|dynamic programming|sql|dbms|\bos\b|oops|system design|aptitude|puzzle|coding/i;

@@ -48,6 +48,18 @@ function* monthWindows(since, until) {
     }
 }
 
+// 7-day sub-windows avoid Arctic Shift 422 timeouts on high-traffic subreddits like r/leetcode
+function* weekWindows(since, until) {
+    let start = new Date(since);
+    const end = new Date(until);
+    const WEEK_MS = 7 * 86400000;
+    while (start < end) {
+        const next = new Date(Math.min(start.getTime() + WEEK_MS, end.getTime()));
+        yield [start, next];
+        start = next;
+    }
+}
+
 const toPost = (raw) => ({
     id: raw.id,
     subreddit: raw.subreddit,
@@ -70,7 +82,7 @@ const toPost = (raw) => ({
  * caller can save progress. If a page keeps failing, that subreddit stops at the gap so the
  * next run resumes there instead of silently skipping posts.
  */
-async function collectPosts({ subreddits = config.subreddits, since, until, startAfter = {}, onPage = () => {}, onProgress = () => {}, fetchImpl } = {}) {
+async function collectPosts({ subreddits = config.subreddits, since, until, startAfter = {}, windows = monthWindows, onPage = () => {}, onProgress = () => {}, fetchImpl } = {}) {
     const byId = new Map();
     const gaps = [];
     let scanned = 0;
@@ -80,7 +92,7 @@ async function collectPosts({ subreddits = config.subreddits, since, until, star
         const subSince = resumeFrom && resumeFrom > since ? resumeFrom : since;
         let failed = false;
 
-        for (const [from, to] of monthWindows(subSince, until)) {
+        for (const [from, to] of windows(subSince, until)) {
             if (failed) break;
             let after = from.toISOString();
             for (;;) {
@@ -129,4 +141,4 @@ async function collectPosts({ subreddits = config.subreddits, since, until, star
     return { posts: [...byId.values()], gaps, scanned };
 }
 
-module.exports = { collectPosts, fetchPage, monthWindows, toPost };
+module.exports = { collectPosts, fetchPage, monthWindows, weekWindows, toPost };

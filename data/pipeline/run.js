@@ -26,8 +26,8 @@ const path = require('path');
 const fs = require('fs');
 const config = require('./config');
 const { readJson, writeJson } = require('./lib/store');
-const { collectPosts } = require('./extract/arcticShift');
-const { prefilter } = require('./transform/prefilter');
+const { collectPosts, weekWindows } = require('./extract/arcticShift');
+const { prefilter, assessPost } = require('./transform/prefilter');
 const { buildCandidates } = require('./lib/buildCandidates');
 
 // Optional data/.env (e.g. ANTHROPIC_API_KEY, SARATHI_EXTRACT_MODEL)
@@ -84,13 +84,22 @@ async function main() {
             since: args.since,
             until: args.until,
             startAfter,
-            // Save after every page so an interrupted run resumes instead of starting over
+            windows: weekWindows,
+            // Prefilter before storing so rejected noise never bloats raw_posts.json;
+            // fetch_cursors.json already records scanned pages for resumability.
             onPage: ({ subreddit, posts: fresh, cursor }) => {
-                for (const post of fresh) rawStore[post.id] = post;
+                let keptCount = 0;
+                for (const post of fresh) {
+                    const verdict = assessPost(post);
+                    if (verdict.keep) {
+                        rawStore[post.id] = { ...post, companies: verdict.companies };
+                        keptCount++;
+                    }
+                }
                 const prev = cursors[subreddit];
                 const from = prev && prev.from <= sinceIso && prev.to >= sinceIso ? prev.from : sinceIso;
                 cursors[subreddit] = { from, to: cursor };
-                writeJson(config.paths.rawPosts, rawStore);
+                if (keptCount > 0) writeJson(config.paths.rawPosts, rawStore);
                 writeJson(config.paths.fetchCursors, cursors);
             },
             onProgress: ({ subreddit, month, scanned: seen, total }) =>
