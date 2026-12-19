@@ -1690,5 +1690,3737 @@
         "roundName": "Flipkart GRiD 8.0 OA"
       }
     ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-07-27T01:15:22.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1v7m1rt/",
+    "postTitle": "Amazon New Grad SDE (US) Virtual Interview Experience",
+    "subreddit": "leetcode",
+    "role": "New Grad SDE",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical + Behavioral"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical + Behavioral"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 3: Project Deep Dive + Coding"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Round 3: Project Deep Dive + Coding"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 4: Final Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Round 4: Final Round"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-07-28T19:38:37.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1v98vik/",
+    "postTitle": "Google SRE Coding Interview Question I Was Asked",
+    "subreddit": "leetcode",
+    "role": "SRE",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 1: Coding"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-07-30T19:09:34.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vb32h2/",
+    "postTitle": "\"Even someone who doesn't know about recursion could see this DP problem\"  Google Poland L4 SWE Experience",
+    "subreddit": "leetcode",
+    "role": "L4 SWE",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Recursion & Backtracking",
+        "roundType": "technical",
+        "roundName": "Online Technical"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Behavioral"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Onsite 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Onsite 2"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-08-03T15:12:59.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1veg86y/",
+    "postTitle": "My Amazon SDE-1 (AUTA) Interview Experience 2026",
+    "subreddit": "leetcode",
+    "role": "SDE-1 (AUTA)",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-08-12T09:47:06.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vm9k75/",
+    "postTitle": "Hello Folks ,Here is the detailed interview experience with Google for a cloud role (TSE cloud/Network )",
+    "subreddit": "leetcode",
+    "role": "TSE Cloud / Network",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Computer Networks",
+        "roundType": "technical",
+        "roundName": "Round 1: Networking & Troubleshooting"
+      },
+      {
+        "category": "Interview",
+        "topic": "Computer Networks",
+        "roundType": "technical",
+        "roundName": "Round 1: Networking & Troubleshooting"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-08-12T11:35:48.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vmbm4j/",
+    "postTitle": "Amazon SDE 2 experience (Rejected)",
+    "subreddit": "leetcode",
+    "role": "SDE 2",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-08-13T18:57:29.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vnjult/",
+    "postTitle": "Google L4: Round 1 Interview Experience",
+    "subreddit": "leetcode",
+    "role": "L4",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical + Googliness"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical + Googliness"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-08-14T09:47:37.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vo2sy9/",
+    "postTitle": "Bombed Amazon Interview sde1",
+    "subreddit": "leetcode",
+    "role": "SDE 1",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Final Loop"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Final Loop"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Final Loop"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Final Loop"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-08-14T17:10:59.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vod71c/",
+    "postTitle": "Amazon OA SDE Experience",
+    "subreddit": "leetcode",
+    "role": "SDE",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-08-22T13:25:02.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vvce4z/",
+    "postTitle": "Google L3 Interview + Vedict",
+    "subreddit": "leetcode",
+    "role": "L3 Early Career",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 1 & 2: DSA + Core CS"
+      },
+      {
+        "category": "DSA",
+        "topic": "Two Pointers & Sliding Window",
+        "roundType": "technical",
+        "roundName": "Round 1 & 2: DSA + Core CS"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Round 1 & 2: DSA + Core CS"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 1 & 2: DSA + Core CS"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "managerial",
+        "roundName": "Round 3: System Design + Googliness"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "managerial",
+        "roundName": "Round 3: System Design + Googliness"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-08-24T10:48:09.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vwzbg9/",
+    "postTitle": "Google L4 Interview Experience",
+    "subreddit": "leetcode",
+    "role": "L4",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Onsite Loop"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Onsite Loop"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Loop"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Onsite Loop"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-08-26T22:02:06.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vzb9s6/",
+    "postTitle": "Amazon SDE1 Interview Experience - Full Loop",
+    "subreddit": "leetcode",
+    "role": "SDE 1",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1: Coding + Behavioral"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Round 1: Coding + Behavioral"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 3: Graph Coding"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 4: Coding + Behavioral"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 4: Coding + Behavioral"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-09-02T10:45:45.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1w56u5k/",
+    "postTitle": "Amazon interview exp || APAC|| SDE intern - 6m",
+    "subreddit": "leetcode",
+    "role": "SDE Intern (6m)",
+    "hiringType": "internship",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-09-10T10:29:07.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1wcfb9m/",
+    "postTitle": "Amazon SDE-1 Interview Experience (2026) - 4 Rounds (2 Technical + GenAI + Bar Raiser)",
+    "subreddit": "leetcode",
+    "role": "SDE-1",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 1: LLD"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Round 2: GenAI"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Round 3: Coding"
+      },
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "technical",
+        "roundName": "Round 3: Coding"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 4: Bar Raiser"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-09-11T06:53:15.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1wd8nij/",
+    "postTitle": "Amazon SDE-1 Interview Experience 2026",
+    "subreddit": "leetcode",
+    "role": "SDE-1",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "managerial",
+        "roundName": "Round 3: HM + GenAI"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "managerial",
+        "roundName": "Round 3: HM + GenAI"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-09-14T19:15:30.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1wgd28e/",
+    "postTitle": "Google SWE (L3) Experience",
+    "subreddit": "leetcode",
+    "role": "SWE (L3)",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "Google Online Challenge (GOC)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "online_assessment",
+        "roundName": "Google Online Challenge (GOC)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Recursion & Backtracking",
+        "roundType": "technical",
+        "roundName": "Online DSA Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Online DSA Round 1"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-09-18T05:55:33.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1wjhv3k/",
+    "postTitle": "Amazon AWS L6 SWE Interview Experience (Including The Loop)",
+    "subreddit": "leetcode",
+    "role": "L6 SWE",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Onsite Coding"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Coding"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Onsite Coding"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Onsite Coding"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Onsite Coding"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-09-18T14:53:17.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1wjsdzq/",
+    "postTitle": "Amazon SDE Intern interview experience — how does this interview look? (10488368)",
+    "subreddit": "leetcode",
+    "role": "SDE Intern",
+    "hiringType": "internship",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-09-18T16:56:09.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1wjvprr/",
+    "postTitle": "Amazon SDE2 Interview Experience; Same DSA Question in R1 & R2",
+    "subreddit": "leetcode",
+    "role": "SDE 2",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1 & 2: DSA"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Round 1 & 2: DSA"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-09-25T04:21:48.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1wpmtkz/",
+    "postTitle": "Amazon SDE1 (AUTA) in-person onsite — rejected, sharing the full loop + would love thoughts on what went wrong",
+    "subreddit": "leetcode",
+    "role": "SDE 1 (AUTA)",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "technical",
+        "roundName": "Round 1: Coding (Rate Limiter)"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2: Coding + LP"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Round 2: Coding + LP"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Round 3: Coding + LP"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-10-09T08:10:57.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1x1fmxc/",
+    "postTitle": "Amazon SDE 1 USA Interview Experience – 4 Rounds",
+    "subreddit": "leetcode",
+    "role": "SDE 1",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 1: HM + GenAI + LC"
+      },
+      {
+        "category": "DSA",
+        "topic": "Two Pointers & Sliding Window",
+        "roundType": "technical",
+        "roundName": "Round 1: HM + GenAI + LC"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2: LC + LP"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 2: LC + LP"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 4: LP + LLD"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-10-09T08:14:15.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1x1foqu/",
+    "postTitle": "Google US phone screen experience l4/l5",
+    "subreddit": "leetcode",
+    "role": "L4 / L5",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-10-10T11:14:16.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1x2cqf0/",
+    "postTitle": "Amazon Germany SDE-1 (New-grad) Interview Experience – 4 Rounds (Received Offer)",
+    "subreddit": "leetcode",
+    "role": "SDE-1 (New Grad)",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 3: DSA"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 3: DSA"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Round 3: DSA"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Round 3: DSA"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "year": 2026,
+    "postedAt": "2026-04-07T03:32:46.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1sekrlf/",
+    "postTitle": "Uber Interview Experience",
+    "subreddit": "leetcode",
+    "role": null,
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "online_assessment",
+        "roundName": "Online Hackerrank Test"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Business Phone Screening"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Business Phone Screening"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Coding Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Coding Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Coding Round 2"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "year": 2026,
+    "postedAt": "2026-04-08T19:28:18.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1sg2w1y/",
+    "postTitle": "Uber interview experience and how long is the waiting time ?",
+    "subreddit": "leetcode",
+    "role": "Senior SDE",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "managerial",
+        "roundName": "Manager Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "System Design"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "LLD"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "year": 2026,
+    "postedAt": "2026-04-15T01:40:54.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1sls6ic/",
+    "postTitle": "Interview for Uber MLE 2",
+    "subreddit": "leetcode",
+    "role": "MLE 2",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "First Coding Session"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "First Coding Session"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "MLE System Design"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "MLE System Design"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "ML Coding"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "ML Coding"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "year": 2026,
+    "postedAt": "2026-04-21T04:48:04.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1srdpsc/",
+    "postTitle": "🚀 Uber Interview Experience (SDE II) – 6 Rounds",
+    "subreddit": "leetcode",
+    "role": "SDE II",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Two Pointers & Sliding Window",
+        "roundType": "technical",
+        "roundName": "BPS Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "BPS Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Two Pointers & Sliding Window",
+        "roundType": "technical",
+        "roundName": "BPS Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "BPS Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Coding Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "LLD Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "LLD Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "HLD Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "HLD Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "managerial",
+        "roundName": "Hiring Manager Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "managerial",
+        "roundName": "Hiring Manager Round"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "year": 2026,
+    "postedAt": "2026-04-23T04:15:00.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1st87l9/",
+    "postTitle": "Uber applied scientist onsite interview",
+    "subreddit": "leetcode",
+    "role": "Applied Scientist",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Coding Round"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "year": 2026,
+    "postedAt": "2026-05-24T21:35:12.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1tmozuf/",
+    "postTitle": "Uber Phone Round most destructive question",
+    "subreddit": "leetcode",
+    "role": null,
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "year": 2026,
+    "postedAt": "2026-05-27T19:14:04.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1tpfivl/",
+    "postTitle": "Uber SDE 2 interview experience - mostly correct approach but incomplete debugging",
+    "subreddit": "leetcode",
+    "role": "SDE 2",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      }
+    ]
+  },
+  {
+    "company": "Salesforce",
+    "year": 2026,
+    "postedAt": "2026-06-10T14:18:54.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1u23jcf/",
+    "postTitle": "Salesforce interview Experience",
+    "subreddit": "leetcode",
+    "role": "MTS",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Technical Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Technical Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Technical Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Technical Coding Round"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2026,
+    "postedAt": "2026-04-08T02:48:38.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1sfgtu3/",
+    "postTitle": "AI assisted coding interview experience - Microsoft SDE2",
+    "subreddit": "leetcode",
+    "role": "SDE 2",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "AI-Assisted Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "AI-Assisted Coding Round"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2026,
+    "postedAt": "2026-04-14T18:54:31.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1slhw5d/",
+    "postTitle": "Microsoft Senior Applied Scientist (L63) Interview Experience",
+    "subreddit": "leetcode",
+    "role": "Senior Applied Scientist (L63)",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Onsite Round 3"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Onsite Round 3"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Onsite Round 3"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Onsite Round 4"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Onsite Round 4"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Onsite Round 4"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Onsite Round 4"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2026,
+    "postedAt": "2026-05-16T16:47:31.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1teyvj5/",
+    "postTitle": "Microsoft SDE 1 Interview Experience - April",
+    "subreddit": "leetcode",
+    "role": "SDE 1",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "managerial",
+        "roundName": "First Round (Hiring Manager)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "managerial",
+        "roundName": "First Round (Hiring Manager)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "managerial",
+        "roundName": "First Round (Hiring Manager)"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Second Round (Senior Engineer)"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Second Round (Senior Engineer)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Second Round (Senior Engineer)"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2026,
+    "postedAt": "2026-06-15T03:19:35.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1u64z7c/",
+    "postTitle": "Gave Microsoft OA and still rejected",
+    "subreddit": "leetcode",
+    "role": null,
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-03-05T22:41:54.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1rlw8o5/",
+    "postTitle": "Google L3 interview experience",
+    "subreddit": "leetcode",
+    "role": "L3",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "First Interview"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-03-06T12:07:31.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1rmc9hj/",
+    "postTitle": "Google L3 interview experience - HC approval chances",
+    "subreddit": "leetcode",
+    "role": "L3",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Phone Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Phone Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "technical",
+        "roundName": "Phone Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Phone Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Phone Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Round 3"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Onsite Round 3"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Behavioral Round"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-03-10T23:08:42.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1rqcqww/",
+    "postTitle": "Strange Google Coding interview L4",
+    "subreddit": "leetcode",
+    "role": "L4",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Last Coding Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Last Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Last Coding Round"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-03-11T15:21:38.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1rqwpg1/",
+    "postTitle": "Google Onsite L4 Interview Experience",
+    "subreddit": "leetcode",
+    "role": "L4",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Onsite Round 3"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Onsite Round 4"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-03-26T15:20:18.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1s4afhg/",
+    "postTitle": "Google L3 Onsite Interview",
+    "subreddit": "leetcode",
+    "role": "L3",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Two Pointers & Sliding Window",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Recursion & Backtracking",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-04-10T07:24:27.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1shfk43/",
+    "postTitle": "Google mid level Interview Experience",
+    "subreddit": "leetcode",
+    "role": "Mid-level SWE",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Phase 1 Coding"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Phase 1 Coding"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Phase 1 Coding"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Phase 1 Behavioral"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "technical",
+        "roundName": "Onsite Coding 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Onsite Coding 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Recursion & Backtracking",
+        "roundType": "technical",
+        "roundName": "Onsite Coding 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Onsite Coding 2"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-04-11T12:36:38.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1sihxxs/",
+    "postTitle": "Google L5 Interview Experience (Rejected) (March 2026)",
+    "subreddit": "leetcode",
+    "role": "L5",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 1 DSA (Virtual)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 1 DSA (Virtual)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 1 DSA (Virtual)"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 2 Googliness (Virtual)"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 2 Googliness (Virtual)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Onsite DSA 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Onsite DSA 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Onsite System Design"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Onsite System Design"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite DSA 2"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-04-16T21:04:36.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1sngeta/",
+    "postTitle": "Google L3 SWE Interview Experience.",
+    "subreddit": "leetcode",
+    "role": "L3",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Virtual Technical 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Googliness & Leadership"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Onsite Interview 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Interview 2"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-04-24T06:43:38.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1su7yr3/",
+    "postTitle": "Google L3 SWE Interview Experience(US)",
+    "subreddit": "leetcode",
+    "role": "L3",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Phone Technical"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Phone Technical"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Onsite 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite 2"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-05-01T01:31:04.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1t0faq9/",
+    "postTitle": "Google onsite R2 experience",
+    "subreddit": "leetcode",
+    "role": null,
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-05-05T21:54:09.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1t4tpzl/",
+    "postTitle": "Google L4 SWE Experience Loop 1",
+    "subreddit": "leetcode",
+    "role": "L4",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "First DSA Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "First DSA Round"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-05-23T18:35:48.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1tloebj/",
+    "postTitle": "Google New Grad 2026 – Interview Experience",
+    "subreddit": "leetcode",
+    "role": "New Grad SWE",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Matrix",
+        "roundType": "technical",
+        "roundName": "Round 3"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 3"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-05-29T15:30:10.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1tr5gd3/",
+    "postTitle": "Google L3 Phone Screen | Rejected",
+    "subreddit": "leetcode",
+    "role": "L3",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-06-06T21:16:50.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1tyt3gd/",
+    "postTitle": "Google L3 Interview experience",
+    "subreddit": "leetcode",
+    "role": "L3",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 2 Googliness"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Round 3"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Round 3"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Onsite Round 4"
+      },
+      {
+        "category": "DSA",
+        "topic": "Matrix",
+        "roundType": "technical",
+        "roundName": "Onsite Round 4"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Onsite Round 4"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-06-08T16:53:58.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1u0dlhc/",
+    "postTitle": "Google L3 Experience + feedback",
+    "subreddit": "leetcode",
+    "role": "L3",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Virtual Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Googliness"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-06-17T23:43:48.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1u8qhwd/",
+    "postTitle": "US Google L4 SWE [Offer]- interview experience & tips",
+    "subreddit": "leetcode",
+    "role": "L4 SWE",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Round 1 Coding 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 1 Coding 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Round 1 Coding 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Googliness & Leadership"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Coding 3"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-06-26T09:29:24.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1ug1y0c/",
+    "postTitle": "Google L4 Onsite - Curious how this kind of interview performance is usually evaluated",
+    "subreddit": "leetcode",
+    "role": "L4",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-06-09T08:22:09.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1u0yzoq/",
+    "postTitle": "Amazon SDE-1 Interview Experience (2026) – 4 Rounds (2 Technical + GenAI + Bar Raiser)",
+    "subreddit": "leetcode",
+    "role": "SDE-1",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 1 Technical DSA"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 1 Technical DSA"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 2 Technical DSA"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Round 2 Technical DSA"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 2 Technical DSA"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Round 2 Technical DSA"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Round 3 GenAI Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 3 GenAI Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 3 GenAI Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Round 3 GenAI Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 3 GenAI Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 4 Bar Raiser"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "hr",
+        "roundName": "Round 4 Bar Raiser"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "hr",
+        "roundName": "Round 4 Bar Raiser"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2025,
+    "postedAt": "2025-12-12T09:29:36.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1pknq8a/",
+    "postTitle": "Adding this question to an Online Assessment is criminal .",
+    "subreddit": "leetcode",
+    "role": "SDE New Grad",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-01-28T15:31:36.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1qpehwz/",
+    "postTitle": "Did i bomb the interview or this is a lean hire? Google L4",
+    "subreddit": "leetcode",
+    "role": "L4",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Two Pointers & Sliding Window",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Two Pointers & Sliding Window",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "year": 2026,
+    "postedAt": "2026-02-19T12:05:03.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1r8xh1g/",
+    "postTitle": "Update about Uber Interview",
+    "subreddit": "leetcode",
+    "role": null,
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Live Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Live Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Live Coding Round"
+      }
+    ]
+  },
+  {
+    "company": "Salesforce",
+    "year": 2025,
+    "postedAt": "2025-12-04T05:09:59.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1pdrfz3/",
+    "postTitle": "Salesforce onsite hiring manager round - MTS3",
+    "subreddit": "leetcode",
+    "role": "MTS-3",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Technical Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Recursion & Backtracking",
+        "roundType": "technical",
+        "roundName": "Technical Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Technical Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Technical Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Frontend Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Frontend Round 2"
+      }
+    ]
+  },
+  {
+    "company": "Salesforce",
+    "year": 2026,
+    "postedAt": "2026-02-05T00:49:28.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1qw6mgp/",
+    "postTitle": "Finally an Offer! After 9 months of hell",
+    "subreddit": "leetcode",
+    "role": null,
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "managerial",
+        "roundName": "Round 1 Manager"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Rounds 2 & 3 Technical"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Rounds 2 & 3 Technical"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Rounds 2 & 3 Technical"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Onsite Leadership Technical"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Onsite Leadership Technical"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "year": 2025,
+    "postedAt": "2025-12-23T08:53:37.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1ptp82z/",
+    "postTitle": "Weird interview experience at Uber for SDE 2 role",
+    "subreddit": "leetcode",
+    "role": "SDE 2",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Screening Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Onsite DSA Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Linked List",
+        "roundType": "technical",
+        "roundName": "Onsite DSA Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "LLD Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "LLD Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "System Design Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "System Design Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "System Design Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "managerial",
+        "roundName": "Hiring Manager Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "managerial",
+        "roundName": "Hiring Manager Round"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "year": 2026,
+    "postedAt": "2026-01-08T23:58:38.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1q7shg4/",
+    "postTitle": "Uber BPS interview - Any chance of clearing the round?",
+    "subreddit": "leetcode",
+    "role": null,
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "BPS Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "BPS Round"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "year": 2026,
+    "postedAt": "2026-02-03T11:34:36.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1quplhn/",
+    "postTitle": "Uber | System Design Round | L5",
+    "subreddit": "leetcode",
+    "role": "L5",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "System Design Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "System Design Round"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2025,
+    "postedAt": "2025-12-02T07:31:57.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1pc2drz/",
+    "postTitle": "Completely blanked during Microsoft LLD round — how do I handle these questions?",
+    "subreddit": "leetcode",
+    "role": "SWE",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "LLD Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "LLD Round 2"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2025,
+    "postedAt": "2025-12-29T13:26:27.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1pym8ti/",
+    "postTitle": "Microsoft | L60 | Hyderabad | Offer | 1.5 YOE",
+    "subreddit": "leetcode",
+    "role": "L60 (Azure CoreAI)",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Early Loop Technical"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Round 1 DSA"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Round 1 DSA"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Round 1 DSA"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 2 LLD"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 2 LLD"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 3 HLD"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 3 HLD"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "managerial",
+        "roundName": "Round 4 Hiring Manager"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "managerial",
+        "roundName": "Round 4 Hiring Manager"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2026,
+    "postedAt": "2026-01-19T17:54:52.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1qhbcjn/",
+    "postTitle": "Microsoft SE 2, HLD + LLD round Question",
+    "subreddit": "leetcode",
+    "role": "SE 2",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "HLD + LLD Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "HLD + LLD Round"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2026,
+    "postedAt": "2026-02-06T06:15:28.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1qx9xqo/",
+    "postTitle": "Microsoft SWE 2 Interview Experience",
+    "subreddit": "leetcode",
+    "role": "SWE 2",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "System Design & Experience Loop"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "System Design & Experience Loop"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "System Design & Experience Loop"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2026,
+    "postedAt": "2026-02-11T00:01:38.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1r1hpgh/",
+    "postTitle": "Microsoft Software Engineer IC2 Interview Experience (USA)",
+    "subreddit": "leetcode",
+    "role": "IC2 (Azure Core)",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Recursion & Backtracking",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Recursion & Backtracking",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Recursion & Backtracking",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Recursion & Backtracking",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Round 3"
+      },
+      {
+        "category": "DSA",
+        "topic": "Two Pointers & Sliding Window",
+        "roundType": "technical",
+        "roundName": "Round 3"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2025,
+    "postedAt": "2026-02-22T19:11:12.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1rbuk4u/",
+    "postTitle": "Google SWE II Experience",
+    "subreddit": "leetcode",
+    "role": "SWE II (ML focus)",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Onsite Round 3"
+      },
+      {
+        "category": "DSA",
+        "topic": "Two Pointers & Sliding Window",
+        "roundType": "technical",
+        "roundName": "Onsite Round 3"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Googleyness & Leadership"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-02-18T12:21:33.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1r81jdc/",
+    "postTitle": "Bombed Google phone interview due to stress",
+    "subreddit": "leetcode",
+    "role": "SWE",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "DSA",
+        "topic": "Matrix",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Phone Screen"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "year": 2026,
+    "postedAt": "2026-05-08T08:21:50.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1t71pgm/",
+    "postTitle": "New grad interview experiences",
+    "subreddit": "leetcode",
+    "role": "Early Career SWE",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Phone Screen & Googliness"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Phone Screen & Googliness"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Onsite Coding 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Onsite Coding 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Onsite Coding 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Coding 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Coding 2"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2026,
+    "postedAt": "2026-09-17T23:45:26.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1wja7lt/",
+    "postTitle": "Microsoft SDE entry level position",
+    "subreddit": "leetcode",
+    "role": "SDE Entry Level",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Linked List",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Linked List",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Round 3"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Round 3"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2025,
+    "postedAt": "2025-12-10T18:58:04.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1pjb5xo/",
+    "postTitle": "Microsoft SWE Interview Experience and Timeline",
+    "subreddit": "leetcode",
+    "role": "SWE AI/ML (IC2)",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Matrix",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Matrix",
+        "roundType": "technical",
+        "roundName": "Onsite Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "hr",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Onsite Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Onsite Round 3"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Onsite Round 3"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2025,
+    "postedAt": "2025-12-22T18:42:09.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1pt7cwm/",
+    "postTitle": "Microsoft sde 2 interview",
+    "subreddit": "leetcode",
+    "role": "SDE 2",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "year": 2026,
+    "postedAt": "2026-02-15T14:19:12.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1r5fr1s/",
+    "postTitle": "Microsoft OA",
+    "subreddit": "leetcode",
+    "role": "SDE-II",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-09-24T05:06:07.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1wosown/",
+    "postTitle": "Amazon BarRaiser Experience",
+    "subreddit": "leetcode",
+    "role": "SDE 2",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Bar Raiser"
+      },
+      {
+        "category": "DSA",
+        "topic": "Recursion & Backtracking",
+        "roundType": "hr",
+        "roundName": "Bar Raiser"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-10-11T10:14:29.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1x34l48/",
+    "postTitle": "Recently gave amazon interview for sde 1",
+    "subreddit": "leetcode",
+    "role": "SDE-1",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-03-08T07:09:45.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1rny7ls/",
+    "postTitle": "My Amazon SDE-1 interview Experience - Rejected after Bar Raiser",
+    "subreddit": "leetcode",
+    "role": "SDE-1",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Two Pointers & Sliding Window",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 1 (Technical)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Round 1 (Technical)"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1 (Technical)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 1 (Technical)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Round 1 (Technical)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "technical",
+        "roundName": "Round 2 (Technical)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Round 2 (Technical)"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2 (Technical)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "technical",
+        "roundName": "Round 2 (Technical)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Round 2 (Technical)"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "hr",
+        "roundName": "Round 3 & Bar Raiser"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "hr",
+        "roundName": "Round 3 & Bar Raiser"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 3 & Bar Raiser"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-03-28T19:50:29.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1s6a4kq/",
+    "postTitle": "Amazon OA SDE-I 💻✨",
+    "subreddit": "leetcode",
+    "role": "SDE-I",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-04-03T20:49:08.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1sbpe4n/",
+    "postTitle": "Amazon Sde1 interview experience (in-person)",
+    "subreddit": "leetcode",
+    "role": "SDE-1",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Round 1 (DSA + LP)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "technical",
+        "roundName": "Round 1 (DSA + LP)"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1 (DSA + LP)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Round 2 (DSA Heavy)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Round 2 (DSA Heavy)"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2 (DSA Heavy)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Round 2 (DSA Heavy)"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 3 GenAI Fluency"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 3 GenAI Fluency"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 4 Bar Raiser"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-05-06T12:22:13.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1t5babz/",
+    "postTitle": "Amazon Applied Scientist interview experience(Accept)",
+    "subreddit": "leetcode",
+    "role": "Applied Scientist",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Round 1 DSA"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1 DSA"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Round 1 DSA"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "ML Depth & Breadth Rounds"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "ML Depth & Breadth Rounds"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "ML Depth & Breadth Rounds"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-06-15T14:42:54.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1u6il6b/",
+    "postTitle": "Amazon interview went badly",
+    "subreddit": "leetcode",
+    "role": "SDE",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Technical Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "technical",
+        "roundName": "Technical Coding Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Technical Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Technical Coding Round"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-06-16T20:15:59.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1u7oukr/",
+    "postTitle": "Had an amazon interview",
+    "subreddit": "leetcode",
+    "role": "SDE",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Technical Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Technical Coding Round"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2025,
+    "postedAt": "2025-10-16T17:19:59.000Z",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1o8c9p6/",
+    "postTitle": "[Selected] Amazon India SDE-1 Interview Experience",
+    "subreddit": "developersIndia",
+    "role": "SDE-1",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Matrix",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 3 Bar Raiser"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "hr",
+        "roundName": "Round 3 Bar Raiser"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2025,
+    "postedAt": "2025-12-02T15:37:50.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1pcbli4/",
+    "postTitle": "Amazon OA SDE-1",
+    "subreddit": "leetcode",
+    "role": "SDE-1",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-01-28T19:11:28.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1qpkugd/",
+    "postTitle": "Amazon SDE-1 India (AUTA) Interview Experience",
+    "subreddit": "leetcode",
+    "role": "SDE-1",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Round 1 (DSA + LP)"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1 (DSA + LP)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Round 2 (Design + DSA + LP)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Two Pointers & Sliding Window",
+        "roundType": "technical",
+        "roundName": "Round 2 (Design + DSA + LP)"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2 (Design + DSA + LP)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Design (LRU, etc.)",
+        "roundType": "technical",
+        "roundName": "Round 2 (Design + DSA + LP)"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "hr",
+        "roundName": "Round 3 Bar Raiser"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 3 Bar Raiser"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-02-02T16:41:57.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1qu04u2/",
+    "postTitle": "Amazon Interview Experience Jan 2026 SDE-1 Off Campus",
+    "subreddit": "leetcode",
+    "role": "SDE-1",
+    "hiringType": "off_campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 1"
+      },
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      },
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "technical",
+        "roundName": "Round 2"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "year": 2026,
+    "postedAt": "2026-02-05T19:42:47.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1qwvcjj/",
+    "postTitle": "Rejected immediately even after solving 2 questions optimally at Amazon SDE 1 Onsite. Is Python a red flag?",
+    "subreddit": "leetcode",
+    "role": "SDE-1",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Onsite Technical Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Onsite Technical Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Onsite Technical Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Onsite Technical Round"
+      }
+    ]
   }
 ]

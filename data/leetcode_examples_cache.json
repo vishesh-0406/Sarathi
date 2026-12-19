@@ -91,5 +91,509 @@
       "output": "false",
       "explanation": "The piece in the string start can move only to the right, so it is impossible to obtain the string target from start."
     }
+  ],
+  "word-search": [
+    {
+      "input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCCED\"",
+      "output": "true",
+      "explanation": ""
+    },
+    {
+      "input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"SEE\"",
+      "output": "true",
+      "explanation": ""
+    },
+    {
+      "input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCB\"",
+      "output": "false",
+      "explanation": ""
+    }
+  ],
+  "coin-change-ii": [
+    {
+      "input": "amount = 5, coins = [1,2,5]",
+      "output": "4",
+      "explanation": "there are four ways to make up the amount: 5=5 5=2+2+1 5=2+1+1+1 5=1+1+1+1+1"
+    },
+    {
+      "input": "amount = 3, coins = [2]",
+      "output": "0",
+      "explanation": "the amount of 3 cannot be made up just with coins of 2."
+    },
+    {
+      "input": "amount = 10, coins = [10]",
+      "output": "1",
+      "explanation": ""
+    }
+  ],
+  "insert-interval": [
+    {
+      "input": "intervals = [[1,3],[6,9]], newInterval = [2,5]",
+      "output": "[[1,5],[6,9]]",
+      "explanation": ""
+    },
+    {
+      "input": "intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]], newInterval = [4,8]",
+      "output": "[[1,2],[3,10],[12,16]]",
+      "explanation": "Because the new interval [4,8] overlaps with [3,5],[6,7],[8,10]."
+    }
+  ],
+  "merge-intervals": [
+    {
+      "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+      "output": "[[1,6],[8,10],[15,18]]",
+      "explanation": "Since intervals [1,3] and [2,6] overlap, merge them into [1,6]."
+    },
+    {
+      "input": "intervals = [[1,4],[4,5]]",
+      "output": "[[1,5]]",
+      "explanation": "Intervals [1,4] and [4,5] are considered overlapping."
+    },
+    {
+      "input": "intervals = [[4,7],[1,4]]",
+      "output": "[[1,7]]",
+      "explanation": "Intervals [1,4] and [4,7] are considered overlapping."
+    }
+  ],
+  "minimum-number-of-days-to-make-m-bouquets": [
+    {
+      "input": "bloomDay = [1,10,3,10,2], m = 3, k = 1",
+      "output": "3",
+      "explanation": "Let us see what happened in the first three days. x means flower bloomed and _ means flower did not bloom in the garden. We need 3 bouquets each should contain 1 flower. After day 1: [x, _, _, _, _]   // we can only make one bouquet. After day 2: [x, _, _, _, x]   // we can only make two bouquets. After day 3: [x, _, x, _, x]   // we can make 3 bouquets. The answer is 3."
+    },
+    {
+      "input": "bloomDay = [1,10,3,10,2], m = 3, k = 2",
+      "output": "-1",
+      "explanation": "We need 3 bouquets each has 2 flowers, that means we need 6 flowers. We only have 5 flowers so it is impossible to get the needed bouquets and we return -1."
+    },
+    {
+      "input": "bloomDay = [7,7,7,7,12,7,7], m = 2, k = 3",
+      "output": "12",
+      "explanation": "We need 2 bouquets each should have 3 flowers. Here is the garden after the 7 and 12 days: After day 7: [x, x, x, x, _, x, x] We can make one bouquet of the first three flowers that bloomed. We cannot make another bouquet from the last three flowers that bloomed because they are not adjacent. After day 12: [x, x, x, x, x, x, x] It is obvious that we can make two bouquets in different ways."
+    }
+  ],
+  "recover-binary-search-tree": [
+    {
+      "input": "root = [1,3,null,null,2]",
+      "output": "[3,1,null,null,2]",
+      "explanation": "3 cannot be a left child of 1 because 3 > 1. Swapping 1 and 3 makes the BST valid."
+    },
+    {
+      "input": "root = [3,1,4,null,null,2]",
+      "output": "[2,1,4,null,null,3]",
+      "explanation": "2 cannot be in the right subtree of 3 because 2 < 3. Swapping 2 and 3 makes the BST valid."
+    }
+  ],
+  "binary-tree-right-side-view": [
+    {
+      "input": "root = [1,2,3,null,5,null,4]",
+      "output": "[1,3,4]",
+      "explanation": ""
+    },
+    {
+      "input": "root = [1,2,3,4,null,null,null,5]",
+      "output": "[1,3,4,5]",
+      "explanation": ""
+    },
+    {
+      "input": "root = [1,null,3]",
+      "output": "[1,3]",
+      "explanation": ""
+    },
+    {
+      "input": "root = []",
+      "output": "[]",
+      "explanation": ""
+    }
+  ],
+  "most-profitable-path-in-a-tree": [
+    {
+      "input": "edges = [[0,1],[1,2],[1,3],[3,4]], bob = 3, amount = [-2,4,2,-4,6]",
+      "output": "6",
+      "explanation": "The above diagram represents the given tree. The game goes as follows: - Alice is initially on node 0, Bob on node 3. They open the gates of their respective nodes. Alice's net income is now -2. - Both Alice and Bob move to node 1. Since they reach here simultaneously, they open the gate together and share the reward. Alice's net income becomes -2 + (4 / 2) = 0. - Alice moves on to node 3. Since Bob already opened its gate, Alice's income remains unchanged. Bob moves on to node 0, and stops moving. - Alice moves on to node 4 and opens the gate there. Her net income becomes 0 + 6 = 6. Now, neither Alice nor Bob can make any further moves, and the game ends. It is not possible for Alice to get a higher net income."
+    },
+    {
+      "input": "edges = [[0,1]], bob = 1, amount = [-7280,2350]",
+      "output": "-7280",
+      "explanation": "Alice follows the path 0->1 whereas Bob follows the path 1->0. Thus, Alice opens the gate at node 0 only. Hence, her net income is -7280."
+    }
+  ],
+  "largest-rectangle-in-histogram": [
+    {
+      "input": "heights = [2,1,5,6,2,3]",
+      "output": "10",
+      "explanation": "The above is a histogram where width of each bar is 1. The largest rectangle is shown in the red area, which has an area = 10 units."
+    },
+    {
+      "input": "heights = [2,4]",
+      "output": "4",
+      "explanation": ""
+    }
+  ],
+  "merge-k-sorted-lists": [
+    {
+      "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+      "output": "[1,1,2,3,4,4,5,6]",
+      "explanation": "The linked-lists are: [ 1->4->5, 1->3->4, 2->6 ] merging them into one sorted linked list: 1->1->2->3->4->4->5->6"
+    },
+    {
+      "input": "lists = []",
+      "output": "[]",
+      "explanation": ""
+    },
+    {
+      "input": "lists = [[]]",
+      "output": "[]",
+      "explanation": ""
+    }
+  ],
+  "top-k-frequent-elements": [
+    {
+      "input": "nums = [1,1,1,2,2,3], k = 2",
+      "output": "[1,2]",
+      "explanation": "",
+      "anyOrder": true
+    },
+    {
+      "input": "nums = [1], k = 1",
+      "output": "[1]",
+      "explanation": "",
+      "anyOrder": true
+    },
+    {
+      "input": "nums = [1,2,1,2,1,2,3,1,3,2], k = 2",
+      "output": "[1,2]",
+      "explanation": "",
+      "anyOrder": true
+    }
+  ],
+  "longest-substring-without-repeating-characters": [
+    {
+      "input": "s = \"abcabcbb\"",
+      "output": "3",
+      "explanation": "The answer is \"abc\", with the length of 3. Note that \"bca\" and \"cab\" are also correct answers."
+    },
+    {
+      "input": "s = \"bbbbb\"",
+      "output": "1",
+      "explanation": "The answer is \"b\", with the length of 1."
+    },
+    {
+      "input": "s = \"pwwkew\"",
+      "output": "3",
+      "explanation": "The answer is \"wke\", with the length of 3. Notice that the answer must be a substring, \"pwke\" is a subsequence and not a substring."
+    }
+  ],
+  "power-grid-maintenance": [
+    {
+      "input": "c = 5, connections = [[1,2],[2,3],[3,4],[4,5]], queries = [[1,3],[2,1],[1,1],[2,2],[1,2]]",
+      "output": "[3,2,3]",
+      "explanation": "Initially, all stations {1, 2, 3, 4, 5} are online and form a single power grid. Query [1,3] : Station 3 is online, so the maintenance check is resolved by station 3. Query [2,1] : Station 1 goes offline. The remaining online stations are {2, 3, 4, 5} . Query [1,1] : Station 1 is offline, so the check is resolved by the operational station with the smallest id among {2, 3, 4, 5} , which is station 2. Query [2,2] : Station 2 goes offline. The remaining online stations are {3, 4, 5} . Query [1,2] : Station 2 is offline, so the check is resolved by the operational station with the smallest id among {3, 4, 5} , which is station 3."
+    },
+    {
+      "input": "c = 3, connections = [], queries = [[1,1],[2,1],[1,1]]",
+      "output": "[1,-1]",
+      "explanation": "There are no connections, so each station is its own isolated grid. Query [1,1] : Station 1 is online in its isolated grid, so the maintenance check is resolved by station 1. Query [2,1] : Station 1 goes offline. Query [1,1] : Station 1 is offline and there are no other stations in its grid, so the result is -1."
+    }
+  ],
+  "coin-change": [
+    {
+      "input": "coins = [1,2,5], amount = 11",
+      "output": "3",
+      "explanation": "11 = 5 + 5 + 1"
+    },
+    {
+      "input": "coins = [2], amount = 3",
+      "output": "-1",
+      "explanation": ""
+    },
+    {
+      "input": "coins = [1], amount = 0",
+      "output": "0",
+      "explanation": ""
+    }
+  ],
+  "find-all-duplicates-in-an-array": [
+    {
+      "input": "nums = [4,3,2,7,8,2,3,1]",
+      "output": "[2,3]",
+      "explanation": ""
+    },
+    {
+      "input": "nums = [1,1,2]",
+      "output": "[1]",
+      "explanation": ""
+    },
+    {
+      "input": "nums = [1]",
+      "output": "[]",
+      "explanation": ""
+    }
+  ],
+  "minimum-edge-reversals-so-every-node-is-reachable": [
+    {
+      "input": "n = 4, edges = [[2,0],[2,1],[1,3]]",
+      "output": "[1,1,0,2]",
+      "explanation": "The image above shows the graph formed by the edges. For node 0: after reversing the edge [2,0], it is possible to reach any other node starting from node 0. So, answer[0] = 1. For node 1: after reversing the edge [2,1], it is possible to reach any other node starting from node 1. So, answer[1] = 1. For node 2: it is already possible to reach any other node starting from node 2. So, answer[2] = 0. For node 3: after reversing the edges [1,3] and [2,1], it is possible to reach any other node starting from node 3. So, answer[3] = 2."
+    },
+    {
+      "input": "n = 3, edges = [[1,2],[2,0]]",
+      "output": "[2,0,1]",
+      "explanation": "The image above shows the graph formed by the edges. For node 0: after reversing the edges [2,0] and [1,2], it is possible to reach any other node starting from node 0. So, answer[0] = 2. For node 1: it is already possible to reach any other node starting from node 1. So, answer[1] = 0. For node 2: after reversing the edge [1, 2], it is possible to reach any other node starting from node 2. So, answer[2] = 1."
+    }
+  ],
+  "max-points-on-a-line": [
+    {
+      "input": "points = [[1,1],[2,2],[3,3]]",
+      "output": "3",
+      "explanation": ""
+    },
+    {
+      "input": "points = [[1,1],[3,2],[5,3],[4,1],[2,3],[1,4]]",
+      "output": "4",
+      "explanation": ""
+    }
+  ],
+  "rotting-oranges": [
+    {
+      "input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
+      "output": "4",
+      "explanation": ""
+    },
+    {
+      "input": "grid = [[2,1,1],[0,1,1],[1,0,1]]",
+      "output": "-1",
+      "explanation": "The orange in the bottom left corner (row 2, column 0) is never rotten, because rotting only happens 4-directionally."
+    },
+    {
+      "input": "grid = [[0,2]]",
+      "output": "0",
+      "explanation": "Since there are already no fresh oranges at minute 0, the answer is just 0."
+    }
+  ],
+  "course-schedule-ii": [
+    {
+      "input": "numCourses = 2, prerequisites = [[1,0]]",
+      "output": "[0,1]",
+      "explanation": "There are a total of 2 courses to take. To take course 1 you should have finished course 0. So the correct course order is [0,1]."
+    },
+    {
+      "input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
+      "output": "[0,2,1,3]",
+      "explanation": "There are a total of 4 courses to take. To take course 3 you should have finished both courses 1 and 2. Both courses 1 and 2 should be taken after you finished course 0. So one correct course order is [0,1,2,3]. Another correct ordering is [0,2,1,3]."
+    },
+    {
+      "input": "numCourses = 1, prerequisites = []",
+      "output": "[0]",
+      "explanation": ""
+    }
+  ],
+  "domino-and-tromino-tiling": [
+    {
+      "input": "n = 3",
+      "output": "5",
+      "explanation": "The five different ways are shown above."
+    },
+    {
+      "input": "n = 1",
+      "output": "1",
+      "explanation": ""
+    }
+  ],
+  "next-permutation": [
+    {
+      "input": "nums = [1,2,3]",
+      "output": "[1,3,2]",
+      "explanation": ""
+    },
+    {
+      "input": "nums = [3,2,1]",
+      "output": "[1,2,3]",
+      "explanation": ""
+    },
+    {
+      "input": "nums = [1,1,5]",
+      "output": "[1,5,1]",
+      "explanation": ""
+    }
+  ],
+  "minimum-time-to-complete-all-deliveries": [
+    {
+      "input": "d = [3,1], r = [2,3]",
+      "output": "5",
+      "explanation": "The first drone delivers at hours 1, 3, 5 (recharges at hours 2, 4). The second drone delivers at hour 2 (recharges at hour 3)."
+    },
+    {
+      "input": "d = [1,3], r = [2,2]",
+      "output": "7",
+      "explanation": "The first drone delivers at hour 3 (recharges at hours 2, 4, 6). The second drone delivers at hours 1, 5, 7 (recharges at hours 2, 4, 6)."
+    },
+    {
+      "input": "d = [2,1], r = [3,4]",
+      "output": "3",
+      "explanation": "The first drone delivers at hours 1, 2 (recharges at hour 3). The second drone delivers at hour 3."
+    }
+  ],
+  "shortest-path-to-get-all-keys": [
+    {
+      "input": "grid = [\"@.a..\",\"###.#\",\"b.A.B\"]",
+      "output": "8",
+      "explanation": "Note that the goal is to obtain all the keys not to open all the locks."
+    },
+    {
+      "input": "grid = [\"@..aA\",\"..B#.\",\"....b\"]",
+      "output": "6",
+      "explanation": ""
+    },
+    {
+      "input": "grid = [\"@Aa\"]",
+      "output": "-1",
+      "explanation": ""
+    }
+  ],
+  "generate-parentheses": [
+    {
+      "input": "n = 3",
+      "output": "[\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]",
+      "explanation": ""
+    },
+    {
+      "input": "n = 1",
+      "output": "[\"()\"]",
+      "explanation": ""
+    }
+  ],
+  "copy-list-with-random-pointer": [
+    {
+      "input": "head = [[7,null],[13,0],[11,4],[10,2],[1,0]]",
+      "output": "[[7,null],[13,0],[11,4],[10,2],[1,0]]",
+      "explanation": ""
+    },
+    {
+      "input": "head = [[1,1],[2,1]]",
+      "output": "[[1,1],[2,1]]",
+      "explanation": ""
+    },
+    {
+      "input": "head = [[3,null],[3,0],[3,null]]",
+      "output": "[[3,null],[3,0],[3,null]]",
+      "explanation": ""
+    }
+  ],
+  "text-justification": [
+    {
+      "input": "words = [\"This\", \"is\", \"an\", \"example\", \"of\", \"text\", \"justification.\"], maxWidth = 16",
+      "output": "[",
+      "explanation": ""
+    },
+    {
+      "input": "words = [\"What\",\"must\",\"be\",\"acknowledgment\",\"shall\",\"be\"], maxWidth = 16",
+      "output": "[",
+      "explanation": "Note that the last line is \"shall be    \" instead of \"shall     be\", because the last line must be left-justified instead of fully-justified. Note that the second line is also left-justified because it contains only one word."
+    },
+    {
+      "input": "words = [\"Science\",\"is\",\"what\",\"we\",\"understand\",\"well\",\"enough\",\"to\",\"explain\",\"to\",\"a\",\"computer.\",\"Art\",\"is\",\"everything\",\"else\",\"we\",\"do\"], maxWidth = 20",
+      "output": "[",
+      "explanation": ""
+    }
+  ],
+  "course-schedule": [
+    {
+      "input": "numCourses = 2, prerequisites = [[1,0]]",
+      "output": "true",
+      "explanation": "There are a total of 2 courses to take. To take course 1 you should have finished course 0. So it is possible."
+    },
+    {
+      "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+      "output": "false",
+      "explanation": "There are a total of 2 courses to take. To take course 1 you should have finished course 0, and to take course 0 you should also have finished course 1. So it is impossible."
+    }
+  ],
+  "super-ugly-number": [
+    {
+      "input": "n = 12, primes = [2,7,13,19]",
+      "output": "32",
+      "explanation": "[1,2,4,7,8,13,14,16,19,26,28,32] is the sequence of the first 12 super ugly numbers given primes = [2,7,13,19]."
+    },
+    {
+      "input": "n = 1, primes = [2,3,5]",
+      "output": "1",
+      "explanation": "1 has no prime factors, therefore all of its prime factors are in the array primes = [2,3,5]."
+    }
+  ],
+  "distribute-coins-in-binary-tree": [
+    {
+      "input": "root = [3,0,0]",
+      "output": "2",
+      "explanation": "From the root of the tree, we move one coin to its left child, and one coin to its right child."
+    },
+    {
+      "input": "root = [0,3,0]",
+      "output": "3",
+      "explanation": "From the left child of the root, we move two coins to the root [taking two moves]. Then, we move one coin from the root of the tree to the right child."
+    }
+  ],
+  "product-of-array-except-self": [
+    {
+      "input": "nums = [1,2,3,4]",
+      "output": "[24,12,8,6]",
+      "explanation": ""
+    },
+    {
+      "input": "nums = [-1,1,0,-3,3]",
+      "output": "[0,0,9,0,0]",
+      "explanation": ""
+    }
+  ],
+  "word-ladder-ii": [
+    {
+      "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
+      "output": "[[\"hit\",\"hot\",\"dot\",\"dog\",\"cog\"],[\"hit\",\"hot\",\"lot\",\"log\",\"cog\"]]",
+      "explanation": "There are 2 shortest transformation sequences: \"hit\" -> \"hot\" -> \"dot\" -> \"dog\" -> \"cog\" \"hit\" -> \"hot\" -> \"lot\" -> \"log\" -> \"cog\""
+    },
+    {
+      "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\"]",
+      "output": "[]",
+      "explanation": "The endWord \"cog\" is not in wordList, therefore there is no valid transformation sequence."
+    }
+  ],
+  "clone-graph": [
+    {
+      "input": "adjList = [[2,4],[1,3],[2,4],[1,3]]",
+      "output": "[[2,4],[1,3],[2,4],[1,3]]",
+      "explanation": "There are 4 nodes in the graph. 1st node (val = 1)'s neighbors are 2nd node (val = 2) and 4th node (val = 4). 2nd node (val = 2)'s neighbors are 1st node (val = 1) and 3rd node (val = 3). 3rd node (val = 3)'s neighbors are 2nd node (val = 2) and 4th node (val = 4). 4th node (val = 4)'s neighbors are 1st node (val = 1) and 3rd node (val = 3)."
+    },
+    {
+      "input": "adjList = [[]]",
+      "output": "[[]]",
+      "explanation": "Note that the input contains one empty list. The graph consists of only one node with val = 1 and it does not have any neighbors."
+    },
+    {
+      "input": "adjList = []",
+      "output": "[]",
+      "explanation": "This an empty graph, it does not have any nodes."
+    }
+  ],
+  "asteroid-collision": [
+    {
+      "input": "asteroids = [5,10,-5]",
+      "output": "[5,10]",
+      "explanation": "The 10 and -5 collide resulting in 10. The 5 and 10 never collide."
+    },
+    {
+      "input": "asteroids = [8,-8]",
+      "output": "[]",
+      "explanation": "The 8 and -8 collide exploding each other."
+    },
+    {
+      "input": "asteroids = [10,2,-5]",
+      "output": "[10]",
+      "explanation": "The 2 and -5 collide resulting in -5. The 10 and -5 collide resulting in 10."
+    },
+    {
+      "input": "asteroids = [3,5,-6,2,-1,4]​​​​​​​",
+      "output": "[-6,2,4]",
+      "explanation": "The asteroid -6 makes the asteroid 3 and 5 explode, and then continues going left. On the other side, the asteroid 2 destroys -1. Since 2 and 4 are both moving right, they never collide."
+    }
   ]
 }
