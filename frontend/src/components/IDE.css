@@ -154,6 +154,190 @@
     opacity: 0.5;
 }
 
+/* Self-review & gradable badges */
+.ide-self-review-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 11px;
+    border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    border-radius: var(--radius-sm);
+    background: var(--warning-soft);
+    color: var(--warning);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ide-gradable-badge,
+.ide-self-review-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: var(--radius-xs);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ide-gradable-badge {
+    border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.ide-self-review-pill {
+    border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    background: var(--warning-soft);
+    color: var(--warning);
+}
+
+.ide-self-review-card {
+    margin: 12px 0;
+    padding: 12px 14px;
+    border: 1px solid color-mix(in srgb, var(--warning) 28%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--warning-soft);
+}
+
+.ide-self-review-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.ide-self-review-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--warning);
+}
+
+.ide-self-review-progress {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.ide-self-review-desc {
+    margin: 0 0 10px;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.ide-self-review-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ide-self-review-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.ide-self-review-item input[type="checkbox"] {
+    margin-top: 2px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* Whiteboard / Approach Mode */
+.ide-whiteboard-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border: 1px solid color-mix(in srgb, var(--violet) 32%, transparent);
+    border-radius: var(--radius-xs);
+    background: var(--violet-soft);
+    color: var(--violet);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ide-whiteboard-pane {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.ide-whiteboard-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ide-whiteboard-approach,
+.ide-complexity-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ide-whiteboard-complexity {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.ide-whiteboard-input {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    outline: none;
+}
+
+.ide-whiteboard-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.ide-whiteboard-checklist {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+}
+
+.ide-whiteboard-check-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.ide-self-review-list.compact {
+    gap: 5px;
+}
+
+@media (max-width: 720px) {
+    .ide-whiteboard-pane {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Language switcher */
 .lc-lang-dropdown-container {
     position: relative;

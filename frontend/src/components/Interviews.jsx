@@ -11,10 +11,10 @@ import {
     SpinnerIcon
 } from './Icons';
 import { API_BASE_URL } from '../config';
-import { COMPANY_NAMES } from '../constants/companies';
+import { COMPANY_NAMES, countQuestionsByCompany, formatCompanyOption, isActiveCompany } from '../constants/companies';
 import { INTERVIEW_TOPICS } from '../constants/topics';
 import { interleaveByCompany } from '../utils/interleave';
-import { getHiringTypeLabel } from '../utils/questions';
+import { ROUND_BUCKETS, getHiringTypeLabel, getRoundBucket, sortBySourceStatus } from '../utils/questions';
 import { useFetchJson } from '../hooks/useFetchJson';
 import './DSA.css'; // shared list-page header, toolbar and states
 import './Interviews.css';
@@ -29,12 +29,21 @@ const TOPICS_LIST = ['All', ...INTERVIEW_TOPICS];
 
 const hasTips = (q) => Boolean(String(q?.answerTips || '').trim());
 
-/** Round, year, topic and role / hiring type chips for an interview question. */
+/** Round bucket, raw round provenance, year, topic and role / hiring type chips for an interview question. */
 function InterviewChips({ question }) {
     const roleLine = [question.provenance?.role, getHiringTypeLabel(question.provenance?.hiringType)].filter(Boolean).join(' · ');
+    const roundBucket = getRoundBucket(question);
+    const hasDistinctRawRound = Boolean(
+        question.round && question.round.trim().toLowerCase() !== roundBucket.toLowerCase()
+    );
     return (
         <>
-            {question.round && <span className="round-tag">{question.round}</span>}
+            <span className="round-tag">{roundBucket}</span>
+            {hasDistinctRawRound && (
+                <span className="round-tag" title="Exact round reported in the source post">
+                    {question.round}
+                </span>
+            )}
             {question.topic && <span className="round-tag">{question.topic}</span>}
             {question.year && <span className="round-tag">{question.year}</span>}
             {roleLine && <span className="round-tag">{roleLine}</span>}
@@ -47,38 +56,52 @@ const PAGE_SIZE = 12;
 function Interviews({ onBack }) {
     const [selectedCompany, setSelectedCompany] = useState('All');
     const [selectedTopic, setSelectedTopic] = useState('All');
+    const [selectedRound, setSelectedRound] = useState('All');
     const [searchQuery, setSearchQuery] = useState('');
     const [expandedIds, setExpandedIds] = useState({});
     const [viewMode, setViewMode] = useState('stream'); // 'stream' or 'compact'
     const [currentPage, setCurrentPage] = useState(1);
 
-    const params = new URLSearchParams({ category: 'Interview' });
-    if (selectedCompany !== 'All') params.set('company', selectedCompany);
-    if (selectedTopic !== 'All') params.set('topic', selectedTopic);
-    const { data, loading, error } = useFetchJson(`${API_BASE_URL}/questions?${params.toString()}`);
-    const questions = Array.isArray(data) ? data : EMPTY_LIST;
+    const { data, loading, error } = useFetchJson(`${API_BASE_URL}/questions?category=Interview`);
+    const activeQuestions = useMemo(
+        () => (Array.isArray(data) ? data.filter(q => isActiveCompany(q.company)) : EMPTY_LIST),
+        [data]
+    );
+    const countsLoaded = !loading && !error && Array.isArray(data);
+    const countsByCompany = useMemo(() => countQuestionsByCompany(activeQuestions), [activeQuestions]);
 
     const toggleExpand = (id) => {
         setExpandedIds(prev => ({ ...prev, [id]: !prev[id] }));
     };
 
     const filteredQuestions = useMemo(() => {
-        const filtered = questions.filter(q => {
+        const filtered = activeQuestions.filter(q => {
+            if (selectedCompany !== 'All' && String(q.company || '').toLowerCase() !== selectedCompany.toLowerCase()) {
+                return false;
+            }
+            if (selectedTopic !== 'All' && q.topic !== selectedTopic) {
+                return false;
+            }
+            if (selectedRound !== 'All' && getRoundBucket(q) !== selectedRound) {
+                return false;
+            }
             if (!searchQuery.trim()) return true;
             const qStr = searchQuery.toLowerCase();
             return (
                 q.title?.toLowerCase().includes(qStr) ||
                 q.problemStatement?.toLowerCase().includes(qStr) ||
                 q.company?.toLowerCase().includes(qStr) ||
-                q.round?.toLowerCase().includes(qStr)
+                q.round?.toLowerCase().includes(qStr) ||
+                getRoundBucket(q).toLowerCase().includes(qStr)
             );
         });
 
+        const sorted = sortBySourceStatus(filtered);
         if (selectedCompany === 'All') {
-            return interleaveByCompany(filtered);
+            return interleaveByCompany(sorted);
         }
-        return filtered;
-    }, [questions, searchQuery, selectedCompany]);
+        return sorted;
+    }, [activeQuestions, searchQuery, selectedCompany, selectedTopic, selectedRound]);
 
     const totalPages = Math.ceil(filteredQuestions.length / PAGE_SIZE) || 1;
     const pageStart = (currentPage - 1) * PAGE_SIZE;
@@ -152,7 +175,29 @@ function Interviews({ onBack }) {
                         className="filter-select"
                     >
                         {COMPANIES_LIST.map(c => (
-                            <option key={c} value={c}>{c === 'All' ? 'All companies' : c}</option>
+                            <option key={c} value={c}>
+                                {c === 'All'
+                                    ? (countsLoaded ? `All companies (${activeQuestions.length})` : 'All companies')
+                                    : formatCompanyOption(c, countsByCompany, countsLoaded)}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+
+                <div className="filter-group">
+                    <label htmlFor="interview-round" className="list-sr-only">Round</label>
+                    <select
+                        id="interview-round"
+                        value={selectedRound}
+                        onChange={(e) => {
+                            setSelectedRound(e.target.value);
+                            setCurrentPage(1);
+                        }}
+                        className="filter-select"
+                    >
+                        <option value="All">All rounds</option>
+                        {ROUND_BUCKETS.map(bucket => (
+                            <option key={bucket} value={bucket}>{bucket}</option>
                         ))}
                     </select>
                 </div>
@@ -224,14 +269,14 @@ function Interviews({ onBack }) {
             {error && <div className="error-box">{error}</div>}
 
             {/* Empty State */}
-            {!loading && !error && questions.length === 0 && (
+            {!loading && !error && activeQuestions.length === 0 && (
                 <EmptyState
                     company={selectedCompany}
                     what={selectedTopic === 'All' ? 'real interview questions' : `real "${selectedTopic}" interview questions`}
                 />
             )}
 
-            {!loading && !error && questions.length > 0 && filteredQuestions.length === 0 && (
+            {!loading && !error && activeQuestions.length > 0 && filteredQuestions.length === 0 && (
                 <div className="no-results-box">No reported interview questions match your search.</div>
             )}
 
@@ -299,10 +344,8 @@ function Interviews({ onBack }) {
 
                                 {/* Provenance */}
                                 <div className="stream-item-footer">
-                                    <span>
-                                        Candidate-reported interview question · Source: <strong>{q.source || 'Reddit'}</strong>{q.year ? ` (${q.year})` : ''}
-                                    </span>
-                                    <SourceList question={q} className="source-link" withPlatformClass />
+                                    <span>Candidate-reported interview question</span>
+                                    <SourceList question={q} className="source-link" withPlatformClass fallbackLabel={q.source || 'Reddit'} />
                                 </div>
                             </article>
                         );

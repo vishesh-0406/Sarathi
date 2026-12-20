@@ -16,16 +16,29 @@ const PLATFORM_CLASSES = {
 };
 
 /**
- * External link to a question's source. Search-result URLs are labelled
- * "Search related discussions" so they are never presented as the original post.
+ * Clickable external link to a question's original post (with external arrow and hover underline).
+ * When sourceStatus === 'archived_removed', labels it honestly as captured while live.
  */
-function SourceLink({ url, className = 'source-link', withPlatformClass = false, style }) {
+function SourceLink({
+    url,
+    sourceName,
+    sourceStatus,
+    year,
+    className = 'source-link',
+    withPlatformClass = false,
+    style
+}) {
     if (!url) return null;
 
     const platform = getSourcePlatform(url);
-    const label = getSourceLinkLabel(url);
+    const label = getSourceLinkLabel(url, sourceStatus, sourceName);
     const Icon = PLATFORM_ICONS[platform];
-    const classes = [className, withPlatformClass ? PLATFORM_CLASSES[platform] : ''].filter(Boolean).join(' ');
+    const classes = [
+        className,
+        'source-external-link',
+        sourceStatus === 'archived_removed' ? 'is-archived-source' : '',
+        withPlatformClass ? PLATFORM_CLASSES[platform] : ''
+    ].filter(Boolean).join(' ');
 
     return (
         <a
@@ -33,10 +46,14 @@ function SourceLink({ url, className = 'source-link', withPlatformClass = false,
             target="_blank"
             rel="noopener noreferrer"
             className={classes}
-            title={label}
+            title={sourceStatus === 'archived_removed'
+                ? 'Question was extracted while the post was live; body was later removed on Reddit (click to open thread)'
+                : `Open ${sourceName || 'original post'} in new tab`}
             style={style}
         >
-            <Icon size={13} /> {label} <ExternalLinkIcon size={11} />
+            <Icon size={13} />
+            <span>{label}{year && sourceStatus !== 'archived_removed' ? ` (${year})` : ''}</span>
+            <ExternalLinkIcon size={11} />
         </a>
     );
 }

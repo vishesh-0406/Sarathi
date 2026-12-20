@@ -8,7 +8,6 @@ import {
     RoadmapIcon,
     CompanyIcon,
     DSAIcon,
-    AptitudeIcon,
     InterviewIcon,
     SunIcon,
     MoonIcon,
@@ -23,7 +22,7 @@ const NAV_ITEMS = [
     { id: 'roadmap', label: 'Roadmaps', icon: RoadmapIcon },
     { id: 'companies', label: 'Companies', icon: CompanyIcon },
     { id: 'dsa', label: 'DSA', icon: DSAIcon },
-    { id: 'aptitude', label: 'Aptitude', icon: AptitudeIcon },
+    // Aptitude hidden for v1 until aptitude reports are populated
     { id: 'interviews', label: 'Interviews', icon: InterviewIcon },
 ];
 

@@ -567,6 +567,21 @@
     gap: 6px;
 }
 
+.mt-clickable-badge,
+.mt-source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.mt-clickable-badge:hover,
+.mt-source-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 .mt-problem-title {
     margin: 0;
     font-size: 1.375rem;

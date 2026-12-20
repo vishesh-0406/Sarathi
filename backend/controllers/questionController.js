@@ -76,12 +76,17 @@ const getQuestions = async (req, res) => {
 
         let questions = await Question.find(filter).lean();
 
+        const sourceStatusRank = (q) => (q.sourceStatus === 'live' ? 0 : q.sourceStatus === 'archived_removed' ? 2 : 1);
+
         // If no specific company filter is requested (All Companies view),
         // interleave questions across all 20 companies so students see a diverse, balanced mix
         if (!company) {
             questions = interleaveByCompany(questions);
         } else {
-            questions.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            questions.sort((a, b) =>
+                sourceStatusRank(a) - sourceStatusRank(b) ||
+                new Date(b.createdAt) - new Date(a.createdAt)
+            );
         }
 
         res.json(questions);

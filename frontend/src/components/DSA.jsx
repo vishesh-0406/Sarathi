@@ -13,11 +13,12 @@ import {
     ExternalLinkIcon
 } from './Icons';
 import { API_BASE_URL } from '../config';
-import { COMPANY_NAMES } from '../constants/companies';
+import { COMPANY_NAMES, countQuestionsByCompany, formatCompanyOption, isActiveCompany } from '../constants/companies';
 import { interleaveByCompany } from '../utils/interleave';
 import { useFetchJson } from '../hooks/useFetchJson';
 import { DSA_TOPICS } from '../constants/topics';
-import { hasLeetCodeMatch, hasTestCases } from '../utils/questions';
+import { ROUND_BUCKETS, getRoundBucket, hasLeetCodeMatch, hasTestCases, partitionGradableFirst } from '../utils/questions';
+import { getLeetCodeUrl } from '../utils/source';
 import './DSA.css';
 import './RealData.css';
 
@@ -30,50 +31,72 @@ const EMPTY_LIST = [];
 function DSA({ onBack, onOpenIDE }) {
     const [selectedCompany, setSelectedCompany] = useState('All');
     const [selectedDifficulty, setSelectedDifficulty] = useState('All');
+    const [selectedRound, setSelectedRound] = useState('All');
     const [selectedTopic, setSelectedTopic] = useState('All');
     const [searchQuery, setSearchQuery] = useState('');
     const [page, setPage] = useState(1);
     const pageSize = 12;
 
-    const params = new URLSearchParams({ category: 'DSA' });
-    if (selectedCompany !== 'All') params.set('company', selectedCompany);
-    if (selectedDifficulty !== 'All') params.set('difficulty', selectedDifficulty);
-    const { data, loading, error } = useFetchJson(`${API_BASE_URL}/questions?${params.toString()}`);
-    const questions = Array.isArray(data) ? data : EMPTY_LIST;
+    const { data, loading, error } = useFetchJson(`${API_BASE_URL}/questions?category=DSA`);
+    const activeQuestions = useMemo(
+        () => (Array.isArray(data) ? data.filter(q => isActiveCompany(q.company)) : EMPTY_LIST),
+        [data]
+    );
+    const countsLoaded = !loading && !error && Array.isArray(data);
+    const countsByCompany = useMemo(() => countQuestionsByCompany(activeQuestions), [activeQuestions]);
 
-    const filteredQuestions = useMemo(() => {
-        const filtered = questions.filter(q => {
+    const baseFilteredQuestions = useMemo(() => {
+        return activeQuestions.filter(q => {
+            if (selectedCompany !== 'All' && String(q.company || '').toLowerCase() !== selectedCompany.toLowerCase()) {
+                return false;
+            }
+            if (selectedDifficulty !== 'All' && String(q.difficulty || '').toLowerCase() !== selectedDifficulty.toLowerCase()) {
+                return false;
+            }
+            if (selectedRound !== 'All' && getRoundBucket(q) !== selectedRound) {
+                return false;
+            }
             // Search query filter
             if (searchQuery.trim()) {
                 const query = searchQuery.toLowerCase();
+                const roundBucket = getRoundBucket(q).toLowerCase();
                 const matchesText =
                     q.title?.toLowerCase().includes(query) ||
                     q.problemStatement?.toLowerCase().includes(query) ||
                     q.company?.toLowerCase().includes(query) ||
+                    q.round?.toLowerCase().includes(query) ||
+                    roundBucket.includes(query) ||
                     q.matchedProblems?.some(m => m.problemName?.toLowerCase().includes(query));
                 if (!matchesText) return false;
             }
-
-            // Every reviewed question carries one topic from the pipeline's fixed list
-            if (selectedTopic !== 'All' && q.topic !== selectedTopic) return false;
-
             return true;
         });
-
-        // When All Companies is selected, ensure balanced interleaving across companies
-        if (selectedCompany === 'All') {
-            return interleaveByCompany(filtered);
-        }
-        return filtered;
-    }, [questions, searchQuery, selectedTopic, selectedCompany]);
+    }, [activeQuestions, searchQuery, selectedCompany, selectedDifficulty, selectedRound]);
 
     const topicCounts = useMemo(() => {
         const counts = {};
-        for (const q of questions) {
+        for (const q of baseFilteredQuestions) {
             if (q.topic) counts[q.topic] = (counts[q.topic] || 0) + 1;
         }
         return counts;
-    }, [questions]);
+    }, [baseFilteredQuestions]);
+
+    const effectiveTopic = (selectedTopic !== 'All' && (topicCounts[selectedTopic] || 0) === 0 && !loading)
+        ? 'All'
+        : selectedTopic;
+
+    const filteredQuestions = useMemo(() => {
+        const filtered = effectiveTopic === 'All'
+            ? baseFilteredQuestions
+            : baseFilteredQuestions.filter(q => q.topic === effectiveTopic);
+
+        // Sort IDE-gradable questions to the top (and live sources before archived_removed within each group)
+        const { gradable, reportedOnly } = partitionGradableFirst(filtered);
+        if (selectedCompany === 'All') {
+            return [...interleaveByCompany(gradable), ...interleaveByCompany(reportedOnly)];
+        }
+        return [...gradable, ...reportedOnly];
+    }, [baseFilteredQuestions, effectiveTopic, selectedCompany]);
 
     const totalPages = Math.ceil(filteredQuestions.length / pageSize) || 1;
     const paginatedQuestions = filteredQuestions.slice((page - 1) * pageSize, page * pageSize);
@@ -122,13 +145,43 @@ function DSA({ onBack, onOpenIDE }) {
                             id="dsa-company"
                             value={selectedCompany}
                             onChange={(e) => {
-                                setSelectedCompany(e.target.value);
+                                const nextCompany = e.target.value;
+                                setSelectedCompany(nextCompany);
+                                if (selectedTopic !== 'All') {
+                                    const hasTopicInCompany = activeQuestions.some(q =>
+                                        (nextCompany === 'All' || String(q.company || '').toLowerCase() === nextCompany.toLowerCase()) &&
+                                        q.topic === selectedTopic
+                                    );
+                                    if (!hasTopicInCompany) setSelectedTopic('All');
+                                }
                                 setPage(1);
                             }}
                             className="filter-select"
                         >
                             {COMPANIES_LIST.map(c => (
-                                <option key={c} value={c}>{c === 'All' ? 'All companies' : c}</option>
+                                <option key={c} value={c}>
+                                    {c === 'All'
+                                        ? (countsLoaded ? `All companies (${activeQuestions.length})` : 'All companies')
+                                        : formatCompanyOption(c, countsByCompany, countsLoaded)}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="filter-group">
+                        <label htmlFor="dsa-round" className="list-sr-only">Round</label>
+                        <select
+                            id="dsa-round"
+                            value={selectedRound}
+                            onChange={(e) => {
+                                setSelectedRound(e.target.value);
+                                setPage(1);
+                            }}
+                            className="filter-select"
+                        >
+                            <option value="All">All rounds</option>
+                            {ROUND_BUCKETS.map(bucket => (
+                                <option key={bucket} value={bucket}>{bucket}</option>
                             ))}
                         </select>
                     </div>
@@ -153,21 +206,25 @@ function DSA({ onBack, onOpenIDE }) {
                 </div>
 
                 <div className="topic-pills-bar" role="group" aria-label="Topic">
-                    {TOPIC_PILLS.map(topic => (
-                        <button
-                            key={topic}
-                            type="button"
-                            className={`topic-pill-btn ${selectedTopic === topic ? 'active' : ''}`}
-                            aria-pressed={selectedTopic === topic}
-                            onClick={() => {
-                                setSelectedTopic(topic);
-                                setPage(1);
-                            }}
-                        >
-                            {topic}
-                            {topic !== 'All' && topicCounts[topic] ? <span className="topic-pill-count">{topicCounts[topic]}</span> : null}
-                        </button>
-                    ))}
+                    {TOPIC_PILLS
+                        .filter(topic => topic === 'All' || (topicCounts[topic] || 0) > 0)
+                        .map(topic => (
+                            <button
+                                key={topic}
+                                type="button"
+                                className={`topic-pill-btn ${effectiveTopic === topic ? 'active' : ''}`}
+                                aria-pressed={effectiveTopic === topic}
+                                onClick={() => {
+                                    setSelectedTopic(topic);
+                                    setPage(1);
+                                }}
+                            >
+                                {topic}
+                                {topic === 'All'
+                                    ? (countsLoaded ? <span className="topic-pill-count">{baseFilteredQuestions.length}</span> : null)
+                                    : <span className="topic-pill-count">{topicCounts[topic]}</span>}
+                            </button>
+                        ))}
                 </div>
             </div>
 
@@ -181,11 +238,11 @@ function DSA({ onBack, onOpenIDE }) {
             {loading && <div className="loading-spinner"><SpinnerIcon size={16} /> Loading DSA problems...</div>}
             {error && <div className="error-box">{error}</div>}
 
-            {!loading && !error && questions.length === 0 && (
+            {!loading && !error && activeQuestions.length === 0 && (
                 <EmptyState company={selectedCompany} what="real DSA questions" />
             )}
 
-            {!loading && !error && questions.length > 0 && filteredQuestions.length === 0 && (
+            {!loading && !error && activeQuestions.length > 0 && filteredQuestions.length === 0 && (
                 <div className="no-results-box">No reported DSA questions match the selected filters.</div>
             )}
 
@@ -193,6 +250,12 @@ function DSA({ onBack, onOpenIDE }) {
             <div className="dsa-cards-grid">
                 {paginatedQuestions.map((q) => {
                     const matched = hasLeetCodeMatch(q) ? q.matchedProblems[0] : null;
+                    const matchedUrl = getLeetCodeUrl(matched);
+                    const gradable = hasTestCases(q);
+                    const roundBucket = getRoundBucket(q);
+                    const hasDistinctRawRound = Boolean(
+                        q.round && q.round.trim().toLowerCase() !== roundBucket.toLowerCase()
+                    );
                     return (
                         <article key={q._id} className="dsa-card">
                             <div className="card-top-row">
@@ -202,7 +265,12 @@ function DSA({ onBack, onOpenIDE }) {
                                 <span className={`difficulty-badge ${q.difficulty?.toLowerCase()}`}>
                                     {q.difficulty}
                                 </span>
-                                {q.round && <span className="round-tag">{q.round}</span>}
+                                <span className="round-tag">{roundBucket}</span>
+                                {hasDistinctRawRound && (
+                                    <span className="round-tag" title="Exact round reported in the source post">
+                                        {q.round}
+                                    </span>
+                                )}
                                 {q.topic && <span className="round-tag">{q.topic}</span>}
                                 {q.year && <span className="round-tag">{q.year}</span>}
                                 {matched?.isPremium && (
@@ -210,9 +278,13 @@ function DSA({ onBack, onOpenIDE }) {
                                         <LockIcon size={12} /> Premium
                                     </span>
                                 )}
-                                {!hasTestCases(q) && (
-                                    <span className="no-leetcode-tag" title="No official test cases: you can run your code with a custom input, but submissions can't be graded">
-                                        Run only
+                                {gradable ? (
+                                    <span className="gradable-badge" title="Includes official test cases for automated IDE grading">
+                                        IDE Gradable
+                                    </span>
+                                ) : (
+                                    <span className="no-leetcode-tag" title="No official test cases: practise in IDE with custom Run + self-review checklist">
+                                        Reported · Self-Review Mode
                                     </span>
                                 )}
                             </div>
@@ -246,15 +318,15 @@ function DSA({ onBack, onOpenIDE }) {
                                     </button>
                                 )}
 
-                                {matched && matched.problemUrl ? (
+                                {matched && matchedUrl ? (
                                     <a
-                                        href={matched.problemUrl}
+                                        href={matchedUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className={`solve-leetcode-btn ${matched.isPremium ? 'premium-leetcode-btn' : ''}`}
                                         title={matched.isPremium ? `${matched.problemName} (Requires LeetCode Premium)` : matched.problemName}
                                     >
-                                        {matched.isPremium ? <><LockIcon size={13} /> LeetCode Premium</> : <><LeetCodeIcon size={14} /> LeetCode</>} ({Math.round(matched.similarityScore * 100)}%) <ExternalLinkIcon size={11} />
+                                        {matched.isPremium ? <><LockIcon size={13} /> LeetCode Premium</> : <><LeetCodeIcon size={14} /> LeetCode: {matched.problemName}</>} ({Math.round((matched.similarityScore || 1) * 100)}%) <ExternalLinkIcon size={11} />
                                     </a>
                                 ) : (
                                     <span
@@ -268,8 +340,7 @@ function DSA({ onBack, onOpenIDE }) {
 
                             {/* Source post */}
                             <div className="dsa-card-footer">
-                                <span>Source: <strong>{q.source || 'Reddit'}</strong></span>
-                                <SourceList question={q} className="source-link" withPlatformClass />
+                                <SourceList question={q} className="source-link" withPlatformClass fallbackLabel={q.source || 'Reddit'} />
                             </div>
                         </article>
                     );

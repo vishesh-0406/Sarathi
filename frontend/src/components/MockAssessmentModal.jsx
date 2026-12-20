@@ -4,8 +4,10 @@ import Editor from '@monaco-editor/react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { CompanyLogo } from './CompanyLogos';
+import SourceList from './SourceList';
 import { generateLeetCodeTemplate } from '../utils/leetcodeTemplates';
 import { getOptions } from '../utils/mcq';
+import { getLeetCodeUrl } from '../utils/source';
 import { onActivateKey } from '../utils/a11y';
 import { API_BASE_URL } from '../config';
 import { PythonIcon, JavaIcon, JavaScriptIcon, CppIcon } from './LanguageIcons';
@@ -21,7 +23,8 @@ import {
     LeetCodeIcon,
     DSAIcon,
     AptitudeIcon,
-    ChatIcon
+    ChatIcon,
+    ExternalLinkIcon
 } from './Icons';
 import { defineEditorThemes, editorThemeFor } from '../utils/editorThemes';
 import './MockAssessmentModal.css';
@@ -612,25 +615,45 @@ function MockAssessmentModal({
                                         </span>
                                     )}
 
-                                    {(!matched || currentQ.isNovel) ? (
-                                        <span className="mt-tag mt-tag-quiet" title="No close LeetCode equivalent was found for this question">
-                                            No LeetCode equivalent
-                                        </span>
-                                    ) : (
-                                        <span className="mt-tag mt-tag-leetcode" title={matched.problemName}>
-                                            <LeetCodeIcon size={12} />
-                                            <span className="mt-tag-text">
-                                                LeetCode: {matched.problemName}
-                                                {typeof matched.similarityScore === 'number' && ` (${Math.round(matched.similarityScore * 100)}%)`}
+                                    {(() => {
+                                        const matchedUrl = getLeetCodeUrl(matched);
+                                        if (!matched || currentQ.isNovel) {
+                                            return (
+                                                <span className="mt-tag mt-tag-quiet" title="No close LeetCode equivalent was found for this question">
+                                                    No LeetCode equivalent
+                                                </span>
+                                            );
+                                        }
+                                        if (matchedUrl) {
+                                            return (
+                                                <a
+                                                    href={matchedUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="mt-tag mt-tag-leetcode mt-clickable-badge"
+                                                    title={`Open ${matched.problemName} on LeetCode`}
+                                                >
+                                                    <LeetCodeIcon size={12} />
+                                                    <span className="mt-tag-text">
+                                                        LeetCode: {matched.problemName}
+                                                        {typeof matched.similarityScore === 'number' && ` (${Math.round(matched.similarityScore * 100)}%)`}
+                                                    </span>
+                                                    <ExternalLinkIcon size={11} />
+                                                </a>
+                                            );
+                                        }
+                                        return (
+                                            <span className="mt-tag mt-tag-leetcode" title={matched.problemName}>
+                                                <LeetCodeIcon size={12} />
+                                                <span className="mt-tag-text">
+                                                    LeetCode: {matched.problemName}
+                                                    {typeof matched.similarityScore === 'number' && ` (${Math.round(matched.similarityScore * 100)}%)`}
+                                                </span>
                                             </span>
-                                        </span>
-                                    )}
+                                        );
+                                    })()}
 
-                                    {currentQ.source && (
-                                        <span className="mt-tag mt-tag-quiet" title="Question recollection source">
-                                            Source: {currentQ.source}
-                                        </span>
-                                    )}
+                                    <SourceList question={currentQ} className="mt-tag mt-source-link" fallbackLabel={currentQ.source || 'Reddit'} />
                                 </div>
 
                                 <h1 className="mt-problem-title">{currentQ.title}</h1>

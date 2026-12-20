@@ -11,14 +11,15 @@ import AuthModal from './components/AuthModal';
 import CompanyOnboardingModal from './components/CompanyOnboardingModal';
 import { CompanyLogo } from './components/CompanyLogos';
 import { useAuth } from './context/AuthContext';
-import { COMPANIES, POPULAR_COMPANY_NAMES, getCompanyTypeLabel } from './constants/companies';
+import { API_BASE_URL } from './config';
+import { COMPANIES, POPULAR_COMPANY_NAMES, countQuestionsByCompany, getCompanyTypeLabel } from './constants/companies';
+import { useFetchJson } from './hooks/useFetchJson';
 import { useSiteStats } from './hooks/useRealData';
 import { formatCount, formatPostDate } from './utils/questions';
 
 import {
     RoadmapIcon,
     DSAIcon,
-    AptitudeIcon,
     InterviewIcon,
     SearchIcon,
     ArrowLeftIcon,
@@ -61,6 +62,8 @@ function PageFrame({ backLabel, onBack, title, className = '', children }) {
 function App() {
     const { user } = useAuth();
     const { stats } = useSiteStats();
+    const { data: allQuestionsData } = useFetchJson(`${API_BASE_URL}/questions`);
+    const countsByCompany = countQuestionsByCompany(allQuestionsData);
     const byCategory = stats?.byCategory || {};
     const latestReportDate = formatPostDate(stats?.latestReportAt);
     const [activeView, setActiveView] = useState('home'); // 'home' | 'roadmap' | 'companies' | 'dsa' | 'aptitude' | 'interviews' | 'tracker'
@@ -134,9 +137,7 @@ function App() {
             handleNavigate('roadmap');
         } else if (q.includes('dsa') || q.includes('code') || q.includes('tree') || q.includes('graph') || q.includes('dp')) {
             handleNavigate('dsa');
-        } else if (q.includes('aptitude') || q.includes('math') || q.includes('logical')) {
-            handleNavigate('aptitude');
-        } else if (q.includes('interview') || q.includes('hr') || q.includes('star')) {
+        } else if (q.includes('interview') || q.includes('hr') || q.includes('star') || q.includes('design')) {
             handleNavigate('interviews');
         } else {
             handleNavigate('roadmap');
@@ -159,10 +160,6 @@ function App() {
         {
             view: 'dsa', icon: DSAIcon, title: 'DSA questions', cta: 'Start coding',
             text: `${formatCount(byCategory.DSA)} coding questions reported by candidates, with LeetCode links where one exists and a built-in code runner.`
-        },
-        {
-            view: 'aptitude', icon: AptitudeIcon, title: 'Aptitude', cta: 'Practise aptitude',
-            text: `${formatCount(byCategory.Aptitude)} aptitude questions as candidates reported them, plus which topics each company's tests cover.`
         },
         {
             view: 'interviews', icon: InterviewIcon, title: 'Interview questions', cta: 'Prepare interviews',
@@ -272,7 +269,7 @@ function App() {
 
                                 <div className="gov-popular-tags">
                                     <span className="tags-label">Popular</span>
-                                    {['Amazon', 'TCS', 'Google', 'Zoho', 'Flipkart', 'Accenture'].map(tag => (
+                                    {POPULAR_COMPANY_NAMES.map(tag => (
                                         <button
                                             key={tag}
                                             type="button"
@@ -317,7 +314,7 @@ function App() {
                                         </div>
                                     </dl>
                                     <div className="graphic-category-bars">
-                                        {['DSA', 'Aptitude', 'Interview'].map(cat => {
+                                        {['DSA', 'Interview'].map(cat => {
                                             const total = stats?.questions || 0;
                                             const count = byCategory[cat] || 0;
                                             const pct = total ? Math.round((count / total) * 100) : 0;
@@ -382,7 +379,7 @@ function App() {
                                 <li className="workflow-step">
                                     <span className="step-num-badge">3</span>
                                     <h4>Practise and track</h4>
-                                    <p>Solve coding questions in the IDE, work through aptitude questions, and rehearse interview answers.</p>
+                                    <p>Solve coding questions in the IDE and rehearse interview answers.</p>
                                 </li>
                             </ol>
                         </section>
@@ -399,22 +396,29 @@ function App() {
                             </div>
 
                             <div className="popular-companies-cards-row">
-                                {POPULAR_COMPANIES.map(comp => (
-                                    <button
-                                        key={comp.name}
-                                        type="button"
-                                        className="popular-comp-card"
-                                        onClick={() => handleLaunchCompanyRoadmap(comp.name)}
-                                        aria-label={`Open ${comp.name} roadmap`}
-                                    >
-                                        <span className="comp-card-top">
-                                            <CompanyLogo name={comp.name} size={32} className="popular-comp-logo" />
-                                            <span className={`comp-type-pill ${comp.type}`}>{comp.badge}</span>
-                                        </span>
-                                        <span className="comp-card-name">{comp.name}</span>
-                                        <span className="comp-role-sub">{comp.role}</span>
-                                    </button>
-                                ))}
+                                {POPULAR_COMPANIES.map(comp => {
+                                    const qCount = countsByCompany[comp.name.toLowerCase()];
+                                    return (
+                                        <button
+                                            key={comp.name}
+                                            type="button"
+                                            className="popular-comp-card"
+                                            onClick={() => handleLaunchCompanyRoadmap(comp.name)}
+                                            aria-label={`Open ${comp.name} roadmap`}
+                                        >
+                                            <span className="comp-card-top">
+                                                <CompanyLogo name={comp.name} size={32} className="popular-comp-logo" />
+                                                <span className={`comp-type-pill ${comp.type}`}>{comp.badge}</span>
+                                            </span>
+                                            <span className="comp-card-name">{comp.name}</span>
+                                            <span className="comp-role-sub">
+                                                {typeof qCount === 'number' && Array.isArray(allQuestionsData)
+                                                    ? `${comp.role} · ${qCount} question${qCount === 1 ? '' : 's'}`
+                                                    : comp.role}
+                                            </span>
+                                        </button>
+                                    );
+                                })}
                             </div>
                         </section>
                     </div>

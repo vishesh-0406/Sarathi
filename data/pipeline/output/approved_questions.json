@@ -34,7 +34,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -71,7 +72,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -108,7 +110,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -165,7 +168,8 @@
       "detailLevel": "summary",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -202,7 +206,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -259,7 +264,8 @@
       "detailLevel": "summary",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -305,7 +311,8 @@
       "detailLevel": "summary",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -343,7 +350,8 @@
       "detailLevel": "summary",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -381,7 +389,8 @@
       "detailLevel": "summary",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -418,7 +427,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -455,7 +465,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -492,7 +503,8 @@
       "detailLevel": "summary",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -530,7 +542,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Capgemini",
@@ -567,7 +580,8 @@
       "detailLevel": "summary",
       "role": "Root (16 LPA)",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Capgemini",
@@ -604,7 +618,8 @@
       "detailLevel": "summary",
       "role": "Root (16 LPA)",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Capgemini",
@@ -641,7 +656,8 @@
       "detailLevel": "summary",
       "role": "Root (16 LPA)",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Salesforce",
@@ -706,7 +722,8 @@
       "detailLevel": "mention",
       "role": null,
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Accenture",
@@ -743,7 +760,8 @@
       "detailLevel": "full_statement",
       "role": "Associate Software Engineer (ASE)",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Accenture",
@@ -780,7 +798,8 @@
       "detailLevel": "full_statement",
       "role": "Package App Development Associate (PADA)",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Accenture",
@@ -817,7 +836,8 @@
       "detailLevel": "full_statement",
       "role": "Package App Development Associate (PADA)",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "TCS",
@@ -854,7 +874,8 @@
       "detailLevel": "full_statement",
       "role": "Prime",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "TCS",
@@ -891,7 +912,8 @@
       "detailLevel": "full_statement",
       "role": "Prime",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "TCS",
@@ -928,7 +950,8 @@
       "detailLevel": "full_statement",
       "role": "Prime",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "TCS",
@@ -965,7 +988,8 @@
       "detailLevel": "full_statement",
       "role": "Prime",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "TCS",
@@ -1003,7 +1027,8 @@
       "detailLevel": "summary",
       "role": "Prime",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "TCS",
@@ -1040,7 +1065,8 @@
       "detailLevel": "full_statement",
       "role": "Prime",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "TCS",
@@ -1077,7 +1103,8 @@
       "detailLevel": "full_statement",
       "role": "Prime",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "TCS",
@@ -1114,7 +1141,8 @@
       "detailLevel": "full_statement",
       "role": "Ninja",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "TCS",
@@ -1151,7 +1179,8 @@
       "detailLevel": "full_statement",
       "role": "Ninja",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "TCS",
@@ -1188,7 +1217,8 @@
       "detailLevel": "full_statement",
       "role": "Ninja",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "TCS",
@@ -1226,7 +1256,8 @@
       "detailLevel": "full_statement",
       "role": "Prime",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "TCS",
@@ -1263,7 +1294,8 @@
       "detailLevel": "full_statement",
       "role": "Prime",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "TCS",
@@ -1301,7 +1333,8 @@
       "detailLevel": "full_statement",
       "role": "Prime",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "TCS",
@@ -1339,7 +1372,8 @@
       "detailLevel": "full_statement",
       "role": "Prime",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Accenture",
@@ -1376,7 +1410,8 @@
       "detailLevel": "full_statement",
       "role": "ASE",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Oracle",
@@ -1413,7 +1448,8 @@
       "detailLevel": "full_statement",
       "role": "Backend Engineer",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -1450,7 +1486,8 @@
       "detailLevel": "full_statement",
       "role": "Software Engineer II (Frontend)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -1487,7 +1524,8 @@
       "detailLevel": "summary",
       "role": "MLE L4",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -1525,7 +1563,8 @@
       "detailLevel": "full_statement",
       "role": "MLE L4",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -1563,7 +1602,8 @@
       "detailLevel": "summary",
       "role": "MLE L4",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -1601,7 +1641,8 @@
       "detailLevel": "full_statement",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -1639,7 +1680,8 @@
       "detailLevel": "full_statement",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -1685,7 +1727,8 @@
       "detailLevel": "summary",
       "role": "SDE 1",
       "hiringType": "off_campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Amazon",
@@ -1723,7 +1766,8 @@
       "detailLevel": "full_statement",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -1760,7 +1804,8 @@
       "detailLevel": "summary",
       "role": "SDE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -1797,7 +1842,8 @@
       "detailLevel": "summary",
       "role": "SDE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "TCS",
@@ -1835,7 +1881,8 @@
       "detailLevel": "full_statement",
       "role": null,
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "TCS",
@@ -1873,7 +1920,8 @@
       "detailLevel": "full_statement",
       "role": null,
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -1911,7 +1959,8 @@
       "detailLevel": "full_statement",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -1949,7 +1998,8 @@
       "detailLevel": "full_statement",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -1987,7 +2037,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -2025,7 +2076,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -2063,7 +2115,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -2109,7 +2162,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -2166,7 +2220,8 @@
       "detailLevel": "full_statement",
       "role": "Penetration Testing Intern",
       "hiringType": "internship"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -2203,7 +2258,8 @@
       "detailLevel": "full_statement",
       "role": "Penetration Testing Intern",
       "hiringType": "internship"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -2240,7 +2296,8 @@
       "detailLevel": "full_statement",
       "role": "Penetration Testing Intern",
       "hiringType": "internship"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -2277,7 +2334,8 @@
       "detailLevel": "full_statement",
       "role": "Penetration Testing Intern",
       "hiringType": "internship"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -2314,7 +2372,8 @@
       "detailLevel": "full_statement",
       "role": "Penetration Testing Intern",
       "hiringType": "internship"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -2352,7 +2411,8 @@
       "detailLevel": "full_statement",
       "role": "L3 SWE",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -2420,7 +2480,8 @@
       "detailLevel": "full_statement",
       "role": "L3 SWE",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -2458,7 +2519,8 @@
       "detailLevel": "summary",
       "role": "L3 SWE",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -2496,7 +2558,8 @@
       "detailLevel": "summary",
       "role": "New Grad",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -2534,7 +2597,8 @@
       "detailLevel": "full_statement",
       "role": "New Grad",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -2571,7 +2635,8 @@
       "detailLevel": "full_statement",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -2609,7 +2674,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1 New Grad",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Amazon",
@@ -2647,7 +2713,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1 New Grad",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Amazon",
@@ -2693,7 +2760,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1 New Grad",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Amazon",
@@ -2730,7 +2798,8 @@
       "detailLevel": "full_statement",
       "role": "AWS SDE 1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -2768,7 +2837,8 @@
       "detailLevel": "full_statement",
       "role": "New Grad SDE",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -2806,7 +2876,8 @@
       "detailLevel": "summary",
       "role": "New Grad SDE",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -2844,7 +2915,8 @@
       "detailLevel": "full_statement",
       "role": "SRE",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -2906,7 +2978,8 @@
       "detailLevel": "summary",
       "role": "L4 SWE",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -2968,7 +3041,8 @@
       "detailLevel": "summary",
       "role": "L4 SWE",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3025,7 +3099,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1 (AUTA)",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3093,7 +3168,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1 (AUTA)",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3131,7 +3207,8 @@
       "detailLevel": "summary",
       "role": "SDE-1 (AUTA)",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3168,7 +3245,8 @@
       "detailLevel": "summary",
       "role": "SDE-1 (AUTA)",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -3205,7 +3283,8 @@
       "detailLevel": "full_statement",
       "role": "TSE Cloud / Network",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -3242,7 +3321,8 @@
       "detailLevel": "full_statement",
       "role": "TSE Cloud / Network",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3279,7 +3359,8 @@
       "detailLevel": "summary",
       "role": "SDE 1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3317,7 +3398,8 @@
       "detailLevel": "full_statement",
       "role": "SDE",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -3354,7 +3436,8 @@
       "detailLevel": "full_statement",
       "role": "L3 Early Career",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -3391,7 +3474,8 @@
       "detailLevel": "full_statement",
       "role": "L3 Early Career",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3429,7 +3513,8 @@
       "detailLevel": "summary",
       "role": "SDE 1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3467,7 +3552,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3505,7 +3591,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3573,7 +3660,8 @@
       "detailLevel": "summary",
       "role": "SDE Intern (6m)",
       "hiringType": "internship"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3630,7 +3718,8 @@
       "detailLevel": "summary",
       "role": "SDE Intern (6m)",
       "hiringType": "internship"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3668,7 +3757,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Amazon",
@@ -3705,7 +3795,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Amazon",
@@ -3743,7 +3834,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Amazon",
@@ -3810,7 +3902,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Amazon",
@@ -3848,7 +3941,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Amazon",
@@ -3886,7 +3980,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3932,7 +4027,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -3989,7 +4085,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -4054,7 +4151,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -4111,7 +4209,8 @@
       "detailLevel": "summary",
       "role": "SWE (L3)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -4149,7 +4248,8 @@
       "detailLevel": "full_statement",
       "role": "L6 SWE",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -4187,7 +4287,8 @@
       "detailLevel": "full_statement",
       "role": "SDE Intern",
       "hiringType": "internship"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -4225,7 +4326,8 @@
       "detailLevel": "summary",
       "role": "SDE Intern",
       "hiringType": "internship"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -4287,7 +4389,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -4325,7 +4428,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1 (AUTA)",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -4363,7 +4467,8 @@
       "detailLevel": "full_statement",
       "role": "SDE 1 (AUTA)",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -4428,7 +4533,8 @@
       "detailLevel": "summary",
       "role": "SDE 1 (AUTA)",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -4490,7 +4596,8 @@
       "detailLevel": "summary",
       "role": "SDE 1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -4547,7 +4654,8 @@
       "detailLevel": "mention",
       "role": "SDE 1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -4584,7 +4692,8 @@
       "detailLevel": "summary",
       "role": "SDE 1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -4622,7 +4731,8 @@
       "detailLevel": "full_statement",
       "role": "L4 / L5",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -4684,7 +4794,8 @@
       "detailLevel": "mention",
       "role": "SDE-1 (New Grad)",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -4722,7 +4833,8 @@
       "detailLevel": "summary",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Uber",
@@ -4759,7 +4871,8 @@
       "detailLevel": "summary",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Uber",
@@ -4797,7 +4910,8 @@
       "detailLevel": "summary",
       "role": "MLE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -4834,7 +4948,8 @@
       "detailLevel": "summary",
       "role": "MLE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -4871,7 +4986,8 @@
       "detailLevel": "summary",
       "role": "MLE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -4909,7 +5025,8 @@
       "detailLevel": "summary",
       "role": "SDE II",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -4947,7 +5064,8 @@
       "detailLevel": "full_statement",
       "role": "SDE II",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -4984,7 +5102,8 @@
       "detailLevel": "summary",
       "role": "SDE II",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -5022,7 +5141,8 @@
       "detailLevel": "summary",
       "role": "SDE II",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -5059,7 +5179,8 @@
       "detailLevel": "summary",
       "role": "SDE II",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -5096,7 +5217,8 @@
       "detailLevel": "summary",
       "role": "SDE II",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -5133,7 +5255,8 @@
       "detailLevel": "summary",
       "role": "SDE II",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -5171,7 +5294,8 @@
       "detailLevel": "full_statement",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Uber",
@@ -5209,7 +5333,8 @@
       "detailLevel": "summary",
       "role": "SDE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Salesforce",
@@ -5271,7 +5396,8 @@
       "detailLevel": "summary",
       "role": "MTS",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Salesforce",
@@ -5328,7 +5454,8 @@
       "detailLevel": "summary",
       "role": "MTS",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -5366,7 +5493,8 @@
       "detailLevel": "summary",
       "role": "SDE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -5412,7 +5540,8 @@
       "detailLevel": "summary",
       "role": "Senior Applied Scientist (L63)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -5449,7 +5578,8 @@
       "detailLevel": "summary",
       "role": "Senior Applied Scientist (L63)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -5506,7 +5636,8 @@
       "detailLevel": "summary",
       "role": "Senior Applied Scientist (L63)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -5543,7 +5674,8 @@
       "detailLevel": "summary",
       "role": "Senior Applied Scientist (L63)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -5580,7 +5712,8 @@
       "detailLevel": "summary",
       "role": "Senior Applied Scientist (L63)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -5617,7 +5750,8 @@
       "detailLevel": "summary",
       "role": "Senior Applied Scientist (L63)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -5679,7 +5813,8 @@
       "detailLevel": "summary",
       "role": "Senior Applied Scientist (L63)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -5717,7 +5852,8 @@
       "detailLevel": "summary",
       "role": "SDE 1",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -5755,7 +5891,8 @@
       "detailLevel": "summary",
       "role": "L3",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -5793,7 +5930,8 @@
       "detailLevel": "summary",
       "role": "L4",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -5831,7 +5969,8 @@
       "detailLevel": "summary",
       "role": "Mid-level SWE",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -5869,7 +6008,8 @@
       "detailLevel": "summary",
       "role": "L5",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Google",
@@ -5906,7 +6046,8 @@
       "detailLevel": "summary",
       "role": "L5",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Google",
@@ -5944,7 +6085,8 @@
       "detailLevel": "full_statement",
       "role": "L5",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Google",
@@ -5981,7 +6123,8 @@
       "detailLevel": "summary",
       "role": "L5",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Google",
@@ -6019,7 +6162,8 @@
       "detailLevel": "summary",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -6057,7 +6201,8 @@
       "detailLevel": "summary",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -6095,7 +6240,8 @@
       "detailLevel": "full_statement",
       "role": "L3",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -6133,7 +6279,8 @@
       "detailLevel": "summary",
       "role": "L3",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -6171,7 +6318,8 @@
       "detailLevel": "full_statement",
       "role": "L3",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -6209,7 +6357,8 @@
       "detailLevel": "full_statement",
       "role": "L4",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -6247,7 +6396,8 @@
       "detailLevel": "full_statement",
       "role": "L4",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -6309,7 +6459,8 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -6371,7 +6522,8 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -6428,7 +6580,8 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -6490,7 +6643,8 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -6527,7 +6681,8 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -6565,7 +6720,8 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -6627,7 +6783,8 @@
       "detailLevel": "summary",
       "role": "SDE New Grad",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -6689,7 +6846,8 @@
       "detailLevel": "summary",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Salesforce",
@@ -6751,7 +6909,8 @@
       "detailLevel": "summary",
       "role": "MTS-3",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Salesforce",
@@ -6813,7 +6972,8 @@
       "detailLevel": "summary",
       "role": "MTS-3",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Salesforce",
@@ -6851,7 +7011,8 @@
       "detailLevel": "summary",
       "role": "MTS-3",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Salesforce",
@@ -6888,7 +7049,8 @@
       "detailLevel": "summary",
       "role": "MTS-3",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -6925,7 +7087,8 @@
       "detailLevel": "summary",
       "role": "SDE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -6962,7 +7125,8 @@
       "detailLevel": "summary",
       "role": "SDE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -7000,7 +7164,8 @@
       "detailLevel": "summary",
       "role": null,
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Uber",
@@ -7037,7 +7202,8 @@
       "detailLevel": "full_statement",
       "role": "L5",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7074,7 +7240,8 @@
       "detailLevel": "summary",
       "role": "SWE",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7112,7 +7279,8 @@
       "detailLevel": "summary",
       "role": "L60 (Azure CoreAI)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7149,7 +7317,8 @@
       "detailLevel": "summary",
       "role": "L60 (Azure CoreAI)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7186,7 +7355,8 @@
       "detailLevel": "summary",
       "role": "L60 (Azure CoreAI)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7223,7 +7393,8 @@
       "detailLevel": "full_statement",
       "role": "SE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7280,7 +7451,8 @@
       "detailLevel": "summary",
       "role": "IC2 (Azure Core)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Microsoft",
@@ -7345,7 +7517,8 @@
       "detailLevel": "summary",
       "role": "IC2 (Azure Core)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Microsoft",
@@ -7382,7 +7555,8 @@
       "detailLevel": "summary",
       "role": "IC2 (Azure Core)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Microsoft",
@@ -7420,7 +7594,8 @@
       "detailLevel": "full_statement",
       "role": "IC2 (Azure Core)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Google",
@@ -7458,7 +7633,8 @@
       "detailLevel": "full_statement",
       "role": "SWE",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -7496,7 +7672,8 @@
       "detailLevel": "summary",
       "role": "Early Career SWE",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Google",
@@ -7534,7 +7711,8 @@
       "detailLevel": "full_statement",
       "role": "Early Career SWE",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7596,7 +7774,8 @@
       "detailLevel": "summary",
       "role": "SDE Entry Level",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7633,7 +7812,8 @@
       "detailLevel": "summary",
       "role": "SDE Entry Level",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7670,7 +7850,8 @@
       "detailLevel": "summary",
       "role": "SDE Entry Level",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7716,7 +7897,8 @@
       "detailLevel": "summary",
       "role": "SDE Entry Level",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7754,7 +7936,8 @@
       "detailLevel": "summary",
       "role": "SWE AI/ML (IC2)",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7816,7 +7999,8 @@
       "detailLevel": "summary",
       "role": "SDE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Microsoft",
@@ -7853,7 +8037,8 @@
       "detailLevel": "summary",
       "role": "SDE 2",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -7916,7 +8101,8 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -7973,7 +8159,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8011,7 +8198,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8068,7 +8256,8 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8106,7 +8295,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-I",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8144,7 +8334,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-I",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8201,7 +8392,8 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8239,7 +8431,8 @@
       "detailLevel": "full_statement",
       "role": "Applied Scientist",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Amazon",
@@ -8276,7 +8469,8 @@
       "detailLevel": "summary",
       "role": "Applied Scientist",
       "hiringType": "experienced"
-    }
+    },
+    "sourceStatus": "archived_removed"
   },
   {
     "company": "Amazon",
@@ -8314,7 +8508,8 @@
       "detailLevel": "summary",
       "role": "SDE",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8371,7 +8566,8 @@
       "detailLevel": "summary",
       "role": "SDE",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8433,7 +8629,8 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8471,7 +8668,8 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8509,7 +8707,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8547,7 +8746,8 @@
       "detailLevel": "full_statement",
       "role": "SDE-1",
       "hiringType": "unknown"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8585,7 +8785,8 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "campus"
-    }
+    },
+    "sourceStatus": "live"
   },
   {
     "company": "Amazon",
@@ -8652,6 +8853,7 @@
       "detailLevel": "summary",
       "role": "SDE-1",
       "hiringType": "off_campus"
-    }
+    },
+    "sourceStatus": "live"
   }
 ]

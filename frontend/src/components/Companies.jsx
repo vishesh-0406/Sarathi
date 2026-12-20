@@ -22,7 +22,8 @@ import {
 import { API_BASE_URL } from '../config';
 import { COMPANIES, SERVICE_COMPANIES, PRODUCT_COMPANIES, countQuestionsByCompany, sortCompaniesByCount } from '../constants/companies';
 import { getOptions, isCorrectOption, normalizeOptionLetter } from '../utils/mcq';
-import { getDetailLevelLabel, hasLeetCodeMatch, hasTestCases, isMcq, isReportedQuestion } from '../utils/questions';
+import { getDetailLevelLabel, getRoundBucket, hasLeetCodeMatch, hasTestCases, isMcq, isReportedQuestion, sortGradableFirst } from '../utils/questions';
+import { getLeetCodeUrl } from '../utils/source';
 import { useFetchJson } from '../hooks/useFetchJson';
 import { useAuth } from '../context/AuthContext';
 import './Companies.css';
@@ -92,13 +93,15 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
         }
     };
 
-    const filteredQuestions = questionsList.filter((q) => {
-        if (categoryFilter === 'ALL') return true;
-        if (categoryFilter === 'Novel') {
-            return lacksLeetCodeMatch(q);
-        }
-        return q.category?.toLowerCase() === categoryFilter.toLowerCase();
-    });
+    const filteredQuestions = sortGradableFirst(
+        questionsList.filter((q) => {
+            if (categoryFilter === 'ALL') return true;
+            if (categoryFilter === 'Novel') {
+                return lacksLeetCodeMatch(q);
+            }
+            return q.category?.toLowerCase() === categoryFilter.toLowerCase();
+        })
+    );
 
     const handlePrevQuestion = () => {
         setCurrentIndex((prev) => Math.max(0, prev - 1));
@@ -201,13 +204,15 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                 >
                                     <DSAIcon size={14} /> Coding / DSA ({questionsList.filter((q) => q.category === 'DSA').length})
                                 </button>
-                                <button
-                                    type="button"
-                                    className={`filter-pill ${categoryFilter === 'Aptitude' ? 'active' : ''}`}
-                                    onClick={() => { setCategoryFilter('Aptitude'); setCurrentIndex(0); setSelectedOption(null); setShowAnswerTips(false); }}
-                                >
-                                    <AptitudeIcon size={14} /> Aptitude & Verbal ({questionsList.filter((q) => q.category === 'Aptitude').length})
-                                </button>
+                                {questionsList.some((q) => q.category === 'Aptitude') && (
+                                    <button
+                                        type="button"
+                                        className={`filter-pill ${categoryFilter === 'Aptitude' ? 'active' : ''}`}
+                                        onClick={() => { setCategoryFilter('Aptitude'); setCurrentIndex(0); setSelectedOption(null); setShowAnswerTips(false); }}
+                                    >
+                                        <AptitudeIcon size={14} /> Aptitude & Verbal ({questionsList.filter((q) => q.category === 'Aptitude').length})
+                                    </button>
+                                )}
                                 <button
                                     type="button"
                                     className={`filter-pill ${categoryFilter === 'Interview' ? 'active' : ''}`}
@@ -275,9 +280,27 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                             {currentQuestion.category}
                                         </span>
                                     )}
-                                    {currentQuestion.round && (
-                                        <span className="round-tag">Round: {currentQuestion.round}</span>
-                                    )}
+                                    {(() => {
+                                        const roundBucket = getRoundBucket(currentQuestion);
+                                        const hasDistinctRaw = Boolean(
+                                            currentQuestion.round && currentQuestion.round.trim().toLowerCase() !== roundBucket.toLowerCase()
+                                        );
+                                        return (
+                                            <>
+                                                <span className="round-tag">{roundBucket}</span>
+                                                {hasDistinctRaw && (
+                                                    <span className="round-tag" title="Exact round reported in the source post">
+                                                        {currentQuestion.round}
+                                                    </span>
+                                                )}
+                                            </>
+                                        );
+                                    })()}
+                                    {currentQuestion.category === 'DSA' && (hasTestCases(currentQuestion) ? (
+                                        <span className="gradable-badge">IDE Gradable</span>
+                                    ) : (
+                                        <span className="no-leetcode-tag">Reported · Self-Review Mode</span>
+                                    ))}
                                     {currentQuestion.topic && (
                                         <span className="round-tag">{currentQuestion.topic}</span>
                                     )}
@@ -400,43 +423,47 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                         )}
 
                                         {/* CLOSEST CANONICAL LEETCODE MATCH OR "NO EQUIVALENT" NOTICE */}
-                                        {hasLeetCodeMatch(currentQuestion) ? (
-                                            <div className="matched-problems-box">
-                                                <div className="matched-header">
-                                                    <span>Closest match</span>
-                                                    <div className="matched-header-badges">
-                                                        {currentQuestion.matchedProblems[0].isPremium && (
-                                                            <span className="premium-lock-badge" title="LeetCode Premium subscription required">
-                                                                <LockIcon size={13} /> LeetCode Premium
+                                        {hasLeetCodeMatch(currentQuestion) ? (() => {
+                                            const matched = currentQuestion.matchedProblems[0];
+                                            const matchedUrl = getLeetCodeUrl(matched);
+                                            return (
+                                                <div className="matched-problems-box">
+                                                    <div className="matched-header">
+                                                        <span>Closest match</span>
+                                                        <div className="matched-header-badges">
+                                                            {matched.isPremium && (
+                                                                <span className="premium-lock-badge" title="LeetCode Premium subscription required">
+                                                                    <LockIcon size={13} /> LeetCode Premium
+                                                                </span>
+                                                            )}
+                                                            <span className="similarity-badge">
+                                                                {Math.round((matched.similarityScore || 0.85) * 100)}% match
                                                             </span>
-                                                        )}
-                                                        <span className="similarity-badge">
-                                                            {Math.round((currentQuestion.matchedProblems[0].similarityScore || 0.85) * 100)}% match
-                                                        </span>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                                <p className="matched-problem-name">
-                                                    <strong>{currentQuestion.matchedProblems[0].platform}:</strong>{' '}
-                                                    {currentQuestion.matchedProblems[0].problemUrl ? (
-                                                        <a
-                                                            href={currentQuestion.matchedProblems[0].problemUrl}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className="canonical-link"
-                                                        >
-                                                            {currentQuestion.matchedProblems[0].problemName} <ExternalLinkIcon size={12} />
-                                                        </a>
-                                                    ) : (
-                                                        <span>{currentQuestion.matchedProblems[0].problemName}</span>
-                                                    )}
-                                                </p>
-                                                {currentQuestion.matchedProblems[0].isPremium && (
-                                                    <p className="premium-notice-text">
-                                                        <LockIcon size={12} /> <span>This problem needs a LeetCode Premium subscription. You can practise it here in Sarathi for free.</span>
+                                                    <p className="matched-problem-name">
+                                                        <strong>{matched.platform}:</strong>{' '}
+                                                        {matchedUrl ? (
+                                                            <a
+                                                                href={matchedUrl}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="canonical-link"
+                                                            >
+                                                                {matched.problemName} <ExternalLinkIcon size={12} />
+                                                            </a>
+                                                        ) : (
+                                                            <span>{matched.problemName}</span>
+                                                        )}
                                                     </p>
-                                                )}
-                                            </div>
-                                        ) : (
+                                                    {matched.isPremium && (
+                                                        <p className="premium-notice-text">
+                                                            <LockIcon size={12} /> <span>This problem needs a LeetCode Premium subscription. You can practise it here in Sarathi for free.</span>
+                                                        </p>
+                                                    )}
+                                                </div>
+                                            );
+                                        })() : (
                                             <div className="matched-problems-box novel-problem-box">
                                                 <div className="matched-header">
                                                     <span className="novel-box-title">No LeetCode equivalent</span>
@@ -450,8 +477,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                         {/* SOLVE IN IDE ACTION ROW ONLY FOR DSA */}
                                         {!hasTestCases(currentQuestion) && (
                                             <p className="real-data-note">
-                                                No official test cases are available for this problem, so submissions can't be graded.
-                                                You can still run your code with a custom input.
+                                                Reported question — Self-Review Mode: no official test cases exist, so you can run custom inputs in the IDE without submitting for grading.
                                             </p>
                                         )}
 
@@ -472,8 +498,7 @@ function Companies({ onOpenIDE, onSelectRoadmap }) {
                                 {/* QUESTION FOOTER WITH VERIFIED SOURCE & PREV/NEXT NAV */}
                                 <div className="question-card-footer">
                                     <div className="source-info-box">
-                                        <span className="source-text">Source: {currentQuestion.source || 'Reddit'}</span>
-                                        <SourceList question={currentQuestion} className="source-external-link" />
+                                        <SourceList question={currentQuestion} className="source-external-link" fallbackLabel={currentQuestion.source || 'Reddit'} />
                                     </div>
 
                                     {/* PREVIOUS & NEXT QUESTION CONTROLS */}

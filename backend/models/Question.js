@@ -109,6 +109,11 @@ const questionSchema = new mongoose.Schema({
     sourceUrl: {
         type: String
     },
+    sourceStatus: {
+        type: String,
+        enum: ['live', 'archived_removed', 'unknown'],
+        default: 'unknown'
+    },
     matchedProblems: [{
         platform: {
             type: String,

@@ -1,7 +1,7 @@
 import { CompanyLogo } from './CompanyLogos';
 import SourceList from './SourceList';
 import { CalendarIcon } from './Icons';
-import { getDetailLevelLabel, getHiringTypeLabel, getReportCount } from '../utils/questions';
+import { getDetailLevelLabel, getHiringTypeLabel, getReportCount, getRoundBucket } from '../utils/questions';
 import './RealData.css';
 
 /**
@@ -30,7 +30,22 @@ function ReportedQuestionCard({ question, headerRight, children, className = '' 
                         <CompanyLogo name={question.company} size={14} /> {question.company}
                     </span>
                 )}
-                {question.round && <span className="reported-chip">{question.round}</span>}
+                {(() => {
+                    const roundBucket = getRoundBucket(question);
+                    const hasDistinctRaw = Boolean(
+                        question.round && question.round.trim().toLowerCase() !== roundBucket.toLowerCase()
+                    );
+                    return (
+                        <>
+                            <span className="reported-chip">{roundBucket}</span>
+                            {hasDistinctRaw && (
+                                <span className="reported-chip" title="Exact round reported in the source post">
+                                    {question.round}
+                                </span>
+                            )}
+                        </>
+                    );
+                })()}
                 {question.year && (
                     <span className="reported-chip">
                         <CalendarIcon size={12} /> {question.year}
@@ -53,11 +68,8 @@ function ReportedQuestionCard({ question, headerRight, children, className = '' 
             {children}
 
             <div className="reported-card-footer">
-                <span className="reported-count">
-                    {/* SourceList shows "Reported in N posts" itself when there are several */}
-                    {[reportCount <= 1 ? 'Reported in 1 post' : null, question.source].filter(Boolean).join(' · ')}
-                </span>
-                <SourceList question={question} withPlatformClass />
+                {reportCount > 1 && <span className="reported-count">Merged provenance</span>}
+                <SourceList question={question} withPlatformClass fallbackLabel={question.source || 'Reddit'} />
             </div>
         </article>
     );

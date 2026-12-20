@@ -19,9 +19,16 @@ const PASS_MARK = 70;
  * answer, so they (and DSA questions without test cases) are self-reviewed with a checklist.
  */
 const hasExpectedOutputs = (cases) => (cases || []).some(tc => String(tc.output ?? '').trim());
+const isGradableDsa = (q) =>
+    q.category === 'DSA' && Array.isArray(q.testCases) && q.testCases.length > 0 && hasExpectedOutputs(q.testCases);
+const isMockEligible = (q) => {
+    if (q.category === 'DSA') return isGradableDsa(q);
+    if (q.category === 'Aptitude') return q.options?.length >= 2 && Boolean(q.correctOption);
+    return q.category === 'Interview';
+};
 const isAutoGradable = (q) =>
     (q.category === 'Aptitude' && q.options?.length >= 2 && Boolean(q.correctOption)) ||
-    (q.category === 'DSA' && hasExpectedOutputs(q.testCases));
+    isGradableDsa(q);
 
 const resolveCompanyName = (name) => {
     const wanted = String(name || '').trim().toLowerCase();
@@ -107,9 +114,9 @@ const startMockTest = async (req, res) => {
         const targetRound = rounds.find(r => r.roundNumber === roundNumber) || rounds[0];
 
         const allQuestions = (await Question.find({ company: new RegExp(`^${escapeRegex(company)}$`, 'i') }).lean())
-            .filter(q => q.category !== 'Aptitude' || (q.options?.length >= 2 && q.correctOption));
+            .filter(isMockEligible);
         if (allQuestions.length === 0) {
-            return res.status(404).json({ message: `No real interview reports for ${company} yet, so a mock test can't be built. Check back after the next data update.` });
+            return res.status(404).json({ message: `No gradable coding or interview questions for ${company} yet, so a mock test can't be built. Check back after the next data update.` });
         }
         let questions = [];
         let mockNote = null;
@@ -173,11 +180,15 @@ const startMockTest = async (req, res) => {
             testCases: q.category === 'DSA' ? (q.testCases || []) : [],
             topic: q.topic || 'General Engineering',
             round: q.round,
+            roundType: q.roundType || null,
+            year: q.year || null,
             recollectionType: q.recollectionType || 'original',
             isNovel: Boolean(q.isNovel),
             matchedProblems: q.matchedProblems || [],
-            source: q.source || 'Campus Placement Archive',
-            sourceUrl: q.sourceUrl || null
+            source: q.source || 'Reddit',
+            sourceUrl: q.sourceUrl || null,
+            sourceStatus: q.sourceStatus || 'unknown',
+            provenance: q.provenance || null
         }));
 
         const durationMinutes = isComprehensive ? 60 : roundNumber === 1 ? 25 : 35;

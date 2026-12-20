@@ -9,7 +9,8 @@ import { LanguageIcon } from './LanguageIcons';
 import CompanyLogo from './CompanyLogos';
 import SourceList from './SourceList';
 import ReportedQuestionCard from './ReportedQuestionCard';
-import { getDetailLevelLabel, hasLeetCodeMatch, hasTestCases, isMcq } from '../utils/questions';
+import { getDetailLevelLabel, getRoundBucket, hasLeetCodeMatch, hasTestCases, isMcq } from '../utils/questions';
+import { getLeetCodeUrl } from '../utils/source';
 import './RealData.css';
 import {
     ArrowLeftIcon,
@@ -143,10 +144,7 @@ function BookmarkButton({ question }) {
 function SourceFooter({ question, fallback = 'Reddit', className = '' }) {
     return (
         <div className={`ide-source-footer ${className}`}>
-            <span className="ide-source-label">
-                Source: <strong>{question?.source || fallback}</strong>
-            </span>
-            <SourceList question={question} className="ide-source-link" />
+            <SourceList question={question} fallbackLabel={question?.source || fallback} className="ide-source-link" />
         </div>
     );
 }
@@ -280,17 +278,31 @@ function McqWorkspace({ question, onBack }) {
     );
 }
 
+const SELF_REVIEW_CHECKLIST = [
+    'Clarified problem constraints, inputs, and edge cases',
+    'Chosen an optimal algorithm and data structure',
+    'Tested implementation with custom input via Run',
+    'Verified time & space complexity and boundary cases'
+];
+
 /** Coding workspace: problem statement, Monaco editor, sample-case console and graded submissions. */
 function CodingWorkspace({ question, onBack, onRequestAuth }) {
     const { theme } = useTheme();
     const { user, token, refreshUser } = useAuth();
     const sampleCases = Array.isArray(question?.testCases) ? question.testCases : [];
     const hasSamples = hasTestCases(question);
-    // Without official test cases the server answers 422 "Not Gradable", so Submit is disabled up front
+    const matchedLeetcode = hasLeetCodeMatch(question) ? question.matchedProblems[0] : null;
+    const matchedLeetcodeUrl = getLeetCodeUrl(matchedLeetcode);
+    const isWhiteboardMode = !hasSamples && !matchedLeetcode;
+    // Without official test cases the server answers 422 "Not Gradable", so Submit is replaced with Self-Review Mode
     const canSubmit = hasSamples && Boolean(question?._id);
+    const roundBucket = question ? getRoundBucket(question) : '';
+    const hasDistinctRawRound = Boolean(
+        question?.round && roundBucket && question.round.trim().toLowerCase() !== roundBucket.toLowerCase()
+    );
 
     const [language, setLanguage] = useState('python');
-    const [activeTab, setActiveTab] = useState('testcase'); // 'testcase' | 'result'
+    const [activeTab, setActiveTab] = useState(hasSamples ? 'testcase' : 'whiteboard'); // 'whiteboard' | 'testcase' | 'result'
     const [leftPanelTab, setLeftPanelTab] = useState('description'); // 'description' | 'submission'
     const [langDropdownOpen, setLangDropdownOpen] = useState(false);
     const [selectedCaseIdx, setSelectedCaseIdx] = useState(hasSamples ? 0 : 'custom'); // 0, 1, ... or 'custom'
@@ -301,7 +313,16 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
     const [submitting, setSubmitting] = useState(false);
     const [runResult, setRunResult] = useState(null);
     const [submissionResult, setSubmissionResult] = useState(null);
+    const [selfReviewChecks, setSelfReviewChecks] = useState({});
+    const [approachNotes, setApproachNotes] = useState('');
+    const [timeComplexityNote, setTimeComplexityNote] = useState('');
+    const [spaceComplexityNote, setSpaceComplexityNote] = useState('');
     const [authPrompt, setAuthPrompt] = useState(null);
+
+    const checkedCount = SELF_REVIEW_CHECKLIST.filter((_, i) => selfReviewChecks[i]).length;
+    const toggleSelfReviewCheck = (idx) => {
+        setSelfReviewChecks(prev => ({ ...prev, [idx]: !prev[idx] }));
+    };
 
     const editorRef = useRef(null);
     // Starts as the starter template, so Run/Submit work even before the editor has finished loading
@@ -495,7 +516,6 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
         }
     };
 
-    const matchedLeetcode = hasLeetCodeMatch(question) ? question.matchedProblems[0] : null;
     const isSummarised = !matchedLeetcode && question?.recollectionType === 'randomised';
     const matchPercent = typeof matchedLeetcode?.similarityScore === 'number'
         ? `${Math.round(matchedLeetcode.similarityScore * 100)}%`
@@ -587,20 +607,27 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                         )}
                     </button>
 
-                    <button
-                        className="submit-code-btn"
-                        onClick={handleSubmitCode}
-                        disabled={running || submitting || !canSubmit}
-                        title={!canSubmit
-                            ? "No official test cases are available, so submissions can't be graded"
-                            : token ? 'Submit for grading against sample and hidden test cases' : 'Sign in to submit'}
-                    >
-                        {submitting ? (
-                            <span className="btn-content-flex"><SpinnerIcon size={13} /> Submitting...</span>
-                        ) : (
-                            <span className="btn-content-flex">{token ? <UploadIcon size={13} /> : <LockIcon size={13} />} Submit</span>
-                        )}
-                    </button>
+                    {canSubmit ? (
+                        <button
+                            className="submit-code-btn"
+                            onClick={handleSubmitCode}
+                            disabled={running || submitting}
+                            title={token ? 'Submit for grading against sample and hidden test cases' : 'Sign in to submit'}
+                        >
+                            {submitting ? (
+                                <span className="btn-content-flex"><SpinnerIcon size={13} /> Submitting...</span>
+                            ) : (
+                                <span className="btn-content-flex">{token ? <UploadIcon size={13} /> : <LockIcon size={13} />} Submit</span>
+                            )}
+                        </button>
+                    ) : (
+                        <span
+                            className="ide-self-review-badge"
+                            title="Reported question without official test cases: practise with Run + self-review checklist"
+                        >
+                            Reported Question — Self-Review Mode
+                        </span>
+                    )}
                 </div>
             </div>
 
@@ -655,12 +682,26 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                     {leftPanelTab === 'description' ? (
                         <div className="problem-panel-inner">
                             <div className="problem-header-meta">
-                                {question?.round && <span className="round-tag">{question.round}</span>}
+                                {canSubmit ? (
+                                    <span className="ide-gradable-badge" title="Includes official sample & hidden test cases">
+                                        IDE Gradable
+                                    </span>
+                                ) : (
+                                    <span className="ide-self-review-pill" title="Reported question without official test cases">
+                                        Self-Review Mode
+                                    </span>
+                                )}
+                                {roundBucket && <span className="round-tag">{roundBucket}</span>}
+                                {hasDistinctRawRound && (
+                                    <span className="round-tag" title="Exact round reported in the source post">
+                                        {question.round}
+                                    </span>
+                                )}
                                 {question?.topic && <span className="round-tag">{question.topic}</span>}
                                 {question?.year && <span className="recency-pill"><CalendarIcon size={12} /> {question.year}</span>}
-                                {matchedLeetcode && matchedLeetcode.problemUrl ? (
+                                {matchedLeetcode && matchedLeetcodeUrl ? (
                                     <a
-                                        href={matchedLeetcode.problemUrl}
+                                        href={matchedLeetcodeUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className={`leetcode-header-pill ${matchedLeetcode.isPremium ? 'premium-header-pill' : ''}`}
@@ -671,6 +712,13 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                         {matchedLeetcode.problemName}{matchPercent ? ` (${matchPercent})` : ''}
                                         <ExternalLinkIcon size={11} />
                                     </a>
+                                ) : isWhiteboardMode ? (
+                                    <span
+                                        className="ide-whiteboard-badge"
+                                        title="Candidate-reported problem with no LeetCode match or sample I/O"
+                                    >
+                                        No LeetCode Match · Whiteboard / Approach Mode
+                                    </span>
                                 ) : (
                                     <span
                                         className="novel-header-pill"
@@ -688,7 +736,30 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                             </div>
 
                             {!hasSamples && (
-                                <p className="real-data-note" role="note">No official test cases are available for this problem, so submissions can't be graded. You can still run your code with a custom input.</p>
+                                <div className="ide-self-review-card" role="region" aria-label="Self-review checklist">
+                                    <div className="ide-self-review-head">
+                                        <span className="ide-self-review-title">Reported Question — Self-Review Mode</span>
+                                        <span className="ide-self-review-progress tabular-nums">{checkedCount}/{SELF_REVIEW_CHECKLIST.length} checked</span>
+                                    </div>
+                                    <p className="ide-self-review-desc">
+                                        No official test cases exist for this candidate-reported problem, so Submit is disabled.
+                                        Use <strong>Run</strong> with custom input below and walk through this checklist:
+                                    </p>
+                                    <ul className="ide-self-review-list">
+                                        {SELF_REVIEW_CHECKLIST.map((item, idx) => (
+                                            <li key={item}>
+                                                <label className="ide-self-review-item">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={Boolean(selfReviewChecks[idx])}
+                                                        onChange={() => toggleSelfReviewCheck(idx)}
+                                                    />
+                                                    <span>{item}</span>
+                                                </label>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
                             )}
 
                             <h2 className="panel-heading">{question?.title}</h2>
@@ -697,10 +768,10 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                 <p>{question?.problemStatement}</p>
                             </div>
 
-                            {/* Examples Section */}
-                            <div className="panel-examples-section">
-                                <h4 className="section-subtitle">Examples and test cases</h4>
-                                {hasSamples ? (
+                            {/* Examples Section (hidden/adapted when no sample I/O in Whiteboard Mode) */}
+                            {hasSamples ? (
+                                <div className="panel-examples-section">
+                                    <h4 className="section-subtitle">Examples and test cases</h4>
                                     <div className="examples-list">
                                         {sampleCases.map((tc, idx) => (
                                             <div key={idx} className="example-card">
@@ -740,12 +811,15 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                             </div>
                                         ))}
                                     </div>
-                                ) : (
+                                </div>
+                            ) : (
+                                <div className="panel-examples-section">
+                                    <h4 className="section-subtitle">Whiteboard / Approach Notes</h4>
                                     <div className="ide-no-cases">
-                                        No official test cases for this question. Add a custom input in the console below to run your code.
+                                        No sample input/output cases were recorded in the source report. Outline your approach and complexity in the scratchpad on the right, or switch to Custom Input to run test code.
                                     </div>
-                                )}
-                            </div>
+                                </div>
+                            )}
 
                             {/* Constraints */}
                             {question?.constraints && question.constraints.length > 0 && (
@@ -759,8 +833,8 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                 </div>
                             )}
 
-                            {/* LeetCode Reference Box OR Novel Question Notice */}
-                            {matchedLeetcode && matchedLeetcode.problemUrl ? (
+                            {/* LeetCode Reference Box OR Whiteboard Notice */}
+                            {matchedLeetcode && matchedLeetcodeUrl ? (
                                 <div className="matched-leetcode-box ide-leetcode-box">
                                     <div className="match-info">
                                         <span className="platform-tag">LeetCode</span>
@@ -770,7 +844,7 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                                         )}
                                     </div>
                                     <a
-                                        href={matchedLeetcode.problemUrl}
+                                        href={matchedLeetcodeUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="solve-leetcode-btn"
@@ -781,12 +855,14 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                             ) : (
                                 <div className="matched-leetcode-box ide-leetcode-box novel-problem-box">
                                     <div className="match-info">
-                                        <span className="match-name">No LeetCode equivalent</span>
+                                        <span className="match-name">
+                                            {isWhiteboardMode ? 'No LeetCode Match · Whiteboard / Approach Mode' : 'No LeetCode equivalent'}
+                                        </span>
                                     </div>
                                     <p className="novel-problem-text">
                                         {hasSamples
                                             ? 'Reported by a candidate; submissions are graded against its stored test cases.'
-                                            : 'Reported by a candidate; there are no official test cases, so you can run your code but not submit it for grading.'}
+                                            : 'Reported by a candidate with no sample test cases; use the Approach & Complexity scratchpad and Self-Review checklist to practise.'}
                                         {getDetailLevelLabel(question) ? ` ${getDetailLevelLabel(question)}.` : ''}
                                     </p>
                                 </div>
@@ -861,15 +937,24 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                         />
                     </div>
 
-                    {/* Bottom Console: Testcase & Test Result */}
+                    {/* Bottom Console: Whiteboard Approach Scratchpad (when ungradable) or Testcase & Test Result */}
                     <div className="ide-console-panel">
                         <div className="console-tab-header">
+                            {!hasSamples && (
+                                <button
+                                    type="button"
+                                    className={`console-tab-btn ${activeTab === 'whiteboard' ? 'active' : ''}`}
+                                    onClick={() => setActiveTab('whiteboard')}
+                                >
+                                    Approach &amp; Complexity
+                                </button>
+                            )}
                             <button
                                 type="button"
                                 className={`console-tab-btn ${activeTab === 'testcase' ? 'active' : ''}`}
                                 onClick={() => setActiveTab('testcase')}
                             >
-                                Testcase
+                                {hasSamples ? 'Testcase' : 'Custom Input'}
                             </button>
                             <button
                                 type="button"
@@ -889,6 +974,70 @@ function CodingWorkspace({ question, onBack, onRequestAuth }) {
                         </div>
 
                         <div className="console-tab-content">
+                            {/* TAB 0: WHITEBOARD APPROACH & COMPLEXITY SCRATCHPAD */}
+                            {!hasSamples && activeTab === 'whiteboard' && (
+                                <div className="ide-whiteboard-pane">
+                                    <div className="ide-whiteboard-inputs">
+                                        <div className="ide-whiteboard-approach">
+                                            <label className="field-title" htmlFor="ide-approach-notes">
+                                                Approach &amp; key invariants
+                                            </label>
+                                            <textarea
+                                                id="ide-approach-notes"
+                                                className="testcase-textarea"
+                                                rows={3}
+                                                value={approachNotes}
+                                                onChange={(e) => setApproachNotes(e.target.value)}
+                                                placeholder="Outline data structures, state transitions, edge cases, and trade-offs..."
+                                            />
+                                        </div>
+                                        <div className="ide-whiteboard-complexity">
+                                            <div className="ide-complexity-field">
+                                                <label className="field-title" htmlFor="ide-time-note">Time complexity</label>
+                                                <input
+                                                    id="ide-time-note"
+                                                    type="text"
+                                                    className="ide-whiteboard-input"
+                                                    value={timeComplexityNote}
+                                                    onChange={(e) => setTimeComplexityNote(e.target.value)}
+                                                    placeholder="e.g. O(N log N)"
+                                                />
+                                            </div>
+                                            <div className="ide-complexity-field">
+                                                <label className="field-title" htmlFor="ide-space-note">Space complexity</label>
+                                                <input
+                                                    id="ide-space-note"
+                                                    type="text"
+                                                    className="ide-whiteboard-input"
+                                                    value={spaceComplexityNote}
+                                                    onChange={(e) => setSpaceComplexityNote(e.target.value)}
+                                                    placeholder="e.g. O(N)"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="ide-whiteboard-checklist">
+                                        <div className="ide-whiteboard-check-head">
+                                            <span>Self-Review Checklist</span>
+                                            <span className="tabular-nums">{checkedCount}/{SELF_REVIEW_CHECKLIST.length}</span>
+                                        </div>
+                                        <ul className="ide-self-review-list compact">
+                                            {SELF_REVIEW_CHECKLIST.map((item, idx) => (
+                                                <li key={item}>
+                                                    <label className="ide-self-review-item">
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={Boolean(selfReviewChecks[idx])}
+                                                            onChange={() => toggleSelfReviewCheck(idx)}
+                                                        />
+                                                        <span>{item}</span>
+                                                    </label>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                            )}
                             {/* TAB 1: TESTCASE SELECTOR & EDITOR */}
                             {activeTab === 'testcase' && (
                                 <div className="testcase-tab-pane">

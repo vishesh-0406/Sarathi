@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { CompanyLogo } from './CompanyLogos';
 import SourceList from './SourceList';
 import HiringTrends from './HiringTrends';
@@ -20,7 +20,8 @@ import {
 import { API_BASE_URL } from '../config';
 import { COMPANIES, PRODUCT_COMPANIES, SERVICE_COMPANIES, countQuestionsByCompany, sortCompaniesByCount } from '../constants/companies';
 import { getOptions, isCorrectOption, normalizeOptionLetter } from '../utils/mcq';
-import { getDetailLevelLabel, hasLeetCodeMatch, hasTestCases, isMcq, isReportedQuestion } from '../utils/questions';
+import { ROUND_BUCKETS, getDetailLevelLabel, getRoundBucket, hasLeetCodeMatch, hasTestCases, isMcq, isReportedQuestion, sortGradableFirst } from '../utils/questions';
+import { getLeetCodeUrl } from '../utils/source';
 import { onActivateKey } from '../utils/a11y';
 import { useFetchJson } from '../hooks/useFetchJson';
 import { useAuth } from '../context/AuthContext';
@@ -141,6 +142,40 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
     };
 
     const rounds = roadmapData?.rounds || roadmapData?.milestones || [];
+    const showAptitudeFilter = (roadmapData?.stats?.aptitudeCount || 0) > 0;
+
+    // Group fragmented candidate-reported round labels into 4 clean display buckets, keeping raw round strings on each card
+    const cleanRoundGroups = useMemo(() => {
+        const buckets = new Map(ROUND_BUCKETS.map(name => [name, []]));
+        const rawRounds = roadmapData?.rounds || roadmapData?.milestones || [];
+        for (const r of rawRounds) {
+            for (const q of (r.questions || [])) {
+                const bucket = getRoundBucket(q);
+                buckets.get(bucket)?.push(q);
+            }
+        }
+        return ROUND_BUCKETS.map((bucketName, idx) => {
+            const list = sortGradableFirst(buckets.get(bucketName) || []);
+            const topicCounts = new Map();
+            for (const q of list) {
+                if (q.topic) topicCounts.set(q.topic, (topicCounts.get(q.topic) || 0) + 1);
+            }
+            const reportedTopics = [...topicCounts.entries()]
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 6)
+                .map(([topic, count]) => ({ topic, count }));
+            return {
+                id: `bucket-${idx + 1}`,
+                roundNumber: idx + 1,
+                name: bucketName,
+                description: list.length > 0
+                    ? `${list.length} real reported question${list.length === 1 ? '' : 's'} grouped into ${bucketName}.`
+                    : `No reported questions in ${bucketName} yet.`,
+                reportedTopics,
+                questions: list
+            };
+        });
+    }, [roadmapData]);
 
     const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -254,10 +289,12 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                     <dt>DSA</dt>
                                     <dd>{roadmapData.stats.dsaCount}</dd>
                                 </div>
-                                <div className="meta-stat-pill">
-                                    <dt>Aptitude</dt>
-                                    <dd>{roadmapData.stats.aptitudeCount}</dd>
-                                </div>
+                                {showAptitudeFilter && (
+                                    <div className="meta-stat-pill">
+                                        <dt>Aptitude</dt>
+                                        <dd>{roadmapData.stats.aptitudeCount}</dd>
+                                    </div>
+                                )}
                                 <div className="meta-stat-pill">
                                     <dt>HR / CS</dt>
                                     <dd>{roadmapData.stats.interviewCount}</dd>
@@ -331,7 +368,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                         <div className="category-filter-group">
                             <span className="filter-title" id="roadmap-cat-filter-label">Filter questions</span>
                             <div className="roadmap-segmented" role="group" aria-labelledby="roadmap-cat-filter-label">
-                                {['All', 'DSA', 'Aptitude', 'Interview'].map(cat => (
+                                {(showAptitudeFilter ? ['All', 'DSA', 'Aptitude', 'Interview'] : ['All', 'DSA', 'Interview']).map(cat => (
                                     <button
                                         type="button"
                                         key={cat}
@@ -356,7 +393,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                 type="button"
                                 onClick={() => {
                                     const allCollapsed = {};
-                                    rounds.forEach(r => { allCollapsed[r.roundNumber || r.level] = true; });
+                                    cleanRoundGroups.forEach(r => { allCollapsed[r.roundNumber] = true; });
                                     setCollapsedRounds(allCollapsed);
                                 }}
                             >
@@ -365,10 +402,10 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                         </div>
                     </div>
 
-                    {/* Rounds timeline */}
+                    {/* Rounds timeline grouped into 4 clean display buckets */}
                     <ol className="milestones-timeline">
-                        {rounds.map((roundItem) => {
-                            const rNum = roundItem.roundNumber || roundItem.level;
+                        {cleanRoundGroups.map((roundItem) => {
+                            const rNum = roundItem.roundNumber;
                             const isExpanded = !collapsedRounds[rNum];
                             const filteredQuestions = (roundItem.questions || []).filter(q => {
                                 if (activeCategoryFilter === 'All') return true;
@@ -394,7 +431,9 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                             <div className="milestone-headings">
                                                 <h3>{roundItem.name || roundItem.title}</h3>
                                                 <p>{roundItem.description}</p>
-                                                <p className="milestone-placement-rule">{roundItem.placementRule}</p>
+                                                {roundItem.placementRule && (
+                                                    <p className="milestone-placement-rule">{roundItem.placementRule}</p>
+                                                )}
                                                 {roundItem.reportedTopics?.length > 0 && (
                                                     <div className="milestone-focus-strip">
                                                         {roundItem.reportedTopics.map(({ topic, count }) => (
@@ -452,7 +491,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                                 </span>
                                                                             ) : matched ? (
                                                                                 <a
-                                                                                    href={matched.problemUrl || `https://leetcode.com/problems/${matched.problemName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`}
+                                                                                    href={getLeetCodeUrl(matched)}
                                                                                     target="_blank"
                                                                                     rel="noopener noreferrer"
                                                                                     className="canonical-lc-link"
@@ -465,7 +504,20 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
                                                                         </div>
 
                                                                         <div className="track-badges-right">
-                                                                            {q.round && <span className="round-tag">{q.round}</span>}
+                                                                            {q.category === 'DSA' && (hasTestCases(q) ? (
+                                                                                <span className="gradable-badge" title="Includes official test cases for automated IDE grading">
+                                                                                    IDE Gradable
+                                                                                </span>
+                                                                            ) : (
+                                                                                <span className="no-leetcode-tag" title="No official test cases: practise with Run + self-review checklist">
+                                                                                    Reported · Self-Review Mode
+                                                                                </span>
+                                                                            ))}
+                                                                            {q.round && (
+                                                                                <span className="round-tag" title="Exact round reported in post">
+                                                                                    {q.round}
+                                                                                </span>
+                                                                            )}
                                                                             {q.year && <span className="round-tag">{q.year}</span>}
                                                                         </div>
                                                                     </div>
@@ -722,10 +774,7 @@ function Roadmap({ initialCompany = 'Amazon', onBack, onOpenIDE }) {
 
                                                                     {/* Source */}
                                                                     <div className="track-item-footer">
-                                                                        <span className="source-info">
-                                                                            Source: <strong>{q.source || 'Reddit'}</strong>
-                                                                        </span>
-                                                                        <SourceList question={q} className="track-source-link" withPlatformClass />
+                                                                        <SourceList question={q} className="track-source-link" withPlatformClass fallbackLabel={q.source || 'Reddit'} />
                                                                     </div>
                                                                 </article>
                                                             );

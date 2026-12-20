@@ -376,7 +376,7 @@ test('mock test score counts every served question, not just submitted answers',
     assert.equal(again.status, 400, 'a finished session cannot be resubmitted');
 });
 
-test('mock tests grade only what can be checked; interview answers are self-reviewed, not keyword-scored', async (t) => {
+test('mock tests exclude ungradable DSA stubs and interview answers are self-reviewed, not keyword-scored', async (t) => {
     if (skipIfNoDb(t)) return;
     const fixtures = await Question.create([
         {
@@ -389,11 +389,13 @@ test('mock tests grade only what can be checked; interview answers are self-revi
     try {
         const start = await api('POST', '/user/mock-test/start', { token, body: { company: 'uber', isComprehensive: true } });
         assert.equal(start.status, 200, JSON.stringify(start.data));
-        const served = Object.fromEntries(start.data.testSession.questions.map(q => [q.category, q]));
+        const questions = start.data.testSession.questions;
+        assert.equal(questions.some(q => q.title === 'Ride matching'), false, 'DSA without testCases must be excluded from mock tests');
+        const served = Object.fromEntries(questions.map(q => [q.category, q]));
         assert.equal(served.Aptitude.autoGraded, true);
         assert.equal(served.Interview.autoGraded, false);
         assert.equal(served.Interview.answerGuide.label, 'STAR answer checklist');
-        assert.equal(served.DSA.autoGraded, false, 'a DSA question without test cases cannot be graded');
+        assert.ok(served.Interview.sourceUrl === null || typeof served.Interview.sourceUrl === 'string');
 
         // The old grader passed any 25+ word answer containing "team" or "project"
         const buzzwords = 'team project situation task action result challenge implemented optimized '.repeat(3) + 'and many other unique words here today';
@@ -402,15 +404,14 @@ test('mock tests grade only what can be checked; interview answers are self-revi
             body: {
                 answers: {
                     [served.Aptitude._id]: { selectedOption: 'A' },
-                    [served.Interview._id]: { responseText: buzzwords },
-                    [served.DSA._id]: { codeAnswer: 'def match(r, d):\n    return sorted(zip(r, d))', language: 'python', hasUserWrittenCode: true }
+                    [served.Interview._id]: { responseText: buzzwords }
                 }
             }
         });
         assert.equal(submit.status, 200, JSON.stringify(submit.data));
         const report = submit.data.report;
         assert.equal(report.gradedCount, 1);
-        assert.equal(report.selfReviewCount, 2);
+        assert.equal(report.selfReviewCount, 1);
         assert.equal(report.correctCount, 1);
         assert.equal(report.score, 100, 'score covers graded questions only');
         assert.doesNotMatch(report.verdict, /probability|clearance/i, 'verdict makes no prediction about the real round');
@@ -420,7 +421,6 @@ test('mock tests grade only what can be checked; interview answers are self-revi
         assert.equal(diag.Interview.isCorrect, null, 'buzzwords are neither rewarded nor punished');
         assert.equal(diag.Interview.userAnswer, buzzwords.trim(), 'the student sees their own answer to review');
         assert.ok(diag.Interview.answerGuide.points.length > 0);
-        assert.equal(diag.DSA.isCorrect, null, 'missing test cases are not counted as a wrong answer');
     } finally {
         await Question.deleteMany({ _id: { $in: fixtures.map(q => q._id) } });
     }

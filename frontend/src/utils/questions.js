@@ -27,6 +27,87 @@ export function hasTestCases(question) {
     return Array.isArray(question?.testCases) && question.testCases.length > 0;
 }
 
+/** Rank questions by Reddit upstream availability ('live' before 'archived_removed'). */
+export function sourceStatusRank(question) {
+    if (question?.sourceStatus === 'live') return 0;
+    if (question?.sourceStatus === 'archived_removed') return 2;
+    return 1;
+}
+
+/** Return a new array sorted with live-source questions above archived_removed ones. */
+export function sortBySourceStatus(list) {
+    if (!Array.isArray(list) || list.length <= 1) return list || [];
+    return [...list].sort((a, b) => sourceStatusRank(a) - sourceStatusRank(b));
+}
+
+/** Partition questions into gradable vs. reported-only buckets, keeping live sources first inside each. */
+export function partitionGradableFirst(list) {
+    const gradable = [];
+    const reportedOnly = [];
+    if (!Array.isArray(list)) return { gradable, reportedOnly };
+    for (const q of list) {
+        if (hasTestCases(q)) gradable.push(q);
+        else reportedOnly.push(q);
+    }
+    gradable.sort((a, b) => sourceStatusRank(a) - sourceStatusRank(b));
+    reportedOnly.sort((a, b) => sourceStatusRank(a) - sourceStatusRank(b));
+    return { gradable, reportedOnly };
+}
+
+/** Return a new array with IDE-gradable questions sorted to the top, keeping relative order. */
+export function sortGradableFirst(list) {
+    const { gradable, reportedOnly } = partitionGradableFirst(list);
+    return [...gradable, ...reportedOnly];
+}
+
+export const ROUND_BUCKETS = [
+    'Online Assessment',
+    'Technical / DSA',
+    'System Design / LLD',
+    'Managerial / HR / LP'
+];
+
+/**
+ * Maps fragmented candidate-reported round names (e.g. "Technical DSA Round",
+ * "Round 1: Coding & LP", "LLD Round 2") into 4 clean display buckets while preserving
+ * the raw `question.round` string for provenance.
+ */
+export function getRoundBucket(question) {
+    const raw = String(question?.round || question?.roundStageName || '').trim();
+    const lower = raw.toLowerCase();
+    const roundType = question?.roundType;
+    const topic = String(question?.topic || '');
+    const category = String(question?.category || '');
+
+    if (
+        roundType === 'online_assessment' ||
+        /\boa\b|online|assessment|hackerrank|codility|\bnqt\b|\bgoc\b|coding challenge/i.test(lower)
+    ) {
+        return 'Online Assessment';
+    }
+
+    if (
+        topic === 'System Design' ||
+        /\bhld\b|\blld\b|system\s*design|high[-\s]*level|low[-\s]*level|\bood\b|object[-\s]*oriented|maintainability/i.test(lower) ||
+        (topic === 'Design (LRU, etc.)' && /design|\blld\b|\bhld\b/i.test(lower))
+    ) {
+        return 'System Design / LLD';
+    }
+
+    const isBehavioralContent = category === 'Interview' && ['HR & Behavioural', 'Resume & Projects'].includes(topic);
+    const mentionsCodingOrTech = /coding|dsa|technical|phone|bps|onsite/i.test(lower);
+    if (
+        ['hr', 'managerial', 'group_discussion'].includes(roundType) ||
+        topic === 'HR & Behavioural' ||
+        (!mentionsCodingOrTech && /\bhr\b|behaviou?ral|manager|\bhm\b|bar\s*raiser|googleyness|leadership|\blp\b|director|\baa\b|as appropriate|culture/i.test(lower)) ||
+        (isBehavioralContent && !mentionsCodingOrTech)
+    ) {
+        return 'Managerial / HR / LP';
+    }
+
+    return 'Technical / DSA';
+}
+
 /** Source posts of a question ({ url, postTitle?, postedAt?, platform? }), falling back to sourceUrl. */
 export function getSources(question) {
     const sources = (question?.provenance?.sources || []).filter(s => s?.url);
