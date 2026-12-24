@@ -18,6 +18,9 @@ const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173,http
     .filter(Boolean);
 
 app.disable('x-powered-by');
+app.disable('x-powered-by');
+app.set('trust proxy', 1); // Trust the single Caddy reverse-proxy hop so req.ip is the real client IP
+
 app.use(cors({
     origin(origin, callback) {
         // Allow same-origin / non-browser requests (no Origin header) and whitelisted frontends
