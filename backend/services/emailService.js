@@ -1,11 +1,128 @@
 const nodemailer = require('nodemailer');
 const { escapeHtml } = require('../utils/security');
 
+const PLACEHOLDER_DOMAINS = new Set([
+    'example.com',
+    'example.org',
+    'example.net',
+    'sarathi.dev',
+    'localhost',
+    'invalid',
+    'test'
+]);
+
+const SMTP_TIMEOUTS = {
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000
+};
+
+function extractEmailAddress(value) {
+    const raw = String(value || '').trim();
+    if (!raw) return null;
+    const angleMatch = raw.match(/<([^<>]+)>/);
+    const candidate = (angleMatch ? angleMatch[1] : raw).trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(candidate) ? candidate.toLowerCase() : null;
+}
+
+function isPlaceholderEmail(address) {
+    if (!address) return true;
+    const domain = address.split('@')[1] || '';
+    return (
+        PLACEHOLDER_DOMAINS.has(domain) ||
+        domain.endsWith('.example.com') ||
+        domain.endsWith('.local')
+    );
+}
+
+function sanitizeErrorMessage(err) {
+    let msg = String(err?.message || err || 'Unknown error');
+    const secrets = [
+        process.env.EMAIL_PASS,
+        process.env.SMTP_PASS,
+        (process.env.EMAIL_PASS || '').replace(/\s+/g, ''),
+        (process.env.SMTP_PASS || '').replace(/\s+/g, '')
+    ].filter(s => s && s.length >= 4);
+    for (const secret of secrets) {
+        msg = msg.split(secret).join('[REDACTED]');
+    }
+    return msg;
+}
+
 class EmailService {
     constructor() {
         this.transporter = null;
         this.isTestAccount = false;
         this.initPromise = null; // created lazily on first send
+        this._warnedSenderMisconfig = false;
+    }
+
+    getSmtpConfig() {
+        const emailUser = (process.env.EMAIL_USER || process.env.SMTP_USER || '').trim();
+        const emailPass = (process.env.EMAIL_PASS || process.env.SMTP_PASS || '').replace(/\s+/g, '');
+        const smtpHost = (process.env.SMTP_HOST || '').trim();
+        const smtpPort = Number(process.env.SMTP_PORT) || 587;
+        const hasCredentials = Boolean(emailUser && emailPass);
+        const transportMode = hasCredentials ? (smtpHost ? 'custom_smtp' : 'gmail') : 'ethereal';
+
+        return { emailUser, emailPass, smtpHost, smtpPort, hasCredentials, transportMode };
+    }
+
+    /**
+     * Resolve a deliverable From address.
+     * For Gmail SMTP without SMTP_HOST, empty or placeholder/invalid domains
+     * (example.com, sarathi.dev, etc.) fall back to "Sarathi <EMAIL_USER>" for SPF/DMARC alignment.
+     */
+    resolveSenderAddress({ warn = false } = {}) {
+        const { emailUser, smtpHost, hasCredentials } = this.getSmtpConfig();
+        const rawFrom = (process.env.EMAIL_FROM || '').trim();
+        const parsedFrom = extractEmailAddress(rawFrom);
+        const isValidNonPlaceholder = Boolean(parsedFrom && !isPlaceholderEmail(parsedFrom));
+        const userEmail = extractEmailAddress(emailUser);
+
+        if (hasCredentials) {
+            if (!smtpHost) {
+                if (isValidNonPlaceholder) {
+                    return rawFrom;
+                }
+                const fallbackFrom = userEmail ? `Sarathi <${emailUser}>` : emailUser;
+                if (warn && rawFrom && !this._warnedSenderMisconfig) {
+                    this._warnedSenderMisconfig = true;
+                    console.warn(
+                        `[EMAIL SERVICE] EMAIL_FROM (${parsedFrom || 'invalid'}) uses a placeholder or invalid domain for Gmail SMTP; falling back to "${fallbackFrom}".`
+                    );
+                }
+                return fallbackFrom;
+            }
+
+            if (isValidNonPlaceholder) {
+                return rawFrom;
+            }
+            const fallbackFrom = userEmail ? `Sarathi <${emailUser}>` : 'Sarathi <no-reply@sarathi.invalid>';
+            if (warn && !this._warnedSenderMisconfig) {
+                this._warnedSenderMisconfig = true;
+                console.warn(
+                    `[EMAIL SERVICE] EMAIL_FROM is empty, invalid, or uses a placeholder domain with SMTP_HOST; using "${fallbackFrom}". Set a verified domain in EMAIL_FROM.`
+                );
+            }
+            return fallbackFrom;
+        }
+
+        if (isValidNonPlaceholder) {
+            return rawFrom;
+        }
+        return 'Sarathi <no-reply@ethereal.email>';
+    }
+
+    getConfigStatus() {
+        const { emailPass, smtpHost, smtpPort, hasCredentials, transportMode } = this.getSmtpConfig();
+        return {
+            transportMode,
+            resolvedFrom: this.resolveSenderAddress(),
+            passConfigured: Boolean(emailPass),
+            hasCredentials,
+            ...(smtpHost ? { smtpHost, smtpPort } : {})
+        };
     }
 
     ready() {
@@ -16,19 +133,20 @@ class EmailService {
     async initializeTransporter() {
         try {
             // Option A: Custom SMTP or Gmail App Password configured in .env
-            const emailUser = (process.env.EMAIL_USER || process.env.SMTP_USER || '').trim();
-            const emailPass = (process.env.EMAIL_PASS || process.env.SMTP_PASS || '').replace(/\s+/g, '');
+            const { emailUser, emailPass, smtpHost, smtpPort, hasCredentials } = this.getSmtpConfig();
 
-            if (emailUser && emailPass) {
-                if (process.env.SMTP_HOST) {
+            if (hasCredentials) {
+                const resolvedFrom = this.resolveSenderAddress({ warn: true });
+                if (smtpHost) {
                     this.transporter = nodemailer.createTransport({
-                        host: process.env.SMTP_HOST,
-                        port: Number(process.env.SMTP_PORT) || 587,
-                        secure: Number(process.env.SMTP_PORT) === 465,
+                        host: smtpHost,
+                        port: smtpPort,
+                        secure: smtpPort === 465,
                         auth: {
                             user: emailUser,
                             pass: emailPass
-                        }
+                        },
+                        ...SMTP_TIMEOUTS
                     });
                 } else {
                     // Default to Gmail service
@@ -37,10 +155,11 @@ class EmailService {
                         auth: {
                             user: emailUser,
                             pass: emailPass
-                        }
+                        },
+                        ...SMTP_TIMEOUTS
                     });
                 }
-                console.log(`[EMAIL SERVICE] Connected to production SMTP as: ${emailUser}`);
+                console.log(`[EMAIL SERVICE] Connected to production SMTP as: ${emailUser} (from: ${resolvedFrom})`);
                 return;
             }
 
@@ -54,12 +173,26 @@ class EmailService {
                 auth: {
                     user: testAccount.user,
                     pass: testAccount.pass
-                }
+                },
+                ...SMTP_TIMEOUTS
             });
             this.isTestAccount = true;
             console.log(`[EMAIL SERVICE] Ethereal mailer initialized for sandbox testing (${testAccount.user})`);
         } catch (err) {
-            console.error('[EMAIL SERVICE] Failed to initialize mail transporter:', err.message);
+            console.error('[EMAIL SERVICE] Failed to initialize mail transporter:', sanitizeErrorMessage(err));
+        }
+    }
+
+    async verifyTransport() {
+        await this.ready();
+        if (!this.transporter) {
+            throw new Error('Mail transporter failed to initialize');
+        }
+        try {
+            await this.transporter.verify();
+            return true;
+        } catch (err) {
+            throw new Error(sanitizeErrorMessage(err));
         }
     }
 
@@ -73,7 +206,7 @@ class EmailService {
         await this.ready();
         name = escapeHtml(name);
 
-        const senderAddress = process.env.EMAIL_FROM || process.env.EMAIL_USER || '"Sarathi Placement Intelligence" <no-reply@sarathi.dev>';
+        const senderAddress = this.resolveSenderAddress();
 
         const htmlContent = `
 <!DOCTYPE html>
@@ -155,10 +288,11 @@ class EmailService {
                 previewUrl
             };
         } catch (err) {
-            console.error(`[EMAIL SERVICE] Failed to send email to ${toEmail}:`, err.message);
+            const safeMessage = sanitizeErrorMessage(err);
+            console.error(`[EMAIL SERVICE] Failed to send email to ${toEmail}:`, safeMessage);
             return {
                 success: false,
-                error: err.message
+                error: safeMessage
             };
         }
     }
@@ -173,7 +307,7 @@ class EmailService {
         await this.ready();
         name = escapeHtml(name);
 
-        const senderAddress = process.env.EMAIL_FROM || process.env.EMAIL_USER || '"Sarathi Placement Security" <no-reply@sarathi.dev>';
+        const senderAddress = this.resolveSenderAddress();
 
         const htmlContent = `
 <!DOCTYPE html>
@@ -255,10 +389,11 @@ class EmailService {
                 previewUrl
             };
         } catch (err) {
-            console.error(`[EMAIL SERVICE] Failed to send password reset email to ${toEmail}:`, err.message);
+            const safeMessage = sanitizeErrorMessage(err);
+            console.error(`[EMAIL SERVICE] Failed to send password reset email to ${toEmail}:`, safeMessage);
             return {
                 success: false,
-                error: err.message
+                error: safeMessage
             };
         }
     }

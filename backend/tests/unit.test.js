@@ -8,6 +8,7 @@ const security = require('../utils/security');
 const { inputSignature, getHiddenTestCases } = require('../services/hiddenTestCasesService');
 const codeExecutionService = require('../services/codeExecutionService');
 const complexityAnalyzerService = require('../services/complexityAnalyzerService');
+const emailService = require('../services/emailService');
 
 test('OTPs are 6 digits and only match their own hash', () => {
     const otp = security.generateOtp();
@@ -123,5 +124,46 @@ test('python and javascript harnesses grade LeetCode-style solutions', { timeout
         const res = await codeExecutionService.executeBatch(language, code, cases);
         assert.equal(res.status, 'Accepted', `${language}: ${JSON.stringify(res.cases)}`);
         assert.equal(res.passedCount, 2);
+    }
+});
+
+test('emailService resolves deliverable sender addresses and avoids placeholder domains', () => {
+    const saved = {
+        EMAIL_USER: process.env.EMAIL_USER,
+        SMTP_USER: process.env.SMTP_USER,
+        EMAIL_PASS: process.env.EMAIL_PASS,
+        SMTP_PASS: process.env.SMTP_PASS,
+        EMAIL_FROM: process.env.EMAIL_FROM,
+        SMTP_HOST: process.env.SMTP_HOST
+    };
+    try {
+        process.env.EMAIL_USER = 'founder@gmail.com';
+        process.env.EMAIL_PASS = 'app-password-value';
+        delete process.env.SMTP_USER;
+        delete process.env.SMTP_PASS;
+        delete process.env.SMTP_HOST;
+
+        // Placeholder domains fall back to Gmail user for SPF/DMARC alignment
+        process.env.EMAIL_FROM = 'Sarathi <no-reply@example.com>';
+        assert.equal(emailService.resolveSenderAddress(), 'Sarathi <founder@gmail.com>');
+
+        process.env.EMAIL_FROM = 'Sarathi <no-reply@sarathi.dev>';
+        assert.equal(emailService.resolveSenderAddress(), 'Sarathi <founder@gmail.com>');
+
+        delete process.env.EMAIL_FROM;
+        assert.equal(emailService.resolveSenderAddress(), 'Sarathi <founder@gmail.com>');
+        assert.equal(emailService.getConfigStatus().transportMode, 'gmail');
+        assert.equal(emailService.getConfigStatus().passConfigured, true);
+
+        // Custom SMTP respects valid verified domain
+        process.env.SMTP_HOST = 'smtp.resend.com';
+        process.env.EMAIL_FROM = 'Sarathi <hello@sarathi.co.in>';
+        assert.equal(emailService.resolveSenderAddress(), 'Sarathi <hello@sarathi.co.in>');
+        assert.equal(emailService.getConfigStatus().transportMode, 'custom_smtp');
+    } finally {
+        for (const [k, v] of Object.entries(saved)) {
+            if (v === undefined) delete process.env[k];
+            else process.env[k] = v;
+        }
     }
 });

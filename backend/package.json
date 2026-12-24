@@ -8,6 +8,7 @@
     "dev": "node --watch server.js",
     "seed": "node seedQuestions.js",
     "make-admin": "node scripts/makeAdmin.js",
+    "verify:email": "node scripts/verifyEmail.js",
     "test": "node --test --test-concurrency=1 tests/*.test.js",
     "test:sandbox": "node --test --test-concurrency=1 tests/sandbox.test.js"
   },
