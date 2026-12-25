@@ -595,5 +595,34 @@
       "output": "[-6,2,4]",
       "explanation": "The asteroid -6 makes the asteroid 3 and 5 explode, and then continues going left. On the other side, the asteroid 2 destroys -1. Since 2 and 4 are both moving right, they never collide."
     }
+  ],
+  "second-highest-salary": [
+    {
+      "input": "Employee table: +----+--------+ | id | salary | +----+--------+ | 1  | 100    | | 2  | 200    | | 3  | 300    | +----+--------+",
+      "output": "+---------------------+",
+      "explanation": ""
+    },
+    {
+      "input": "Employee table: +----+--------+ | id | salary | +----+--------+ | 1  | 100    | +----+--------+",
+      "output": "+---------------------+",
+      "explanation": ""
+    }
+  ],
+  "reverse-linked-list": [
+    {
+      "input": "head = [1,2,3,4,5]",
+      "output": "[5,4,3,2,1]",
+      "explanation": ""
+    },
+    {
+      "input": "head = [1,2]",
+      "output": "[2,1]",
+      "explanation": ""
+    },
+    {
+      "input": "head = []",
+      "output": "[]",
+      "explanation": ""
+    }
   ]
 }

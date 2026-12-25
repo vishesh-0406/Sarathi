@@ -10,10 +10,8 @@ function buildTopicRegex(topicStr) {
 
 // Balanced alternating company distribution: top product leaders & premier services
 const COMPANY_DISPLAY_ORDER = [
-    'Google', 'TCS', 'Amazon', 'Infosys', 'Microsoft', 'Accenture',
-    'Adobe', 'Wipro', 'Oracle', 'Cognizant', 'Salesforce', 'Capgemini',
-    'Uber', 'HCLTech', 'Zoho', 'Tech Mahindra', 'Flipkart', 'LTIMindtree',
-    'Goldman Sachs', 'Genpact'
+    'Google', 'TCS', 'Amazon', 'Infosys', 'Microsoft',
+    'Cognizant', 'Uber', 'Capgemini', 'LTIMindtree'
 ];
 
 function interleaveByCompany(questions) {
@@ -79,7 +77,7 @@ const getQuestions = async (req, res) => {
         const sourceStatusRank = (q) => (q.sourceStatus === 'live' ? 0 : q.sourceStatus === 'archived_removed' ? 2 : 1);
 
         // If no specific company filter is requested (All Companies view),
-        // interleave questions across all 20 companies so students see a diverse, balanced mix
+        // interleave questions across the 9 target companies so students see a diverse, balanced mix
         if (!company) {
             questions = interleaveByCompany(questions);
         } else {

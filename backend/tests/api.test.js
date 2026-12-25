@@ -259,7 +259,7 @@ test('trends count distinct reports per topic and stats are computed, not hardco
         assert.equal(stats.data.questions, await Question.countDocuments());
         assert.equal(stats.data.topicReports, 3);
 
-        const empty = await api('GET', '/companies/zoho/roadmap');
+        const empty = await api('GET', '/companies/infosys/roadmap');
         assert.equal(empty.status, 200, 'a company without reports still shows its rounds');
         assert.equal(empty.data.hasData, false);
         assert.ok(empty.data.rounds.length > 0);

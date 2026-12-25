@@ -1,6 +1,10 @@
 /**
- * Sarathi ETL pipeline: Reddit (Arctic Shift) -> prefilter -> extraction -> normalize
+ * Sarathi ETL pipeline: GeeksforGeeks (active) / archived Reddit -> prefilter -> extraction -> normalize
  * -> output/candidates.json. Nothing reaches the app until a human approves it with review.js.
+ *
+ * Note on Reddit sources: Arctic Shift, PullPush, and unauthenticated reddit.com/*.json are
+ * deprecated/guarded by default due to rate-limiting and blocks. By default `run.js` reuses
+ * state/raw_posts.json (including GeeksforGeeks batches) unless `--live-reddit` is passed.
  *
  * Extraction modes:
  *   chat (default, free): writes the next batch of posts to state/to_extract.json; a Claude Code
@@ -16,11 +20,13 @@
  *   --since YYYY-MM-DD   start of the window (default: 90 days ago)
  *   --until YYYY-MM-DD   end of the window (default: now)
  *   --subreddits a,b     override config.subreddits
+ *   --companies a,b      limit extraction batch to specific companies
  *   --max-posts N        posts per extraction batch (default 25)
  *   --extractor chat|api extraction mode (default chat)
  *   --dry-run            stop after prefiltering
  *   --offline            do not fetch missing LeetCode descriptions
- *   --skip-fetch         reuse posts already saved in state/raw_posts.json
+ *   --skip-fetch         reuse posts already saved in state/raw_posts.json (default behavior)
+ *   --live-reddit        override deprecation guard and attempt legacy Arctic Shift fetch
  */
 const path = require('path');
 const fs = require('fs');
@@ -42,11 +48,13 @@ function parseArgs(argv) {
         if (flag === '--since') args.since = next();
         else if (flag === '--until') args.until = next();
         else if (flag === '--subreddits') args.subreddits = next().split(',').map(s => s.trim()).filter(Boolean);
+        else if (flag === '--companies') args.companies = next().split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
         else if (flag === '--max-posts') args.maxPosts = Number(next());
         else if (flag === '--extractor') args.extractor = next();
         else if (flag === '--dry-run') args.dryRun = true;
         else if (flag === '--offline') args.offline = true;
         else if (flag === '--skip-fetch') args.skipFetch = true;
+        else if (flag === '--live-reddit') args.liveReddit = true;
         else throw new Error(`Unknown option: ${flag}`);
     }
     args.since = args.since ? new Date(args.since) : new Date(Date.now() - 90 * 86400000);
@@ -70,7 +78,12 @@ async function main() {
 
     // ---- Extract ----
     const rawStore = readJson(config.paths.rawPosts, {});
-    if (!args.skipFetch) {
+    const allowLiveReddit = Boolean(args.liveReddit) && !args.skipFetch;
+    if (!allowLiveReddit) {
+        console.log('[INFO] Dead/rate-limited Reddit fetchers (Arctic Shift / PullPush / unauthenticated .json) are deprecated and guarded by default.');
+        console.log(`[INFO] Reusing ${Object.keys(rawStore).length} saved posts in state/raw_posts.json (active source: GeeksforGeeks). Pass --live-reddit to override.`);
+    }
+    if (allowLiveReddit) {
         // cursors[subreddit] = { from, to }: the contiguous time range already fetched
         const cursors = readJson(config.paths.fetchCursors, {});
         const sinceIso = args.since.toISOString();
@@ -126,7 +139,13 @@ async function main() {
     console.log(`Prefilter: ${kept.length} of ${inWindow.length} look like interview experiences; ${pending.length} not yet extracted.`);
     console.log('  Dropped because:', dropped);
 
-    const batch = pending.slice(0, args.maxPosts);
+    const targeted = args.companies
+        ? pending.filter(p => (p.companies || []).some(c => args.companies.includes(c.toLowerCase())))
+        : pending;
+    if (args.companies) {
+        console.log(`Company filter: ${targeted.length} pending posts match [${args.companies.join(', ')}].`);
+    }
+    const batch = targeted.slice(0, args.maxPosts);
 
     if (args.dryRun) {
         console.log(`Next extraction batch: ${batch.length} posts.`);

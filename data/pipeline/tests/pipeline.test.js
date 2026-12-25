@@ -23,7 +23,8 @@ const post = (overrides = {}) => ({
 test('company detection avoids ambiguous abbreviations', () => {
     assert.deepEqual(detectCompanies('TCS NQT experience'), ['TCS']);
     assert.deepEqual(detectCompanies('Moved from AWS team'), []);
-    assert.equal(detectCompanies('Goldman Sachs superday').includes('Goldman Sachs'), true);
+    assert.equal(detectCompanies('LTI Mindtree interview').includes('LTIMindtree'), true);
+    assert.deepEqual(detectCompanies('Goldman Sachs superday'), []);
 });
 
 test('prefilter keeps experiences and drops noise', () => {

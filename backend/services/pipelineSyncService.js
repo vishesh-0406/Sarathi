@@ -2,7 +2,13 @@ const fs = require('fs');
 const path = require('path');
 const Question = require('../models/Question');
 const TopicReport = require('../models/TopicReport');
+const Company = require('../models/Company');
+const COMPANY_ROUNDS_CONFIG = require('../config/companyRoundsConfig');
 const { escapeRegex } = require('../utils/security');
+
+const TARGET_COMPANIES = Object.keys(COMPANY_ROUNDS_CONFIG);
+const TARGET_COMPANY_SET = new Set(TARGET_COMPANIES.map(c => c.toLowerCase()));
+const isTargetCompany = (company) => TARGET_COMPANY_SET.has(String(company || '').trim().toLowerCase());
 
 // Reviewed output of the ETL pipeline (data/pipeline). Only these files are ever ingested.
 const APPROVED_FEED_PATH = path.join(__dirname, '../../data/pipeline/output/approved_questions.json');
@@ -21,7 +27,7 @@ const readFeed = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(fil
  * 2. Company-Scoped Replacement & Deduplication:
  *    If a new hiring cycle question arrives for Company X (e.g., Amazon) and already exists in Company X,
  *    the old question in Company X is removed and replaced with the updated hiring cycle version.
- *    Any other company (e.g., TCS, Wipro) containing that same problem pattern is STRICTLY UNTOUCHED.
+ *    Any other company (e.g., TCS, Infosys) containing that same problem pattern is STRICTLY UNTOUCHED.
  */
 
 class PipelineSyncService {
@@ -238,6 +244,22 @@ class PipelineSyncService {
     }
 
     /**
+     * Remove any MongoDB documents whose company is not one of the 9 active target companies.
+     */
+    async pruneNonTargetCompanies() {
+        const [companiesRes, questionsRes, reportsRes] = await Promise.all([
+            Company.deleteMany({ name: { $nin: TARGET_COMPANIES } }),
+            Question.deleteMany({ company: { $nin: TARGET_COMPANIES } }),
+            TopicReport.deleteMany({ company: { $nin: TARGET_COMPANIES } })
+        ]);
+        return {
+            companiesDeleted: companiesRes.deletedCount || 0,
+            questionsDeleted: questionsRes.deletedCount || 0,
+            topicReportsDeleted: reportsRes.deletedCount || 0
+        };
+    }
+
+    /**
      * Ingests output/approved_questions.json and output/approved_topic_reports.json.
      * Used by the scheduler, POST /api/pipeline/trigger-now and the seed script.
      */
@@ -248,7 +270,7 @@ class PipelineSyncService {
             questions.feedFound = true;
             const companyMap = {};
             for (const item of feed) {
-                if (!item.company) continue;
+                if (!item.company || !isTargetCompany(item.company)) continue;
                 (companyMap[item.company] ||= []).push(item);
             }
             for (const [comp, qList] of Object.entries(companyMap)) {
@@ -261,7 +283,8 @@ class PipelineSyncService {
         }
 
         const reports = readFeed(APPROVED_TOPICS_PATH);
-        const topicReports = await this.syncTopicReports(Array.isArray(reports) ? reports : []);
+        const filteredReports = Array.isArray(reports) ? reports.filter(r => isTargetCompany(r?.company)) : [];
+        const topicReports = await this.syncTopicReports(filteredReports);
         return { questions, topicReports: { ...topicReports, feedFound: Array.isArray(reports) } };
     }
 

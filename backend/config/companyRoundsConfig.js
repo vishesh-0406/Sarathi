@@ -49,41 +49,6 @@ const COMPANY_ROUNDS_CONFIG = {
         ]
     },
 
-    Zoho: {
-        rounds: [
-            {
-                roundNumber: 1,
-                id: 'zoho-r1-aptitude-c',
-                name: 'Round 1: Aptitude Test',
-                accepts: { roundTypes: ['online_assessment'], categories: ['Aptitude'] }
-            },
-            {
-                roundNumber: 2,
-                id: 'zoho-r2-basic-programming',
-                name: 'Round 2: Programming Round',
-                accepts: { roundTypes: ['online_assessment', 'technical'], categories: ['DSA'] }
-            },
-            {
-                roundNumber: 3,
-                id: 'zoho-r3-machine-coding',
-                name: 'Round 3: Advanced Programming Round',
-                accepts: { roundTypes: ['technical', 'other'], categories: ['DSA'], topics: ['Design (LRU, etc.)', 'Matrix', 'Graphs', 'Dynamic Programming'] }
-            },
-            {
-                roundNumber: 4,
-                id: 'zoho-r4-tech-interview',
-                name: 'Round 4: Technical Interview',
-                accepts: { roundTypes: ['technical'], categories: ['Interview'] }
-            },
-            {
-                roundNumber: 5,
-                id: 'zoho-r5-hr-culture',
-                name: 'Round 5: HR Interview',
-                accepts: { roundTypes: ['hr', 'managerial', 'group_discussion', 'other'] }
-            }
-        ]
-    },
-
     Amazon: {
         rounds: [
             {
@@ -142,64 +107,6 @@ const COMPANY_ROUNDS_CONFIG = {
         ]
     },
 
-    Adobe: {
-        rounds: [
-            {
-                roundNumber: 1,
-                id: 'adobe-r1-campus-oa',
-                name: 'Round 1: Online Assessment',
-                accepts: { roundTypes: ['online_assessment'] }
-            },
-            {
-                roundNumber: 2,
-                id: 'adobe-r2-tech-1',
-                name: 'Round 2: Technical Interview 1',
-                accepts: { roundTypes: ['technical'] }
-            },
-            {
-                roundNumber: 3,
-                id: 'adobe-r3-tech-2',
-                name: 'Round 3: Technical Interview 2',
-                accepts: { roundTypes: ['technical'], topics: ['Graphs', 'Dynamic Programming', 'Heap & Priority Queue', 'Design (LRU, etc.)', 'System Design', 'Greedy'] }
-            },
-            {
-                roundNumber: 4,
-                id: 'adobe-r4-director-culture',
-                name: 'Round 4: Managerial / HR Interview',
-                accepts: { roundTypes: ['hr', 'managerial', 'group_discussion', 'other'] }
-            }
-        ]
-    },
-
-    Oracle: {
-        rounds: [
-            {
-                roundNumber: 1,
-                id: 'oracle-r1-tech-assessment',
-                name: 'Round 1: Online Assessment',
-                accepts: { roundTypes: ['online_assessment'] }
-            },
-            {
-                roundNumber: 2,
-                id: 'oracle-r2-tech-1',
-                name: 'Round 2: Technical Interview (DSA)',
-                accepts: { roundTypes: ['technical'] }
-            },
-            {
-                roundNumber: 3,
-                id: 'oracle-r3-core-systems',
-                name: 'Round 3: Technical Interview (Core CS)',
-                accepts: { roundTypes: ['technical'], topics: ['Operating Systems', 'DBMS & SQL Theory', 'Computer Networks', 'System Design', 'Language Fundamentals', 'SQL Queries'] }
-            },
-            {
-                roundNumber: 4,
-                id: 'oracle-r4-director-hr',
-                name: 'Round 4: Managerial / HR Interview',
-                accepts: { roundTypes: ['hr', 'managerial', 'group_discussion', 'other'] }
-            }
-        ]
-    },
-
     Uber: {
         rounds: [
             {
@@ -225,81 +132,6 @@ const COMPANY_ROUNDS_CONFIG = {
                 id: 'uber-r4-bar-raiser',
                 name: 'Round 4: Behavioural / Leadership Interview',
                 accepts: { roundTypes: ['hr', 'managerial', 'group_discussion', 'other'] }
-            }
-        ]
-    },
-
-    Salesforce: {
-        rounds: [
-            {
-                roundNumber: 1,
-                id: 'salesforce-r1-hackerrank-oa',
-                name: 'Round 1: Online Assessment',
-                accepts: { roundTypes: ['online_assessment'] }
-            },
-            {
-                roundNumber: 2,
-                id: 'salesforce-r2-tech-1',
-                name: 'Round 2: Technical Interview 1',
-                accepts: { roundTypes: ['technical'] }
-            },
-            {
-                roundNumber: 3,
-                id: 'salesforce-r3-tech-2-systems',
-                name: 'Round 3: Technical Interview 2',
-                accepts: { roundTypes: ['technical'], topics: ['Graphs', 'Dynamic Programming', 'Heap & Priority Queue', 'Design (LRU, etc.)', 'System Design', 'Greedy'] }
-            },
-            {
-                roundNumber: 4,
-                id: 'salesforce-r4-manager-culture',
-                name: 'Round 4: Managerial / Behavioural Interview',
-                accepts: { roundTypes: ['hr', 'managerial', 'group_discussion', 'other'] }
-            }
-        ]
-    },
-
-    Flipkart: {
-        rounds: [
-            {
-                roundNumber: 1,
-                id: 'flipkart-r1-oa',
-                name: 'Round 1: Online Assessment',
-                accepts: { roundTypes: ['online_assessment'] }
-            },
-            {
-                roundNumber: 2,
-                id: 'flipkart-r2-machine-coding',
-                name: 'Round 2: Machine Coding / Design Round',
-                accepts: { roundTypes: ['technical', 'other'], topics: ['Design (LRU, etc.)', 'System Design'] }
-            },
-            {
-                roundNumber: 3,
-                id: 'flipkart-r3-advanced-problem-solving',
-                name: 'Round 3: Technical + Managerial Interview',
-                accepts: { roundTypes: ['technical', 'hr', 'managerial', 'group_discussion', 'other'] }
-            }
-        ]
-    },
-
-    'Goldman Sachs': {
-        rounds: [
-            {
-                roundNumber: 1,
-                id: 'goldman-r1-quant-oa',
-                name: 'Round 1: Online Assessment',
-                accepts: { roundTypes: ['online_assessment'] }
-            },
-            {
-                roundNumber: 2,
-                id: 'goldman-r2-coderpad-tech',
-                name: 'Round 2: Technical Interview',
-                accepts: { roundTypes: ['technical'] }
-            },
-            {
-                roundNumber: 3,
-                id: 'goldman-r3-final-onsite',
-                name: 'Round 3: Final Interviews (Technical + Behavioural)',
-                accepts: { roundTypes: ['technical', 'hr', 'managerial', 'group_discussion', 'other'], topics: ['System Design', 'HR & Behavioural', 'Resume & Projects'] }
             }
         ]
     },
@@ -352,52 +184,6 @@ const COMPANY_ROUNDS_CONFIG = {
         ]
     },
 
-    Accenture: {
-        rounds: [
-            {
-                roundNumber: 1,
-                id: 'accenture-r1-cognitive-pseudocode',
-                name: 'Round 1: Online Assessment: Aptitude',
-                accepts: { roundTypes: ['online_assessment'], categories: ['Aptitude', 'Interview'] }
-            },
-            {
-                roundNumber: 2,
-                id: 'accenture-r2-automata-coding',
-                name: 'Round 2: Online Assessment: Coding',
-                accepts: { roundTypes: ['online_assessment'], categories: ['DSA'] }
-            },
-            {
-                roundNumber: 3,
-                id: 'accenture-r3-communication-hr',
-                name: 'Round 3: Technical + HR Interview',
-                accepts: { roundTypes: ['technical', 'hr', 'managerial', 'group_discussion', 'other'] }
-            }
-        ]
-    },
-
-    Wipro: {
-        rounds: [
-            {
-                roundNumber: 1,
-                id: 'wipro-r1-elite-nlth',
-                name: 'Round 1: Online Assessment',
-                accepts: { roundTypes: ['online_assessment'] }
-            },
-            {
-                roundNumber: 2,
-                id: 'wipro-r2-technical-interview',
-                name: 'Round 2: Technical Interview',
-                accepts: { roundTypes: ['technical'] }
-            },
-            {
-                roundNumber: 3,
-                id: 'wipro-r3-hr-discussion',
-                name: 'Round 3: HR Interview',
-                accepts: { roundTypes: ['hr', 'managerial', 'group_discussion', 'other'] }
-            }
-        ]
-    },
-
     Cognizant: {
         rounds: [
             {
@@ -444,52 +230,6 @@ const COMPANY_ROUNDS_CONFIG = {
         ]
     },
 
-    HCLTech: {
-        rounds: [
-            {
-                roundNumber: 1,
-                id: 'hcl-r1-first-careers-aptitude',
-                name: 'Round 1: Online Assessment: Aptitude',
-                accepts: { roundTypes: ['online_assessment'], categories: ['Aptitude', 'Interview'] }
-            },
-            {
-                roundNumber: 2,
-                id: 'hcl-r2-technical-coding',
-                name: 'Round 2: Coding Round',
-                accepts: { roundTypes: ['online_assessment', 'technical'], categories: ['DSA'] }
-            },
-            {
-                roundNumber: 3,
-                id: 'hcl-r3-technical-hr-managerial',
-                name: 'Round 3: Technical + HR Interview',
-                accepts: { roundTypes: ['technical', 'hr', 'managerial', 'group_discussion', 'other'] }
-            }
-        ]
-    },
-
-    'Tech Mahindra': {
-        rounds: [
-            {
-                roundNumber: 1,
-                id: 'techm-r1-conversant-cognitive',
-                name: 'Round 1: Online Assessment: Aptitude',
-                accepts: { roundTypes: ['online_assessment'], categories: ['Aptitude', 'Interview'] }
-            },
-            {
-                roundNumber: 2,
-                id: 'techm-r2-conversant-coding',
-                name: 'Round 2: Online Assessment: Coding',
-                accepts: { roundTypes: ['online_assessment'], categories: ['DSA'] }
-            },
-            {
-                roundNumber: 3,
-                id: 'techm-r3-technical-hr',
-                name: 'Round 3: Technical + HR Interview',
-                accepts: { roundTypes: ['technical', 'hr', 'managerial', 'group_discussion', 'other'] }
-            }
-        ]
-    },
-
     LTIMindtree: {
         rounds: [
             {
@@ -507,29 +247,6 @@ const COMPANY_ROUNDS_CONFIG = {
             {
                 roundNumber: 3,
                 id: 'lti-r3-tech-architecture-hr',
-                name: 'Round 3: Technical + HR Interview',
-                accepts: { roundTypes: ['technical', 'hr', 'managerial', 'group_discussion', 'other'] }
-            }
-        ]
-    },
-
-    Genpact: {
-        rounds: [
-            {
-                roundNumber: 1,
-                id: 'genpact-r1-technical-analytical-screen',
-                name: 'Round 1: Online Assessment',
-                accepts: { roundTypes: ['online_assessment'] }
-            },
-            {
-                roundNumber: 2,
-                id: 'genpact-r2-domain-engineering',
-                name: 'Round 2: Coding Round',
-                accepts: { roundTypes: ['online_assessment', 'technical'], categories: ['DSA'] }
-            },
-            {
-                roundNumber: 3,
-                id: 'genpact-r3-leadership-discussion',
                 name: 'Round 3: Technical + HR Interview',
                 accepts: { roundTypes: ['technical', 'hr', 'managerial', 'group_discussion', 'other'] }
             }

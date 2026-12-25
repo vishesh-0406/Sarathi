@@ -1,9 +1,12 @@
 /**
  * Provenance verifier for approved_questions.json.
  * Checks each unique Reddit post in approved_questions.json via Reddit's public .json
- * endpoint (with a polite User-Agent and ~1s delay between requests). When unauthenticated
- * requests to www.reddit.com are rejected (HTTP 403/429), falls back to the documented
- * Arctic Shift post-metadata endpoint (arctic-shift.photon-reddit.com/api/posts/ids).
+ * endpoint (with a polite User-Agent and ~1s delay between requests), with fallback to
+ * Arctic Shift post-metadata API (arctic-shift.photon-reddit.com/api/posts/ids).
+ *
+ * Note: Unauthenticated Reddit .json, PullPush, and Arctic Shift endpoints are deprecated
+ * for live scraping (frequently returning HTTP 403/429); GeeksforGeeks is the active source.
+ * Non-Reddit URLs and unreachable endpoints safely classify as "unknown".
  *
  * Tags every question with:
  *   - "live": removed_by_category === null and selftext is not [removed]/[deleted]

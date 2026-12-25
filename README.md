@@ -11,9 +11,7 @@ real interview experiences that candidates post on Reddit, extracts the question
 and shows them per company with the **hiring trends of the last two years**. Every question
 links back to the post it came from.
 
-Supported companies: TCS, Infosys, Wipro, Accenture, Cognizant, Capgemini, HCLTech, Tech Mahindra,
-LTIMindtree, Genpact, Amazon, Google, Microsoft, Adobe, Oracle, Salesforce, Uber, Zoho, Flipkart,
-Goldman Sachs.
+Supported companies (9 target companies): TCS, Infosys, Cognizant, LTIMindtree, Capgemini, Amazon, Google, Microsoft, Uber.
 
 ## Features
 
@@ -27,7 +25,7 @@ Goldman Sachs.
 ## The data pipeline
 
 ```
-Reddit (Arctic Shift archive, free)          r/developersIndia, r/leetcode, r/cscareerquestionsIN, r/csMajors
+GeeksforGeeks (active) / Reddit archive (deprecated)   real interview experiences across 9 target companies
    │  extract: page through posts by date, resumable
    ▼
 Prefilter (free)                              supported company + interview signals + real content

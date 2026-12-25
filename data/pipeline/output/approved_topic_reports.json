@@ -192,30 +192,6 @@
     ]
   },
   {
-    "company": "Salesforce",
-    "year": 2025,
-    "postedAt": "2026-09-26T15:37:31.000Z",
-    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1wqtkom/",
-    "postTitle": "My Interview Journey After 18+ Companies & ~40 Interview Rounds",
-    "subreddit": "developersIndia",
-    "role": null,
-    "hiringType": "experienced",
-    "signals": [
-      {
-        "category": "DSA",
-        "topic": "Hashing",
-        "roundType": "technical",
-        "roundName": "Technical Round 1"
-      },
-      {
-        "category": "DSA",
-        "topic": "Graphs",
-        "roundType": "technical",
-        "roundName": "Technical Round 1"
-      }
-    ]
-  },
-  {
     "company": "Google",
     "year": 2024,
     "postedAt": "2024-10-04T05:55:22.000Z",
@@ -258,24 +234,6 @@
     ]
   },
   {
-    "company": "Accenture",
-    "year": 2024,
-    "postedAt": "2024-10-17T11:33:15.000Z",
-    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1g5oqwa/",
-    "postTitle": "Did My 15-Minute Accenture Interview Mean I Nailed It or Failed It?",
-    "subreddit": "developersIndia",
-    "role": "Associate Software Engineer (ASE)",
-    "hiringType": "campus",
-    "signals": [
-      {
-        "category": "Interview",
-        "topic": "HR & Behavioural",
-        "roundType": "hr",
-        "roundName": "HR Interview"
-      }
-    ]
-  },
-  {
     "company": "Amazon",
     "year": 2024,
     "postedAt": "2024-10-17T15:24:24.000Z",
@@ -290,30 +248,6 @@
         "topic": "HR & Behavioural",
         "roundType": "technical",
         "roundName": "Loop Interview"
-      }
-    ]
-  },
-  {
-    "company": "Accenture",
-    "year": 2024,
-    "postedAt": "2024-10-18T07:29:05.000Z",
-    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1g6ci8j/",
-    "postTitle": "Accenture PADA interview experience..just hr questions were asked no technical ",
-    "subreddit": "developersIndia",
-    "role": "Package App Development Associate (PADA)",
-    "hiringType": "campus",
-    "signals": [
-      {
-        "category": "Interview",
-        "topic": "Resume & Projects",
-        "roundType": "hr",
-        "roundName": "HR Interview"
-      },
-      {
-        "category": "Interview",
-        "topic": "HR & Behavioural",
-        "roundType": "hr",
-        "roundName": "HR Interview"
       }
     ]
   },
@@ -506,66 +440,6 @@
         "topic": "HR & Behavioural",
         "roundType": "hr",
         "roundName": "HR Interview"
-      }
-    ]
-  },
-  {
-    "company": "Accenture",
-    "year": 2024,
-    "postedAt": "2024-11-29T10:43:33.000Z",
-    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1h2j5in/",
-    "postTitle": "My 5-Minute Interview Experience with Accenture ASE Role",
-    "subreddit": "developersIndia",
-    "role": "ASE",
-    "hiringType": "campus",
-    "signals": [
-      {
-        "category": "Interview",
-        "topic": "HR & Behavioural",
-        "roundType": "hr",
-        "roundName": "HR Interview"
-      }
-    ]
-  },
-  {
-    "company": "Oracle",
-    "year": 2024,
-    "postedAt": "2024-11-07T06:09:08.000Z",
-    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gljyl8/",
-    "postTitle": "Got asked a frontend question for backend role in bar raiser round at Oracle",
-    "subreddit": "developersIndia",
-    "role": "Backend Engineer",
-    "hiringType": "experienced",
-    "signals": [
-      {
-        "category": "DSA",
-        "topic": "Trees",
-        "roundType": "technical",
-        "roundName": "Bar Raiser Round"
-      },
-      {
-        "category": "Interview",
-        "topic": "Domain & Other",
-        "roundType": "technical",
-        "roundName": "Bar Raiser Round"
-      }
-    ]
-  },
-  {
-    "company": "Goldman Sachs",
-    "year": 2024,
-    "postedAt": "2024-10-16T15:54:49.000Z",
-    "sourceUrl": "https://www.reddit.com/r/csMajors/comments/1g52poz/",
-    "postTitle": "Amazing Interview Experience With Goldman Sachs!",
-    "subreddit": "csMajors",
-    "role": "Engineering",
-    "hiringType": "campus",
-    "signals": [
-      {
-        "category": "Interview",
-        "topic": "HR & Behavioural",
-        "roundType": "hr",
-        "roundName": "Superday"
       }
     ]
   },
@@ -992,30 +866,6 @@
         "topic": "System Design",
         "roundType": "managerial",
         "roundName": "Round 4: HLD"
-      }
-    ]
-  },
-  {
-    "company": "Salesforce",
-    "year": 2024,
-    "postedAt": "2024-10-06T22:30:37.000Z",
-    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1fxsrhy/",
-    "postTitle": "LC is Fine but OA sucks ass",
-    "subreddit": "leetcode",
-    "role": "Lead Engineer",
-    "hiringType": "experienced",
-    "signals": [
-      {
-        "category": "DSA",
-        "topic": "Two Pointers & Sliding Window",
-        "roundType": "online_assessment",
-        "roundName": "HackerRank OA"
-      },
-      {
-        "category": "DSA",
-        "topic": "Dynamic Programming",
-        "roundType": "online_assessment",
-        "roundName": "HackerRank OA"
       }
     ]
   },
@@ -1664,30 +1514,6 @@
         "topic": "System Design",
         "roundType": "technical",
         "roundName": "Round 2 & 3: LLD & HLD"
-      }
-    ]
-  },
-  {
-    "company": "Flipkart",
-    "year": 2026,
-    "postedAt": "2026-07-18T08:21:09.000Z",
-    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1uzq6p8/",
-    "postTitle": "My Experience with Flipkart GRiD 8.0 OA 💀",
-    "subreddit": "leetcode",
-    "role": "GRiD 8.0",
-    "hiringType": "campus",
-    "signals": [
-      {
-        "category": "Interview",
-        "topic": "Language Fundamentals",
-        "roundType": "online_assessment",
-        "roundName": "Flipkart GRiD 8.0 OA"
-      },
-      {
-        "category": "DSA",
-        "topic": "SQL Queries",
-        "roundType": "online_assessment",
-        "roundName": "Flipkart GRiD 8.0 OA"
       }
     ]
   },
@@ -2844,42 +2670,6 @@
     ]
   },
   {
-    "company": "Salesforce",
-    "year": 2026,
-    "postedAt": "2026-06-10T14:18:54.000Z",
-    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1u23jcf/",
-    "postTitle": "Salesforce interview Experience",
-    "subreddit": "leetcode",
-    "role": "MTS",
-    "hiringType": "experienced",
-    "signals": [
-      {
-        "category": "DSA",
-        "topic": "Arrays",
-        "roundType": "technical",
-        "roundName": "Technical Coding Round"
-      },
-      {
-        "category": "DSA",
-        "topic": "Graphs",
-        "roundType": "technical",
-        "roundName": "Technical Coding Round"
-      },
-      {
-        "category": "DSA",
-        "topic": "Arrays",
-        "roundType": "technical",
-        "roundName": "Technical Coding Round"
-      },
-      {
-        "category": "DSA",
-        "topic": "Graphs",
-        "roundType": "technical",
-        "roundName": "Technical Coding Round"
-      }
-    ]
-  },
-  {
     "company": "Microsoft",
     "year": 2026,
     "postedAt": "2026-04-08T02:48:38.000Z",
@@ -3968,120 +3758,6 @@
         "topic": "Graphs",
         "roundType": "technical",
         "roundName": "Live Coding Round"
-      }
-    ]
-  },
-  {
-    "company": "Salesforce",
-    "year": 2025,
-    "postedAt": "2025-12-04T05:09:59.000Z",
-    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1pdrfz3/",
-    "postTitle": "Salesforce onsite hiring manager round - MTS3",
-    "subreddit": "leetcode",
-    "role": "MTS-3",
-    "hiringType": "experienced",
-    "signals": [
-      {
-        "category": "DSA",
-        "topic": "Dynamic Programming",
-        "roundType": "online_assessment",
-        "roundName": "Online Assessment"
-      },
-      {
-        "category": "DSA",
-        "topic": "Strings",
-        "roundType": "online_assessment",
-        "roundName": "Online Assessment"
-      },
-      {
-        "category": "DSA",
-        "topic": "Dynamic Programming",
-        "roundType": "online_assessment",
-        "roundName": "Online Assessment"
-      },
-      {
-        "category": "DSA",
-        "topic": "Graphs",
-        "roundType": "technical",
-        "roundName": "Technical Round 1"
-      },
-      {
-        "category": "DSA",
-        "topic": "Recursion & Backtracking",
-        "roundType": "technical",
-        "roundName": "Technical Round 1"
-      },
-      {
-        "category": "DSA",
-        "topic": "Graphs",
-        "roundType": "technical",
-        "roundName": "Technical Round 1"
-      },
-      {
-        "category": "DSA",
-        "topic": "Graphs",
-        "roundType": "technical",
-        "roundName": "Technical Round 1"
-      },
-      {
-        "category": "Interview",
-        "topic": "Domain & Other",
-        "roundType": "technical",
-        "roundName": "Frontend Round 2"
-      },
-      {
-        "category": "Interview",
-        "topic": "Domain & Other",
-        "roundType": "technical",
-        "roundName": "Frontend Round 2"
-      }
-    ]
-  },
-  {
-    "company": "Salesforce",
-    "year": 2026,
-    "postedAt": "2026-02-05T00:49:28.000Z",
-    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1qw6mgp/",
-    "postTitle": "Finally an Offer! After 9 months of hell",
-    "subreddit": "leetcode",
-    "role": null,
-    "hiringType": "unknown",
-    "signals": [
-      {
-        "category": "Interview",
-        "topic": "HR & Behavioural",
-        "roundType": "managerial",
-        "roundName": "Round 1 Manager"
-      },
-      {
-        "category": "DSA",
-        "topic": "Binary Search",
-        "roundType": "technical",
-        "roundName": "Rounds 2 & 3 Technical"
-      },
-      {
-        "category": "DSA",
-        "topic": "Sorting",
-        "roundType": "technical",
-        "roundName": "Rounds 2 & 3 Technical"
-      },
-      {
-        "category": "DSA",
-        "topic": "Math & Bit Manipulation",
-        "roundType": "technical",
-        "roundName": "Rounds 2 & 3 Technical"
-      },
-      {
-        "category": "Interview",
-        "topic": "System Design",
-        "roundType": "technical",
-        "roundName": "Onsite Leadership Technical"
-      },
-      {
-        "category": "Interview",
-        "topic": "HR & Behavioural",
-        "roundType": "technical",
-        "roundName": "Onsite Leadership Technical"
       }
     ]
   },
@@ -5420,6 +5096,2064 @@
         "topic": "Graphs",
         "roundType": "technical",
         "roundName": "Onsite Technical Round"
+      }
+    ]
+  },
+  {
+    "company": "LTIMindtree",
+    "year": 2024,
+    "postedAt": "2024-11-15T15:09:26.000Z",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1gryfv5/",
+    "postTitle": "Need Help! Interviewer doesn't ask me proper questions.",
+    "subreddit": "developersIndia",
+    "role": null,
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "year": 2026,
+    "postedAt": "2026-08-01T05:51:13.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vcewai/",
+    "postTitle": "Infosys OA",
+    "subreddit": "leetcode",
+    "role": null,
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "year": 2026,
+    "postedAt": "2026-08-01T08:01:15.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vch8mk/",
+    "postTitle": "Infosys SE OA Questions 2027 passout",
+    "subreddit": "leetcode",
+    "role": "SE",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Heap & Priority Queue",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "year": 2026,
+    "postedAt": "2026-08-11T20:58:00.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vlttll/",
+    "postTitle": "Infosys OA – Coding Questions (Reconstructed from Memory)",
+    "subreddit": "leetcode",
+    "role": null,
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "year": 2026,
+    "postedAt": "2026-08-15T15:25:04.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1vp5n90/",
+    "postTitle": "Infosys Digital Specialist Interview - Didn't solve 2 questions but overall vibe was good? Need honest opinions",
+    "subreddit": "leetcode",
+    "role": "Digital Specialist Engineer",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "year": 2026,
+    "postedAt": "2026-09-18T19:08:49.000Z",
+    "sourceUrl": "https://www.reddit.com/r/leetcode/comments/1wjzcyr/",
+    "postTitle": "Infosys on campus - Interview Experience  1 - 1 SP _  DSE",
+    "subreddit": "leetcode",
+    "role": "SP / DSE",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Binary Search",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Greedy",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Technical Interview (WingSpan + Panel)"
+      }
+    ]
+  },
+  {
+    "company": "Capgemini",
+    "year": 2025,
+    "postedAt": "2025-10-14T07:04:10.000Z",
+    "sourceUrl": "https://www.reddit.com/r/developersIndia/comments/1o68m38/",
+    "postTitle": "weird interview experience, no technical questions asked",
+    "subreddit": "developersIndia",
+    "role": null,
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "hr",
+        "roundName": "HR & Background Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "HR & Background Interview"
+      }
+    ]
+  },
+  {
+    "company": "Cognizant",
+    "year": 2026,
+    "postedAt": "2026-09-01T00:44:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-digital-nurture-interview-experience-what-i-was-asked-what-i-learned/",
+    "postTitle": "Cognizant Digital Nurture Interview Experience",
+    "subreddit": "geeksforgeeks",
+    "role": "Digital Nurture (GenC / GenC Pro / GenC Next)",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Reading Comprehension",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Communication Round"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Communication Round"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Communication Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Recursion & Backtracking",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Coding Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Coding Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "online_assessment",
+        "roundName": "Round 4: Deep Skill Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "online_assessment",
+        "roundName": "Round 4: Deep Skill Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 4: Deep Skill Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical & HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical & HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical & HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical & HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical & HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical & HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical & HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Cognizant",
+    "year": 2025,
+    "postedAt": "2025-12-28T05:31:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-programming-analyst-interview-experience-selected/",
+    "postTitle": "Cognizant Programming Analyst – Interview Experience (Selected)",
+    "subreddit": "geeksforgeeks",
+    "role": "Programming Analyst",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Written Test"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Written Test"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Written Test"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Reading Comprehension",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Communication Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Communication Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical + HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Cognizant",
+    "year": 2025,
+    "postedAt": "2025-10-13T05:31:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-digital-nurture-4-0-net-fse-track-interview-experience/",
+    "postTitle": "Cognizant Digital Nurture 4.0 .Net Fse",
+    "subreddit": "geeksforgeeks",
+    "role": ".Net FSE (GenC Next)",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Communication Round"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Communication Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Qualifier - Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Qualifier - Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Qualifier - Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Deep Skilling Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Deep Skilling Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Deep Skilling Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      }
+    ]
+  },
+  {
+    "company": "Cognizant",
+    "year": 2025,
+    "postedAt": "2025-10-13T05:30:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-digital-nuture-4-0-java-fse-entire-selection-process/",
+    "postTitle": "Cognizant Digital Nuture 4.0 - Java FSE",
+    "subreddit": "geeksforgeeks",
+    "role": "Java FSE (GenC Next)",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Communication Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Deep Skilling MCQ Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Deep Skilling MCQ Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Deep Skilling MCQ Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical & HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical & HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical & HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical & HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical & HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical & HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical & HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical & HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical & HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Cognizant",
+    "year": 2025,
+    "postedAt": "2025-09-06T05:30:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-digital-nurture-4-0-interview-experience/",
+    "postTitle": "Cognizant Digital Nurture 4.0 Interview Experience",
+    "subreddit": "geeksforgeeks",
+    "role": "Digital Nurture 4.0",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Cognizant",
+    "year": 2025,
+    "postedAt": "2025-08-28T05:30:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-digital-nurture-4-0-java-fse-track-interview-experience/",
+    "postTitle": "Cognizant Digital Nurture 4.0 – Java FSE Track Interview Experience",
+    "subreddit": "geeksforgeeks",
+    "role": "Java FSE (Digital Nurture 4.0)",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Stage 1: Communication Test"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Stage 1: Communication Test"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "online_assessment",
+        "roundName": "Stage 2: Coding Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "online_assessment",
+        "roundName": "Stage 2: Coding Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Stage 2: Coding Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "online_assessment",
+        "roundName": "Stage 3: Deep Skilling MCQ Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Stage 3: Deep Skilling MCQ Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Operating Systems",
+        "roundType": "technical",
+        "roundName": "Stage 4: Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Stage 4: Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Stage 4: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Stage 4: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Stage 4: Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Stage 4: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Computer Networks",
+        "roundType": "technical",
+        "roundName": "Stage 4: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Stage 4: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Stage 4: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Puzzles & Guesstimates",
+        "roundType": "technical",
+        "roundName": "Stage 4: Technical + HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Cognizant",
+    "year": 2025,
+    "postedAt": "2025-07-19T05:30:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-pro-cybersecurity-2025-on-campus-1/",
+    "postTitle": "Cognizant Interview Experience for GenC Pro Cybersecurity 2025 (On-Campus)",
+    "subreddit": "geeksforgeeks",
+    "role": "GenC Pro Cybersecurity",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Initial Screening"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Initial Screening"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Initial Screening"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Initial Screening"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Computer Networks",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      }
+    ]
+  },
+  {
+    "company": "LTIMindtree",
+    "year": 2024,
+    "postedAt": "2025-01-24T05:27:24.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/ltimindtree-interview-experience-for-graduate-engineer-trainee-get/",
+    "postTitle": "LTIMindtree Interview Experience for Graduate Engineer Trainee (GET)",
+    "subreddit": "geeksforgeeks",
+    "role": "Graduate Engineer Trainee (GET)",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Aptitude and Reasoning Round"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Communication Round"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Reading Comprehension",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Communication Round"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Communication Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Coding Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      }
+    ]
+  },
+  {
+    "company": "LTIMindtree",
+    "year": 2025,
+    "postedAt": "2025-01-09T07:22:12.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/lti-mindtree-interview-experience-1/",
+    "postTitle": "LTI Mindtree Interview Experience",
+    "subreddit": "geeksforgeeks",
+    "role": null,
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "hr",
+        "roundName": "Round 3: HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 3: HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "LTIMindtree",
+    "year": 2024,
+    "postedAt": "2024-12-23T22:51:09.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/lti-mindtree-on-campus-interview-experience-2025-batch/",
+    "postTitle": "LTI Mindtree On-Campus Interview Experience (2025 Batch)",
+    "subreddit": "geeksforgeeks",
+    "role": "Graduate Engineer Trainee",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Number System",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 3: HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "LTIMindtree",
+    "year": 2024,
+    "postedAt": "2024-12-11T06:40:05.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/ltimindtree-interview-experience-graduate-engineer-trainee-2025-recruitment/",
+    "postTitle": "LTIMindtree Interview Experience | Graduate Engineer Trainee 2025 Recruitment",
+    "subreddit": "geeksforgeeks",
+    "role": "Graduate Engineer Trainee",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Recursion & Backtracking",
+        "roundType": "technical",
+        "roundName": "Round 1: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "hr",
+        "roundName": "Round 2: HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 2: HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 2: HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "LTIMindtree",
+    "year": 2024,
+    "postedAt": "2024-12-29T21:30:53.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/ltimindtree-interview-experience-2024-on-campus-fresher/",
+    "postTitle": "LTIMindtree Interview Experience 2024 || On-campus || Fresher",
+    "subreddit": "geeksforgeeks",
+    "role": "Fresher",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Reading Comprehension",
+        "roundType": "online_assessment",
+        "roundName": "1st Round: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "1st Round: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Number System",
+        "roundType": "online_assessment",
+        "roundName": "1st Round: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "1st Round: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "1st Round: Online Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "online_assessment",
+        "roundName": "1st Round: Online Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "2nd Round: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "2nd Round: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "2nd Round: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "2nd Round: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Operating Systems",
+        "roundType": "technical",
+        "roundName": "2nd Round: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "2nd Round: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "2nd Round: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "3rd Round: HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "LTIMindtree",
+    "year": 2024,
+    "postedAt": "2024-05-17T04:15:13.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/ltimindtree-interview-experience/",
+    "postTitle": "LTIMindtree Interview Experience",
+    "subreddit": "geeksforgeeks",
+    "role": null,
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Capgemini",
+    "year": 2025,
+    "postedAt": "2025-10-10T05:30:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-for-software-engineer-2026-on-campus/",
+    "postTitle": "Capgemini Interview Experience for Software Engineer",
+    "subreddit": "geeksforgeeks",
+    "role": "Software Engineer (Exceller A4/A4(P)/A5)",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Communication Round"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Reading Comprehension",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Communication Round"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Communication Round"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Technical + Coding + Cognitive Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Technical + Coding + Cognitive Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Technical + Coding + Cognitive Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Computer Networks",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Technical + Coding + Cognitive Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Technical + Coding + Cognitive Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Technical + Coding + Cognitive Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Technical + Coding + Cognitive Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 3: Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 3: Interview"
+      }
+    ]
+  },
+  {
+    "company": "Capgemini",
+    "year": 2025,
+    "postedAt": "2025-06-03T01:26:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-2025-on-campus/",
+    "postTitle": "Capgemini interview experience (2025 - On Campus)",
+    "subreddit": "geeksforgeeks",
+    "role": "Exceller",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Assessments"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Assessments"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Vocabulary",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Assessments"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Assessments"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Reading Comprehension",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Communication Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Communication Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      }
+    ]
+  },
+  {
+    "company": "Capgemini",
+    "year": 2025,
+    "postedAt": "2025-03-21T00:01:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-on-campus-interview-experience-for-frontend-development-role/",
+    "postTitle": "Capgemini On-Campus Interview Experience for Frontend Development Role",
+    "subreddit": "geeksforgeeks",
+    "role": "Frontend Developer",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "other",
+        "roundName": "Round 1: Initial Screening"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "managerial",
+        "roundName": "Round 3: Managerial Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 4: HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Capgemini",
+    "year": 2025,
+    "postedAt": "2025-01-03T05:36:49.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-on-superset-platform/",
+    "postTitle": "Capgemini Interview Experience on Superset Platform",
+    "subreddit": "geeksforgeeks",
+    "role": null,
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Computer Networks",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Communication Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Round 4: Interview Process"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 4: Interview Process"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Round 4: Interview Process"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 4: Interview Process"
+      }
+    ]
+  },
+  {
+    "company": "Capgemini",
+    "year": 2024,
+    "postedAt": "2024-11-28T06:13:26.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-java-developer-full-time/",
+    "postTitle": "Capgemini Interview Experience | Java Developer| Full time",
+    "subreddit": "geeksforgeeks",
+    "role": "Java Developer",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "First Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "First Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "First Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "First Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "First Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Second Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Second Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Second Technical Interview"
+      }
+    ]
+  },
+  {
+    "company": "Capgemini",
+    "year": 2024,
+    "postedAt": "2024-10-11T00:48:23.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-on-campus-24-25/",
+    "postTitle": "Capgemini Interview Experience On-Campus 24-25",
+    "subreddit": "geeksforgeeks",
+    "role": null,
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment & Essay"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment & Essay"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment & Essay"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment & Essay"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Reading Comprehension",
+        "roundType": "online_assessment",
+        "roundName": "Communication Round"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Communication Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Final Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Final Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Final Interview"
+      }
+    ]
+  },
+  {
+    "company": "Capgemini",
+    "year": 2024,
+    "postedAt": "2024-10-03T00:01:17.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/interview-experience-of-capgemini/",
+    "postTitle": "Interview Experience of Capgemini",
+    "subreddit": "geeksforgeeks",
+    "role": "Analyst",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Operating Systems",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Technical + Written English + Gamified"
+      },
+      {
+        "category": "Interview",
+        "topic": "Computer Networks",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Technical + Written English + Gamified"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Technical + Written English + Gamified"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Technical + Written English + Gamified"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Technical + Written English + Gamified"
+      },
+      {
+        "category": "DSA",
+        "topic": "Linked List",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Online Coding Test"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Online Coding Test"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 3: Online Technical HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 3: Online Technical HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 3: Online Technical HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Round 3: Online Technical HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 3: Online Technical HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Round 3: Online Technical HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Capgemini",
+    "year": 2024,
+    "postedAt": "2024-09-03T22:48:05.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-exceller-2023-2024/",
+    "postTitle": "Capgemini Interview Experience | Exceller 2023-2024",
+    "subreddit": "geeksforgeeks",
+    "role": "Software Engineer (Exceller)",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Technical, English & Gaming"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Technical, English & Gaming"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Technical, English & Gaming"
+      },
+      {
+        "category": "Interview",
+        "topic": "Computer Networks",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Technical, English & Gaming"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Technical, English & Gaming"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Technical, English & Gaming"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: SVAR Communication Test"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical + HR Interview"
       }
     ]
   }

@@ -1,7 +1,11 @@
 /**
- * EXTRACT: real Reddit posts via the Arctic Shift archive API
- * (https://github.com/ArthurHeitmann/arctic_shift) - a free, public Reddit archive that needs
- * no API key.
+ * DEPRECATED FOR LIVE COLLECTION: Reddit posts via the Arctic Shift archive API
+ * (https://github.com/ArthurHeitmann/arctic_shift).
+ *
+ * Live unauthenticated Reddit sources (Arctic Shift, PullPush, and reddit.com/*.json)
+ * are deprecated/guarded due to frequent HTTP 403/429 blocks and archive timeouts.
+ * GeeksforGeeks interview experiences (imported into state/raw_posts.json) is the
+ * active collection source. Kept for legacy compatibility and unit-tested pagination.
  */
 const config = require('../config');
 
