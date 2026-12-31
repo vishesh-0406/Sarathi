@@ -7156,5 +7156,1139 @@
         "roundName": "Round 3: Technical + HR Interview"
       }
     ]
+  },
+  {
+    "company": "TCS",
+    "year": 2026,
+    "postedAt": "2026-08-05T12:36:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+    "postTitle": "TCS Interview Experience for Full Stack Developer (Off-Campus 2026)",
+    "subreddit": "geeksforgeeks",
+    "role": "Full Stack Developer",
+    "hiringType": "off_campus",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "other",
+        "roundName": "Initial Screening"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "HR Round"
+      }
+    ]
+  },
+  {
+    "company": "TCS",
+    "year": 2025,
+    "postedAt": "2026-07-14T16:13:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+    "postTitle": "TCS Interview Experience for Software Engineer Role",
+    "subreddit": "geeksforgeeks",
+    "role": "Software Engineer",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Test (TCS iON)"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Test (TCS iON)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Test (TCS iON)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Test (TCS iON)"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 3: HR & Managerial Round"
+      }
+    ]
+  },
+  {
+    "company": "TCS",
+    "year": 2026,
+    "postedAt": "2026-06-29T16:53:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-salesforce-interview-experience-on-campus/",
+    "postTitle": "TCS Salesforce Interview Experience (On-Campus)",
+    "subreddit": "geeksforgeeks",
+    "role": "TCS Digital (Salesforce)",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Aptitude Test"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Aptitude Test"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Percentages",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Aptitude Test"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + Managerial Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + Managerial Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + Managerial Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + Managerial Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Linked List",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + Managerial Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "Round 3: HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "TCS",
+    "year": 2026,
+    "postedAt": "2026-06-24T17:11:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+    "postTitle": "TCS System Engineer Interview Experience",
+    "subreddit": "geeksforgeeks",
+    "role": "System Engineer (Prime)",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "TCS NQT"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "TCS NQT"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "online_assessment",
+        "roundName": "TCS NQT"
+      },
+      {
+        "category": "DSA",
+        "topic": "Linked List",
+        "roundType": "online_assessment",
+        "roundName": "TCS NQT"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "TCS",
+    "year": 2025,
+    "postedAt": "2025-08-19T11:00:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-2025/",
+    "postTitle": "TCS Ignite Interview Experience – 2025",
+    "subreddit": "geeksforgeeks",
+    "role": "TCS Ignite",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Number System",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Test (TCS iON)"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Test (TCS iON)"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Test (TCS iON)"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Test (TCS iON)"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Round 3: TR + MR + HR Panel Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 3: TR + MR + HR Panel Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 3: TR + MR + HR Panel Interview"
+      }
+    ]
+  },
+  {
+    "company": "TCS",
+    "year": 2025,
+    "postedAt": "2025-07-30T11:00:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+    "postTitle": "TCS Interview Experience for Prime",
+    "subreddit": "geeksforgeeks",
+    "role": "TCS Prime",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Initial & Advanced Screening Test"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Initial & Advanced Screening Test"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "online_assessment",
+        "roundName": "Initial & Advanced Screening Test"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Technical + Managerial + HR Panel Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Technical + Managerial + HR Panel Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "technical",
+        "roundName": "Technical + Managerial + HR Panel Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Trees",
+        "roundType": "technical",
+        "roundName": "Technical + Managerial + HR Panel Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Technical + Managerial + HR Panel Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Technical + Managerial + HR Panel Interview"
+      }
+    ]
+  },
+  {
+    "company": "TCS",
+    "year": 2025,
+    "postedAt": "2025-07-10T15:13:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-for-bsc-bca-candidated/",
+    "postTitle": "TCS Ignite Interview Experience for Bsc/BCA Candidated",
+    "subreddit": "geeksforgeeks",
+    "role": "TCS Ignite (B.Sc/BCA)",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "TCS Aptitude Test"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "TCS Aptitude Test"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "TCS Aptitude Test"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "online_assessment",
+        "roundName": "TCS Aptitude Test"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "hr",
+        "roundName": "HR Round"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "year": 2026,
+    "postedAt": "2026-01-04T11:00:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-specialist-programmer-interview-experience-9-lpa-off-campus/",
+    "postTitle": "Infosys Specialist Programmer Interview Experience",
+    "subreddit": "geeksforgeeks",
+    "role": "Specialist Programmer (9 LPA)",
+    "hiringType": "off_campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Coding Test"
+      },
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Coding Test"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Stack & Queue",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Sorting",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "year": 2025,
+    "postedAt": "2025-12-18T11:00:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-off-campus-1/",
+    "postTitle": "[Infosys] Interview Experience for System Engineer (Off-Campus)",
+    "subreddit": "geeksforgeeks",
+    "role": "System Engineer",
+    "hiringType": "off_campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Percentages",
+        "roundType": "online_assessment",
+        "roundName": "Initial Screening Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Initial Screening Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Initial Screening Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Initial Screening Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Initial Screening Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Technical + HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "year": 2025,
+    "postedAt": "2025-11-20T11:00:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-systems-engineer-trainee/",
+    "postTitle": "Infosys Interview Experience for Systems Engineer(Trainee)",
+    "subreddit": "geeksforgeeks",
+    "role": "Systems Engineer (Trainee)",
+    "hiringType": "off_campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Profit & Loss",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "year": 2025,
+    "postedAt": "2025-08-27T11:00:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-java-developer-2-years-of-experience/",
+    "postTitle": "Infosys Interview Experience for Java Developer 2 years of Experience",
+    "subreddit": "geeksforgeeks",
+    "role": "Java Backend Developer",
+    "hiringType": "experienced",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "other",
+        "roundName": "Initial Screening"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "System Design",
+        "roundType": "technical",
+        "roundName": "Technical Round"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "year": 2025,
+    "postedAt": "2025-06-24T12:09:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-1/",
+    "postTitle": "Infosys Interview Experience for System engineer",
+    "subreddit": "geeksforgeeks",
+    "role": "System Engineer",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Written Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Written Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Written Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Written Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 2: Technical + HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "year": 2025,
+    "postedAt": "2025-06-10T11:52:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-dse-interview-experience-hackwithinfy/",
+    "postTitle": "Infosys -DSE| Interview Experience|hackwithinfy",
+    "subreddit": "geeksforgeeks",
+    "role": "Digital Specialist Engineer (DSE)",
+    "hiringType": "off_campus",
+    "signals": [
+      {
+        "category": "DSA",
+        "topic": "Dynamic Programming",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: HackWithInfy Online Test"
+      },
+      {
+        "category": "DSA",
+        "topic": "Graphs",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: HackWithInfy Online Test"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical Interview"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical Interview"
+      }
+    ]
+  },
+  {
+    "company": "Cognizant",
+    "year": 2025,
+    "postedAt": "2025-07-02T12:36:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-gen-c-pro-cybersecurity-1/",
+    "postTitle": "Cognizant Interview Experience for GenC Pro Cybersecurity",
+    "subreddit": "geeksforgeeks",
+    "role": "GenC Pro Cybersecurity",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Communication Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Reading Comprehension",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Communication Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Communication Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Aptitude and Gamified Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Number System",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Aptitude and Gamified Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Round 4: Technical Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "online_assessment",
+        "roundName": "Round 4: Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Computer Networks",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Hashing",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 5: Technical + HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Cognizant",
+    "year": 2025,
+    "postedAt": "2025-06-24T11:52:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-genc-pro-genc-next-2025-off-campus/",
+    "postTitle": "Cognizant Interview Experience for Genc /Genc Pro/Genc Next 2025 - Off-Campus",
+    "subreddit": "geeksforgeeks",
+    "role": "GenC / GenC Pro / GenC Next",
+    "hiringType": "off_campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Communication Round"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Communication Round"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Aptitude Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "Strings",
+        "roundType": "technical",
+        "roundName": "Round 4: Technical Interview"
+      }
+    ]
+  },
+  {
+    "company": "Cognizant",
+    "year": 2025,
+    "postedAt": "2025-04-03T14:31:00.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-next-role-on-campus/",
+    "postTitle": "Cognizant Interview Experience for Genc Next Role (On-Campus)",
+    "subreddit": "geeksforgeeks",
+    "role": "GenC Next",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Communication Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Aptitude Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Number System",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Aptitude Assessment"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "online_assessment",
+        "roundName": "Round 3: Technical Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Round 4: Interview Round"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Round 4: Interview Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Round 4: Interview Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 4: Interview Round"
+      }
+    ]
+  },
+  {
+    "company": "Capgemini",
+    "year": 2024,
+    "postedAt": "2024-11-23T17:26:46.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capegemini-interview-experience-software-engineer/",
+    "postTitle": "Capegemini Interview Experience | Software Engineer",
+    "subreddit": "geeksforgeeks",
+    "role": "Software Engineer",
+    "hiringType": "campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment Rounds"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment Rounds"
+      },
+      {
+        "category": "DSA",
+        "topic": "Arrays",
+        "roundType": "online_assessment",
+        "roundName": "Online Assessment Rounds"
+      },
+      {
+        "category": "DSA",
+        "topic": "Math & Bit Manipulation",
+        "roundType": "technical",
+        "roundName": "Interview Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "DBMS & SQL Theory",
+        "roundType": "technical",
+        "roundName": "Interview Round"
+      },
+      {
+        "category": "Interview",
+        "topic": "Domain & Other",
+        "roundType": "technical",
+        "roundName": "Interview Round"
+      }
+    ]
+  },
+  {
+    "company": "Capgemini",
+    "year": 2024,
+    "postedAt": "2024-06-10T15:22:04.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-analyst-interview-experience-off-campus/",
+    "postTitle": "Capgemini Analyst Interview Experience (off-campus)",
+    "subreddit": "geeksforgeeks",
+    "role": "Analyst",
+    "hiringType": "off_campus",
+    "signals": [
+      {
+        "category": "Aptitude",
+        "topic": "Pseudocode & Output Prediction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Grammar & Sentence Correction",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Logical Puzzles",
+        "roundType": "online_assessment",
+        "roundName": "Round 1: Online Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Reading Comprehension",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Communication Assessment"
+      },
+      {
+        "category": "Aptitude",
+        "topic": "Essay & Communication",
+        "roundType": "online_assessment",
+        "roundName": "Round 2: Communication Assessment"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical + HR Interview"
+      },
+      {
+        "category": "DSA",
+        "topic": "SQL Queries",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical + HR Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "HR & Behavioural",
+        "roundType": "technical",
+        "roundName": "Round 3: Technical + HR Interview"
+      }
+    ]
+  },
+  {
+    "company": "Capgemini",
+    "year": 2024,
+    "postedAt": "2024-06-03T13:30:37.000Z",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-as-a-software-engineer-2/",
+    "postTitle": "Capgemini Interview Experience As A Software Engineer",
+    "subreddit": "geeksforgeeks",
+    "role": "Software Engineer",
+    "hiringType": "unknown",
+    "signals": [
+      {
+        "category": "Interview",
+        "topic": "Resume & Projects",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "OOP",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      },
+      {
+        "category": "Interview",
+        "topic": "Language Fundamentals",
+        "roundType": "technical",
+        "roundName": "Technical Interview"
+      }
+    ]
   }
 ]

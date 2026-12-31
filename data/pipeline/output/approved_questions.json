@@ -12793,5 +12793,2824 @@
       "role": "Software Engineer (Exceller)",
       "hiringType": "campus"
     }
+  },
+  {
+    "company": "TCS",
+    "title": "Full stack choice, internship, proudest project",
+    "problemStatement": "Why did you choose Full Stack Development, explain your internship experience, what technologies have you worked with, and which project are you most proud of?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Resume & Projects",
+    "difficulty": "Easy",
+    "round": "Initial Screening",
+    "roundType": "other",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+          "postedAt": "2026-08-05T12:36:00.000Z",
+          "postTitle": "TCS Interview Experience for Full Stack Developer (Off-Campus 2026)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Full Stack Developer",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "MERN stack, React DOM, Hooks, Node loop",
+    "problemStatement": "Explain MERN Stack architecture, React Virtual DOM, React Hooks, Express.js, REST APIs, JWT authentication, middleware functions, Node.js Event Loop, Promises vs async/await, and let vs var vs const.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Medium",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+          "postedAt": "2026-08-05T12:36:00.000Z",
+          "postTitle": "TCS Interview Experience for Full Stack Developer (Off-Campus 2026)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Full Stack Developer",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Difference between SQL and MongoDB",
+    "problemStatement": "Explain the difference between SQL databases and MongoDB.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "DBMS & SQL Theory",
+    "difficulty": "Easy",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+          "postedAt": "2026-08-05T12:36:00.000Z",
+          "postTitle": "TCS Interview Experience for Full Stack Developer (Off-Campus 2026)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Full Stack Developer",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Reverse string without built-in methods",
+    "problemStatement": "Write a program to reverse a string without using built-in methods.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+          "postedAt": "2026-08-05T12:36:00.000Z",
+          "postTitle": "TCS Interview Experience for Full Stack Developer (Off-Campus 2026)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Full Stack Developer",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Find duplicate elements in array",
+    "problemStatement": "Write a program to find duplicate elements in an array.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+          "postedAt": "2026-08-05T12:36:00.000Z",
+          "postTitle": "TCS Interview Experience for Full Stack Developer (Off-Campus 2026)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Full Stack Developer",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Palindrome check and BFS vs DFS",
+    "problemStatement": "Write a palindrome program, explain time complexity, and state the difference between BFS and DFS.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Graphs",
+    "difficulty": "Easy",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+          "postedAt": "2026-08-05T12:36:00.000Z",
+          "postTitle": "TCS Interview Experience for Full Stack Developer (Off-Campus 2026)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Full Stack Developer",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Why TCS, 5-year plan, relocation",
+    "problemStatement": "Why do you want to join TCS, where do you see yourself in five years, are you willing to relocate, tell me about a challenging project, and what are your strengths and weaknesses?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "HR Round",
+    "roundType": "hr",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/",
+          "postedAt": "2026-08-05T12:36:00.000Z",
+          "postTitle": "TCS Interview Experience for Full Stack Developer (Off-Campus 2026)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Full Stack Developer",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Find duplicate characters in string",
+    "problemStatement": "Write a program to find duplicate characters in a given string.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "round": "Round 1: Online Test (TCS iON)",
+    "roundType": "online_assessment",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+          "postedAt": "2026-07-14T16:13:00.000Z",
+          "postTitle": "TCS Interview Experience for Software Engineer Role"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Method Overloading vs Overriding in Java",
+    "problemStatement": "Explain the difference between Method Overloading and Method Overriding in Java.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "OOP",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+          "postedAt": "2026-07-14T16:13:00.000Z",
+          "postTitle": "TCS Interview Experience for Software Engineer Role"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Primary Keys and Foreign Keys in SQL",
+    "problemStatement": "What are Primary Keys and Foreign Keys in SQL?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "DBMS & SQL Theory",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+          "postedAt": "2026-07-14T16:13:00.000Z",
+          "postTitle": "TCS Interview Experience for Software Engineer Role"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Final year project logic and role",
+    "problemStatement": "Explain the logic of your final year college project and your role in it.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Resume & Projects",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+          "postedAt": "2026-07-14T16:13:00.000Z",
+          "postTitle": "TCS Interview Experience for Software Engineer Role"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Check if a number is Prime",
+    "problemStatement": "Write code to check whether a given number is Prime or not.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Math & Bit Manipulation",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+          "postedAt": "2026-07-14T16:13:00.000Z",
+          "postTitle": "TCS Interview Experience for Software Engineer Role"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Relocation readiness and Why TCS",
+    "problemStatement": "Are you ready to relocate to any city in India, and why do you want to join TCS?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Round 3: HR & Managerial Round",
+    "roundType": "hr",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/",
+          "postedAt": "2026-07-14T16:13:00.000Z",
+          "postTitle": "TCS Interview Experience for Software Engineer Role"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "SOQL vs SOSL and parent-child queries",
+    "problemStatement": "Explain the difference between SOQL and SOSL, write a parent-to-child SOQL query to retrieve Account records with 5 related Opportunity records, and explain GROUP BY, LIMIT, and OFFSET.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "DBMS & SQL Theory",
+    "difficulty": "Medium",
+    "round": "Round 2: Technical + Managerial Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-salesforce-interview-experience-on-campus/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-salesforce-interview-experience-on-campus/",
+          "postedAt": "2026-06-29T16:53:00.000Z",
+          "postTitle": "TCS Salesforce Interview Experience (On-Campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Digital (Salesforce)",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Salesforce Apex, Triggers, Bulkification, Flows",
+    "problemStatement": "Explain Apex classes, with/without sharing, before vs after Triggers, Bulkification, Governor Limits, Asynchronous Apex (Future, Queueable, Batch, Schedulable), and Record-Triggered vs Screen Flows.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Medium",
+    "round": "Round 2: Technical + Managerial Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-salesforce-interview-experience-on-campus/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-salesforce-interview-experience-on-campus/",
+          "postedAt": "2026-06-29T16:53:00.000Z",
+          "postTitle": "TCS Salesforce Interview Experience (On-Campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Digital (Salesforce)",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Real-life uses of Stack and Queue",
+    "problemStatement": "When are Stack and Queue data structures used in real-life applications?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Stack & Queue",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical + Managerial Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-salesforce-interview-experience-on-campus/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-salesforce-interview-experience-on-campus/",
+          "postedAt": "2026-06-29T16:53:00.000Z",
+          "postTitle": "TCS Salesforce Interview Experience (On-Campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Digital (Salesforce)",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Implement a Linked List",
+    "problemStatement": "Write code to implement a Linked List.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical + Managerial Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-salesforce-interview-experience-on-campus/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-salesforce-interview-experience-on-campus/",
+          "postedAt": "2026-06-29T16:53:00.000Z",
+          "postTitle": "TCS Salesforce Interview Experience (On-Campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Digital (Salesforce)",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "TCS leadership, relocation, preferred city",
+    "problemStatement": "Why do you want to join TCS, who is the founder and CEO of TCS, are you willing to relocate, and what is your preferred location?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Round 3: HR Interview",
+    "roundType": "hr",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-salesforce-interview-experience-on-campus/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-salesforce-interview-experience-on-campus/",
+          "postedAt": "2026-06-29T16:53:00.000Z",
+          "postTitle": "TCS Salesforce Interview Experience (On-Campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Digital (Salesforce)",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Project architecture, Payment Gateway, security",
+    "problemStatement": "Discuss your key projects in depth, including your contributions, challenges faced, Payment Gateway integration, and security implementation details.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Resume & Projects",
+    "difficulty": "Medium",
+    "round": "Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+          "postedAt": "2026-06-24T17:11:00.000Z",
+          "postTitle": "TCS System Engineer Interview Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "System Engineer (Prime)",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Cloud computing, AWS vs Azure vs GCP",
+    "problemStatement": "What is Cloud Computing, compare AWS, Azure, and GCP, explain SDLC, and explain Machine Learning basics.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Easy",
+    "round": "Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+          "postedAt": "2026-06-24T17:11:00.000Z",
+          "postTitle": "TCS System Engineer Interview Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "System Engineer (Prime)",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "OOP concepts and Swift Extensions",
+    "problemStatement": "Explain OOP concepts in Swift, including Extensions.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "OOP",
+    "difficulty": "Easy",
+    "round": "Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+          "postedAt": "2026-06-24T17:11:00.000Z",
+          "postTitle": "TCS System Engineer Interview Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "System Engineer (Prime)",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Linear Search and Pattern Printing",
+    "problemStatement": "Write a program for Linear Search in an array and solve a star/number pattern printing question.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "round": "Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+          "postedAt": "2026-06-24T17:11:00.000Z",
+          "postTitle": "TCS System Engineer Interview Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "System Engineer (Prime)",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "SQL Nth salary and recent hires",
+    "problemStatement": "Write SQL queries to find the Nth highest salary and to find employees who joined in the last 6 months.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "SQL Queries",
+    "difficulty": "Medium",
+    "round": "Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+          "postedAt": "2026-06-24T17:11:00.000Z",
+          "postTitle": "TCS System Engineer Interview Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "System Engineer (Prime)",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "WFH/WFO preference and stack flexibility",
+    "problemStatement": "What is your WFH vs WFO preference, and are you comfortable switching from Swift to Java/Python?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-system-engineer-interview-experience/",
+          "postedAt": "2026-06-24T17:11:00.000Z",
+          "postTitle": "TCS System Engineer Interview Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "System Engineer (Prime)",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Swap two numbers without temp variable",
+    "problemStatement": "Write a program on paper to swap two numbers without using a temporary variable.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Math & Bit Manipulation",
+    "difficulty": "Easy",
+    "round": "Round 3: TR + MR + HR Panel Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-2025/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-2025/",
+          "postedAt": "2025-08-19T11:00:00.000Z",
+          "postTitle": "TCS Ignite Interview Experience – 2025"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Ignite",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Preferred language and latest Python version",
+    "problemStatement": "Which programming language do you prefer, and what is the latest Python version?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Language Fundamentals",
+    "difficulty": "Easy",
+    "round": "Round 3: TR + MR + HR Panel Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-2025/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-2025/",
+          "postedAt": "2025-08-19T11:00:00.000Z",
+          "postTitle": "TCS Ignite Interview Experience – 2025"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Ignite",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Relocation and night shift comfort",
+    "problemStatement": "Are you comfortable relocating (and are your parents comfortable with it), and are you comfortable working night shifts?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Round 3: TR + MR + HR Panel Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-2025/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-2025/",
+          "postedAt": "2025-08-19T11:00:00.000Z",
+          "postTitle": "TCS Ignite Interview Experience – 2025"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Ignite",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Find prime numbers coding problem",
+    "problemStatement": "Solve a coding problem based on finding prime numbers.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Math & Bit Manipulation",
+    "difficulty": "Easy",
+    "round": "Initial & Advanced Screening Test",
+    "roundType": "online_assessment",
+    "recollectionType": "randomised",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+          "postedAt": "2025-07-30T11:00:00.000Z",
+          "postTitle": "TCS Interview Experience for Prime"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "summary",
+      "role": "TCS Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Difference between XML and JSON",
+    "problemStatement": "Based on your project, explain the difference between XML and JSON.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Easy",
+    "round": "Technical + Managerial + HR Panel Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+          "postedAt": "2025-07-30T11:00:00.000Z",
+          "postTitle": "TCS Interview Experience for Prime"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Circular queue front/rear after operations",
+    "problemStatement": "Draw a circular queue, insert elements, perform deletions and insertions, and determine the updated positions of the front and rear pointers.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Stack & Queue",
+    "difficulty": "Medium",
+    "round": "Technical + Managerial + HR Panel Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+          "postedAt": "2025-07-30T11:00:00.000Z",
+          "postTitle": "TCS Interview Experience for Prime"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "AVL tree balancing and tree traversals",
+    "problemStatement": "Explain AVL trees, their balancing logic, and tree traversal methods (inorder, preorder, and postorder).",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Trees",
+    "difficulty": "Medium",
+    "round": "Technical + Managerial + HR Panel Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+          "postedAt": "2025-07-30T11:00:00.000Z",
+          "postTitle": "TCS Interview Experience for Prime"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "SQL query to create a view",
+    "problemStatement": "Write a SQL query to create a view from an existing table containing the same records.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "SQL Queries",
+    "difficulty": "Easy",
+    "round": "Technical + Managerial + HR Panel Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+          "postedAt": "2025-07-30T11:00:00.000Z",
+          "postTitle": "TCS Interview Experience for Prime"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Team conflict, relocation, why hire you",
+    "problemStatement": "How would you handle a conflict within a team, are you willing to relocate, and why are you a better candidate compared to others?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Technical + Managerial + HR Panel Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-prime/",
+          "postedAt": "2025-07-30T11:00:00.000Z",
+          "postTitle": "TCS Interview Experience for Prime"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Prime",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "PHP vs Java or Python project choice",
+    "problemStatement": "Explain your final year project and why you chose PHP instead of Java or Python.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Resume & Projects",
+    "difficulty": "Easy",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-for-bsc-bca-candidated/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-for-bsc-bca-candidated/",
+          "postedAt": "2025-07-10T15:13:00.000Z",
+          "postTitle": "TCS Ignite Interview Experience for Bsc/BCA Candidated"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Ignite (B.Sc/BCA)",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "Java main, parseInt, Array vs ArrayList",
+    "problemStatement": "Explain the entry point and structure of main() in Java, the use of Integer.parseInt(), Array vs ArrayList, and when to use String vs StringBuilder vs StringBuffer.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Language Fundamentals",
+    "difficulty": "Easy",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-for-bsc-bca-candidated/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-for-bsc-bca-candidated/",
+          "postedAt": "2025-07-10T15:13:00.000Z",
+          "postTitle": "TCS Ignite Interview Experience for Bsc/BCA Candidated"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Ignite (B.Sc/BCA)",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "SQL vs NoSQL, Triggers, Joins, 1NF, ACID",
+    "problemStatement": "Explain SQL vs NoSQL, what a Trigger is, types of SQL Joins, First Normal Form (1NF), and ACID properties.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "DBMS & SQL Theory",
+    "difficulty": "Easy",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-for-bsc-bca-candidated/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-for-bsc-bca-candidated/",
+          "postedAt": "2025-07-10T15:13:00.000Z",
+          "postTitle": "TCS Ignite Interview Experience for Bsc/BCA Candidated"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Ignite (B.Sc/BCA)",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "TCS",
+    "title": "MCA plans, gaps, local highlights",
+    "problemStatement": "Why are you not planning to pursue MCA, do you have any gaps or backlogs, and what special places can a traveler visit in your district?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "HR Round",
+    "roundType": "hr",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-for-bsc-bca-candidated/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tcs-ignite-interview-experience-for-bsc-bca-candidated/",
+          "postedAt": "2025-07-10T15:13:00.000Z",
+          "postTitle": "TCS Ignite Interview Experience for Bsc/BCA Candidated"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "TCS Ignite (B.Sc/BCA)",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Python Sets and Dictionaries operations",
+    "problemStatement": "Explain Python Sets (properties and use cases) and Dictionaries (key-value operations and real-time examples).",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Language Fundamentals",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-specialist-programmer-interview-experience-9-lpa-off-campus/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-specialist-programmer-interview-experience-9-lpa-off-campus/",
+          "postedAt": "2026-01-04T11:00:00.000Z",
+          "postTitle": "Infosys Specialist Programmer Interview Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Specialist Programmer (9 LPA)",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Stack and Queue operations and uses",
+    "problemStatement": "Explain Stack operations and applications, and Queue types with real-time examples.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Stack & Queue",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-specialist-programmer-interview-experience-9-lpa-off-campus/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-specialist-programmer-interview-experience-9-lpa-off-campus/",
+          "postedAt": "2026-01-04T11:00:00.000Z",
+          "postTitle": "Infosys Specialist Programmer Interview Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Specialist Programmer (9 LPA)",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Linear Search, Binary Search, Merge Sort",
+    "problemStatement": "Explain Linear Search, Binary Search, and the working and time complexity of Merge Sort.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Sorting",
+    "difficulty": "Medium",
+    "round": "Round 2: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-specialist-programmer-interview-experience-9-lpa-off-campus/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-specialist-programmer-interview-experience-9-lpa-off-campus/",
+          "postedAt": "2026-01-04T11:00:00.000Z",
+          "postTitle": "Infosys Specialist Programmer Interview Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Specialist Programmer (9 LPA)",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "5-year plan, Pan India relocation, pressure",
+    "problemStatement": "Where do you see yourself in 5 years, are you willing to relocate anywhere in India, why join Infosys as Specialist Programmer, and how do you handle pressure?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2026,
+    "batch": "2025–2026",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-specialist-programmer-interview-experience-9-lpa-off-campus/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-specialist-programmer-interview-experience-9-lpa-off-campus/",
+          "postedAt": "2026-01-04T11:00:00.000Z",
+          "postTitle": "Infosys Specialist Programmer Interview Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Specialist Programmer (9 LPA)",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Academic final project choice and resume",
+    "problemStatement": "Explain your final semester academic project, why you chose it, and answer follow-up questions from your resume.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Resume & Projects",
+    "difficulty": "Easy",
+    "round": "Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-off-campus-1/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-off-campus-1/",
+          "postedAt": "2025-12-18T11:00:00.000Z",
+          "postTitle": "[Infosys] Interview Experience for System Engineer (Off-Campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "System Engineer",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Strengths, weaknesses, time management",
+    "problemStatement": "What are your strengths and weaknesses, tell me about your family, and describe a situation where you managed your time effectively.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-off-campus-1/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-off-campus-1/",
+          "postedAt": "2025-12-18T11:00:00.000Z",
+          "postTitle": "[Infosys] Interview Experience for System Engineer (Off-Campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "System Engineer",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Why Infosys, project challenges, higher studies",
+    "problemStatement": "Explain your project, biggest challenge in your project and life, why Infosys, drives attended so far, and your opinion on pursuing higher studies.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-systems-engineer-trainee/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-systems-engineer-trainee/",
+          "postedAt": "2025-11-20T11:00:00.000Z",
+          "postTitle": "Infosys Interview Experience for Systems Engineer(Trainee)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Systems Engineer (Trainee)",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "@Controller vs @RestController and Spring flow",
+    "problemStatement": "Explain @Controller vs @RestController, the Controller -> Service -> Repository flow of a Spring Boot project, embedded Tomcat, pom.xml/build.gradle dependencies, and application.properties.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Medium",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-java-developer-2-years-of-experience/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-java-developer-2-years-of-experience/",
+          "postedAt": "2025-08-27T11:00:00.000Z",
+          "postTitle": "Infosys Interview Experience for Java Developer 2 years of Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Java Backend Developer",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Java Inheritance, Overloading, Overriding, Interface",
+    "problemStatement": "What is inheritance, explain method overloading vs overriding, and what is an interface in Java?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "OOP",
+    "difficulty": "Easy",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-java-developer-2-years-of-experience/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-java-developer-2-years-of-experience/",
+          "postedAt": "2025-08-27T11:00:00.000Z",
+          "postTitle": "Infosys Interview Experience for Java Developer 2 years of Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Java Backend Developer",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Spring Data JPA Repository and @Entity",
+    "problemStatement": "What is a Repository in Spring Data JPA, why use @Entity, and how are DTO mapping and ModelMapper used?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "DBMS & SQL Theory",
+    "difficulty": "Medium",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-java-developer-2-years-of-experience/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-java-developer-2-years-of-experience/",
+          "postedAt": "2025-08-27T11:00:00.000Z",
+          "postTitle": "Infosys Interview Experience for Java Developer 2 years of Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Java Backend Developer",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Mockito, Redis, and Docker architecture",
+    "problemStatement": "How do you test code flow with Mockito, and how are Redis and Docker used in backend services?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "System Design",
+    "difficulty": "Medium",
+    "round": "Technical Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-java-developer-2-years-of-experience/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-java-developer-2-years-of-experience/",
+          "postedAt": "2025-08-27T11:00:00.000Z",
+          "postTitle": "Infosys Interview Experience for Java Developer 2 years of Experience"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Java Backend Developer",
+      "hiringType": "experienced"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Write a Palindrome program",
+    "problemStatement": "Write a program to check whether a string or number is a palindrome.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-1/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-1/",
+          "postedAt": "2025-06-24T12:09:00.000Z",
+          "postTitle": "Infosys Interview Experience for System engineer"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "System Engineer",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Java vs Python preference and Generative AI",
+    "problemStatement": "Which language do you prefer between Java and Python and why, explain your capstone project, and share your opinion and daily usage of Generative AI.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Language Fundamentals",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-1/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-1/",
+          "postedAt": "2025-06-24T12:09:00.000Z",
+          "postTitle": "Infosys Interview Experience for System engineer"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "System Engineer",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Relocation, job vs higher studies, stress",
+    "problemStatement": "Will you be able to relocate, why prefer a job over higher studies, and describe a stressful situation and how you managed it?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Round 2: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-1/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-1/",
+          "postedAt": "2025-06-24T12:09:00.000Z",
+          "postTitle": "Infosys Interview Experience for System engineer"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "System Engineer",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "OOP principles demonstration",
+    "problemStatement": "Explain and demonstrate core Object-Oriented Programming (OOP) principles.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "OOP",
+    "difficulty": "Easy",
+    "round": "Round 3: Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-dse-interview-experience-hackwithinfy/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-dse-interview-experience-hackwithinfy/",
+          "postedAt": "2025-06-10T11:52:00.000Z",
+          "postTitle": "Infosys -DSE| Interview Experience|hackwithinfy"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "summary",
+      "role": "Digital Specialist Engineer (DSE)",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "SQL queries and ER Diagrams",
+    "problemStatement": "Answer SQL query questions and design/explain Entity-Relationship (ER) diagrams.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "DBMS & SQL Theory",
+    "difficulty": "Medium",
+    "round": "Round 3: Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-dse-interview-experience-hackwithinfy/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-dse-interview-experience-hackwithinfy/",
+          "postedAt": "2025-06-10T11:52:00.000Z",
+          "postTitle": "Infosys -DSE| Interview Experience|hackwithinfy"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "summary",
+      "role": "Digital Specialist Engineer (DSE)",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "Fibonacci series without temp variable",
+    "problemStatement": "Write and run code to generate the Fibonacci series without using a temporary variable.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Math & Bit Manipulation",
+    "difficulty": "Easy",
+    "round": "Round 3: Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-dse-interview-experience-hackwithinfy/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-dse-interview-experience-hackwithinfy/",
+          "postedAt": "2025-06-10T11:52:00.000Z",
+          "postTitle": "Infosys -DSE| Interview Experience|hackwithinfy"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Digital Specialist Engineer (DSE)",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Infosys",
+    "title": "C snippet output, HTML/CSS, Java exceptions",
+    "problemStatement": "Predict the output of given C language code snippets, solve a Java exception handling problem, and answer HTML/CSS fundamentals.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Aptitude",
+    "topic": "Pseudocode & Output Prediction",
+    "difficulty": "Easy",
+    "round": "Round 3: Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "randomised",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/infosys-dse-interview-experience-hackwithinfy/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-dse-interview-experience-hackwithinfy/",
+          "postedAt": "2025-06-10T11:52:00.000Z",
+          "postTitle": "Infosys -DSE| Interview Experience|hackwithinfy"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "summary",
+      "role": "Digital Specialist Engineer (DSE)",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Cognizant",
+    "title": "Cryptography, phishing, penetration testing",
+    "problemStatement": "What is cryptography and why is it used, list types of cryptographic algorithms, explain phishing and how to identify phishing emails, and explain penetration testing.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Computer Networks",
+    "difficulty": "Medium",
+    "round": "Round 5: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-gen-c-pro-cybersecurity-1/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-gen-c-pro-cybersecurity-1/",
+          "postedAt": "2025-07-02T12:36:00.000Z",
+          "postTitle": "Cognizant Interview Experience for GenC Pro Cybersecurity"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "GenC Pro Cybersecurity",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Cognizant",
+    "title": "Print duplicate characters in a string",
+    "problemStatement": "Write a program to print duplicate characters in a string, and explain how to optimize the logic.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Hashing",
+    "difficulty": "Easy",
+    "round": "Round 5: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-gen-c-pro-cybersecurity-1/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-gen-c-pro-cybersecurity-1/",
+          "postedAt": "2025-07-02T12:36:00.000Z",
+          "postTitle": "Cognizant Interview Experience for GenC Pro Cybersecurity"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "GenC Pro Cybersecurity",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Cognizant",
+    "title": "Java vs JavaScript and HTML5/CSS basics",
+    "problemStatement": "What is the difference between Java and JavaScript, how to link a CSS file to HTML, navigate tabs, use <canvas> and calendar/date inputs, and ordered vs unordered lists?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Easy",
+    "round": "Round 5: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-gen-c-pro-cybersecurity-1/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-gen-c-pro-cybersecurity-1/",
+          "postedAt": "2025-07-02T12:36:00.000Z",
+          "postTitle": "Cognizant Interview Experience for GenC Pro Cybersecurity"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "GenC Pro Cybersecurity",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Cognizant",
+    "title": "SQL add column, Joins vs Union, DELETE",
+    "problemStatement": "Write a SQL query to add a new column to a table, and explain SQL Joins, UNION, and DELETE vs TRUNCATE.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "SQL Queries",
+    "difficulty": "Easy",
+    "round": "Round 5: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-gen-c-pro-cybersecurity-1/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-gen-c-pro-cybersecurity-1/",
+          "postedAt": "2025-07-02T12:36:00.000Z",
+          "postTitle": "Cognizant Interview Experience for GenC Pro Cybersecurity"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "GenC Pro Cybersecurity",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Cognizant",
+    "title": "Cybersecurity interest, shifts, role flexibility",
+    "problemStatement": "Why are you interested in cybersecurity, rate yourself in Cybersecurity/Java/SQL, are you willing to relocate, work shifts, and take up different roles?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Round 5: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-gen-c-pro-cybersecurity-1/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-gen-c-pro-cybersecurity-1/",
+          "postedAt": "2025-07-02T12:36:00.000Z",
+          "postTitle": "Cognizant Interview Experience for GenC Pro Cybersecurity"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "GenC Pro Cybersecurity",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Cognizant",
+    "title": "Common elements in two arrays",
+    "problemStatement": "Given two arrays, write a Java program to find the common elements between them.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "round": "Round 4: Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-genc-pro-genc-next-2025-off-campus/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-genc-pro-genc-next-2025-off-campus/",
+          "postedAt": "2025-06-24T11:52:00.000Z",
+          "postTitle": "Cognizant Interview Experience for Genc /Genc Pro/Genc Next 2025 - Off-Campus"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "GenC / GenC Pro / GenC Next",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Cognizant",
+    "title": "First Letter to Appear Twice",
+    "problemStatement": "Given a string containing a letter that appears twice, find that character.",
+    "constraints": [],
+    "testCases": [
+      {
+        "input": "s = \"abccbaacz\"",
+        "output": "\"c\"",
+        "explanation": "The letter 'a' appears on the indexes 0, 5 and 6. The letter 'b' appears on the indexes 1 and 4. The letter 'c' appears on the indexes 2, 3 and 7. The letter 'z' appears on the index 8. The letter 'c' is the first letter to appear twice, because out of all the letters the index of its second occurrence is the smallest."
+      },
+      {
+        "input": "s = \"abcdd\"",
+        "output": "\"d\"",
+        "explanation": "The only letter that appears twice is 'd' so we return 'd'."
+      }
+    ],
+    "options": [],
+    "category": "DSA",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "round": "Round 4: Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-genc-pro-genc-next-2025-off-campus/",
+    "matchedProblems": [
+      {
+        "platform": "LeetCode",
+        "problemName": "2351. First Letter to Appear Twice",
+        "problemUrl": "https://leetcode.com/problems/first-letter-to-appear-twice/",
+        "similarityScore": 0.98,
+        "slug": "first-letter-to-appear-twice",
+        "isPremium": false
+      }
+    ],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-genc-pro-genc-next-2025-off-campus/",
+          "postedAt": "2025-06-24T11:52:00.000Z",
+          "postTitle": "Cognizant Interview Experience for Genc /Genc Pro/Genc Next 2025 - Off-Campus"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "GenC / GenC Pro / GenC Next",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Cognizant",
+    "title": "HIPAA compliance and project deep dive",
+    "problemStatement": "Explain your internship and final-year project tech stack, challenges faced, and terms like HIPAA compliance and data privacy mentioned on your resume.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Resume & Projects",
+    "difficulty": "Medium",
+    "round": "Round 4: Interview Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-next-role-on-campus/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-next-role-on-campus/",
+          "postedAt": "2025-04-03T14:31:00.000Z",
+          "postTitle": "Cognizant Interview Experience for Genc Next Role (On-Campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "GenC Next",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Cognizant",
+    "title": "Prime number check with edge cases",
+    "problemStatement": "Write two solutions to check if a number is prime, and explain edge cases where an approach might fail.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Math & Bit Manipulation",
+    "difficulty": "Easy",
+    "round": "Round 4: Interview Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-next-role-on-campus/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-next-role-on-campus/",
+          "postedAt": "2025-04-03T14:31:00.000Z",
+          "postTitle": "Cognizant Interview Experience for Genc Next Role (On-Campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "GenC Next",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Cognizant",
+    "title": "SQL Views and Indexing types",
+    "problemStatement": "Explain what Views are in SQL, how database Indexing works, and the types of indexing.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "DBMS & SQL Theory",
+    "difficulty": "Medium",
+    "round": "Round 4: Interview Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-next-role-on-campus/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-next-role-on-campus/",
+          "postedAt": "2025-04-03T14:31:00.000Z",
+          "postTitle": "Cognizant Interview Experience for Genc Next Role (On-Campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "GenC Next",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Cognizant",
+    "title": "Motivate team and project leadership",
+    "problemStatement": "How would you motivate a team to complete a task, describe leadership challenges faced, and state your shift/location preferences.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Round 4: Interview Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2025,
+    "batch": "2024–2025",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-next-role-on-campus/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-next-role-on-campus/",
+          "postedAt": "2025-04-03T14:31:00.000Z",
+          "postTitle": "Cognizant Interview Experience for Genc Next Role (On-Campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "GenC Next",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Capgemini",
+    "title": "Check if a number is Armstrong number",
+    "problemStatement": "Write a program to check whether a given number is an Armstrong number (sum of cubes of its digits equals the number).",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "Math & Bit Manipulation",
+    "difficulty": "Easy",
+    "round": "Interview Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capegemini-interview-experience-software-engineer/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/capegemini-interview-experience-software-engineer/",
+          "postedAt": "2024-11-23T17:26:46.000Z",
+          "postTitle": "Capegemini Interview Experience | Software Engineer"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Capgemini",
+    "title": "SQL DDL, DML, DQL commands and SELECT",
+    "problemStatement": "Explain DDL, DML, and DQL commands in SQL with examples, and write a query to retrieve all records from a table.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "DBMS & SQL Theory",
+    "difficulty": "Easy",
+    "round": "Interview Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capegemini-interview-experience-software-engineer/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/capegemini-interview-experience-software-engineer/",
+          "postedAt": "2024-11-23T17:26:46.000Z",
+          "postTitle": "Capegemini Interview Experience | Software Engineer"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Capgemini",
+    "title": "HTML structure and CSS style types",
+    "problemStatement": "Explain basic HTML document tags (<html>, <head>, <body>, <div>) and the difference between inline, internal, and external CSS styles.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Domain & Other",
+    "difficulty": "Easy",
+    "round": "Interview Round",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capegemini-interview-experience-software-engineer/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/capegemini-interview-experience-software-engineer/",
+          "postedAt": "2024-11-23T17:26:46.000Z",
+          "postTitle": "Capegemini Interview Experience | Software Engineer"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer",
+      "hiringType": "campus"
+    }
+  },
+  {
+    "company": "Capgemini",
+    "title": "C++ vs Java and Python type conversion",
+    "problemStatement": "What is the difference between C++ and Java, what are Python data types, and how does type conversion work in Python?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Language Fundamentals",
+    "difficulty": "Easy",
+    "round": "Round 3: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-analyst-interview-experience-off-campus/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/capgemini-analyst-interview-experience-off-campus/",
+          "postedAt": "2024-06-10T15:22:04.000Z",
+          "postTitle": "Capgemini Analyst Interview Experience (off-campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Analyst",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Capgemini",
+    "title": "SQL second highest salary from employee",
+    "problemStatement": "Write a SQL command to find the second highest salary in an employee table.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "DSA",
+    "topic": "SQL Queries",
+    "difficulty": "Medium",
+    "round": "Round 3: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-analyst-interview-experience-off-campus/",
+    "matchedProblems": [],
+    "isNovel": true,
+    "novelDescription": "No equivalent LeetCode problem was found for this question.",
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/capgemini-analyst-interview-experience-off-campus/",
+          "postedAt": "2024-06-10T15:22:04.000Z",
+          "postTitle": "Capgemini Analyst Interview Experience (off-campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Analyst",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Capgemini",
+    "title": "Project difficulties, strengths, why hire",
+    "problemStatement": "Explain your projects, what difficulties you faced during your project work, why we should hire you, and your strengths and weaknesses.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "HR & Behavioural",
+    "difficulty": "Easy",
+    "round": "Round 3: Technical + HR Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-analyst-interview-experience-off-campus/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/capgemini-analyst-interview-experience-off-campus/",
+          "postedAt": "2024-06-10T15:22:04.000Z",
+          "postTitle": "Capgemini Analyst Interview Experience (off-campus)"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Analyst",
+      "hiringType": "off_campus"
+    }
+  },
+  {
+    "company": "Capgemini",
+    "title": "College project backend role and data flow",
+    "problemStatement": "Describe your college project and your role in implementing backend server-side logic, database design, and frontend integration.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Resume & Projects",
+    "difficulty": "Easy",
+    "round": "Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-as-a-software-engineer-2/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-as-a-software-engineer-2/",
+          "postedAt": "2024-06-03T13:30:37.000Z",
+          "postTitle": "Capgemini Interview Experience As A Software Engineer"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Capgemini",
+    "title": "OOP, Abstraction, and Encapsulation",
+    "problemStatement": "What is OOP, define Abstraction with how it is achieved using abstract classes and interfaces, and define Encapsulation.",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "OOP",
+    "difficulty": "Easy",
+    "round": "Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-as-a-software-engineer-2/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-as-a-software-engineer-2/",
+          "postedAt": "2024-06-03T13:30:37.000Z",
+          "postTitle": "Capgemini Interview Experience As A Software Engineer"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer",
+      "hiringType": "unknown"
+    }
+  },
+  {
+    "company": "Capgemini",
+    "title": "Core features of Java language",
+    "problemStatement": "What are the key features of Java (platform independence, OOP, robustness, security, multithreading, standard library)?",
+    "constraints": [],
+    "testCases": [],
+    "options": [],
+    "category": "Interview",
+    "topic": "Language Fundamentals",
+    "difficulty": "Easy",
+    "round": "Technical Interview",
+    "roundType": "technical",
+    "recollectionType": "original",
+    "year": 2024,
+    "batch": "2023–2024",
+    "source": "r/geeksforgeeks",
+    "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-as-a-software-engineer-2/",
+    "matchedProblems": [],
+    "isNovel": false,
+    "dataOrigin": "pipeline",
+    "provenance": {
+      "reportCount": 1,
+      "sources": [
+        {
+          "platform": "reddit",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-as-a-software-engineer-2/",
+          "postedAt": "2024-06-03T13:30:37.000Z",
+          "postTitle": "Capgemini Interview Experience As A Software Engineer"
+        }
+      ],
+      "extractedBy": "claude-code-session",
+      "confidence": 0.95,
+      "detailLevel": "full_statement",
+      "role": "Software Engineer",
+      "hiringType": "unknown"
+    }
   }
 ]

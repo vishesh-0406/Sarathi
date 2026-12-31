@@ -13,6 +13,10 @@
 const readline = require('readline/promises');
 const config = require('./config');
 const { readJson, writeJson } = require('./lib/store');
+const { COMPANY_NAMES } = require('./lib/companies');
+
+const TARGET_COMPANIES = new Set(COMPANY_NAMES.map(c => c.toLowerCase()));
+const isTargetCompany = (name) => TARGET_COMPANIES.has(String(name || '').trim().toLowerCase());
 
 const STOPWORDS = new Set([
     'a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'at', 'for', 'with',
@@ -100,6 +104,10 @@ function autoReviewCandidates(candidates, { minConfidence = 0.7 } = {}) {
 
         if (cand.kind === 'topics') {
             const r = cand.report;
+            if (!isTargetCompany(r?.company)) {
+                decisions.push({ candidateId: cand.candidateId, decision: 'rejected', reason: reject(cand, 'non-target company') });
+                continue;
+            }
             const key = `${r?.company}|${r?.sourceUrl}`;
             if (!r?.sourceUrl || !r?.signals?.length) {
                 decisions.push({ candidateId: cand.candidateId, decision: 'rejected', reason: reject(cand, 'empty topic report') });
@@ -115,6 +123,10 @@ function autoReviewCandidates(candidates, { minConfidence = 0.7 } = {}) {
         }
 
         const q = cand.question;
+        if (q && !isTargetCompany(q.company)) {
+            decisions.push({ candidateId: cand.candidateId, decision: 'rejected', reason: reject(cand, 'non-target company') });
+            continue;
+        }
         if (!q || !q.sourceUrl || !q.problemStatement || q.problemStatement.trim().length < 25) {
             decisions.push({ candidateId: cand.candidateId, decision: 'rejected', reason: reject(cand, 'incomplete statement') });
             continue;
@@ -172,7 +184,11 @@ const showTopics = (r) => {
 };
 
 function writeApproved(candidates) {
-    const approved = candidates.filter(c => c.status === 'approved');
+    const approved = candidates.filter(c => {
+        if (c.status !== 'approved') return false;
+        const company = c.kind === 'topics' ? c.report?.company : c.question?.company;
+        return isTargetCompany(company);
+    });
     const questions = approved.filter(c => c.kind !== 'topics').map(c => c.question);
     const topicReports = approved.filter(c => c.kind === 'topics').map(c => c.report);
     writeJson(config.paths.approved, questions);
