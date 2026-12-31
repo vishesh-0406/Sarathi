@@ -40,22 +40,24 @@ const STARTUP_ALLOWANCE_MS = 15000;
 // thrash until the time limit, and `timeout` force-kills (137) look like OOM kills (137). So after
 // the program ends, read the kernel's own counters for this container (cgroup v2 memory.events and
 // memory.peak vs memory.max, since WSL2/reclaim can stall just below the cap without firing oom_kill).
-const MEMORY_MARKER = 'SARATHI_MEMORY_LIMIT_HIT';
-const RUN_WRAPPER = [
-    'timeout -k 1 "$0" "$@"',
-    'code=$?',
-    "oom=$(sed -n 's/^oom_kill //p' /sys/fs/cgroup/memory.events 2>/dev/null)",
-    "hits=$(sed -n 's/^max //p' /sys/fs/cgroup/memory.events 2>/dev/null)",
-    'peak=$(cat /sys/fs/cgroup/memory.peak 2>/dev/null)',
-    'limit=$(cat /sys/fs/cgroup/memory.max 2>/dev/null)',
-    'near_cap=0',
-    'if [ "$code" -ne 0 ] && [ -n "$peak" ] && [ -n "$limit" ] && [ "$limit" != "max" ]; then',
-    '  peak_k=$((peak / 1024)); limit_k=$((limit / 1024))',
-    '  if [ "$limit_k" -gt 0 ] && [ $((peak_k * 20)) -ge $((limit_k * 19)) ]; then near_cap=1; fi',
-    'fi',
-    `if [ "\${oom:-0}" -gt 0 ] || [ "$near_cap" -eq 1 ] || { [ "$code" -ne 0 ] && [ "\${hits:-0}" -gt 0 ]; }; then echo ${MEMORY_MARKER} >&2; fi`,
-    'exit $code'
-].join('\n');
+// Uses a per-run random marker so submitted code cannot spoof Memory Limit Exceeded via stderr.
+function buildRunWrapper(memoryMarker) {
+    return [
+        'timeout -k 1 "$0" "$@"',
+        'code=$?',
+        "oom=$(sed -n 's/^oom_kill //p' /sys/fs/cgroup/memory.events 2>/dev/null)",
+        "hits=$(sed -n 's/^max //p' /sys/fs/cgroup/memory.events 2>/dev/null)",
+        'peak=$(cat /sys/fs/cgroup/memory.peak 2>/dev/null)',
+        'limit=$(cat /sys/fs/cgroup/memory.max 2>/dev/null)',
+        'near_cap=0',
+        'if [ "$code" -ne 0 ] && [ -n "$peak" ] && [ -n "$limit" ] && [ "$limit" != "max" ]; then',
+        '  peak_k=$((peak / 1024)); limit_k=$((limit / 1024))',
+        '  if [ "$limit_k" -gt 0 ] && [ $((peak_k * 20)) -ge $((limit_k * 19)) ]; then near_cap=1; fi',
+        'fi',
+        `if [ "\${oom:-0}" -gt 0 ] || [ "$near_cap" -eq 1 ] || { [ "$code" -ne 0 ] && [ "\${hits:-0}" -gt 0 ]; }; then echo ${memoryMarker} >&2; fi`,
+        'exit $code'
+    ].join('\n');
+}
 
 // Program names inside the Linux image (Windows uses `python`, Debian uses `python3`)
 const DOCKER_COMMANDS = { python: 'python3' };
@@ -111,6 +113,8 @@ async function runDocker({ workDir, command, args = [], stdin, timeoutMs, maxBuf
     // Allow container uid 10001 to read/write the 0700 temp folder on Linux
     if (process.platform !== 'win32') fs.chmodSync(workDir, 0o777);
     const name = `sarathi-run-${crypto.randomBytes(6).toString('hex')}`;
+    const memoryMarker = `SARATHI_MEM_${crypto.randomBytes(6).toString('hex')}`;
+    const runWrapper = buildRunWrapper(memoryMarker);
     const seconds = (timeoutMs / 1000).toFixed(1);
     const dockerArgs = [
         'run', '--rm', '-i', '--name', name,
@@ -124,9 +128,9 @@ async function runDocker({ workDir, command, args = [], stdin, timeoutMs, maxBuf
         '-v', `${workDir}:/code`, '-w', '/code',
         '-e', 'HOME=/tmp', '-e', 'PYTHONIOENCODING=utf-8',
         IMAGE,
-        // RUN_WRAPPER: `timeout` (exit 124 when too slow; -k KILLs 1 s later if needed), then the
+        // runWrapper: `timeout` (exit 124 when too slow; -k KILLs 1 s later if needed), then the
         // memory check. "$0" is the time limit and "$@" the program with its arguments.
-        'sh', '-c', RUN_WRAPPER, seconds,
+        'sh', '-c', runWrapper, seconds,
         DOCKER_COMMANDS[command] || command, ...args
     ];
 
@@ -136,9 +140,9 @@ async function runDocker({ workDir, command, args = [], stdin, timeoutMs, maxBuf
         windowsHide: true
     }, stdin);
 
-    const hitMemoryCap = result.stderr.includes(MEMORY_MARKER);
+    const hitMemoryCap = result.stderr.includes(memoryMarker);
     if (hitMemoryCap) {
-        result.stderr = result.stderr.split(MEMORY_MARKER).join('').trim();
+        result.stderr = result.stderr.split(memoryMarker).join('').trim();
     }
 
     const { error } = result;

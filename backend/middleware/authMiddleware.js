@@ -35,14 +35,16 @@ const protect = async (req, res, next) => {
 
 /**
  * Optional protection middleware:
- * Populates req.user if a valid token is provided, but continues as guest if not.
+ * Populates req.user if a valid token for a verified user is provided,
+ * otherwise continues as guest.
  */
 const protectOptional = async (req, res, next) => {
     const token = readBearerToken(req);
     if (token) {
         try {
             const decoded = jwt.verify(token, JWT_SECRET);
-            req.user = await User.findById(decoded.id).select('-password');
+            const user = await User.findById(decoded.id).select('-password');
+            req.user = user && user.isEmailVerified ? user : null;
         } catch (error) {
             // Silently treat invalid/expired token as guest
             req.user = null;

@@ -16,14 +16,14 @@ const quarterOf = (date) => `${date.getUTCFullYear()}-Q${Math.floor(date.getUTCM
  */
 const getStats = async (req, res) => {
     try {
-        const [companies, byCategory, topicReports, latest] = await Promise.all([
+        const [companies, byCategory, topicReports, latest, sourcePosts] = await Promise.all([
             Company.countDocuments(),
-            Question.aggregate([{ $group: { _id: '$category', count: { $sum: 1 } } }]),
+            Question.aggregate([{ $group: { _id: '$category', count: {$sum: 1 } } }]),
             TopicReport.countDocuments(),
-            TopicReport.findOne().sort({ postedAt: -1 }).select('postedAt').lean()
+            TopicReport.findOne().sort({ postedAt: -1 }).select('postedAt').lean(),
+            Question.distinct('provenance.sources.url')
         ]);
         const categories = Object.fromEntries(byCategory.map(c => [c._id, c.count]));
-        const sourcePosts = await Question.distinct('provenance.sources.url');
 
         res.json({
             companies,
@@ -104,11 +104,11 @@ const getCompanyTrends = async (req, res) => {
         const topicsByCategory = { DSA: [], Aptitude: [], Interview: [] };
         for (const t of topics) topicsByCategory[t.category]?.push(t);
 
-        // Last 8 quarters, oldest first, including empty ones so hiring seasons are visible
+        // Last 8 quarters, oldest first, pinned to the 1st of the month to avoid 31st-day rollover
         const quarters = [];
+        const base = new Date(now);
         for (let i = 7; i >= 0; i--) {
-            const d = new Date(now);
-            d.setUTCMonth(d.getUTCMonth() - i * 3);
+            const d = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() - i * 3, 1));
             const q = quarterOf(d);
             if (!quarters.some(x => x.quarter === q)) quarters.push({ quarter: q, reports: quarterMap.get(q) || 0 });
         }
